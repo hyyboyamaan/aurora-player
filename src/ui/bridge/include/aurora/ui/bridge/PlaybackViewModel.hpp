@@ -1,0 +1,88 @@
+#pragma once
+
+#include "aurora/app/IPlaybackService.hpp"
+#include "aurora/app/concurrency/IDispatcher.hpp"
+#include "aurora/app/concurrency/ThreadAffinity.hpp"
+
+#include <QObject>
+#include <QString>
+#include <QtQml/qqmlregistration.h>
+
+#include <cstdint>
+
+namespace aurora::ui::bridge {
+
+/// Narrow QObject view model bridging QML UI to aurora::app::IPlaybackService.
+/// QML never touches backend playback engines or raw domain internals.
+class PlaybackViewModel : public QObject {
+    Q_OBJECT
+    QML_ELEMENT
+
+    Q_PROPERTY(QString playbackState READ playbackState NOTIFY playbackStateChanged)
+    Q_PROPERTY(qint64 positionMs READ positionMs NOTIFY positionMsChanged)
+    Q_PROPERTY(qint64 durationMs READ durationMs NOTIFY durationMsChanged)
+    Q_PROPERTY(bool durationKnown READ durationKnown NOTIFY durationMsChanged)
+    Q_PROPERTY(double volume READ volume NOTIFY volumeChanged)
+    Q_PROPERTY(bool muted READ muted NOTIFY mutedChanged)
+    Q_PROPERTY(double speed READ speed NOTIFY speedChanged)
+    Q_PROPERTY(QString errorMessageKey READ errorMessageKey NOTIFY errorMessageKeyChanged)
+
+public:
+    explicit PlaybackViewModel(
+        aurora::app::IPlaybackService* service = nullptr,
+        aurora::app::concurrency::IDispatcher* uiDispatcher = nullptr,
+        QObject* parent = nullptr
+    );
+
+    [[nodiscard]] QString playbackState() const noexcept { return playbackState_; }
+    [[nodiscard]] qint64 positionMs() const noexcept { return positionMs_; }
+    [[nodiscard]] qint64 durationMs() const noexcept { return durationMs_; }
+    [[nodiscard]] bool durationKnown() const noexcept { return durationKnown_; }
+    [[nodiscard]] double volume() const noexcept { return volume_; }
+    [[nodiscard]] bool muted() const noexcept { return muted_; }
+    [[nodiscard]] double speed() const noexcept { return speed_; }
+    [[nodiscard]] QString errorMessageKey() const noexcept { return errorMessageKey_; }
+
+    Q_INVOKABLE void play();
+    Q_INVOKABLE void pause();
+    Q_INVOKABLE void stop();
+    Q_INVOKABLE void seekAbsoluteMs(qint64 positionMs);
+    Q_INVOKABLE void setVolume(double volume01);
+    Q_INVOKABLE void setMuted(bool muted);
+    Q_INVOKABLE void setSpeed(double speed);
+
+    // Marshalled property-update hooks called by application event wiring.
+    void postStateUpdate(aurora::domain::playback::PlaybackState state);
+    void postPositionUpdate(const aurora::domain::playback::PlaybackPosition& pos);
+    void postErrorUpdate(const aurora::domain::errors::Error& err);
+
+signals:
+    void playbackStateChanged();
+    void positionMsChanged();
+    void durationMsChanged();
+    void volumeChanged();
+    void mutedChanged();
+    void speedChanged();
+    void errorMessageKeyChanged();
+
+private:
+    void applyState(aurora::domain::playback::PlaybackState state);
+    void applyPosition(const aurora::domain::playback::PlaybackPosition& pos);
+    void applyError(const aurora::domain::errors::Error& err);
+    void dispatchToUi(aurora::app::concurrency::Task fn);
+
+    aurora::app::IPlaybackService* service_;
+    aurora::app::concurrency::IDispatcher* uiDispatcher_;
+    aurora::app::concurrency::ThreadAffinityChecker uiAffinity_{};
+
+    QString playbackState_{QStringLiteral("Idle")};
+    qint64 positionMs_{0};
+    qint64 durationMs_{0};
+    bool durationKnown_{false};
+    double volume_{1.0};
+    bool muted_{false};
+    double speed_{1.0};
+    QString errorMessageKey_{};
+};
+
+} // namespace aurora::ui::bridge

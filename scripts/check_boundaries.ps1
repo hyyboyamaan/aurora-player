@@ -71,6 +71,19 @@ if (Test-Path $appRoot) {
     }
 }
 
+$uiRoot = Join-Path $srcRoot "ui"
+if (Test-Path $uiRoot) {
+    $uiFiles = Get-ChildItem -Path $uiRoot -Recurse -File | Where-Object {
+        $codeExtensions -contains $_.Extension.ToLowerInvariant()
+    }
+    foreach ($file in $uiFiles) {
+        $uiBad = Select-String -Path $file.FullName -Pattern '(#\s*include\s*[<"]aurora/playback/|\bIPlaybackEngine\b|\bmpv)' -AllMatches
+        foreach ($m in $uiBad) {
+            $violations += "$($file.FullName):$($m.LineNumber): [ui-engine-forbidden] $($m.Line.Trim())"
+        }
+    }
+}
+
 if ($violations.Count -gt 0) {
     Write-Error ("Architectural boundary violation(s) detected:`n" + ($violations -join "`n"))
     exit 1

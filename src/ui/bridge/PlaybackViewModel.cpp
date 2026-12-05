@@ -1,0 +1,178 @@
+#include "aurora/ui/bridge/PlaybackViewModel.hpp"
+
+#include <chrono>
+#include <utility>
+
+namespace aurora::ui::bridge {
+
+using namespace aurora::domain::errors;
+using namespace aurora::domain::playback;
+
+PlaybackViewModel::PlaybackViewModel(
+    aurora::app::IPlaybackService* service,
+    aurora::app::concurrency::IDispatcher* uiDispatcher,
+    QObject* parent
+)
+    : QObject(parent), service_(service), uiDispatcher_(uiDispatcher) {}
+
+void PlaybackViewModel::play() {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::play");
+    if (!service_) {
+        return;
+    }
+    service_->play([this](Result<void> res) {
+        if (res.isErr()) {
+            postErrorUpdate(res.error());
+        }
+    });
+}
+
+void PlaybackViewModel::pause() {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::pause");
+    if (!service_) {
+        return;
+    }
+    service_->pause([this](Result<void> res) {
+        if (res.isErr()) {
+            postErrorUpdate(res.error());
+        }
+    });
+}
+
+void PlaybackViewModel::stop() {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::stop");
+    if (!service_) {
+        return;
+    }
+    service_->stop([this](Result<void> res) {
+        if (res.isErr()) {
+            postErrorUpdate(res.error());
+        }
+    });
+}
+
+void PlaybackViewModel::seekAbsoluteMs(qint64 posMs) {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::seekAbsoluteMs");
+    if (!service_) {
+        return;
+    }
+    aurora::app::PlaybackSeekTarget target{
+        .relative = false,
+        .exact = false,
+        .offset = std::chrono::milliseconds{posMs < 0 ? 0 : posMs},
+    };
+    service_->seek(target, [this](Result<void> res) {
+        if (res.isErr()) {
+            postErrorUpdate(res.error());
+        }
+    });
+}
+
+void PlaybackViewModel::setVolume(double volume01) {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::setVolume");
+    if (!service_) {
+        return;
+    }
+    const auto res = service_->setVolume(volume01);
+    if (res.isErr()) {
+        postErrorUpdate(res.error());
+        return;
+    }
+    if (volume_ != volume01) {
+        volume_ = volume01;
+        emit volumeChanged();
+    }
+}
+
+void PlaybackViewModel::setMuted(bool m) {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::setMuted");
+    if (!service_) {
+        return;
+    }
+    const auto res = service_->setMute(m);
+    if (res.isErr()) {
+        postErrorUpdate(res.error());
+        return;
+    }
+    if (muted_ != m) {
+        muted_ = m;
+        emit mutedChanged();
+    }
+}
+
+void PlaybackViewModel::setSpeed(double s) {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::setSpeed");
+    if (!service_) {
+        return;
+    }
+    const auto res = service_->setSpeed(s);
+    if (res.isErr()) {
+        postErrorUpdate(res.error());
+        return;
+    }
+    if (speed_ != s) {
+        speed_ = s;
+        emit speedChanged();
+    }
+}
+
+void PlaybackViewModel::dispatchToUi(aurora::app::concurrency::Task fn) {
+    if (uiDispatcher_ != nullptr && !uiDispatcher_->isCurrentThread()) {
+        uiDispatcher_->post(std::move(fn));
+        return;
+    }
+    fn();
+}
+
+void PlaybackViewModel::postStateUpdate(PlaybackState state) {
+    dispatchToUi([this, state]() { applyState(state); });
+}
+
+void PlaybackViewModel::postPositionUpdate(const PlaybackPosition& pos) {
+    dispatchToUi([this, pos]() { applyPosition(pos); });
+}
+
+void PlaybackViewModel::postErrorUpdate(const Error& err) {
+    dispatchToUi([this, err]() { applyError(err); });
+}
+
+void PlaybackViewModel::applyState(PlaybackState state) {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::applyState");
+    const auto sv = toString(state);
+    const QString next = QString::fromUtf8(sv.data(), static_cast<qsizetype>(sv.size()));
+    if (playbackState_ != next) {
+        playbackState_ = next;
+        emit playbackStateChanged();
+    }
+}
+
+void PlaybackViewModel::applyPosition(const PlaybackPosition& pos) {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::applyPosition");
+    const qint64 nextPos = static_cast<qint64>(pos.position.count());
+    if (positionMs_ != nextPos) {
+        positionMs_ = nextPos;
+        emit positionMsChanged();
+    }
+    const bool nextKnown = pos.duration.has_value();
+    const qint64 nextDur = nextKnown ? static_cast<qint64>(pos.duration->count()) : 0;
+    if (durationKnown_ != nextKnown || durationMs_ != nextDur) {
+        durationKnown_ = nextKnown;
+        durationMs_ = nextDur;
+        emit durationMsChanged();
+    }
+}
+
+void PlaybackViewModel::applyError(const Error& err) {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::applyError");
+    // Only user-safe translatable message keys cross the QML bridge (never raw paths).
+    const QString next = QString::fromUtf8(
+        err.userMessageKey.data(),
+        static_cast<qsizetype>(err.userMessageKey.size())
+    );
+    if (errorMessageKey_ != next) {
+        errorMessageKey_ = next;
+        emit errorMessageKeyChanged();
+    }
+}
+
+} // namespace aurora::ui::bridge

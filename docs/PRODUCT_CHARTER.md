@@ -1,10 +1,10 @@
-# Aurora Player — Product Charter
+# Aurora Player (Provisional Codename) — Product Charter
 
-> **Status**: Draft (Slice 001) · **Codename**: Aurora Player (final naming in Slice 002; license selection in Slice 003)
+> **Status**: Draft (Slice 001) · **Codename**: Aurora Player (provisional; naming rules in Slice 002; license selection in Slice 003)
 
 ## 1. Vision
 
-Aurora Player is an open-source, ad-free, telemetry-free, offline-first cross-platform media player designed for fast, reliable local audio and video playback. Built on a strict layered architecture (Qt 6 / Qt Quick UI, C++20 application and domain logic, an isolated `libmpv` playback adapter, and local SQLite persistence), it prioritizes predictable performance, clean ergonomics, and user privacy over cloud lock-in or feature bloat.
+Aurora Player (provisional codename) is an open-source, ad-free, telemetry-free, offline-first cross-platform media player designed for fast, reliable local audio and video playback. Built on a strict layered architecture (Qt 6 / Qt Quick UI, C++20 application and domain logic, an isolated `libmpv` playback adapter, and local SQLite persistence), it prioritizes predictable performance, clean ergonomics, and user privacy over cloud lock-in or feature bloat.
 
 ## 2. Target Users
 

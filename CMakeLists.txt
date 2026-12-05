@@ -35,6 +35,8 @@ add_library(aurora_core STATIC
     src/domain/media/MediaMetadata.cpp
     src/domain/playback/PlaybackPosition.cpp
     src/domain/playback/TrackInfo.cpp
+    src/domain/playlist/Playlist.cpp
+    src/domain/playlist/PlaylistSerializer.cpp
     src/domain/queue/PlaybackQueue.cpp
 )
 target_include_directories(aurora_core
@@ -76,6 +78,7 @@ if(AURORA_BUILD_TESTS)
         tests/domain/test_logger.cpp
         tests/domain/test_media_item.cpp
         tests/domain/test_playback_models.cpp
+        tests/domain/test_playlist.cpp
         tests/domain/test_queue.cpp
     )
     target_link_libraries(aurora_core_tests
@@ -91,6 +94,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME domain.logger COMMAND aurora_core_tests "[logger]")
     add_test(NAME domain.media_item COMMAND aurora_core_tests "[media_item]")
     add_test(NAME domain.playback_models COMMAND aurora_core_tests "[playback_models]")
+    add_test(NAME domain.playlist COMMAND aurora_core_tests "[playlist]")
     add_test(NAME domain.queue COMMAND aurora_core_tests "[queue]")
 
     find_package(Python3 COMPONENTS Interpreter QUIET)

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "trav-pl",
+  "name": "Traversal",
+  "entries": [
+    {
+      "id": "e1",
+      "locatorKind": "local_path",
+      "locator": "../../etc/passwd",
+      "displayTitle": "Bad"
+    }
+  ]
+}

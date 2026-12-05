@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "missing-kind",
+  "name": "Missing Kind",
+  "entries": [
+    {
+      "id": "e1",
+      "locator": "/media/video.mkv",
+      "displayTitle": "Video"
+    }
+  ]
+}

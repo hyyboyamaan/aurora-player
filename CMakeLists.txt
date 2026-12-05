@@ -39,6 +39,7 @@ add_library(aurora_core STATIC
     src/domain/playlist/Playlist.cpp
     src/domain/playlist/PlaylistSerializer.cpp
     src/domain/queue/PlaybackQueue.cpp
+    src/domain/settings/Settings.cpp
 )
 target_include_directories(aurora_core
     PUBLIC
@@ -106,6 +107,7 @@ if(AURORA_BUILD_TESTS)
         tests/domain/test_playback_models.cpp
         tests/domain/test_playlist.cpp
         tests/domain/test_queue.cpp
+        tests/domain/test_settings_model.cpp
         tests/domain/test_state_machine.cpp
         tests/playback/support/MockEngine.cpp
         tests/playback/test_engine_contract.cpp
@@ -136,6 +138,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME domain.playback_models COMMAND aurora_core_tests "[playback_models]")
     add_test(NAME domain.playlist COMMAND aurora_core_tests "[playlist]")
     add_test(NAME domain.queue COMMAND aurora_core_tests "[queue]")
+    add_test(NAME domain.settings_model COMMAND aurora_core_tests "[settings_model]")
     add_test(NAME domain.state_machine COMMAND aurora_core_tests "[state_machine]")
     add_test(NAME playback.interface COMMAND aurora_core_tests "[interface]")
     add_test(NAME playback.engine_contract COMMAND aurora_core_tests "[engine_contract]")

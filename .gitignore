@@ -1,0 +1,77 @@
+# Build outputs
+build/
+out/
+cmake-build-*/
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.pdb
+*.ilk
+
+# Gradle / Android
+.gradle/
+**/build/
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Cargo / Rust (isolated services)
+target/
+
+# Generated translations
+*.qm
+
+# IDE / Editor
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.swp
+CMakeUserPresets.json
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local databases & runtime state
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Secrets & signing keys (never commit)
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+.env
+.env.*
+
+# Media samples (never commit)
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.webm
+*.mp3
+*.flac
+*.wav
+*.ogg
+*.opus
+*.aac
+*.m4a
+*.srt
+*.ass
+*.vtt

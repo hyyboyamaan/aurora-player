@@ -1,0 +1,32 @@
+# ADR-0008: libmpv Desktop Acquisition Strategy
+
+- **Status**: `accepted` *(desktop)* · *Android deferred to Slice 063*
+- **Date**: `2026-12-05`
+
+## Context
+
+Aurora Player *(provisional codename)* requires a reproducible, pinned `libmpv` (`>= 0.39.0`, client API `2.x`) across Windows, macOS, and Linux without pulling moving branches (`main`/`master`) or leaking `<mpv/client.h>` outside `src/playback/mpv/`.
+
+## Decision
+
+1. **Linux**: Use `pkg-config` (`libmpv-dev` from the pinned CI/distro image) for developer and CI builds, and a pinned LGPL source build (`meson setup -Dgpl=false`) for portable release artifacts (Flatpak/AppImage).
+2. **Windows & macOS**: Use pinned release archives (`mpv 0.39.0` / `vcpkg` baseline or SHA-256-verified prebuilt archive recorded in `cmake/mpv-pins.json`), never floating nightly URLs or moving Git branches.
+3. **CMake Isolation**: Wrap discovery in `cmake/FindAuroraMpv.cmake` producing `Aurora::mpv`, linked **PRIVATE**ly only by targets inside `src/playback/mpv/`.
+
+## Alternatives Considered
+
+1. **Compile FFmpeg + mpv + libass from source on every CI run**:
+   - *Pros*: Total control over `-Dgpl=false` flags on every platform.
+   - *Cons*: Adds 20–40+ minutes per clean CI run across 3 OSes unless a custom binary cache is maintained.
+2. **Unpinned nightly/master prebuilts**:
+   - *Pros*: Always latest bugfixes.
+   - *Cons*: Non-reproducible builds, breaks `tools/scripts/check-pins.py`, and risks silent ABI/license drift.
+
+## Consequences / Tradeoffs
+
+- **Positive**: Fast local/CI setup, strict `Aurora::mpv` target isolation, and verifiable SHA-256 pins before extraction.
+- **Negative**: Prebuilt desktop archives may be GPL-configured unless explicitly built with `-Dgpl=false`; this is flagged in `docs/LICENSING.md` for the pending license decision.
+
+## Revisit Triggers
+
+- Prebuilt Windows/macOS `libmpv` archives are unavailable in an LGPL-compatible build when the application license is finalized (before Slice 021/release).

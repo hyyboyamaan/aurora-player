@@ -26,6 +26,9 @@ jobs:
       - name: Check dependency pins
         run: python3 tools/scripts/check-pins.py
 
+      - name: Verify libmpv pin manifest
+        run: python3 tools/scripts/verify-mpv-hash.py --check-manifest
+
       - name: Check formatting
         run: ./tools/scripts/format-check.sh
 

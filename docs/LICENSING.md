@@ -44,8 +44,8 @@
 | Component | Version | License (SPDX) | Link Mode (Static / Dynamic) | Source-Offer Needed | Status |
 |---|---|---|---|---|---|
 | **Qt 6** (`Core`, `Gui`, `Qml`, `Quick`, `QuickControls2`) | `>= 6.5` *(pinned in Slice 027)* | `LGPL-3.0-only` *(verify per distribution)* | Dynamic | Yes *(LGPL-3.0)* | AUDITED *(pending counsel)* |
-| **libmpv** | TBD (pinned in Slice 021+) | TBD (verify LGPL vs GPL build flags) | Dynamic *(planned)* | TBD (likely Yes if LGPL/GPL binary distributed) | PENDING |
-| **FFmpeg** (via `libmpv` or standalone) | TBD (pinned in Slice 021+) | TBD (verify LGPL vs GPL components & external libs) | Dynamic *(planned)* | TBD (likely Yes if binary distributed) | PENDING |
+| **libmpv** | `0.39.0` *(API 2.x; pinned in Slice 030)* | `LGPL-2.1-or-later` (with `-Dgpl=false`) **or** `GPL-2.0-or-later` (default) | Dynamic (`Aurora::mpv` PRIVATE in `src/playback/mpv/`) | Yes *(LGPL/GPL binary distribution)* | AUDITED — **GPL flag impacts app license choice** |
+| **FFmpeg** (via `libmpv`) | `>= 6.1` *(required by mpv 0.39.0)* | `LGPL-2.1-or-later` (default) **or** `GPL-2.0-or-later` (`--enable-gpl` / `x264`/`x265`) | Dynamic *(via `libmpv`)* | Yes *(source offer required)* | AUDITED — **verify build flags before release** |
 | **SQLite** | TBD (pinned in persistence slice) | Public Domain / `blessing` *(verify exact source)* | TBD (Static or Dynamic) | TBD | PENDING |
 | **Fonts & Icons** | TBD (see `docs/ASSETS.md`) | TBD (per asset) | Bundled resource | No *(attribution/license text as required)* | PENDING |
 | **Catch2** *(test-only)* | `3.7.1` | `BSL-1.0` | Static (`AURORA_BUILD_TESTS=ON` only) | No | AUDITED *(not shipped)* |

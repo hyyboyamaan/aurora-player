@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "mpvVersion": "0.39.0",
+  "clientApiMinimum": "2.0",
+  "platforms": {
+    "windows-x64": {
+      "acquisition": "pinned-prebuilt-archive",
+      "version": "0.39.0",
+      "buildFlags": "-Dgpl=false (target LGPL) or default GPL (audit before release)",
+      "sha256": "PENDING_RELEASE_ARCHIVE_HASH"
+    },
+    "macos-universal": {
+      "acquisition": "pinned-bottle-or-dylib",
+      "version": "0.39.0",
+      "buildFlags": "-Dgpl=false (target LGPL) or default GPL (audit before release)",
+      "sha256": "PENDING_RELEASE_ARCHIVE_HASH"
+    },
+    "linux-x64": {
+      "acquisition": "pkg-config-system-or-pinned-lgpl-source",
+      "version": "0.39.0",
+      "buildFlags": "distro libmpv-dev (dev/CI) or meson -Dgpl=false (release bundle)",
+      "sha256": "SYSTEM_PKG_CONFIG"
+    }
+  }
+}

@@ -102,6 +102,11 @@ if(AURORA_BUILD_UI)
     add_subdirectory(apps/desktop)
 endif()
 
+if(AURORA_BUILD_MPV)
+    find_package(AuroraMpv REQUIRED)
+    add_subdirectory(src/playback/mpv)
+endif()
+
 if(AURORA_BUILD_TESTS)
     enable_testing()
     find_package(Catch2 3 CONFIG QUIET)

@@ -6,9 +6,11 @@
 - **Completed Slices**:
   - **030–034** (`ca9981d` .. `ee34dc4`): libmpv dependency integration, lifecycle adapter, bounded coalescing event pump, event mapper, typed property observation & capability probing.
   - **035** (`173e1f9`): `PlaybackService` media open & basic transport (`open`, `play`, `pause`, `togglePlayPause`, `stop`, `loadGeneration_` stale-event guard, UI state parity).
-  - **036** (`3d80d6e` + hygiene pass): Pure-logic seek & `SeekBarModel`:
+  - **036** (`3d80d6e` + hygiene pass + `b81c87b`): Pure-logic seek & `SeekBarModel`:
     - `PlaybackService::seek()` with absolute/relative clamping to `[0, duration]` (pass-through for unknown duration), queued seek during `Loading`/`Buffering`, and `Ended -> Playing` resume.
     - `SeekBarModel` with zero-safe normalized position, scrub suppression & throttling, and `formatMediaTime` / `formatMediaTimeSeconds` with hours rollover and negative/NaN/Inf guards.
+    - Stop/reopen during queued and in-flight seek covered in `tests/app/test_seek.cpp`.
+    - `docs/architecture/THREADING.md` updated (`562415d`) to match plain `std::mutex` + async `IDispatcher::post(...)` delivery + re-entrant delivery rejection.
 
 ## 2. Deferred to Slice 044
 
@@ -47,8 +49,11 @@ pwsh -File scripts/check_boundaries.ps1
 ## 5. Known Untracked / Deferred Items
 
 - Untracked Slice 0 placeholder files/directories in working tree: `src/persistence/`, `src/platform/`, `src/playback/include/`, `src/playback/mpv/README.md`, `src/ui/README.md`.
+- No blueprint-alignment commit exists yet (subdivided `src/app/*`, `src/domain/*`, `src/playback/interface/`, `src/ui/{bridge,qml}/`, `apps/desktop/`, `docs/architecture/adr/`, `tools/{fixtures,scripts}/` remain as-is).
+- `.github/workflows/ci.yml` has `build-and-test` on `ubuntu-24.04` (`ci-linux`), but no ASan/TSan CI job is wired yet (`CMakePresets.json` has `tsan`; no `asan` preset yet).
 - `AURORA_BUILD_MPV` and `AURORA_BUILD_UI` are `OFF` by default in `dev-debug`; `libmpv` runtime and Qt 6 UI integration are wired in later slices.
 
-## 6. Next Slice
+## 6. Next Slice / What Is Left
 
-- **Slice 037**: Volume, mute, playback speed, and audio/subtitle delay.
+- **Next**: **Slice 037** (Volume, mute, playback speed, and audio/subtitle delay) — not started.
+- **Later**: **Slice 044** (real-media `libmpv` + `ffmpeg` fixture seeks/open checks listed in Section 2), plus adding Linux `tsan`/`asan` jobs to `.github/workflows/ci.yml`.

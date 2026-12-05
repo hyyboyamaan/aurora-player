@@ -29,6 +29,7 @@ add_library(aurora_core STATIC
     src/domain/BuildInfo.cpp
     src/domain/errors/Error.cpp
     src/domain/errors/Redaction.cpp
+    src/domain/logging/LogSinks.cpp
 )
 target_include_directories(aurora_core
     PUBLIC
@@ -66,6 +67,7 @@ if(AURORA_BUILD_TESTS)
     add_executable(aurora_core_tests
         tests/domain/test_build_info.cpp
         tests/domain/test_errors.cpp
+        tests/domain/test_logger.cpp
     )
     target_link_libraries(aurora_core_tests
         PRIVATE
@@ -77,6 +79,7 @@ if(AURORA_BUILD_TESTS)
     include(CTest)
     add_test(NAME domain.build_info COMMAND aurora_core_tests "[domain]")
     add_test(NAME domain.errors COMMAND aurora_core_tests "[errors]")
+    add_test(NAME domain.logger COMMAND aurora_core_tests "[logger]")
 
     find_package(Python3 COMPONENTS Interpreter QUIET)
     if(Python3_Interpreter_FOUND)

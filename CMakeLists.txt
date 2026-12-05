@@ -121,6 +121,7 @@ if(AURORA_BUILD_TESTS)
     endif()
 
     add_executable(aurora_core_tests
+        src/playback/mpv/MpvEventMapper.cpp
         src/playback/mpv/MpvEventPump.cpp
         tests/domain/test_build_info.cpp
         tests/domain/test_errors.cpp
@@ -134,7 +135,9 @@ if(AURORA_BUILD_TESTS)
         tests/playback/support/MockEngine.cpp
         tests/playback/test_engine_contract.cpp
         tests/playback/test_engine_interface.cpp
+        tests/playback/test_header_leak.cpp
         tests/playback/test_mpv_events.cpp
+        tests/playback/test_mpv_mapper.cpp
         tests/app/test_app_interfaces.cpp
         tests/app/test_composition.cpp
         tests/app/test_dispatch.cpp
@@ -169,6 +172,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME playback.interface COMMAND aurora_core_tests "[interface]")
     add_test(NAME playback.engine_contract COMMAND aurora_core_tests "[engine_contract]")
     add_test(NAME playback.mpv_events COMMAND aurora_core_tests "[mpv_events]")
+    add_test(NAME playback.mpv_mapper COMMAND aurora_core_tests "[mpv_mapper]")
     add_test(NAME app.interfaces COMMAND aurora_core_tests "[app_interfaces]")
     add_test(NAME app.composition COMMAND aurora_core_tests "[composition]")
     add_test(NAME app.dispatch COMMAND aurora_core_tests "[dispatch]")

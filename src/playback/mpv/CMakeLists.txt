@@ -1,5 +1,6 @@
 add_library(aurora_mpv STATIC
     MpvError.cpp
+    MpvEventMapper.cpp
     MpvEventPump.cpp
     MpvEngine.cpp
 )

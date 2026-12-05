@@ -34,6 +34,7 @@ add_library(aurora_core STATIC
     src/domain/media/MediaLocator.cpp
     src/domain/media/MediaMetadata.cpp
     src/domain/playback/PlaybackPosition.cpp
+    src/domain/playback/PlaybackStateMachine.cpp
     src/domain/playback/TrackInfo.cpp
     src/domain/playlist/Playlist.cpp
     src/domain/playlist/PlaylistSerializer.cpp
@@ -95,6 +96,7 @@ if(AURORA_BUILD_TESTS)
         tests/domain/test_playback_models.cpp
         tests/domain/test_playlist.cpp
         tests/domain/test_queue.cpp
+        tests/domain/test_state_machine.cpp
         tests/playback/support/MockEngine.cpp
         tests/playback/test_engine_contract.cpp
         tests/playback/test_engine_interface.cpp
@@ -122,6 +124,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME domain.playback_models COMMAND aurora_core_tests "[playback_models]")
     add_test(NAME domain.playlist COMMAND aurora_core_tests "[playlist]")
     add_test(NAME domain.queue COMMAND aurora_core_tests "[queue]")
+    add_test(NAME domain.state_machine COMMAND aurora_core_tests "[state_machine]")
     add_test(NAME playback.interface COMMAND aurora_core_tests "[interface]")
     add_test(NAME playback.engine_contract COMMAND aurora_core_tests "[engine_contract]")
     add_test(NAME app.interfaces COMMAND aurora_core_tests "[app_interfaces]")

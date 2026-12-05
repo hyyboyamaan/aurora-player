@@ -9,15 +9,25 @@
   - **036** (`3d80d6e` + hygiene pass): Pure-logic seek & `SeekBarModel`:
     - `PlaybackService::seek()` with absolute/relative clamping to `[0, duration]` (pass-through for unknown duration), queued seek during `Loading`/`Buffering`, and `Ended -> Playing` resume.
     - `SeekBarModel` with zero-safe normalized position, scrub suppression & throttling, and `formatMediaTime` / `formatMediaTimeSeconds` with hours rollover and negative/NaN/Inf guards.
-    - **Deferred**: Slice 036 instruction 6 (real MP4, MKV, audio-only, and live-stub seeks against real `libmpv` + `ffmpeg`-generated media) is deferred to **Slice 044**.
 
-## 2. Concurrency & Contract Hygiene
+## 2. Deferred to Slice 044
+
+- **Real-media seeks** (Slice 036 instruction 6) against `libmpv` + `ffmpeg`-generated media:
+  - MP4 container seek (exact and keyframe)
+  - MKV container seek (exact and keyframe)
+  - Audio-only seek (e.g., FLAC/AAC/MP3)
+  - Live / unknown-duration stub seek
+- **Other skipped real-fixture checks**:
+  - `test_playback_transport.cpp`: real-`MpvEngine` open/decode checks on valid, corrupt (`zero_duration_corrupt.mp4`), and truncated (`truncated.mp4`) media fixtures (currently exercised against `MockEngine`, with the `build/fixtures/` block skipped when `build/fixtures/` is absent from the test CWD).
+  - `test_seek.cpp`: real-demuxer keyframe vs exact seek accuracy and duration probing (currently exercised against `MockEngine` + `FakeAppClock`).
+
+## 3. Concurrency & Contract Hygiene
 
 - `PlaybackService` uses a plain `std::mutex` (no `std::recursive_mutex`) and guards against synchronous/re-entrant `IEngineEventListener::onEngineEvent()` delivery during active `engine_.*` calls (`error.engine.reentrant_delivery`).
 - `MockEngine` uses a plain `std::mutex` and delivers `EngineEvent`s asynchronously via `aurora::app::concurrency::IDispatcher` (`ManualDispatcher` by default, pumpable via `MockEngine::pumpEvents()` or an injected `ManualDispatcher`).
 - `EngineContractTests` (`tests/playback/contract/EngineContractTests.hpp`) includes a contract check that seeking from `Ended` resumes playback (`Playing`) when `driveToEnded` is provided.
 
-## 3. Windows Build & Test Toolchain
+## 4. Windows Build & Test Toolchain
 
 MSYS2 UCRT64 provides `g++`, `cmake`, `ninja`, and `Catch2`:
 
@@ -34,11 +44,11 @@ Boundary check:
 pwsh -File scripts/check_boundaries.ps1
 ```
 
-## 4. Known Untracked / Deferred Items
+## 5. Known Untracked / Deferred Items
 
 - Untracked Slice 0 placeholder files/directories in working tree: `src/persistence/`, `src/platform/`, `src/playback/include/`, `src/playback/mpv/README.md`, `src/ui/README.md`.
 - `AURORA_BUILD_MPV` and `AURORA_BUILD_UI` are `OFF` by default in `dev-debug`; `libmpv` runtime and Qt 6 UI integration are wired in later slices.
 
-## 5. Next Slice
+## 6. Next Slice
 
 - **Slice 037**: Volume, mute, playback speed, and audio/subtitle delay.

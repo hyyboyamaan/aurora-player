@@ -14,9 +14,11 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-# Single source of truth for provisional reverse-domain app ID (see docs/IDENTITY.md)
+# Single source of truth for provisional reverse-domain app ID and display name (see docs/IDENTITY.md)
 set(AURORA_APP_ID "org.example.aurora" CACHE STRING "Reverse-domain application ID (provisional)")
+set(AURORA_DISPLAY_NAME "Aurora Player (Provisional)" CACHE STRING "Application display name (provisional)")
 
+option(AURORA_BUILD_UI "Build Qt 6 / QML UI" OFF)
 option(AURORA_BUILD_TESTS "Build unit tests" ON)
 option(AURORA_ENABLE_ANDROID "Enable Android build configuration" OFF)
 option(AURORA_ENABLE_RUST "Enable optional isolated Rust services" OFF)
@@ -93,6 +95,12 @@ target_link_libraries(aurora_player
         aurora_playback_interface
 )
 aurora_set_compiler_warnings(aurora_player)
+
+if(AURORA_BUILD_UI)
+    find_package(Qt6 6.5 REQUIRED COMPONENTS Core Gui Qml Quick QuickControls2)
+    qt_standard_project_setup()
+    add_subdirectory(apps/desktop)
+endif()
 
 if(AURORA_BUILD_TESTS)
     enable_testing()

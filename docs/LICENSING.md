@@ -43,7 +43,7 @@
 
 | Component | Version | License (SPDX) | Link Mode (Static / Dynamic) | Source-Offer Needed | Status |
 |---|---|---|---|---|---|
-| **Qt 6** (`Core`, `Quick`, `Qml`, etc.) | TBD (pinned in Slice 021+) | TBD (verify LGPL-3.0-only vs GPL-3.0-only per module) | Dynamic *(planned)* | TBD (verify LGPL-3.0 obligations) | PENDING |
+| **Qt 6** (`Core`, `Gui`, `Qml`, `Quick`, `QuickControls2`) | `>= 6.5` *(pinned in Slice 027)* | `LGPL-3.0-only` *(verify per distribution)* | Dynamic | Yes *(LGPL-3.0)* | AUDITED *(pending counsel)* |
 | **libmpv** | TBD (pinned in Slice 021+) | TBD (verify LGPL vs GPL build flags) | Dynamic *(planned)* | TBD (likely Yes if LGPL/GPL binary distributed) | PENDING |
 | **FFmpeg** (via `libmpv` or standalone) | TBD (pinned in Slice 021+) | TBD (verify LGPL vs GPL components & external libs) | Dynamic *(planned)* | TBD (likely Yes if binary distributed) | PENDING |
 | **SQLite** | TBD (pinned in persistence slice) | Public Domain / `blessing` *(verify exact source)* | TBD (Static or Dynamic) | TBD | PENDING |

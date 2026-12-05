@@ -21,13 +21,19 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends clang-format python3
+          sudo apt-get install -y --no-install-recommends clang-format python3 qt6-declarative-dev-tools
 
       - name: Check dependency pins
         run: python3 tools/scripts/check-pins.py
 
       - name: Check formatting
         run: ./tools/scripts/format-check.sh
+
+      - name: Check QML lint
+        run: |
+          set -euo pipefail
+          mapfile -t QML_FILES < <(find src ui -type f -name '*.qml')
+          qmllint "${QML_FILES[@]}"
 
       - name: Check architectural boundaries (libmpv isolation)
         run: |

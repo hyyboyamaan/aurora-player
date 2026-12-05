@@ -52,8 +52,8 @@ public:
 } // namespace
 
 TEST_CASE("PlaybackService drives open, play, pause, toggle, and stop with UI state parity", "[app][playback_transport]") {
-    MockEngine engine;
     ManualDispatcher dispatcher;
+    MockEngine engine(nullptr, &dispatcher);
     AlwaysExistsFs fs;
     InMemoryLogger logger(LogLevel::Debug);
 
@@ -97,8 +97,8 @@ TEST_CASE("PlaybackService drives open, play, pause, toggle, and stop with UI st
 }
 
 TEST_CASE("PlaybackService handles missing, corrupt, and truncated fixtures with typed errors", "[app][playback_transport]") {
-    MockEngine engine;
     ManualDispatcher dispatcher;
+    MockEngine engine(nullptr, &dispatcher);
     StdFileSystem stdFs;
     InMemoryLogger logger(LogLevel::Debug);
 
@@ -143,8 +143,8 @@ TEST_CASE("PlaybackService handles missing, corrupt, and truncated fixtures with
 }
 
 TEST_CASE("PlaybackService ignores stale events from superseded rapid reopens", "[app][playback_transport]") {
-    MockEngine engine;
     ManualDispatcher dispatcher;
+    MockEngine engine(nullptr, &dispatcher);
     AlwaysExistsFs fs;
     InMemoryLogger logger(LogLevel::Debug);
 
@@ -174,4 +174,106 @@ TEST_CASE("PlaybackService ignores stale events from superseded rapid reopens", 
     dispatcher.pumpAll();
     REQUIRE(svc.state() == PlaybackState::Playing);
     REQUIRE(uiMirror.errors.empty());
+}
+
+namespace {
+
+class ReentrantStubEngine final : public aurora::playback::IPlaybackEngine {
+public:
+    aurora::domain::playback::PlaybackCapabilities capabilities() const noexcept override {
+        return aurora::domain::playback::PlaybackCapabilities{
+            aurora::domain::playback::PlaybackCapability::Seek
+        };
+    }
+    aurora::domain::errors::Result<void> load(
+        const MediaLocator&,
+        const aurora::playback::LoadOptions&
+    ) override {
+        if (listener_ != nullptr) {
+            // Deliberately violate Slice 023 async delivery rule: re-enter listener synchronously
+            listener_->onEngineEvent(
+                aurora::playback::events::StateChanged{PlaybackState::Idle, PlaybackState::Playing}
+            );
+        }
+        return aurora::domain::errors::Result<void>::ok();
+    }
+    aurora::domain::errors::Result<void> play() override { return aurora::domain::errors::Result<void>::ok(); }
+    aurora::domain::errors::Result<void> pause() override { return aurora::domain::errors::Result<void>::ok(); }
+    aurora::domain::errors::Result<void> stop() override { return aurora::domain::errors::Result<void>::ok(); }
+    aurora::domain::errors::Result<void> seek(const aurora::playback::SeekRequest&) override {
+        return aurora::domain::errors::Result<void>::ok();
+    }
+    aurora::domain::errors::Result<void> setVolume(double) override {
+        return aurora::domain::errors::Result<void>::ok();
+    }
+    aurora::domain::errors::Result<void> setMute(bool) override {
+        return aurora::domain::errors::Result<void>::ok();
+    }
+    aurora::domain::errors::Result<void> setSpeed(double) override {
+        return aurora::domain::errors::Result<void>::ok();
+    }
+    aurora::domain::errors::Result<void> selectTrack(
+        TrackKind,
+        std::optional<std::int64_t>
+    ) override {
+        return aurora::domain::errors::Result<void>::ok();
+    }
+    aurora::domain::errors::Result<void> setAudioDelay(std::chrono::milliseconds) override {
+        return aurora::domain::errors::Result<void>::ok();
+    }
+    aurora::domain::errors::Result<void> setSubtitleDelay(std::chrono::milliseconds) override {
+        return aurora::domain::errors::Result<void>::ok();
+    }
+    aurora::domain::errors::Result<void> addExternalSubtitle(const MediaLocator&) override {
+        return aurora::domain::errors::Result<void>::ok();
+    }
+    aurora::domain::errors::Result<void> setProperty(
+        std::string_view,
+        const aurora::playback::PropertyValue&
+    ) override {
+        return aurora::domain::errors::Result<void>::ok();
+    }
+    aurora::domain::errors::Result<aurora::playback::PropertyValue> getProperty(
+        std::string_view
+    ) const override {
+        return aurora::domain::errors::Result<aurora::playback::PropertyValue>::err(
+            makeError(ErrorCode::InternalNotImplemented, "error.not_implemented")
+        );
+    }
+    aurora::playback::SubscriptionId subscribe(
+        aurora::playback::IEngineEventListener* listener
+    ) override {
+        listener_ = listener;
+        return 1;
+    }
+    void unsubscribe(aurora::playback::SubscriptionId) override { listener_ = nullptr; }
+    void shutdown() noexcept override {}
+
+private:
+    aurora::playback::IEngineEventListener* listener_{nullptr};
+};
+
+} // namespace
+
+TEST_CASE("PlaybackService rejects re-entrant engine event delivery", "[app][playback_transport]") {
+    ReentrantStubEngine engine;
+    ManualDispatcher dispatcher;
+    AlwaysExistsFs fs;
+    InMemoryLogger logger(LogLevel::Debug);
+
+    PlaybackService svc(engine, dispatcher, fs, logger);
+    RecordingUiMirror uiMirror;
+    svc.addObserver(&uiMirror);
+
+    const auto loc = MediaLocator::fromLocalPath("/synthetic/reentrant.mkv").value();
+    bool openOk = false;
+    svc.open(PlaybackOpenRequest{loc}, [&](Result<void> res) { openOk = res.isOk(); });
+    dispatcher.pumpAll();
+
+    REQUIRE(openOk);
+    REQUIRE(svc.reentrantDeliveryDetected());
+    REQUIRE(svc.state() == PlaybackState::Loading);
+    REQUIRE(uiMirror.errors.size() == 1);
+    REQUIRE(uiMirror.errors.front().code == ErrorCode::InternalInvalidState);
+    REQUIRE(uiMirror.errors.front().userMessageKey == "error.engine.reentrant_delivery");
 }

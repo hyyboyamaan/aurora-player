@@ -22,6 +22,12 @@ TEST_CASE("EngineContractTests pass for MockEngine", "[playback][engine_contract
         .driveLoadToReady = [](IPlaybackEngine& engine) {
             static_cast<MockEngine&>(engine).completeLoad();
         },
+        .driveToEnded = [](IPlaybackEngine& engine) {
+            static_cast<MockEngine&>(engine).emitEndOfFile();
+        },
+        .drainEvents = [](IPlaybackEngine& engine) {
+            static_cast<MockEngine&>(engine).pumpEvents();
+        },
     };
     runEngineContractSuite(cfg);
 }
@@ -43,6 +49,7 @@ TEST_CASE("MockEngine deterministic timeline uses FakeClock without sleeps", "[p
     REQUIRE(engine.state() == PlaybackState::Playing);
 
     engine.advancePlayback(7000ms);
+    engine.pumpEvents();
     REQUIRE(clock.nowMs() == 12000ms);
     REQUIRE(engine.state() == PlaybackState::Ended);
 
@@ -72,9 +79,11 @@ TEST_CASE("MockEngine fault-injection hooks behave deterministically", "[playbac
     REQUIRE(engine.state() == PlaybackState::Error);
 
     // 3. Event flood & out-of-order position event
+    engine.pumpEvents();
     const std::size_t beforeCount = listener.events.size();
     engine.injectEventFlood(50);
     engine.injectOutOfOrderPositionEvent(10ms);
+    engine.pumpEvents();
     REQUIRE(listener.events.size() == beforeCount + 51);
 
     // 4. Slow shutdown tracked via FakeClock (zero real sleep)

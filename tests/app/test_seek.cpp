@@ -104,8 +104,8 @@ TEST_CASE("SeekBarModel suppresses engine updates while scrubbing and throttles 
 }
 
 TEST_CASE("PlaybackService::seek clamps known durations, queues during Loading, and supports live/Ended", "[app][seek]") {
-    MockEngine engine;
     ManualDispatcher dispatcher;
+    MockEngine engine(nullptr, &dispatcher);
     AlwaysExistsFs fs;
     NullLogger logger;
 
@@ -156,6 +156,7 @@ TEST_CASE("PlaybackService::seek clamps known durations, queues during Loading, 
     // Live / unknown-duration stub passes seek through without clamping to 0
     engine.stop();
     svc.stop({});
+    dispatcher.pumpAll();
     engine.setScriptedDuration(std::nullopt);
     svc.open(PlaybackOpenRequest{MediaLocator::fromLocalPath("/syn/live.ts").value()}, {});
     engine.completeLoad();

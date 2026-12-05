@@ -15,6 +15,8 @@ struct EngineContractConfig {
     std::function<std::unique_ptr<aurora::playback::IPlaybackEngine>()> createEngine;
     aurora::domain::media::MediaLocator validLocator;
     std::function<void(aurora::playback::IPlaybackEngine&)> driveLoadToReady;
+    std::function<void(aurora::playback::IPlaybackEngine&)> driveToEnded{};
+    std::function<void(aurora::playback::IPlaybackEngine&)> drainEvents{};
 };
 
 struct RecordingEventListener final : public aurora::playback::IEngineEventListener {
@@ -63,8 +65,14 @@ inline void runEngineContractSuite(const EngineContractConfig& cfg) {
         REQUIRE(subId != 0);
 
         REQUIRE(engine->load(cfg.validLocator).isOk());
+        if (cfg.drainEvents) {
+            cfg.drainEvents(*engine);
+        }
         if (cfg.driveLoadToReady) {
             cfg.driveLoadToReady(*engine);
+        }
+        if (cfg.drainEvents) {
+            cfg.drainEvents(*engine);
         }
 
         REQUIRE(engine->pause().isOk());
@@ -89,11 +97,51 @@ inline void runEngineContractSuite(const EngineContractConfig& cfg) {
         REQUIRE(engine->getProperty("nonexistent.property.key").isErr());
 
         REQUIRE(engine->stop().isOk());
+        if (cfg.drainEvents) {
+            cfg.drainEvents(*engine);
+        }
 
         const auto states = listener.stateTransitions();
         REQUIRE(states.size() >= 4);
         REQUIRE(states.front() == PlaybackState::Loading);
         REQUIRE(states.back() == PlaybackState::Idle);
+
+        engine->unsubscribe(subId);
+        engine->shutdown();
+    }
+
+    // 2b. Seek from Ended resumes playback
+    if (cfg.driveToEnded) {
+        auto engine = cfg.createEngine();
+        RecordingEventListener listener;
+        const auto subId = engine->subscribe(&listener);
+        REQUIRE(engine->load(cfg.validLocator).isOk());
+        if (cfg.drainEvents) {
+            cfg.drainEvents(*engine);
+        }
+        if (cfg.driveLoadToReady) {
+            cfg.driveLoadToReady(*engine);
+        }
+        if (cfg.drainEvents) {
+            cfg.drainEvents(*engine);
+        }
+        cfg.driveToEnded(*engine);
+        if (cfg.drainEvents) {
+            cfg.drainEvents(*engine);
+        }
+        REQUIRE_FALSE(listener.stateTransitions().empty());
+        REQUIRE(listener.stateTransitions().back() == PlaybackState::Ended);
+
+        const auto seekRes = engine->seek(SeekRequest{
+            SeekMode::Absolute,
+            SeekPrecision::Keyframe,
+            250ms,
+        });
+        REQUIRE(seekRes.isOk());
+        if (cfg.drainEvents) {
+            cfg.drainEvents(*engine);
+        }
+        REQUIRE(listener.stateTransitions().back() == PlaybackState::Playing);
 
         engine->unsubscribe(subId);
         engine->shutdown();

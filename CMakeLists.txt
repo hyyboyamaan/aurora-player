@@ -65,6 +65,16 @@ target_include_directories(aurora_app_interface
 )
 target_link_libraries(aurora_app_interface INTERFACE aurora_core)
 
+add_library(aurora_app_core STATIC
+    src/app/concurrency/ManualDispatcher.cpp
+)
+target_link_libraries(aurora_app_core
+    PUBLIC
+        aurora_app_interface
+        aurora_core
+)
+aurora_set_compiler_warnings(aurora_app_core)
+
 add_executable(aurora_player
     src/app/main.cpp
 )
@@ -101,6 +111,7 @@ if(AURORA_BUILD_TESTS)
         tests/playback/test_engine_contract.cpp
         tests/playback/test_engine_interface.cpp
         tests/app/test_app_interfaces.cpp
+        tests/app/test_dispatch.cpp
     )
     target_include_directories(aurora_core_tests
         PRIVATE
@@ -112,6 +123,7 @@ if(AURORA_BUILD_TESTS)
             aurora_core
             aurora_playback_interface
             aurora_app_interface
+            aurora_app_core
             Catch2::Catch2WithMain
     )
     aurora_set_compiler_warnings(aurora_core_tests)
@@ -128,6 +140,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME playback.interface COMMAND aurora_core_tests "[interface]")
     add_test(NAME playback.engine_contract COMMAND aurora_core_tests "[engine_contract]")
     add_test(NAME app.interfaces COMMAND aurora_core_tests "[app_interfaces]")
+    add_test(NAME app.dispatch COMMAND aurora_core_tests "[dispatch]")
 
     find_package(Python3 COMPONENTS Interpreter QUIET)
     if(Python3_Interpreter_FOUND)

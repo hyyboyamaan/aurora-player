@@ -7,6 +7,8 @@
 
 ## 2. Threading & Lifetime Contract
 
+See [`docs/architecture/THREADING.md`](THREADING.md) for the full thread-ownership table and cross-thread dispatch rules (`IDispatcher`, `SerialQueue`, and `ThreadAffinityChecker`).
+
 - **Control Calls**: Invoked from the Application layer; implementations synchronize internal state.
 - **Event Callbacks**: `onEngineEvent(const EngineEvent&)` may fire on an internal adapter thread. Listeners must marshal UI updates to the Qt Main Thread and must **never** call `shutdown()` synchronously inside `onEngineEvent`.
 - **Shutdown**: `shutdown()` is idempotent and `noexcept`. Any command invoked after `shutdown()` returns `Result::err(ErrorCode::InternalInvalidState)` — never undefined behavior.

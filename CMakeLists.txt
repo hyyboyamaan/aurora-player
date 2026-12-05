@@ -33,6 +33,8 @@ add_library(aurora_core STATIC
     src/domain/media/MediaItem.cpp
     src/domain/media/MediaLocator.cpp
     src/domain/media/MediaMetadata.cpp
+    src/domain/playback/PlaybackPosition.cpp
+    src/domain/playback/TrackInfo.cpp
 )
 target_include_directories(aurora_core
     PUBLIC
@@ -72,6 +74,7 @@ if(AURORA_BUILD_TESTS)
         tests/domain/test_errors.cpp
         tests/domain/test_logger.cpp
         tests/domain/test_media_item.cpp
+        tests/domain/test_playback_models.cpp
     )
     target_link_libraries(aurora_core_tests
         PRIVATE
@@ -85,6 +88,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME domain.errors COMMAND aurora_core_tests "[errors]")
     add_test(NAME domain.logger COMMAND aurora_core_tests "[logger]")
     add_test(NAME domain.media_item COMMAND aurora_core_tests "[media_item]")
+    add_test(NAME domain.playback_models COMMAND aurora_core_tests "[playback_models]")
 
     find_package(Python3 COMPONENTS Interpreter QUIET)
     if(Python3_Interpreter_FOUND)

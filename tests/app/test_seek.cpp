@@ -164,3 +164,45 @@ TEST_CASE("PlaybackService::seek clamps known durations, queues during Loading, 
     svc.seek(PlaybackSeekTarget{false, false, 30000ms}, [&](Result<void> r) { REQUIRE(r.isOk()); });
     REQUIRE(svc.position().position == 30000ms);
 }
+
+TEST_CASE("PlaybackService clears queued and in-flight seeks on stop and reopen", "[app][seek]") {
+    ManualDispatcher dispatcher;
+    MockEngine engine(nullptr, &dispatcher);
+    AlwaysExistsFs fs;
+    NullLogger logger;
+
+    PlaybackService svc(engine, dispatcher, fs, logger);
+
+    // 1. Stop during Loading cancels queued seek and returns to Idle
+    engine.setScriptedDuration(60000ms);
+    svc.open(PlaybackOpenRequest{MediaLocator::fromLocalPath("/syn/stop_seek.mp4").value()}, {});
+    REQUIRE(svc.state() == PlaybackState::Loading);
+
+    svc.seek(PlaybackSeekTarget{false, true, 15000ms}, [&](Result<void> r) { REQUIRE(r.isOk()); });
+    svc.stop([&](Result<void> r) { REQUIRE(r.isOk()); });
+    dispatcher.pumpAll();
+    REQUIRE(svc.state() == PlaybackState::Idle);
+    REQUIRE(svc.position().position == 0ms);
+
+    // 2. Reopen during Loading clears prior queued seek so new media starts at 0ms
+    svc.open(PlaybackOpenRequest{MediaLocator::fromLocalPath("/syn/first.mp4").value()}, {});
+    const auto genA = svc.currentLoadGeneration();
+    svc.seek(PlaybackSeekTarget{false, true, 20000ms}, [&](Result<void> r) { REQUIRE(r.isOk()); });
+
+    svc.open(PlaybackOpenRequest{MediaLocator::fromLocalPath("/syn/second.mp4").value()}, {});
+    const auto genB = svc.currentLoadGeneration();
+    REQUIRE(genB > genA);
+
+    engine.completeLoad();
+    dispatcher.pumpAll();
+    REQUIRE(svc.state() == PlaybackState::Playing);
+    REQUIRE(svc.position().position == 0ms);
+
+    // 3. Stale in-flight seek event from genA after reopen is ignored
+    svc.onEngineEventForGeneration(
+        genA,
+        aurora::playback::events::PositionChanged{PlaybackPosition::create(25000ms, 60000ms)}
+    );
+    dispatcher.pumpAll();
+    REQUIRE(svc.position().position == 0ms);
+}

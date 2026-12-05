@@ -55,3 +55,19 @@ Key CMake options:
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/check_boundaries.ps1
 ```
+
+## Formatting & Static Analysis
+
+```sh
+# Bash / macOS / Linux
+./tools/scripts/format-check.sh
+./tools/scripts/lint.sh build/dev-debug
+```
+
+```powershell
+# PowerShell / Windows
+powershell -ExecutionPolicy Bypass -File tools/scripts/format-check.ps1
+powershell -ExecutionPolicy Bypass -File tools/scripts/lint.ps1 -BuildDir build/dev-debug
+```
+
+*Note: `qmlformat`/`qmllint` skip gracefully when Qt 6 is not yet installed; `rustfmt`/`clippy` run only when a `Cargo.toml` workspace exists.*

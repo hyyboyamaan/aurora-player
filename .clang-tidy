@@ -1,0 +1,21 @@
+---
+Checks: >
+  -*,
+  bugprone-*,
+  performance-*,
+  modernize-*,
+  cppcoreguidelines-*,
+  -modernize-use-trailing-return-type,
+  -cppcoreguidelines-avoid-magic-numbers,
+  -cppcoreguidelines-pro-type-vararg,
+  -bugprone-easily-swappable-parameters
+
+# Disabled checks rationale:
+# - modernize-use-trailing-return-type: Team prefers traditional C++ return-type syntax.
+# - cppcoreguidelines-avoid-magic-numbers: Too noisy in media/UI constants and tests.
+# - cppcoreguidelines-pro-type-vararg: Needed when interfacing with C/Qt/libmpv variadic APIs.
+# - bugprone-easily-swappable-parameters: Produces false positives on 2-arg constructors/helpers.
+
+WarningsAsErrors: ''
+HeaderFilterRegex: '^(src|tests)/.*'
+FormatStyle: file

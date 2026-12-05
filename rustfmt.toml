@@ -1,0 +1,5 @@
+# Rust formatting configuration (used only when an isolated Rust workspace exists)
+edition = "2021"
+max_width = 100
+tab_spaces = 4
+newline_style = "Unix"

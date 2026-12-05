@@ -1,0 +1,26 @@
+repos:
+  - repo: local
+    hooks:
+      - id: boundary-check
+        name: Architectural boundary check (libmpv isolation)
+        entry: powershell -ExecutionPolicy Bypass -File scripts/check_boundaries.ps1
+        language: system
+        pass_filenames: false
+
+      - id: dependency-pins
+        name: Dependency pin check
+        entry: python3 tools/scripts/check-pins.py
+        language: system
+        pass_filenames: false
+
+      - id: format-check
+        name: C++/QML/Rust format check
+        entry: tools/scripts/format-check.sh
+        language: system
+        pass_filenames: false
+
+      - id: clang-tidy-lint
+        name: Static analysis (clang-tidy / qmllint)
+        entry: tools/scripts/lint.sh
+        language: system
+        pass_filenames: false

@@ -1,0 +1,2 @@
+# Clippy lint configuration (used only when an isolated Rust workspace exists)
+msrv = "1.75.0"

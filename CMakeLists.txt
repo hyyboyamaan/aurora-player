@@ -88,7 +88,13 @@ if(AURORA_BUILD_TESTS)
         tests/domain/test_playback_models.cpp
         tests/domain/test_playlist.cpp
         tests/domain/test_queue.cpp
+        tests/playback/support/MockEngine.cpp
+        tests/playback/test_engine_contract.cpp
         tests/playback/test_engine_interface.cpp
+    )
+    target_include_directories(aurora_core_tests
+        PRIVATE
+            "${CMAKE_CURRENT_SOURCE_DIR}/tests/playback"
     )
     target_link_libraries(aurora_core_tests
         PRIVATE
@@ -107,6 +113,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME domain.playlist COMMAND aurora_core_tests "[playlist]")
     add_test(NAME domain.queue COMMAND aurora_core_tests "[queue]")
     add_test(NAME playback.interface COMMAND aurora_core_tests "[interface]")
+    add_test(NAME playback.engine_contract COMMAND aurora_core_tests "[engine_contract]")
 
     find_package(Python3 COMPONENTS Interpreter QUIET)
     if(Python3_Interpreter_FOUND)

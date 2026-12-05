@@ -43,17 +43,17 @@ ctest --preset dev-debug --output-on-failure
 Boundary check:
 
 ```powershell
-pwsh -File scripts/check_boundaries.ps1
+pwsh -File tools/scripts/check_boundaries.ps1
 ```
 
 ## 5. Known Untracked / Deferred Items
 
 - Untracked Slice 0 placeholder files/directories in working tree: `src/persistence/`, `src/platform/`, `src/playback/include/`, `src/playback/mpv/README.md`, `src/ui/README.md`.
-- No blueprint-alignment commit exists yet (subdivided `src/app/*`, `src/domain/*`, `src/playback/interface/`, `src/ui/{bridge,qml}/`, `apps/desktop/`, `docs/architecture/adr/`, `tools/{fixtures,scripts}/` remain as-is).
-- `.github/workflows/ci.yml` has `build-and-test` on `ubuntu-24.04` (`ci-linux`), but no ASan/TSan CI job is wired yet (`CMakePresets.json` has `tsan`; no `asan` preset yet).
+- Real tree is authoritative (`AGENTS.md` and `docs/architecture/OVERVIEW.md` updated to match); duplicate `docs/architecture/adr/` ADRs merged into `docs/decisions/` (`0009`, `0010`) and `scripts/check_boundaries.ps1` moved to `tools/scripts/check_boundaries.ps1`.
+- **CI gap (needed before Slice 042)**: `.github/workflows/ci.yml` runs `build-and-test` on `ubuntu-24.04` (`ci-linux`), but has **no ASan preset (`CMakePresets.json`) or Linux ASan/TSan sanitizer CI job** yet (`CMakePresets.json` only has `tsan`).
 - `AURORA_BUILD_MPV` and `AURORA_BUILD_UI` are `OFF` by default in `dev-debug`; `libmpv` runtime and Qt 6 UI integration are wired in later slices.
 
 ## 6. Next Slice / What Is Left
 
 - **Next**: **Slice 037** (Volume, mute, playback speed, and audio/subtitle delay) — not started.
-- **Later**: **Slice 044** (real-media `libmpv` + `ffmpeg` fixture seeks/open checks listed in Section 2), plus adding Linux `tsan`/`asan` jobs to `.github/workflows/ci.yml`.
+- **Later**: **Slice 042** prerequisite (add ASan preset + Linux ASan/TSan CI job in `.github/workflows/ci.yml`), and **Slice 044** (real-media `libmpv` + `ffmpeg` fixture seeks/open checks listed in Section 2).

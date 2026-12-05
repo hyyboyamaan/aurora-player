@@ -4,12 +4,15 @@
 
 Aurora Player *(provisional codename)* follows a strict dependency-inversion architecture. High-level policy and UI never depend on concrete media backends, OS APIs, or database drivers.
 
+> [!NOTE]
+> The real repository tree (`src/app/{composition,concurrency,include,playback,qt,storage}/`, `src/domain/*`, `src/playback/{interface,mpv}/`, `src/ui/{bridge,qml}/`, `apps/desktop/`, `tools/{fixtures,scripts}/`) is authoritative; blueprint paths in slice prompts are a guide only, and all new slice files go into the existing directories.
+
 | # | Layer | Location | Responsibility | Forbidden Dependencies |
 |---|---|---|---|---|
-| 1 | **UI / Presentation** | `src/ui/` | Qt 6 / Qt Quick (QML) views, OSD controls, keyboard/mouse bindings. | `libmpv` (`mpv/*`), `sqlite3`, direct OS APIs, `src/playback/mpv/`, `src/persistence/`. |
-| 2 | **Application** | `src/app/` | C++20 view models, controllers, use-case orchestration, thread marshaling to UI. | `libmpv` (`mpv/*`), `sqlite3` internals, raw OS handles. |
-| 3 | **Domain** | `src/domain/` | Pure C++20 media entities, playback state, queue rules, invariants. | Qt UI/QML, `libmpv` (`mpv/*`), `sqlite3`, OS/platform headers, network I/O. |
-| 4 | **Playback Interface** | `src/playback/` | Pure C++20 `PlaybackEngine` abstract interface, track/event DTOs, error codes. | `libmpv` (`mpv/*`), Qt UI/QML, `src/persistence/`, `src/platform/`. |
+| 1 | **UI / Presentation** | `src/ui/{bridge,qml}/`, `apps/desktop/` | Qt 6 / Qt Quick (QML) views, desktop entry point, OSD controls, keyboard/mouse bindings. | `libmpv` (`mpv/*`), `sqlite3`, direct OS APIs, `src/playback/mpv/`, `src/persistence/`. |
+| 2 | **Application** | `src/app/{composition,concurrency,include,playback,qt,storage}/` | C++20 view models, controllers, use-case orchestration, thread marshaling to UI. | `libmpv` (`mpv/*`), `sqlite3` internals, raw OS handles. |
+| 3 | **Domain** | `src/domain/{errors,include,logging,media,playback,playlist,queue,settings}/` | Pure C++20 media entities, playback state, queue rules, invariants. | Qt UI/QML, `libmpv` (`mpv/*`), `sqlite3`, OS/platform headers, network I/O. |
+| 4 | **Playback Interface** | `src/playback/interface/` | Pure C++20 `PlaybackEngine` abstract interface, track/event DTOs, error codes. | `libmpv` (`mpv/*`), Qt UI/QML, `src/persistence/`, `src/platform/`. |
 | 5 | **libmpv Adapter** | `src/playback/mpv/` | Sole module permitted to include `<mpv/...>` and call `mpv_*` APIs; adapts `libmpv` to `PlaybackEngine`. | Direct UI/QML types, `src/persistence/`, `src/app/`. |
 | 6 | **Platform Adapters** | `src/platform/` | OS integration behind interfaces (native file dialogs, media keys, power/sleep inhibit, standard paths). | `libmpv` (`mpv/*`), QML views, `src/persistence/`. |
 | 7 | **SQLite Persistence** | `src/persistence/` | Local SQLite repositories for preferences, playlists, recent items, and resume positions. | `libmpv` (`mpv/*`), Qt UI/QML, `src/playback/`. |
@@ -55,7 +58,7 @@ flowchart TD
 
 | Header / API Pattern | Allowed Directories | Forbidden Directories | Enforcement |
 |---|---|---|---|
-| `<mpv/client.h>`, `<mpv/render_gl.h>`, `mpv_*(` | `src/playback/mpv/` **ONLY** | `src/ui/`, `src/app/`, `src/domain/`, `src/playback/` (root), `src/platform/`, `src/persistence/` | `scripts/check_boundaries.ps1` + CI |
+| `<mpv/client.h>`, `<mpv/render_gl.h>`, `mpv_*(` | `src/playback/mpv/` **ONLY** | `src/ui/`, `src/app/`, `src/domain/`, `src/playback/interface/`, `src/platform/`, `src/persistence/` | `tools/scripts/check_boundaries.ps1` + CI |
 | `<QtQuick/*>`, `<QQuickItem>`, `<QWidget*>` | `src/ui/`, `src/app/` (Qt bridge only) | `src/domain/`, `src/playback/`, `src/playback/mpv/`, `src/persistence/` | CI include check |
 | `<sqlite3.h>` | `src/persistence/` **ONLY** | `src/ui/`, `src/app/`, `src/domain/`, `src/playback/`, `src/platform/` | CI include check |
 | `<windows.h>`, `<CoreFoundation/*>`, `<dbus/*>`, `<jni.h>` | `src/platform/` (and `src/playback/mpv/` only if required by `mpv_render`) | `src/ui/`, `src/domain/`, `src/playback/` (root), `src/persistence/` | CI include check |

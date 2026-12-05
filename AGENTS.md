@@ -3,18 +3,20 @@
 ## 1. Non-Negotiable Architecture
 
 ```
-Qt 6 / Qt Quick (QML) UI (src/ui/)
-  -> C++20 Application & Domain Layer (src/app/, src/domain/)
-    -> PlaybackEngine Interface (src/playback/)
+Qt 6 / Qt Quick (QML) UI (src/ui/{bridge,qml}/, apps/desktop/)
+  -> C++20 Application & Domain Layer (src/app/{composition,concurrency,playback,qt,storage}/, src/domain/*)
+    -> PlaybackEngine Interface (src/playback/interface/)
       -> libmpv Adapter (src/playback/mpv/)
         -> Platform Adapters (src/platform/)
         -> SQLite Persistence (src/persistence/)
 ```
 
-- **UI**: Qt 6 / Qt Quick (QML) in `src/ui/` (tokens/assets in `ui/`).
-- **Application & Domain**: Standard C++20 in `src/app/` and `src/domain/`.
-- **Playback Abstraction**: Pure C++20 `PlaybackEngine` interface in `src/playback/`.
+- **UI**: Qt 6 / Qt Quick (QML) in `src/ui/{bridge,qml}/` and desktop entry point in `apps/desktop/` (tokens/assets in `ui/`).
+- **Application & Domain**: Standard C++20 in `src/app/{composition,concurrency,include,playback,qt,storage}/` and `src/domain/{errors,include,logging,media,playback,playlist,queue,settings}/`.
+- **Playback Abstraction**: Pure C++20 `PlaybackEngine` interface in `src/playback/interface/`.
 - **libmpv Isolation**: **ONLY** `src/playback/mpv/` may `#include <mpv/...>` or call `mpv_*` APIs.
+- **Tooling & Fixtures**: Generator/verification scripts in `tools/scripts/` and `tools/fixtures/`.
+- **Authoritative Layout**: The real repository tree above is authoritative (blueprint paths in slice prompts are a guide only); all new slice files go into the existing directories.
 - **Rust**: Only in isolated services and only when a slice explicitly calls for it (not in the MVP hot path).
 - **Persistence**: Local SQLite in `src/persistence/`.
 - **Offline & Privacy**: Ad-free, telemetry-free by default, open source, and fully functional offline for local playback.
@@ -32,7 +34,7 @@ Qt 6 / Qt Quick (QML) UI (src/ui/)
 - Always list the **exact commands** run and their **real pass/fail output**.
 - **Never** claim a test, linter, or build passed unless you ran it after your final edit.
 - If a check cannot run (e.g., missing tool), state **exactly what could not run and why**.
-- Run `scripts/check_boundaries.ps1` whenever source or header files change.
+- Run `tools/scripts/check_boundaries.ps1` whenever source or header files change.
 
 ## 4. Dependency Rules
 
@@ -45,7 +47,7 @@ Qt 6 / Qt Quick (QML) UI (src/ui/)
 - **NEVER** log raw user file paths, URLs, or credentials.
 - **NEVER** commit signing keys, credentials, or media sample files.
 - **NEVER** execute shell commands built from user input.
-- **NEVER** include `mpv/*.h` or call `mpv_*` APIs from `src/ui/`, `src/app/`, `src/domain/`, `src/platform/`, `src/persistence/`, or `src/playback/` root.
+- **NEVER** include `mpv/*.h` or call `mpv_*` APIs from `src/ui/`, `src/app/`, `src/domain/`, `src/platform/`, `src/persistence/`, or `src/playback/interface/`.
 
 ## 6. Repository Conventions
 

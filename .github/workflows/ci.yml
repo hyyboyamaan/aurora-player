@@ -1,0 +1,114 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  policy-and-format:
+    name: Policy, Pins & Format Check
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Install pinned formatting & check tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang-format python3
+
+      - name: Check dependency pins
+        run: python3 tools/scripts/check-pins.py
+
+      - name: Check formatting
+        run: ./tools/scripts/format-check.sh
+
+      - name: Check architectural boundaries (libmpv isolation)
+        run: |
+          set -euo pipefail
+          if grep -rnE '(#\s*include\s*[<"]mpv/|\bmpv_[a-zA-Z0-9_]+\s*\()' \
+            src/ui src/app src/domain src/platform src/persistence; then
+            echo "ERROR: libmpv reference found outside src/playback/mpv/" >&2
+            exit 1
+          fi
+          if find src/playback -maxdepth 1 -type f | xargs -r grep -nE '(#\s*include\s*[<"]mpv/|\bmpv_[a-zA-Z0-9_]+\s*\()'; then
+            echo "ERROR: libmpv reference found in src/playback/ root" >&2
+            exit 1
+          fi
+
+  build-and-test:
+    name: Build, CTest & Lint (Linux)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Install pinned build & lint toolchain
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            cmake \
+            ninja-build \
+            g++ \
+            clang-tidy \
+            python3
+
+      - name: Cache dependency downloads (pin-hash keyed)
+        uses: actions/cache@1bd1e32a3bdc45362d1e726936510720a7c6158f # v4.2.1
+        with:
+          path: build/ci-linux/_deps
+          key: ${{ runner.os }}-deps-${{ hashFiles('CMakeLists.txt', 'vcpkg.json') }}
+
+      - name: Configure via ci-linux preset
+        run: |
+          set -euo pipefail
+          mkdir -p ci-logs
+          cmake --preset ci-linux 2>&1 | tee ci-logs/configure.log
+
+      - name: Build via ci-linux preset
+        run: |
+          set -euo pipefail
+          cmake --build --preset ci-linux 2>&1 | tee ci-logs/build.log
+
+      - name: Run CTest with XML output
+        run: |
+          set -euo pipefail
+          ctest --preset ci-linux --output-on-failure --output-junit ci-logs/ctest-results.xml 2>&1 | tee ci-logs/ctest.log
+
+      - name: Run static analysis (clang-tidy)
+        run: |
+          set -euo pipefail
+          ./tools/scripts/lint.sh build/ci-linux 2>&1 | tee ci-logs/lint.log
+
+      - name: Upload build, test, and lint logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ci-linux-logs
+          path: ci-logs/
+          if-no-files-found: error
+
+  ci-gate:
+    name: Required CI Gate
+    needs:
+      - policy-and-format
+      - build-and-test
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Fail if any required job failed, was cancelled, or was skipped
+        run: |
+          set -euo pipefail
+          if [ "${{ needs.policy-and-format.result }}" != "success" ] || \
+             [ "${{ needs.build-and-test.result }}" != "success" ]; then
+            echo "ERROR: Required CI job did not succeed (policy-and-format=${{ needs.policy-and-format.result }}, build-and-test=${{ needs.build-and-test.result }})." >&2
+            exit 1
+          fi
+          echo "All required CI jobs succeeded."

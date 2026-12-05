@@ -1,7 +1,9 @@
 # Aurora Player *(Provisional Codename)*
 
 > **Codename Disclaimer**: "Aurora Player" is a **provisional engineering codename** only (see [`docs/IDENTITY.md`](docs/IDENTITY.md)).
-> **Project Status**: Phase 0 — Framing & Repository Bootstrap · **Build Status**: *Pending CI setup*
+> **Project Status**: Phase 0 — Framing & Repository Bootstrap
+>
+> [![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml) *(replace `OWNER/REPO` once remote is hosted)*
 
 An open-source, ad-free, telemetry-free, offline-first cross-platform media player built with **Qt 6 / Qt Quick (QML)**, **C++20**, **libmpv**, and **SQLite**.
 

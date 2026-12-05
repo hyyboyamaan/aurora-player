@@ -8,6 +8,7 @@ All third-party dependencies for **Aurora Player** *(provisional codename)* must
    - **vcpkg (`vcpkg.json`)**: Must specify an exact `builtin-baseline` 40-character Git commit SHA and exact `overrides` versions where needed.
    - **CMake `FetchContent` / Tarballs**: Must pin an immutable Git commit SHA or release tag **plus** `URL_HASH SHA256=<hex>` for archive downloads.
    - **Cargo (`Cargo.toml` / `Cargo.lock`)** *(isolated services only, when authorized)*: Exact `=X.Y.Z` or committed `Cargo.lock` required.
+   - **GitHub Actions (`.github/workflows/*.yml`)**: All third-party `uses:` references must be pinned to an immutable 40-character Git commit SHA (with an optional version comment, e.g. `# v4.2.2`). Mutable tags like `@v4` or `@main` are forbidden.
 2. **Forbidden Specifiers**:
    - Floating branches (`main`, `master`, `develop`, `head`, `HEAD`), `latest`, `*`, or open version ranges (`>=`, `^`, `~`) are **strictly forbidden** in dependency manifests.
    - Enforced automatically by [`tools/scripts/check-pins.py`](../../tools/scripts/check-pins.py) (also registered as CTest `policy.check_pins`).

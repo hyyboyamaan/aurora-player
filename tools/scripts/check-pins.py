@@ -13,6 +13,7 @@ FLOATING_REFS = {"main", "master", "head", "develop", "dev", "latest", "nightly"
 GIT_TAG_RE = re.compile(r"\bGIT_TAG\s+([^\s\)]+)", re.IGNORECASE)
 FETCH_URL_RE = re.compile(r"FetchContent_Declare\s*\((.*?)\)", re.DOTALL | re.IGNORECASE)
 CARGO_DEP_RE = re.compile(r'^\s*([A-Za-z0-9_-]+)\s*=\s*"([^"]+)"', re.MULTILINE)
+GHA_USES_RE = re.compile(r"^\s*(?:-\s*)?uses:\s*([^\s#]+)", re.MULTILINE)
 
 
 def check_cmake_text(content: str, label: str) -> list[str]:
@@ -61,6 +62,21 @@ def check_cargo_text(content: str, label: str) -> list[str]:
     return errors
 
 
+def check_workflow_text(content: str, label: str) -> list[str]:
+    errors: list[str] = []
+    for match in GHA_USES_RE.finditer(content):
+        ref = match.group(1).strip("\"'")
+        if ref.startswith("./") or ref.startswith("docker://"):
+            continue
+        if "@" not in ref:
+            errors.append(f"{label}: GitHub Action '{ref}' is missing '@<40-char-sha>'")
+            continue
+        _, rev = ref.rsplit("@", 1)
+        if not re.fullmatch(r"[0-9a-fA-F]{40}", rev):
+            errors.append(f"{label}: GitHub Action '{ref}' must be pinned by 40-char commit SHA")
+    return errors
+
+
 def scan_repo(repo_root: Path) -> list[str]:
     errors: list[str] = []
     cmake_files = [repo_root / "CMakeLists.txt"] + sorted((repo_root / "cmake").glob("*.cmake"))
@@ -77,6 +93,11 @@ def scan_repo(repo_root: Path) -> list[str]:
             continue
         errors.extend(check_cargo_text(cargo_toml.read_text(encoding="utf-8"), str(cargo_toml.relative_to(repo_root))))
 
+    workflows_dir = repo_root / ".github" / "workflows"
+    if workflows_dir.is_dir():
+        for wf in sorted(list(workflows_dir.glob("*.yml")) + list(workflows_dir.glob("*.yaml"))):
+            errors.extend(check_workflow_text(wf.read_text(encoding="utf-8"), str(wf.relative_to(repo_root))))
+
     return errors
 
 
@@ -88,6 +109,8 @@ def run_self_test() -> int:
     assert check_vcpkg_text('{"dependencies": ["sqlite3"]}', "bad.json") != []
     assert check_cargo_text('serde = "=1.0.210"', "ok.toml") == []
     assert check_cargo_text('serde = "^1.0"', "bad.toml") != []
+    assert check_workflow_text("uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683", "ok.yml") == []
+    assert check_workflow_text("uses: actions/checkout@v4", "bad.yml") != []
     print("check-pins self-test: PASS")
     return 0
 

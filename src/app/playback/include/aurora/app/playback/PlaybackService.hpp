@@ -82,6 +82,9 @@ public:
 
 private:
     void handleEventLocked(const aurora::playback::EngineEvent& event);
+    [[nodiscard]] aurora::playback::SeekRequest buildClampedSeekLocked(
+        const PlaybackSeekTarget& target
+    ) const noexcept;
     void notifyState(domain::playback::PlaybackState st);
     void notifyPosition(const domain::playback::PlaybackPosition& pos);
     void notifyError(const domain::errors::Error& err);
@@ -92,11 +95,12 @@ private:
     domain::logging::ILogger& logger_;
     aurora::playback::SubscriptionId subId_{0};
 
-    mutable std::mutex mutex_{};
+    mutable std::recursive_mutex mutex_{};
     domain::playback::PlaybackState state_{domain::playback::PlaybackState::Idle};
     domain::playback::PlaybackPosition position_{};
     std::vector<domain::playback::TrackInfo> tracks_{};
     std::uint64_t loadGeneration_{0};
+    std::optional<PlaybackSeekTarget> pendingSeek_{};
     std::vector<IPlaybackServiceObserver*> observers_{};
 };
 

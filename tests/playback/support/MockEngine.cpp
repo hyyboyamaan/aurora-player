@@ -22,12 +22,12 @@ MockEngine::MockEngine(FakeClock* clock)
 }
 
 PlaybackCapabilities MockEngine::capabilities() const noexcept {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     return capabilities_;
 }
 
 void MockEngine::setCapabilities(PlaybackCapabilities caps) noexcept {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     capabilities_ = caps;
 }
 
@@ -40,7 +40,7 @@ Result<void> MockEngine::postShutdownError() const {
 }
 
 Result<void> MockEngine::load(const MediaLocator& locator, const LoadOptions& options) {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     if (shutDown_) {
         return postShutdownError();
     }
@@ -65,7 +65,7 @@ Result<void> MockEngine::load(const MediaLocator& locator, const LoadOptions& op
 }
 
 void MockEngine::completeLoad() {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     if (shutDown_ || state_ != PlaybackState::Loading) {
         return;
     }
@@ -76,7 +76,7 @@ void MockEngine::completeLoad() {
 }
 
 Result<void> MockEngine::play() {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     if (shutDown_) {
         return postShutdownError();
     }
@@ -103,7 +103,7 @@ Result<void> MockEngine::play() {
 }
 
 Result<void> MockEngine::pause() {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     if (shutDown_) {
         return postShutdownError();
     }
@@ -130,7 +130,7 @@ Result<void> MockEngine::pause() {
 }
 
 Result<void> MockEngine::stop() {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     if (shutDown_) {
         return postShutdownError();
     }
@@ -144,7 +144,7 @@ Result<void> MockEngine::stop() {
 }
 
 Result<void> MockEngine::seek(const SeekRequest& request) {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     if (shutDown_) {
         return postShutdownError();
     }
@@ -156,7 +156,7 @@ Result<void> MockEngine::seek(const SeekRequest& request) {
         ));
     }
     if (state_ != PlaybackState::Playing && state_ != PlaybackState::Paused &&
-        state_ != PlaybackState::Buffering) {
+        state_ != PlaybackState::Buffering && state_ != PlaybackState::Ended) {
         return Result<void>::err(makeError(
             ErrorCode::InternalInvalidState,
             "error.engine.invalid_state",
@@ -177,7 +177,7 @@ Result<void> MockEngine::seek(const SeekRequest& request) {
 }
 
 Result<void> MockEngine::setVolume(double volume01) {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     if (shutDown_) {
         return postShutdownError();
     }
@@ -193,7 +193,7 @@ Result<void> MockEngine::setVolume(double volume01) {
 }
 
 Result<void> MockEngine::setMute(bool muted) {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     if (shutDown_) {
         return postShutdownError();
     }
@@ -202,7 +202,7 @@ Result<void> MockEngine::setMute(bool muted) {
 }
 
 Result<void> MockEngine::setSpeed(double speed) {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     if (shutDown_) {
         return postShutdownError();
     }
@@ -218,7 +218,7 @@ Result<void> MockEngine::setSpeed(double speed) {
 }
 
 Result<void> MockEngine::selectTrack(TrackKind kind, std::optional<std::int64_t> trackId) {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     if (shutDown_) {
         return postShutdownError();
     }
@@ -252,7 +252,7 @@ Result<void> MockEngine::selectTrack(TrackKind kind, std::optional<std::int64_t>
 }
 
 Result<void> MockEngine::addExternalSubtitle(const MediaLocator&) {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     if (shutDown_) {
         return postShutdownError();
     }
@@ -277,7 +277,7 @@ Result<void> MockEngine::addExternalSubtitle(const MediaLocator&) {
 }
 
 Result<void> MockEngine::setAudioDelay(std::chrono::milliseconds delay) {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     if (shutDown_) {
         return postShutdownError();
     }
@@ -286,7 +286,7 @@ Result<void> MockEngine::setAudioDelay(std::chrono::milliseconds delay) {
 }
 
 Result<void> MockEngine::setSubtitleDelay(std::chrono::milliseconds delay) {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     if (shutDown_) {
         return postShutdownError();
     }
@@ -295,7 +295,7 @@ Result<void> MockEngine::setSubtitleDelay(std::chrono::milliseconds delay) {
 }
 
 Result<PropertyValue> MockEngine::getProperty(std::string_view name) const {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     if (shutDown_) {
         return Result<PropertyValue>::err(postShutdownError().error());
     }
@@ -311,7 +311,7 @@ Result<PropertyValue> MockEngine::getProperty(std::string_view name) const {
 }
 
 Result<void> MockEngine::setProperty(std::string_view name, const PropertyValue& value) {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     if (shutDown_) {
         return postShutdownError();
     }
@@ -328,7 +328,7 @@ Result<void> MockEngine::setProperty(std::string_view name, const PropertyValue&
 }
 
 SubscriptionId MockEngine::subscribe(IEngineEventListener* listener) {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     if (listener == nullptr) {
         return 0;
     }
@@ -338,7 +338,7 @@ SubscriptionId MockEngine::subscribe(IEngineEventListener* listener) {
 }
 
 void MockEngine::unsubscribe(SubscriptionId id) {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     listeners_.erase(
         std::remove_if(
             listeners_.begin(),
@@ -350,7 +350,7 @@ void MockEngine::unsubscribe(SubscriptionId id) {
 }
 
 void MockEngine::shutdown() noexcept {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     if (shutDown_) {
         return;
     }
@@ -363,17 +363,17 @@ void MockEngine::shutdown() noexcept {
 }
 
 void MockEngine::setScriptedDuration(std::optional<std::chrono::milliseconds> duration) noexcept {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     scriptedDuration_ = duration;
 }
 
 void MockEngine::setScriptedTracks(std::vector<TrackInfo> tracks) {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     tracks_ = std::move(tracks);
 }
 
 void MockEngine::advancePlayback(std::chrono::milliseconds elapsed) {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     if (shutDown_ || state_ != PlaybackState::Playing || elapsed.count() <= 0) {
         return;
     }
@@ -395,7 +395,7 @@ void MockEngine::advancePlayback(std::chrono::milliseconds elapsed) {
 }
 
 void MockEngine::emitBuffering(bool buffering, std::optional<double> percentage) {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     if (shutDown_) {
         return;
     }
@@ -403,7 +403,7 @@ void MockEngine::emitBuffering(bool buffering, std::optional<double> percentage)
 }
 
 void MockEngine::emitEndOfFile(EndOfFileReason reason) {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     if (shutDown_) {
         return;
     }
@@ -412,12 +412,12 @@ void MockEngine::emitEndOfFile(EndOfFileReason reason) {
 }
 
 void MockEngine::injectLoadFailure(Error err) {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     pendingLoadFailure_ = std::move(err);
 }
 
 void MockEngine::injectMidPlayError(Error err) {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     if (shutDown_) {
         return;
     }
@@ -429,7 +429,7 @@ void MockEngine::injectMidPlayError(Error err) {
 }
 
 void MockEngine::injectEventFlood(std::size_t count) {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     if (shutDown_) {
         return;
     }
@@ -439,7 +439,7 @@ void MockEngine::injectEventFlood(std::size_t count) {
 }
 
 void MockEngine::injectOutOfOrderPositionEvent(std::chrono::milliseconds outOfOrderPos) {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     if (shutDown_) {
         return;
     }
@@ -447,17 +447,17 @@ void MockEngine::injectOutOfOrderPositionEvent(std::chrono::milliseconds outOfOr
 }
 
 void MockEngine::setSimulatedShutdownDuration(std::chrono::milliseconds duration) noexcept {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     simulatedShutdownDuration_ = duration;
 }
 
 PlaybackState MockEngine::state() const noexcept {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     return state_;
 }
 
 bool MockEngine::isShutDown() const noexcept {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     return shutDown_;
 }
 

@@ -72,6 +72,7 @@ add_library(aurora_app_core STATIC
     src/app/composition/AppComposition.cpp
     src/app/concurrency/ManualDispatcher.cpp
     src/app/playback/PlaybackService.cpp
+    src/app/playback/SeekBarModel.cpp
     src/app/storage/JsonSettingsStore.cpp
     src/app/storage/StdFileSystem.cpp
 )
@@ -146,6 +147,7 @@ if(AURORA_BUILD_TESTS)
         tests/app/test_composition.cpp
         tests/app/test_dispatch.cpp
         tests/app/test_playback_transport.cpp
+        tests/app/test_seek.cpp
         tests/app/test_settings_store.cpp
     )
     target_include_directories(aurora_core_tests
@@ -183,6 +185,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME app.composition COMMAND aurora_core_tests "[composition]")
     add_test(NAME app.dispatch COMMAND aurora_core_tests "[dispatch]")
     add_test(NAME app.playback_transport COMMAND aurora_core_tests "[playback_transport]")
+    add_test(NAME app.seek COMMAND aurora_core_tests "[seek]")
     add_test(NAME app.settings_store COMMAND aurora_core_tests "[settings_store]")
 
     find_package(Python3 COMPONENTS Interpreter QUIET)

@@ -34,14 +34,14 @@ void PlaybackService::addObserver(IPlaybackServiceObserver* observer) {
     if (!observer) {
         return;
     }
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     if (std::find(observers_.begin(), observers_.end(), observer) == observers_.end()) {
         observers_.push_back(observer);
     }
 }
 
 void PlaybackService::removeObserver(IPlaybackServiceObserver* observer) {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     observers_.erase(std::remove(observers_.begin(), observers_.end(), observer), observers_.end());
 }
 
@@ -61,7 +61,7 @@ void PlaybackService::open(const PlaybackOpenRequest& request, CompletionCallbac
 
     if (request.locator.isLocalPath() && !fileSystem_.exists(request.locator.rawString())) {
         {
-            std::lock_guard<std::mutex> lock(mutex_);
+            std::lock_guard<std::recursive_mutex> lock(mutex_);
             ++loadGeneration_;
             const auto tr = PlaybackStateMachine::transition(state_, PlaybackEvent::ErrorRaised);
             if (tr.isOk()) {
@@ -90,7 +90,7 @@ void PlaybackService::open(const PlaybackOpenRequest& request, CompletionCallbac
     }
 
     {
-        std::lock_guard<std::mutex> lock(mutex_);
+        std::lock_guard<std::recursive_mutex> lock(mutex_);
         ++loadGeneration_;
         const auto tr = PlaybackStateMachine::transition(state_, PlaybackEvent::LoadRequested);
         if (tr.isErr()) {
@@ -100,6 +100,7 @@ void PlaybackService::open(const PlaybackOpenRequest& request, CompletionCallbac
             return;
         }
         state_ = tr.value().to;
+        pendingSeek_.reset();
         position_ = PlaybackPosition::create(
             request.startPosition.value_or(std::chrono::milliseconds{0}),
             std::nullopt
@@ -115,7 +116,7 @@ void PlaybackService::open(const PlaybackOpenRequest& request, CompletionCallbac
     const auto loadRes = engine_.load(request.locator, opts);
     if (loadRes.isErr()) {
         {
-            std::lock_guard<std::mutex> lock(mutex_);
+            std::lock_guard<std::recursive_mutex> lock(mutex_);
             const auto tr = PlaybackStateMachine::transition(state_, PlaybackEvent::ErrorRaised);
             state_ = tr.isOk() ? tr.value().to : PlaybackState::Error;
         }
@@ -134,7 +135,7 @@ void PlaybackService::open(const PlaybackOpenRequest& request, CompletionCallbac
 
 void PlaybackService::play(CompletionCallback onDone) {
     {
-        std::lock_guard<std::mutex> lock(mutex_);
+        std::lock_guard<std::recursive_mutex> lock(mutex_);
         if (state_ == PlaybackState::Playing) {
             if (onDone) {
                 onDone(Result<void>::ok());
@@ -154,7 +155,7 @@ void PlaybackService::play(CompletionCallback onDone) {
     if (res.isOk()) {
         PlaybackState next = PlaybackState::Playing;
         {
-            std::lock_guard<std::mutex> lock(mutex_);
+            std::lock_guard<std::recursive_mutex> lock(mutex_);
             const auto tr = PlaybackStateMachine::transition(state_, PlaybackEvent::PlayRequested);
             if (tr.isOk()) {
                 state_ = tr.value().to;
@@ -170,7 +171,7 @@ void PlaybackService::play(CompletionCallback onDone) {
 
 void PlaybackService::pause(CompletionCallback onDone) {
     {
-        std::lock_guard<std::mutex> lock(mutex_);
+        std::lock_guard<std::recursive_mutex> lock(mutex_);
         if (state_ == PlaybackState::Paused) {
             if (onDone) {
                 onDone(Result<void>::ok());
@@ -190,7 +191,7 @@ void PlaybackService::pause(CompletionCallback onDone) {
     if (res.isOk()) {
         PlaybackState next = PlaybackState::Paused;
         {
-            std::lock_guard<std::mutex> lock(mutex_);
+            std::lock_guard<std::recursive_mutex> lock(mutex_);
             const auto tr = PlaybackStateMachine::transition(state_, PlaybackEvent::PauseRequested);
             if (tr.isOk()) {
                 state_ = tr.value().to;
@@ -207,7 +208,7 @@ void PlaybackService::pause(CompletionCallback onDone) {
 void PlaybackService::togglePlayPause(CompletionCallback onDone) {
     PlaybackState current{};
     {
-        std::lock_guard<std::mutex> lock(mutex_);
+        std::lock_guard<std::recursive_mutex> lock(mutex_);
         current = state_;
     }
     if (current == PlaybackState::Playing) {
@@ -219,7 +220,7 @@ void PlaybackService::togglePlayPause(CompletionCallback onDone) {
 
 void PlaybackService::stop(CompletionCallback onDone) {
     {
-        std::lock_guard<std::mutex> lock(mutex_);
+        std::lock_guard<std::recursive_mutex> lock(mutex_);
         if (state_ == PlaybackState::Idle) {
             if (onDone) {
                 onDone(Result<void>::ok());
@@ -227,6 +228,7 @@ void PlaybackService::stop(CompletionCallback onDone) {
             return;
         }
         ++loadGeneration_; // Supersede any pending async load events
+        pendingSeek_.reset();
         const auto tr = PlaybackStateMachine::transition(state_, PlaybackEvent::StopRequested);
         if (tr.isErr()) {
             if (onDone) {
@@ -239,7 +241,7 @@ void PlaybackService::stop(CompletionCallback onDone) {
     const auto res = engine_.stop();
     if (res.isOk()) {
         {
-            std::lock_guard<std::mutex> lock(mutex_);
+            std::lock_guard<std::recursive_mutex> lock(mutex_);
             state_ = PlaybackState::Idle;
             position_ = PlaybackPosition{};
         }
@@ -250,9 +252,96 @@ void PlaybackService::stop(CompletionCallback onDone) {
     }
 }
 
-void PlaybackService::seek(const PlaybackSeekTarget&, CompletionCallback onDone) {
+aurora::playback::SeekRequest PlaybackService::buildClampedSeekLocked(
+    const PlaybackSeekTarget& target
+) const noexcept {
+    const auto mode =
+        target.relative ? aurora::playback::SeekMode::Relative : aurora::playback::SeekMode::Absolute;
+    const auto precision = target.exact ? aurora::playback::SeekPrecision::Exact
+                                        : aurora::playback::SeekPrecision::Keyframe;
+
+    if (!position_.duration.has_value()) {
+        // Unknown duration (live/stream): pass through non-negative absolute or relative offset
+        const auto passOffset =
+            (!target.relative && target.offset.count() < 0) ? std::chrono::milliseconds{0}
+                                                            : target.offset;
+        return aurora::playback::SeekRequest{mode, precision, passOffset};
+    }
+
+    auto absTarget = target.relative ? (position_.position + target.offset) : target.offset;
+    if (absTarget.count() < 0) {
+        absTarget = std::chrono::milliseconds{0};
+    }
+    if (absTarget > *position_.duration) {
+        absTarget = *position_.duration;
+    }
+    return aurora::playback::SeekRequest{
+        aurora::playback::SeekMode::Absolute,
+        precision,
+        absTarget,
+    };
+}
+
+void PlaybackService::seek(const PlaybackSeekTarget& target, CompletionCallback onDone) {
+    if (!engine_.capabilities().has(PlaybackCapability::Seek)) {
+        if (onDone) {
+            onDone(Result<void>::err(makeError(
+                ErrorCode::PlaybackSeekFailed,
+                "error.playback.seek_unsupported",
+                "engine does not support seeking"
+            )));
+        }
+        return;
+    }
+
+    aurora::playback::SeekRequest req{};
+    bool transitionedFromEnded = false;
+    {
+        std::lock_guard<std::recursive_mutex> lock(mutex_);
+        if (state_ == PlaybackState::Idle || state_ == PlaybackState::Error) {
+            if (onDone) {
+                onDone(Result<void>::err(makeError(
+                    ErrorCode::InternalInvalidState,
+                    "error.engine.invalid_state",
+                    "seek() invalid in Idle or Error state"
+                )));
+            }
+            return;
+        }
+        if (state_ == PlaybackState::Loading) {
+            // Queue the seek until load completes
+            pendingSeek_ = target;
+            if (onDone) {
+                onDone(Result<void>::ok());
+            }
+            return;
+        }
+        if (state_ == PlaybackState::Ended) {
+            const auto tr = PlaybackStateMachine::transition(state_, PlaybackEvent::PlayRequested);
+            if (tr.isOk()) {
+                state_ = tr.value().to;
+                transitionedFromEnded = true;
+            }
+        }
+        req = buildClampedSeekLocked(target);
+    }
+
+    if (transitionedFromEnded) {
+        notifyState(PlaybackState::Playing);
+    }
+
+    const auto res = engine_.seek(req);
+    if (res.isOk() && req.mode == aurora::playback::SeekMode::Absolute) {
+        PlaybackPosition updated{};
+        {
+            std::lock_guard<std::recursive_mutex> lock(mutex_);
+            position_ = PlaybackPosition::create(req.offset, position_.duration);
+            updated = position_;
+        }
+        notifyPosition(updated);
+    }
     if (onDone) {
-        onDone(Result<void>::err(makeError(ErrorCode::InternalNotImplemented, "error.not_implemented")));
+        onDone(res);
     }
 }
 
@@ -301,12 +390,12 @@ void PlaybackService::previous(CompletionCallback onDone) {
 }
 
 PlaybackState PlaybackService::state() const noexcept {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     return state_;
 }
 
 PlaybackPosition PlaybackService::position() const noexcept {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     return position_;
 }
 
@@ -315,19 +404,19 @@ PlaybackCapabilities PlaybackService::capabilities() const noexcept {
 }
 
 std::vector<TrackInfo> PlaybackService::tracks() const {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     return tracks_;
 }
 
 std::uint64_t PlaybackService::currentLoadGeneration() const noexcept {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     return loadGeneration_;
 }
 
 void PlaybackService::onEngineEvent(const aurora::playback::EngineEvent& event) {
     std::uint64_t gen = 0;
     {
-        std::lock_guard<std::mutex> lock(mutex_);
+        std::lock_guard<std::recursive_mutex> lock(mutex_);
         gen = loadGeneration_;
     }
     onEngineEventForGeneration(gen, event);
@@ -337,7 +426,7 @@ void PlaybackService::onEngineEventForGeneration(
     std::uint64_t generationId,
     const aurora::playback::EngineEvent& event
 ) {
-    std::lock_guard<std::mutex> lock(mutex_);
+    std::lock_guard<std::recursive_mutex> lock(mutex_);
     if (generationId != loadGeneration_) {
         AURORA_LOG_DEBUG(
             logger_,
@@ -355,8 +444,21 @@ void PlaybackService::handleEventLocked(const aurora::playback::EngineEvent& eve
             state_ = sc->current;
             notifyState(state_);
         }
+        if ((state_ == PlaybackState::Playing || state_ == PlaybackState::Paused) &&
+            pendingSeek_.has_value()) {
+            const auto queued = *pendingSeek_;
+            pendingSeek_.reset();
+            const auto req = buildClampedSeekLocked(queued);
+            if (engine_.seek(req).isOk() && req.mode == aurora::playback::SeekMode::Absolute) {
+                position_ = PlaybackPosition::create(req.offset, position_.duration);
+                notifyPosition(position_);
+            }
+        }
     } else if (const auto* pc = std::get_if<aurora::playback::events::PositionChanged>(&event)) {
         position_ = pc->position;
+        notifyPosition(position_);
+    } else if (const auto* dc = std::get_if<aurora::playback::events::DurationChanged>(&event)) {
+        position_ = PlaybackPosition::create(position_.position, dc->duration);
         notifyPosition(position_);
     } else if (const auto* tc = std::get_if<aurora::playback::events::TracksChanged>(&event)) {
         tracks_ = tc->tracks;

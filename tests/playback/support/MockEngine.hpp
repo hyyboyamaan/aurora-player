@@ -88,7 +88,7 @@ private:
 
     FakeClock ownedClock_{};
     FakeClock* clock_;
-    mutable std::mutex mutex_{};
+    mutable std::recursive_mutex mutex_{};
 
     aurora::domain::playback::PlaybackCapabilities capabilities_{
         aurora::domain::playback::PlaybackCapabilities::allMvpDesktop()

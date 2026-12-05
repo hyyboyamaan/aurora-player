@@ -1,0 +1,29 @@
+#include "aurora/playback/mpv/MpvEngine.hpp"
+
+#include <catch2/catch_test_macros.hpp>
+
+using namespace aurora::domain::errors;
+using namespace aurora::domain::media;
+using namespace aurora::playback;
+using namespace aurora::playback::mpv;
+
+TEST_CASE("MpvEngine initializes and shuts down cleanly across 200 cycles", "[playback][mpv_lifecycle]") {
+    for (int i = 0; i < 200; ++i) {
+        MpvEngine engine(MpvEngineConfig{.vo = "null", .ao = "null", .allowNetwork = false});
+        REQUIRE(engine.isInitialized());
+        REQUIRE(engine.stop().isOk());
+
+        engine.shutdown();
+        engine.shutdown(); // idempotent
+        REQUIRE_FALSE(engine.isInitialized());
+
+        // Post-shutdown calls must return InternalInvalidState, never UB
+        const auto playRes = engine.play();
+        REQUIRE(playRes.isErr());
+        REQUIRE(playRes.error().code == ErrorCode::InternalInvalidState);
+
+        const auto loadRes = engine.load(MediaLocator::fromLocalPath("/synthetic/a.mkv").value());
+        REQUIRE(loadRes.isErr());
+        REQUIRE(loadRes.error().code == ErrorCode::InternalInvalidState);
+    }
+}

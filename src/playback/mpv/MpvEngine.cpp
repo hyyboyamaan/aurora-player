@@ -1,0 +1,441 @@
+#include "aurora/playback/mpv/MpvEngine.hpp"
+
+#include "MpvError.hpp"
+#include "MpvHandle.hpp"
+
+#include <mpv/client.h>
+
+#include <algorithm>
+#include <cmath>
+#include <mutex>
+#include <string>
+#include <utility>
+#include <vector>
+
+namespace aurora::playback::mpv {
+
+using namespace aurora::domain::errors;
+using namespace aurora::domain::media;
+using namespace aurora::domain::playback;
+
+struct MpvEngine::Impl {
+    explicit Impl(MpvEngineConfig cfg) : config(std::move(cfg)) {
+        MpvHandle candidate(mpv_create());
+        if (!candidate) {
+            initError = makeError(
+                ErrorCode::PlaybackInitFailed,
+                "error.playback.init_failed",
+                "mpv_create() returned null"
+            );
+            return;
+        }
+
+        // Explicitly disable user config, user scripts, ytdl, and terminal input
+        // per Slice 031 security/isolation requirements (verified against mpv 0.39.0).
+        const auto setOpt = [&](const char* k, const char* v) -> bool {
+            const int rc = mpv_set_option_string(candidate.get(), k, v);
+            if (rc < 0) {
+                initError = translateMpvError(rc, k);
+                return false;
+            }
+            return true;
+        };
+
+        if (!setOpt("config", "no") ||
+            !setOpt("load-scripts", "no") ||
+            !setOpt("ytdl", "no") ||
+            !setOpt("terminal", "no") ||
+            !setOpt("input-terminal", "no") ||
+            !setOpt("idle", "yes") ||
+            !setOpt("vo", config.vo.c_str()) ||
+            !setOpt("ao", config.ao.c_str())) {
+            return;
+        }
+
+        const int initRc = mpv_initialize(candidate.get());
+        if (initRc < 0) {
+            initError = translateMpvError(initRc, "mpv_initialize");
+            return;
+        }
+
+        handle = std::move(candidate);
+        initialized = true;
+    }
+
+    Result<void> checkReadyLocked() const {
+        if (shutDown) {
+            return Result<void>::err(makeError(
+                ErrorCode::InternalInvalidState,
+                "error.engine.shut_down",
+                "MpvEngine called after shutdown"
+            ));
+        }
+        if (!initialized || !handle) {
+            return Result<void>::err(
+                initError.value_or(makeError(
+                    ErrorCode::PlaybackInitFailed,
+                    "error.playback.init_failed",
+                    "MpvEngine not initialized"
+                ))
+            );
+        }
+        return Result<void>::ok();
+    }
+
+    void transitionTo(PlaybackState next) {
+        if (state == next) {
+            return;
+        }
+        const auto prev = state;
+        state = next;
+        emit(events::StateChanged{prev, next});
+    }
+
+    void emit(const EngineEvent& event) {
+        for (const auto& [_, listener] : listeners) {
+            if (listener != nullptr) {
+                listener->onEngineEvent(event);
+            }
+        }
+    }
+
+    MpvEngineConfig config;
+    mutable std::mutex mutex{};
+    MpvHandle handle{};
+    bool initialized{false};
+    bool shutDown{false};
+    std::optional<Error> initError{};
+    PlaybackState state{PlaybackState::Idle};
+    SubscriptionId nextSubId{1};
+    std::vector<std::pair<SubscriptionId, IEngineEventListener*>> listeners{};
+};
+
+MpvEngine::MpvEngine(MpvEngineConfig config) : impl_(std::make_unique<Impl>(std::move(config))) {}
+
+MpvEngine::~MpvEngine() {
+    shutdown();
+}
+
+PlaybackCapabilities MpvEngine::capabilities() const noexcept {
+    return PlaybackCapabilities::allMvpDesktop();
+}
+
+bool MpvEngine::isInitialized() const noexcept {
+    std::lock_guard<std::mutex> lock(impl_->mutex);
+    return impl_->initialized && !impl_->shutDown;
+}
+
+Result<void> MpvEngine::load(const MediaLocator& locator, const LoadOptions& options) {
+    std::lock_guard<std::mutex> lock(impl_->mutex);
+    if (auto ready = impl_->checkReadyLocked(); ready.isErr()) {
+        return ready;
+    }
+    if (locator.isNetworkUrl() && !impl_->config.allowNetwork) {
+        return Result<void>::err(makeError(
+            ErrorCode::NetworkUnreachable,
+            "error.network.disabled",
+            "network playback disabled by default"
+        ));
+    }
+
+    const int pauseFlag = options.startPaused ? 1 : 0;
+    (void)mpv_set_property(impl_->handle.get(), "pause", MPV_FORMAT_FLAG, const_cast<int*>(&pauseFlag));
+
+    const std::string target(locator.rawString());
+    const char* cmd[] = {"loadfile", target.c_str(), "replace", nullptr};
+    const int rc = mpv_command(impl_->handle.get(), cmd);
+    if (rc < 0) {
+        impl_->transitionTo(PlaybackState::Error);
+        return Result<void>::err(translateMpvError(rc, "loadfile"));
+    }
+
+    impl_->transitionTo(PlaybackState::Loading);
+    impl_->transitionTo(options.startPaused ? PlaybackState::Paused : PlaybackState::Playing);
+    return Result<void>::ok();
+}
+
+Result<void> MpvEngine::play() {
+    std::lock_guard<std::mutex> lock(impl_->mutex);
+    if (auto ready = impl_->checkReadyLocked(); ready.isErr()) {
+        return ready;
+    }
+    if (impl_->state == PlaybackState::Idle || impl_->state == PlaybackState::Ended ||
+        impl_->state == PlaybackState::Error) {
+        return Result<void>::err(makeError(
+            ErrorCode::InternalInvalidState,
+            "error.engine.invalid_state",
+            "play() invalid in current state"
+        ));
+    }
+    int flag = 0;
+    const int rc = mpv_set_property(impl_->handle.get(), "pause", MPV_FORMAT_FLAG, &flag);
+    if (rc < 0) {
+        return Result<void>::err(translateMpvError(rc, "set pause=no"));
+    }
+    impl_->transitionTo(PlaybackState::Playing);
+    return Result<void>::ok();
+}
+
+Result<void> MpvEngine::pause() {
+    std::lock_guard<std::mutex> lock(impl_->mutex);
+    if (auto ready = impl_->checkReadyLocked(); ready.isErr()) {
+        return ready;
+    }
+    if (impl_->state == PlaybackState::Idle || impl_->state == PlaybackState::Ended ||
+        impl_->state == PlaybackState::Error) {
+        return Result<void>::err(makeError(
+            ErrorCode::InternalInvalidState,
+            "error.engine.invalid_state",
+            "pause() invalid in current state"
+        ));
+    }
+    int flag = 1;
+    const int rc = mpv_set_property(impl_->handle.get(), "pause", MPV_FORMAT_FLAG, &flag);
+    if (rc < 0) {
+        return Result<void>::err(translateMpvError(rc, "set pause=yes"));
+    }
+    impl_->transitionTo(PlaybackState::Paused);
+    return Result<void>::ok();
+}
+
+Result<void> MpvEngine::stop() {
+    std::lock_guard<std::mutex> lock(impl_->mutex);
+    if (auto ready = impl_->checkReadyLocked(); ready.isErr()) {
+        return ready;
+    }
+    if (impl_->state == PlaybackState::Idle) {
+        return Result<void>::ok();
+    }
+    const char* cmd[] = {"stop", nullptr};
+    const int rc = mpv_command(impl_->handle.get(), cmd);
+    if (rc < 0) {
+        return Result<void>::err(translateMpvError(rc, "stop"));
+    }
+    impl_->transitionTo(PlaybackState::Idle);
+    return Result<void>::ok();
+}
+
+Result<void> MpvEngine::seek(const SeekRequest& request) {
+    std::lock_guard<std::mutex> lock(impl_->mutex);
+    if (auto ready = impl_->checkReadyLocked(); ready.isErr()) {
+        return ready;
+    }
+    if (impl_->state != PlaybackState::Playing && impl_->state != PlaybackState::Paused &&
+        impl_->state != PlaybackState::Buffering) {
+        return Result<void>::err(makeError(
+            ErrorCode::InternalInvalidState,
+            "error.engine.invalid_state",
+            "seek() invalid in current state"
+        ));
+    }
+    const double sec = static_cast<double>(request.offset.count()) / 1000.0;
+    const std::string secStr = std::to_string(sec);
+    std::string flags = (request.mode == SeekMode::Absolute) ? "absolute" : "relative";
+    flags += (request.precision == SeekPrecision::Exact) ? "+exact" : "+keyframes";
+    const char* cmd[] = {"seek", secStr.c_str(), flags.c_str(), nullptr};
+    const int rc = mpv_command(impl_->handle.get(), cmd);
+    if (rc < 0) {
+        return Result<void>::err(translateMpvError(rc, "seek"));
+    }
+    return Result<void>::ok();
+}
+
+Result<void> MpvEngine::setVolume(double volume01) {
+    std::lock_guard<std::mutex> lock(impl_->mutex);
+    if (auto ready = impl_->checkReadyLocked(); ready.isErr()) {
+        return ready;
+    }
+    if (!std::isfinite(volume01) || volume01 < 0.0) {
+        return Result<void>::err(makeError(
+            ErrorCode::ConfigurationInvalid,
+            "error.playback.invalid_volume",
+            "volume must be finite and >= 0"
+        ));
+    }
+    double mpvVol = std::clamp(volume01, 0.0, 1.5) * 100.0;
+    const int rc = mpv_set_property(impl_->handle.get(), "volume", MPV_FORMAT_DOUBLE, &mpvVol);
+    if (rc < 0) {
+        return Result<void>::err(translateMpvError(rc, "set volume"));
+    }
+    return Result<void>::ok();
+}
+
+Result<void> MpvEngine::setMute(bool muted) {
+    std::lock_guard<std::mutex> lock(impl_->mutex);
+    if (auto ready = impl_->checkReadyLocked(); ready.isErr()) {
+        return ready;
+    }
+    int flag = muted ? 1 : 0;
+    const int rc = mpv_set_property(impl_->handle.get(), "mute", MPV_FORMAT_FLAG, &flag);
+    if (rc < 0) {
+        return Result<void>::err(translateMpvError(rc, "set mute"));
+    }
+    return Result<void>::ok();
+}
+
+Result<void> MpvEngine::setSpeed(double speed) {
+    std::lock_guard<std::mutex> lock(impl_->mutex);
+    if (auto ready = impl_->checkReadyLocked(); ready.isErr()) {
+        return ready;
+    }
+    if (!std::isfinite(speed) || speed <= 0.0 || speed > 8.0) {
+        return Result<void>::err(makeError(
+            ErrorCode::ConfigurationInvalid,
+            "error.playback.invalid_speed",
+            "speed must be in (0.0, 8.0]"
+        ));
+    }
+    const int rc = mpv_set_property(impl_->handle.get(), "speed", MPV_FORMAT_DOUBLE, &speed);
+    if (rc < 0) {
+        return Result<void>::err(translateMpvError(rc, "set speed"));
+    }
+    return Result<void>::ok();
+}
+
+Result<void> MpvEngine::selectTrack(TrackKind kind, std::optional<std::int64_t> trackId) {
+    std::lock_guard<std::mutex> lock(impl_->mutex);
+    if (auto ready = impl_->checkReadyLocked(); ready.isErr()) {
+        return ready;
+    }
+    if (impl_->state != PlaybackState::Playing && impl_->state != PlaybackState::Paused &&
+        impl_->state != PlaybackState::Buffering) {
+        return Result<void>::err(makeError(
+            ErrorCode::InternalInvalidState,
+            "error.engine.invalid_state",
+            "selectTrack() invalid in current state"
+        ));
+    }
+    const char* prop = (kind == TrackKind::Video) ? "vid"
+                     : (kind == TrackKind::Audio) ? "aid"
+                                                  : "sid";
+    int rc = 0;
+    if (trackId.has_value()) {
+        std::int64_t id = *trackId;
+        rc = mpv_set_property(impl_->handle.get(), prop, MPV_FORMAT_INT64, &id);
+    } else {
+        rc = mpv_set_property_string(impl_->handle.get(), prop, "no");
+    }
+    if (rc < 0) {
+        return Result<void>::err(translateMpvError(rc, "selectTrack"));
+    }
+    return Result<void>::ok();
+}
+
+Result<void> MpvEngine::addExternalSubtitle(const MediaLocator& subtitleLocator) {
+    std::lock_guard<std::mutex> lock(impl_->mutex);
+    if (auto ready = impl_->checkReadyLocked(); ready.isErr()) {
+        return ready;
+    }
+    const std::string path(subtitleLocator.rawString());
+    const char* cmd[] = {"sub-add", path.c_str(), "select", nullptr};
+    const int rc = mpv_command(impl_->handle.get(), cmd);
+    if (rc < 0) {
+        return Result<void>::err(translateMpvError(rc, "sub-add"));
+    }
+    return Result<void>::ok();
+}
+
+Result<void> MpvEngine::setAudioDelay(std::chrono::milliseconds delay) {
+    std::lock_guard<std::mutex> lock(impl_->mutex);
+    if (auto ready = impl_->checkReadyLocked(); ready.isErr()) {
+        return ready;
+    }
+    double sec = static_cast<double>(delay.count()) / 1000.0;
+    const int rc = mpv_set_property(impl_->handle.get(), "audio-delay", MPV_FORMAT_DOUBLE, &sec);
+    if (rc < 0) {
+        return Result<void>::err(translateMpvError(rc, "set audio-delay"));
+    }
+    return Result<void>::ok();
+}
+
+Result<void> MpvEngine::setSubtitleDelay(std::chrono::milliseconds delay) {
+    std::lock_guard<std::mutex> lock(impl_->mutex);
+    if (auto ready = impl_->checkReadyLocked(); ready.isErr()) {
+        return ready;
+    }
+    double sec = static_cast<double>(delay.count()) / 1000.0;
+    const int rc = mpv_set_property(impl_->handle.get(), "sub-delay", MPV_FORMAT_DOUBLE, &sec);
+    if (rc < 0) {
+        return Result<void>::err(translateMpvError(rc, "set sub-delay"));
+    }
+    return Result<void>::ok();
+}
+
+Result<PropertyValue> MpvEngine::getProperty(std::string_view name) const {
+    std::lock_guard<std::mutex> lock(impl_->mutex);
+    if (auto ready = impl_->checkReadyLocked(); ready.isErr()) {
+        return Result<PropertyValue>::err(ready.error());
+    }
+    const std::string propName(name);
+    char* rawStr = nullptr;
+    const int rc = mpv_get_property(impl_->handle.get(), propName.c_str(), MPV_FORMAT_STRING, &rawStr);
+    if (rc < 0) {
+        return Result<PropertyValue>::err(translateMpvError(rc, "getProperty"));
+    }
+    std::string out = rawStr != nullptr ? std::string(rawStr) : std::string{};
+    if (rawStr != nullptr) {
+        mpv_free(rawStr);
+    }
+    return Result<PropertyValue>::ok(PropertyValue{std::move(out)});
+}
+
+Result<void> MpvEngine::setProperty(std::string_view name, const PropertyValue& value) {
+    std::lock_guard<std::mutex> lock(impl_->mutex);
+    if (auto ready = impl_->checkReadyLocked(); ready.isErr()) {
+        return ready;
+    }
+    const std::string propName(name);
+    int rc = 0;
+    if (const auto* b = std::get_if<bool>(&value)) {
+        int flag = *b ? 1 : 0;
+        rc = mpv_set_property(impl_->handle.get(), propName.c_str(), MPV_FORMAT_FLAG, &flag);
+    } else if (const auto* i = std::get_if<std::int64_t>(&value)) {
+        std::int64_t v = *i;
+        rc = mpv_set_property(impl_->handle.get(), propName.c_str(), MPV_FORMAT_INT64, &v);
+    } else if (const auto* d = std::get_if<double>(&value)) {
+        double v = *d;
+        rc = mpv_set_property(impl_->handle.get(), propName.c_str(), MPV_FORMAT_DOUBLE, &v);
+    } else if (const auto* s = std::get_if<std::string>(&value)) {
+        rc = mpv_set_property_string(impl_->handle.get(), propName.c_str(), s->c_str());
+    }
+    if (rc < 0) {
+        return Result<void>::err(translateMpvError(rc, "setProperty"));
+    }
+    return Result<void>::ok();
+}
+
+SubscriptionId MpvEngine::subscribe(IEngineEventListener* listener) {
+    std::lock_guard<std::mutex> lock(impl_->mutex);
+    if (listener == nullptr || impl_->shutDown) {
+        return 0;
+    }
+    const SubscriptionId id = impl_->nextSubId++;
+    impl_->listeners.emplace_back(id, listener);
+    return id;
+}
+
+void MpvEngine::unsubscribe(SubscriptionId id) {
+    std::lock_guard<std::mutex> lock(impl_->mutex);
+    impl_->listeners.erase(
+        std::remove_if(
+            impl_->listeners.begin(),
+            impl_->listeners.end(),
+            [id](const auto& pair) { return pair.first == id; }
+        ),
+        impl_->listeners.end()
+    );
+}
+
+void MpvEngine::shutdown() noexcept {
+    std::lock_guard<std::mutex> lock(impl_->mutex);
+    if (impl_->shutDown) {
+        return;
+    }
+    impl_->shutDown = true;
+    impl_->initialized = false;
+    impl_->state = PlaybackState::Idle;
+    impl_->listeners.clear();
+    impl_->handle.reset();
+}
+
+} // namespace aurora::playback::mpv

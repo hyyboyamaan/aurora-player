@@ -1,15 +1,51 @@
+add_library(aurora_mpv STATIC
+    MpvError.cpp
+    MpvEngine.cpp
+)
+target_include_directories(aurora_mpv
+    PUBLIC
+        "${CMAKE_CURRENT_SOURCE_DIR}/include"
+)
+# PRIVATE linkage ensures <mpv/client.h> never leaks outside src/playback/mpv/.
+target_link_libraries(aurora_mpv
+    PUBLIC
+        aurora_playback_interface
+    PRIVATE
+        Aurora::mpv
+)
+aurora_set_compiler_warnings(aurora_mpv)
+
 add_executable(mpv_link_test
     mpv_link_test.cpp
 )
-
-# PRIVATE linkage ensures <mpv/client.h> never leaks outside src/playback/mpv/.
 target_link_libraries(mpv_link_test
     PRIVATE
         Aurora::mpv
 )
-
 aurora_set_compiler_warnings(mpv_link_test)
 
 if(AURORA_BUILD_TESTS)
     add_test(NAME playback.mpv_link COMMAND mpv_link_test)
+
+    add_executable(aurora_mpv_tests
+        ${CMAKE_SOURCE_DIR}/tests/playback/test_mpv_lifecycle.cpp
+        ${CMAKE_SOURCE_DIR}/tests/playback/test_mpv_contract.cpp
+    )
+    target_include_directories(aurora_mpv_tests
+        PRIVATE
+            ${CMAKE_SOURCE_DIR}/tests/playback
+    )
+    target_compile_definitions(aurora_mpv_tests
+        PRIVATE
+            AURORA_FIXTURES_DIR="${CMAKE_BINARY_DIR}/fixtures"
+    )
+    target_link_libraries(aurora_mpv_tests
+        PRIVATE
+            aurora_mpv
+            Catch2::Catch2WithMain
+    )
+    aurora_set_compiler_warnings(aurora_mpv_tests)
+
+    add_test(NAME playback.mpv_lifecycle COMMAND aurora_mpv_tests "[mpv_lifecycle]")
+    add_test(NAME playback.mpv_contract COMMAND aurora_mpv_tests "[engine_contract]")
 endif()

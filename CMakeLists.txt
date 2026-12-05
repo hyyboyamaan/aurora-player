@@ -68,6 +68,8 @@ target_link_libraries(aurora_app_interface INTERFACE aurora_core)
 
 add_library(aurora_app_core STATIC
     src/app/concurrency/ManualDispatcher.cpp
+    src/app/storage/JsonSettingsStore.cpp
+    src/app/storage/StdFileSystem.cpp
 )
 target_link_libraries(aurora_app_core
     PUBLIC
@@ -114,6 +116,7 @@ if(AURORA_BUILD_TESTS)
         tests/playback/test_engine_interface.cpp
         tests/app/test_app_interfaces.cpp
         tests/app/test_dispatch.cpp
+        tests/app/test_settings_store.cpp
     )
     target_include_directories(aurora_core_tests
         PRIVATE
@@ -144,6 +147,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME playback.engine_contract COMMAND aurora_core_tests "[engine_contract]")
     add_test(NAME app.interfaces COMMAND aurora_core_tests "[app_interfaces]")
     add_test(NAME app.dispatch COMMAND aurora_core_tests "[dispatch]")
+    add_test(NAME app.settings_store COMMAND aurora_core_tests "[settings_store]")
 
     find_package(Python3 COMPONENTS Interpreter QUIET)
     if(Python3_Interpreter_FOUND)

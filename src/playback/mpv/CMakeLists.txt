@@ -1,5 +1,6 @@
 add_library(aurora_mpv STATIC
     MpvError.cpp
+    MpvEventPump.cpp
     MpvEngine.cpp
 )
 target_include_directories(aurora_mpv

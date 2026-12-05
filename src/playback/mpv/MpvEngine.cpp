@@ -1,6 +1,7 @@
 #include "aurora/playback/mpv/MpvEngine.hpp"
 
 #include "MpvError.hpp"
+#include "MpvEventPump.hpp"
 #include "MpvHandle.hpp"
 
 #include <mpv/client.h>
@@ -60,6 +61,38 @@ struct MpvEngine::Impl {
 
         handle = std::move(candidate);
         initialized = true;
+
+        mpv_handle* rawHandle = handle.get();
+        eventPump = std::make_unique<MpvEventPump>(
+            [rawHandle]() -> RawMpvEvent {
+                const mpv_event* ev = mpv_wait_event(rawHandle, 0.0);
+                if (ev == nullptr || ev->event_id == MPV_EVENT_NONE) {
+                    return RawMpvEvent{RawEventKind::None, 0, 0.0};
+                }
+                if (ev->event_id == MPV_EVENT_SHUTDOWN) {
+                    return RawMpvEvent{RawEventKind::Shutdown, 0, 0.0};
+                }
+                if (ev->event_id == MPV_EVENT_END_FILE) {
+                    return RawMpvEvent{RawEventKind::EndFile, 0, 0.0};
+                }
+                if (ev->event_id == MPV_EVENT_PROPERTY_CHANGE) {
+                    return RawMpvEvent{RawEventKind::PropertyTimePos, 0, 0.0};
+                }
+                return RawMpvEvent{RawEventKind::OtherState, 0, 0.0};
+            },
+            [](const RawMpvEvent&) {
+                // Event-to-domain mapping is implemented in Slice 033.
+            }
+        );
+        mpv_set_wakeup_callback(
+            rawHandle,
+            [](void* ctx) {
+                if (ctx != nullptr) {
+                    static_cast<MpvEventPump*>(ctx)->notifyWakeup();
+                }
+            },
+            eventPump.get()
+        );
     }
 
     Result<void> checkReadyLocked() const {
@@ -102,6 +135,7 @@ struct MpvEngine::Impl {
     MpvEngineConfig config;
     mutable std::mutex mutex{};
     MpvHandle handle{};
+    std::unique_ptr<MpvEventPump> eventPump{};
     bool initialized{false};
     bool shutDown{false};
     std::optional<Error> initError{};
@@ -427,14 +461,27 @@ void MpvEngine::unsubscribe(SubscriptionId id) {
 }
 
 void MpvEngine::shutdown() noexcept {
-    std::lock_guard<std::mutex> lock(impl_->mutex);
-    if (impl_->shutDown) {
-        return;
+    std::unique_ptr<MpvEventPump> pumpToStop;
+    {
+        std::lock_guard<std::mutex> lock(impl_->mutex);
+        if (impl_->shutDown) {
+            return;
+        }
+        impl_->shutDown = true;
+        impl_->initialized = false;
+        impl_->state = PlaybackState::Idle;
+        impl_->listeners.clear();
+        if (impl_->handle) {
+            mpv_set_wakeup_callback(impl_->handle.get(), nullptr, nullptr);
+        }
+        pumpToStop = std::move(impl_->eventPump);
     }
-    impl_->shutDown = true;
-    impl_->initialized = false;
-    impl_->state = PlaybackState::Idle;
-    impl_->listeners.clear();
+    // Stop and join pump BEFORE destroying mpv_handle* to prevent handle-destruction races.
+    if (pumpToStop) {
+        pumpToStop->stop();
+        pumpToStop.reset();
+    }
+    std::lock_guard<std::mutex> lock(impl_->mutex);
     impl_->handle.reset();
 }
 

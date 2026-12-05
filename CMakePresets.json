@@ -90,6 +90,17 @@
         "AURORA_BUILD_TESTS": "OFF",
         "AURORA_WARNINGS_AS_ERRORS": "ON"
       }
+    },
+    {
+      "name": "tsan",
+      "displayName": "ThreadSanitizer (Linux/macOS)",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "AURORA_BUILD_TESTS": "ON",
+        "AURORA_WARNINGS_AS_ERRORS": "ON",
+        "CMAKE_CXX_FLAGS": "-fsanitize=thread -fno-omit-frame-pointer -g -O1"
+      }
     }
   ],
   "buildPresets": [
@@ -112,6 +123,10 @@
     {
       "name": "ci-macos",
       "configurePreset": "ci-macos"
+    },
+    {
+      "name": "tsan",
+      "configurePreset": "tsan"
     }
   ],
   "testPresets": [
@@ -146,6 +161,13 @@
     {
       "name": "ci-macos",
       "configurePreset": "ci-macos",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "tsan",
+      "configurePreset": "tsan",
       "output": {
         "outputOnFailure": true
       }

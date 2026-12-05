@@ -121,6 +121,7 @@ if(AURORA_BUILD_TESTS)
     endif()
 
     add_executable(aurora_core_tests
+        src/playback/mpv/MpvEventPump.cpp
         tests/domain/test_build_info.cpp
         tests/domain/test_errors.cpp
         tests/domain/test_logger.cpp
@@ -133,6 +134,7 @@ if(AURORA_BUILD_TESTS)
         tests/playback/support/MockEngine.cpp
         tests/playback/test_engine_contract.cpp
         tests/playback/test_engine_interface.cpp
+        tests/playback/test_mpv_events.cpp
         tests/app/test_app_interfaces.cpp
         tests/app/test_composition.cpp
         tests/app/test_dispatch.cpp
@@ -140,6 +142,7 @@ if(AURORA_BUILD_TESTS)
     )
     target_include_directories(aurora_core_tests
         PRIVATE
+            "${CMAKE_CURRENT_SOURCE_DIR}/src/playback/mpv"
             "${CMAKE_CURRENT_SOURCE_DIR}/tests/playback"
             "${CMAKE_CURRENT_SOURCE_DIR}/tests/app"
     )
@@ -165,6 +168,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME domain.state_machine COMMAND aurora_core_tests "[state_machine]")
     add_test(NAME playback.interface COMMAND aurora_core_tests "[interface]")
     add_test(NAME playback.engine_contract COMMAND aurora_core_tests "[engine_contract]")
+    add_test(NAME playback.mpv_events COMMAND aurora_core_tests "[mpv_events]")
     add_test(NAME app.interfaces COMMAND aurora_core_tests "[app_interfaces]")
     add_test(NAME app.composition COMMAND aurora_core_tests "[composition]")
     add_test(NAME app.dispatch COMMAND aurora_core_tests "[dispatch]")

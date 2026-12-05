@@ -1,4 +1,4 @@
-# ADR-0002: Offline-First Privacy, Zero Telemetry, and SQLite Persistence
+# ADR-0010: Offline-First Privacy, Zero Telemetry, and SQLite Persistence
 
 - **Status**: Accepted
 - **Date**: 2026-12-05

@@ -1,4 +1,4 @@
-# ADR-0001: Layered Architecture and libmpv Isolation
+# ADR-0009: Layered Architecture and libmpv Isolation
 
 - **Status**: Accepted
 - **Date**: 2026-12-05

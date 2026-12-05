@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "fixtures": [
+    {
+      "name": "h264_aac_mp4",
+      "filename": "h264_aac.mp4",
+      "kind": "media",
+      "generator": "ffmpeg -y -f lavfi -i testsrc2=size=320x240:rate=30:duration=2 -f lavfi -i sine=frequency=440:duration=2 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest -movflags +faststart",
+      "sha256": null,
+      "codecs": ["h264", "aac"],
+      "durationMs": 2000,
+      "tracks": {"video": 1, "audio": 1, "subtitle": 0},
+      "expectedCapabilities": ["Seek", "Speed", "FrameStep", "AudioTrackSelect"]
+    },
+    {
+      "name": "vp9_opus_webm",
+      "filename": "vp9_opus.webm",
+      "kind": "media",
+      "generator": "ffmpeg -y -f lavfi -i smptebars=size=320x240:rate=30:duration=2 -f lavfi -i sine=frequency=523:duration=2 -c:v libvpx-vp9 -b:v 200k -c:a libopus -shortest",
+      "sha256": null,
+      "codecs": ["vp9", "opus"],
+      "durationMs": 2000,
+      "tracks": {"video": 1, "audio": 1, "subtitle": 0},
+      "expectedCapabilities": ["Seek", "Speed", "FrameStep", "AudioTrackSelect"]
+    },
+    {
+      "name": "av1_mkv",
+      "filename": "av1.mkv",
+      "kind": "media",
+      "generator": "ffmpeg -y -f lavfi -i testsrc2=size=320x240:rate=24:duration=1 -c:v libsvtav1",
+      "sha256": null,
+      "codecs": ["av1"],
+      "durationMs": 1000,
+      "tracks": {"video": 1, "audio": 0, "subtitle": 0},
+      "expectedCapabilities": ["Seek", "Speed", "FrameStep"]
+    },
+    {
+      "name": "hevc_mkv",
+      "filename": "hevc.mkv",
+      "kind": "media",
+      "generator": "ffmpeg -y -f lavfi -i testsrc2=size=320x240:rate=30:duration=2 -c:v libx265 -pix_fmt yuv420p",
+      "sha256": null,
+      "codecs": ["hevc"],
+      "durationMs": 2000,
+      "tracks": {"video": 1, "audio": 0, "subtitle": 0},
+      "expectedCapabilities": ["Seek", "Speed", "FrameStep"]
+    },
+    {
+      "name": "audio_flac",
+      "filename": "audio.flac",
+      "kind": "media",
+      "generator": "ffmpeg -y -f lavfi -i sine=frequency=440:duration=2 -c:a flac",
+      "sha256": null,
+      "codecs": ["flac"],
+      "durationMs": 2000,
+      "tracks": {"video": 0, "audio": 1, "subtitle": 0},
+      "expectedCapabilities": ["Seek", "Speed", "Equalizer", "AudioTrackSelect"]
+    },
+    {
+      "name": "audio_mp3",
+      "filename": "audio.mp3",
+      "kind": "media",
+      "generator": "ffmpeg -y -f lavfi -i sine=frequency=660:duration=2 -c:a libmp3lame",
+      "sha256": null,
+      "codecs": ["mp3"],
+      "durationMs": 2000,
+      "tracks": {"video": 0, "audio": 1, "subtitle": 0},
+      "expectedCapabilities": ["Seek", "Speed", "Equalizer", "AudioTrackSelect"]
+    },
+    {
+      "name": "audio_opus",
+      "filename": "audio.opus",
+      "kind": "media",
+      "generator": "ffmpeg -y -f lavfi -i sine=frequency=880:duration=2 -c:a libopus",
+      "sha256": null,
+      "codecs": ["opus"],
+      "durationMs": 2000,
+      "tracks": {"video": 0, "audio": 1, "subtitle": 0},
+      "expectedCapabilities": ["Seek", "Speed", "Equalizer", "AudioTrackSelect"]
+    },
+    {
+      "name": "multi_track_mkv",
+      "filename": "multi_track.mkv",
+      "kind": "media",
+      "generator": "ffmpeg -y -f lavfi -i testsrc2=size=320x240:rate=30:duration=2 -f lavfi -i sine=frequency=440:duration=2 -f lavfi -i sine=frequency=880:duration=2 -i sample_utf8.srt -i sample_styled.ass -map 0:v -map 1:a -map 2:a -map 3:s -map 4:s -c:v libx264 -c:a aac -c:s copy",
+      "sha256": null,
+      "codecs": ["h264", "aac", "subrip", "ass"],
+      "durationMs": 2000,
+      "tracks": {"video": 1, "audio": 2, "subtitle": 2},
+      "expectedCapabilities": ["Seek", "Speed", "AudioTrackSelect", "SubtitleTrackSelect"]
+    },
+    {
+      "name": "chapters_mkv",
+      "filename": "chapters.mkv",
+      "kind": "media",
+      "generator": "ffmpeg -y -f lavfi -i testsrc2=size=320x240:rate=30:duration=4 -i chapters.ffmeta -map_metadata 1 -c:v libx264",
+      "sha256": null,
+      "codecs": ["h264"],
+      "durationMs": 4000,
+      "tracks": {"video": 1, "audio": 0, "subtitle": 0},
+      "expectedCapabilities": ["Seek", "Speed", "FrameStep"]
+    },
+    {
+      "name": "uhd_4k_short",
+      "filename": "uhd_4k_short.mp4",
+      "kind": "media",
+      "generator": "ffmpeg -y -f lavfi -i testsrc2=size=3840x2160:rate=30:duration=1 -c:v libx264 -pix_fmt yuv420p",
+      "sha256": null,
+      "codecs": ["h264"],
+      "durationMs": 1000,
+      "tracks": {"video": 1, "audio": 0, "subtitle": 0},
+      "expectedCapabilities": ["Seek", "Speed", "HardwareDecode"]
+    },
+    {
+      "name": "zero_duration_corrupt",
+      "filename": "zero_duration_corrupt.mp4",
+      "kind": "corrupt",
+      "generator": "python-deterministic-corrupt-header",
+      "sha256": "92c989283269018498e6f94f5f1adb05b17daab7b0df61640312957fe621c111",
+      "codecs": [],
+      "durationMs": 0,
+      "tracks": {"video": 0, "audio": 0, "subtitle": 0},
+      "expectedCapabilities": []
+    },
+    {
+      "name": "truncated_mp4",
+      "filename": "truncated.mp4",
+      "kind": "corrupt",
+      "generator": "python-deterministic-truncated-mp4",
+      "sha256": "863cf3cd97f713aafe86e5a7624520f46e535089ea3ee0ea7d9fa68a3d684b84",
+      "codecs": [],
+      "durationMs": null,
+      "tracks": {"video": 0, "audio": 0, "subtitle": 0},
+      "expectedCapabilities": []
+    },
+    {
+      "name": "sub_utf8_srt",
+      "filename": "sample_utf8.srt",
+      "kind": "subtitle",
+      "generator": "python-deterministic-subtitle",
+      "sha256": "78ad9ef76f9c4bd1d36fcadd38c6f78de300be7289e750138b73c300957381ee",
+      "codecs": ["subrip"],
+      "durationMs": 2000,
+      "tracks": {"video": 0, "audio": 0, "subtitle": 1},
+      "expectedCapabilities": ["ExternalSubtitles", "SubtitleDelay"]
+    },
+    {
+      "name": "sub_utf16_srt",
+      "filename": "sample_utf16.srt",
+      "kind": "subtitle",
+      "generator": "python-deterministic-subtitle",
+      "sha256": "7cd80d6305b94fb0556653f3976ab7a585d61b1af1b015c62f12858ac70436b0",
+      "codecs": ["subrip"],
+      "durationMs": 2000,
+      "tracks": {"video": 0, "audio": 0, "subtitle": 1},
+      "expectedCapabilities": ["ExternalSubtitles", "SubtitleDelay"]
+    },
+    {
+      "name": "sub_styled_ass",
+      "filename": "sample_styled.ass",
+      "kind": "subtitle",
+      "generator": "python-deterministic-subtitle",
+      "sha256": "69a8b62bf509d642984126fcac182b18b3939ed3463d519331955952e9ba5e7a",
+      "codecs": ["ass"],
+      "durationMs": 2000,
+      "tracks": {"video": 0, "audio": 0, "subtitle": 1},
+      "expectedCapabilities": ["ExternalSubtitles", "SubtitleDelay"]
+    },
+    {
+      "name": "sub_webvtt",
+      "filename": "sample.vtt",
+      "kind": "subtitle",
+      "generator": "python-deterministic-subtitle",
+      "sha256": "0707176e3b3039a8771754624fd46bf3c1eb3d91a9d145d0146f8221191b9c16",
+      "codecs": ["webvtt"],
+      "durationMs": 2000,
+      "tracks": {"video": 0, "audio": 0, "subtitle": 1},
+      "expectedCapabilities": ["ExternalSubtitles", "SubtitleDelay"]
+    },
+    {
+      "name": "sub_malformed_srt",
+      "filename": "malformed.srt",
+      "kind": "subtitle",
+      "generator": "python-deterministic-subtitle",
+      "sha256": "76b836e36746c04332801ecd7fb19e8f59b38916a915597c1dbe935bb0285893",
+      "codecs": ["subrip"],
+      "durationMs": null,
+      "tracks": {"video": 0, "audio": 0, "subtitle": 0},
+      "expectedCapabilities": []
+    }
+  ]
+}

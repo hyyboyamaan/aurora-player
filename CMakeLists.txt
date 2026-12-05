@@ -171,5 +171,21 @@ if(AURORA_BUILD_TESTS)
             NAME policy.check_pins
             COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/scripts/check-pins.py"
         )
+        add_custom_target(fixtures
+            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/fixtures/generate.py"
+                    --out "${CMAKE_BINARY_DIR}/fixtures"
+            COMMENT "Generating synthetic test fixtures into ${CMAKE_BINARY_DIR}/fixtures"
+        )
+        add_test(
+            NAME fixtures.generate
+            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/fixtures/generate.py"
+                    --out "${CMAKE_BINARY_DIR}/fixtures"
+        )
+        add_test(
+            NAME fixtures.verify
+            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/fixtures/verify.py"
+                    --out "${CMAKE_BINARY_DIR}/fixtures"
+        )
+        set_tests_properties(fixtures.verify PROPERTIES DEPENDS fixtures.generate)
     endif()
 endif()

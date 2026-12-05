@@ -48,6 +48,7 @@
 | **FFmpeg** (via `libmpv` or standalone) | TBD (pinned in Slice 021+) | TBD (verify LGPL vs GPL components & external libs) | Dynamic *(planned)* | TBD (likely Yes if binary distributed) | PENDING |
 | **SQLite** | TBD (pinned in persistence slice) | Public Domain / `blessing` *(verify exact source)* | TBD (Static or Dynamic) | TBD | PENDING |
 | **Fonts & Icons** | TBD (see `docs/ASSETS.md`) | TBD (per asset) | Bundled resource | No *(attribution/license text as required)* | PENDING |
+| **Catch2** *(test-only)* | `3.7.1` | `BSL-1.0` | Static (`AURORA_BUILD_TESTS=ON` only) | No | AUDITED *(not shipped)* |
 
 ## 5. SPDX Header Policy & Future CI Task
 

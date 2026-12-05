@@ -34,6 +34,22 @@ libmpv Adapter  (src/playback/mpv/)
 - **Strict `libmpv` isolation**: Only `src/playback/mpv/` may include `libmpv` headers or call `mpv_*` APIs.
 - **Offline & private by default**: Zero ads, zero telemetry, full local playback offline.
 
+## Build & Test
+
+Configure, build, and run unit tests (requires CMake >= 3.24, Ninja, and a C++20 compiler):
+
+```sh
+cmake -S . -B build -G Ninja
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
+Key CMake options:
+- `AURORA_BUILD_TESTS` (default `ON`)
+- `AURORA_WARNINGS_AS_ERRORS` (default `OFF`, `ON` in CI)
+- `AURORA_ENABLE_ANDROID` (default `OFF`)
+- `AURORA_ENABLE_RUST` (default `OFF`)
+
 ## Boundary Check
 
 ```powershell

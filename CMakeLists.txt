@@ -1,0 +1,76 @@
+cmake_minimum_required(VERSION 3.24)
+
+file(READ "${CMAKE_CURRENT_SOURCE_DIR}/VERSION" AURORA_VERSION_RAW)
+string(STRIP "${AURORA_VERSION_RAW}" AURORA_VERSION)
+
+project(AuroraPlayer
+    VERSION "${AURORA_VERSION}"
+    DESCRIPTION "Aurora Player (provisional codename) - Offline-first media player"
+    LANGUAGES CXX
+)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+# Single source of truth for provisional reverse-domain app ID (see docs/IDENTITY.md)
+set(AURORA_APP_ID "org.example.aurora" CACHE STRING "Reverse-domain application ID (provisional)")
+
+option(AURORA_BUILD_TESTS "Build unit tests" ON)
+option(AURORA_ENABLE_ANDROID "Enable Android build configuration" OFF)
+option(AURORA_ENABLE_RUST "Enable optional isolated Rust services" OFF)
+option(AURORA_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" OFF)
+
+list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
+include(CompilerWarnings)
+
+add_library(aurora_core STATIC
+    src/domain/BuildInfo.cpp
+)
+target_include_directories(aurora_core
+    PUBLIC
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/domain/include"
+)
+target_compile_definitions(aurora_core
+    PRIVATE
+        AURORA_VERSION_STRING="${AURORA_VERSION}"
+)
+target_compile_features(aurora_core PUBLIC cxx_std_20)
+aurora_set_compiler_warnings(aurora_core)
+
+add_executable(aurora_player
+    src/app/main.cpp
+)
+target_link_libraries(aurora_player
+    PRIVATE
+        aurora_core
+)
+aurora_set_compiler_warnings(aurora_player)
+
+if(AURORA_BUILD_TESTS)
+    enable_testing()
+    find_package(Catch2 3 CONFIG QUIET)
+    if(NOT Catch2_FOUND)
+        include(FetchContent)
+        FetchContent_Declare(
+            Catch2
+            GIT_REPOSITORY https://github.com/catchorg/Catch2.git
+            GIT_TAG v3.7.1
+        )
+        FetchContent_MakeAvailable(Catch2)
+    endif()
+
+    add_executable(aurora_core_tests
+        tests/domain/test_build_info.cpp
+    )
+    target_link_libraries(aurora_core_tests
+        PRIVATE
+            aurora_core
+            Catch2::Catch2WithMain
+    )
+    aurora_set_compiler_warnings(aurora_core_tests)
+
+    include(CTest)
+    add_test(NAME domain.build_info COMMAND aurora_core_tests)
+endif()

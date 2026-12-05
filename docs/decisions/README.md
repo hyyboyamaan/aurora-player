@@ -13,3 +13,5 @@ This directory holds the Architecture Decision Records for **Aurora Player** *(p
 | [0006](0006-test-framework-catch2.md) | Catch2 v3 as C++20 Unit Test Framework | `accepted` | 2026-12-05 |
 | [0007](0007-dependency-manager-vcpkg.md) | Dependency Management via vcpkg Manifest Mode | `accepted` *(desktop)* / `proposed` *(Android)* | 2026-12-05 |
 | [0008](0008-libmpv-desktop-acquisition.md) | libmpv Desktop Acquisition Strategy | `accepted` *(desktop)* | 2026-12-05 |
+| [0009](0009-layered-architecture-and-mpv-isolation.md) | Layered Architecture and libmpv Isolation | `accepted` | 2026-12-05 |
+| [0010](0010-offline-privacy-and-persistence.md) | Offline-First Privacy, Zero Telemetry, and SQLite Persistence | `accepted` | 2026-12-05 |

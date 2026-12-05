@@ -55,7 +55,7 @@ Key CMake options:
 ## Boundary Check
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts/check_boundaries.ps1
+powershell -ExecutionPolicy Bypass -File tools/scripts/check_boundaries.ps1
 ```
 
 ## Formatting & Static Analysis

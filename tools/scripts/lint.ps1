@@ -7,7 +7,7 @@ $ErrorActionPreference = "Stop"
 $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 Push-Location $repoRoot
 try {
-    & powershell -ExecutionPolicy Bypass -File scripts/check_boundaries.ps1
+    & powershell -ExecutionPolicy Bypass -File tools/scripts/check_boundaries.ps1
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
     $pythonExe = $null

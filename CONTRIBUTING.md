@@ -4,7 +4,7 @@ Thank you for your interest in contributing. Before opening a pull request, plea
 
 ## 1. Setup & Architecture Pointers
 
-- **Project Overview & Boundary Check**: See [`README.md`](README.md) and run `scripts/check_boundaries.ps1` after any source/header edit.
+- **Project Overview & Boundary Check**: See [`README.md`](README.md) and run `tools/scripts/check_boundaries.ps1` after any source/header edit.
 - **Architectural Rules**: UI (`src/ui/`) and domain (`src/domain/`, `src/app/`) must **never** include `libmpv` headers or call `mpv_*` APIs (`src/playback/mpv/` only).
 - **Privacy & Offline Invariants**: No ads, no telemetry, no logging of raw user paths/URLs/credentials, and no committed media samples or signing keys.
 
@@ -32,7 +32,7 @@ Examples:
 - Add or update unit/integration tests in `tests/` alongside code changes (fixtures in `tests/fixtures/` must be manifests/generators only).
 - Verify before requesting review:
   - [ ] Scope matches the target slice / issue (`NOT IN SCOPE` respected).
-  - [ ] `scripts/check_boundaries.ps1` passes.
+  - [ ] `tools/scripts/check_boundaries.ps1` passes.
   - [ ] Build and targeted tests pass with no new compiler warnings.
   - [ ] No raw user paths, URLs, credentials, secrets, or media files added.
   - [ ] Third-party dependencies/assets recorded in [`docs/LICENSING.md`](docs/LICENSING.md) / [`docs/ASSETS.md`](docs/ASSETS.md).

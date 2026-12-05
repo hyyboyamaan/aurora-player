@@ -26,13 +26,13 @@ flowchart TD
 | `src/platform/` | Platform Adapters | OS integration (file dialogs, media keys, power/inhibit, paths). Never `mpv`. |
 | `src/persistence/` | SQLite Persistence | Local SQLite database (history, playlists, preferences). Never `mpv`. |
 | `tests/` | Unit & Integration Tests | Mirrors `src/` modules. |
-| `scripts/` | Dev & CI Checks | Boundary checks, formatting, build helpers. |
-| `docs/architecture/` | Architecture & ADRs | Design docs and Architecture Decision Records. |
+| `tools/scripts/` | Dev & CI Checks | Boundary checks, formatting, build helpers. |
+| `docs/decisions/` | Architecture & ADRs | Design docs and Architecture Decision Records. |
 
 ## Architecture Decision Records (ADRs)
 
-- [ADR-0001: Layered Architecture and libmpv Isolation](adr/0001-layered-architecture-and-mpv-isolation.md)
-- [ADR-0002: Offline-First Privacy, Zero Telemetry, and SQLite Persistence](adr/0002-offline-privacy-and-persistence.md)
+- [ADR-0009: Layered Architecture and libmpv Isolation](../decisions/0009-layered-architecture-and-mpv-isolation.md)
+- [ADR-0010: Offline-First Privacy, Zero Telemetry, and SQLite Persistence](../decisions/0010-offline-privacy-and-persistence.md)
 
 ## Slice Roadmap (Provisional)
 

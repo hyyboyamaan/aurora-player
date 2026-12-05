@@ -50,12 +50,20 @@ target_compile_definitions(aurora_core
 target_compile_features(aurora_core PUBLIC cxx_std_20)
 aurora_set_compiler_warnings(aurora_core)
 
+add_library(aurora_playback_interface INTERFACE)
+target_include_directories(aurora_playback_interface
+    INTERFACE
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/playback/interface/include"
+)
+target_link_libraries(aurora_playback_interface INTERFACE aurora_core)
+
 add_executable(aurora_player
     src/app/main.cpp
 )
 target_link_libraries(aurora_player
     PRIVATE
         aurora_core
+        aurora_playback_interface
 )
 aurora_set_compiler_warnings(aurora_player)
 
@@ -80,10 +88,12 @@ if(AURORA_BUILD_TESTS)
         tests/domain/test_playback_models.cpp
         tests/domain/test_playlist.cpp
         tests/domain/test_queue.cpp
+        tests/playback/test_engine_interface.cpp
     )
     target_link_libraries(aurora_core_tests
         PRIVATE
             aurora_core
+            aurora_playback_interface
             Catch2::Catch2WithMain
     )
     aurora_set_compiler_warnings(aurora_core_tests)
@@ -96,6 +106,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME domain.playback_models COMMAND aurora_core_tests "[playback_models]")
     add_test(NAME domain.playlist COMMAND aurora_core_tests "[playlist]")
     add_test(NAME domain.queue COMMAND aurora_core_tests "[queue]")
+    add_test(NAME playback.interface COMMAND aurora_core_tests "[interface]")
 
     find_package(Python3 COMPONENTS Interpreter QUIET)
     if(Python3_Interpreter_FOUND)

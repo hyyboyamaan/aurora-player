@@ -1,5 +1,7 @@
 #pragma once
 
+#include "aurora/app/concurrency/ManualDispatcher.hpp"
+
 #include "TestClock.hpp"
 #include "aurora/playback/IPlaybackEngine.hpp"
 
@@ -18,7 +20,11 @@ namespace aurora::tests::playback {
 /// fault-injection tests. Uses FakeClock with zero real-time sleeps.
 class MockEngine final : public aurora::playback::IPlaybackEngine {
 public:
-    explicit MockEngine(FakeClock* clock = nullptr);
+    explicit MockEngine(
+        FakeClock* clock = nullptr,
+        aurora::app::concurrency::IDispatcher* dispatcher = nullptr
+    );
+    void pumpEvents();
 
     [[nodiscard]] aurora::domain::playback::PlaybackCapabilities capabilities()
         const noexcept override;
@@ -88,7 +94,9 @@ private:
 
     FakeClock ownedClock_{};
     FakeClock* clock_;
-    mutable std::recursive_mutex mutex_{};
+    mutable std::mutex mutex_{};
+    aurora::app::concurrency::ManualDispatcher ownedDispatcher_{};
+    aurora::app::concurrency::IDispatcher* dispatcher_{nullptr};
 
     aurora::domain::playback::PlaybackCapabilities capabilities_{
         aurora::domain::playback::PlaybackCapabilities::allMvpDesktop()

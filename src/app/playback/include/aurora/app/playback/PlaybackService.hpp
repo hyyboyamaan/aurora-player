@@ -11,6 +11,7 @@
 #include <cstdint>
 #include <functional>
 #include <mutex>
+#include <thread>
 #include <vector>
 
 namespace aurora::app::playback {
@@ -73,6 +74,7 @@ public:
     [[nodiscard]] std::vector<domain::playback::TrackInfo> tracks() const override;
 
     [[nodiscard]] std::uint64_t currentLoadGeneration() const noexcept;
+    [[nodiscard]] bool reentrantDeliveryDetected() const noexcept;
 
     void onEngineEvent(const aurora::playback::EngineEvent& event) override;
     void onEngineEventForGeneration(
@@ -81,7 +83,10 @@ public:
     );
 
 private:
-    void handleEventLocked(const aurora::playback::EngineEvent& event);
+    void handleEventLocked(
+        const aurora::playback::EngineEvent& event,
+        std::optional<aurora::playback::SeekRequest>& seekToDispatch
+    );
     [[nodiscard]] aurora::playback::SeekRequest buildClampedSeekLocked(
         const PlaybackSeekTarget& target
     ) const noexcept;
@@ -95,7 +100,10 @@ private:
     domain::logging::ILogger& logger_;
     aurora::playback::SubscriptionId subId_{0};
 
-    mutable std::recursive_mutex mutex_{};
+    mutable std::mutex mutex_{};
+    bool inEngineCall_{false};
+    std::thread::id engineCallThread_{};
+    bool reentrantDeliveryDetected_{false};
     domain::playback::PlaybackState state_{domain::playback::PlaybackState::Idle};
     domain::playback::PlaybackPosition position_{};
     std::vector<domain::playback::TrackInfo> tracks_{};

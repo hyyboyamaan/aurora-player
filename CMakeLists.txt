@@ -71,12 +71,14 @@ target_link_libraries(aurora_app_interface INTERFACE aurora_core)
 add_library(aurora_app_core STATIC
     src/app/composition/AppComposition.cpp
     src/app/concurrency/ManualDispatcher.cpp
+    src/app/playback/PlaybackService.cpp
     src/app/storage/JsonSettingsStore.cpp
     src/app/storage/StdFileSystem.cpp
 )
 target_include_directories(aurora_app_core
     PUBLIC
         "${CMAKE_CURRENT_SOURCE_DIR}/src/app/composition/include"
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/app/playback/include"
 )
 target_link_libraries(aurora_app_core
     PUBLIC
@@ -143,6 +145,7 @@ if(AURORA_BUILD_TESTS)
         tests/app/test_app_interfaces.cpp
         tests/app/test_composition.cpp
         tests/app/test_dispatch.cpp
+        tests/app/test_playback_transport.cpp
         tests/app/test_settings_store.cpp
     )
     target_include_directories(aurora_core_tests
@@ -179,6 +182,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME app.interfaces COMMAND aurora_core_tests "[app_interfaces]")
     add_test(NAME app.composition COMMAND aurora_core_tests "[composition]")
     add_test(NAME app.dispatch COMMAND aurora_core_tests "[dispatch]")
+    add_test(NAME app.playback_transport COMMAND aurora_core_tests "[playback_transport]")
     add_test(NAME app.settings_store COMMAND aurora_core_tests "[settings_store]")
 
     find_package(Python3 COMPONENTS Interpreter QUIET)

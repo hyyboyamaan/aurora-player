@@ -67,13 +67,19 @@ target_include_directories(aurora_app_interface
 target_link_libraries(aurora_app_interface INTERFACE aurora_core)
 
 add_library(aurora_app_core STATIC
+    src/app/composition/AppComposition.cpp
     src/app/concurrency/ManualDispatcher.cpp
     src/app/storage/JsonSettingsStore.cpp
     src/app/storage/StdFileSystem.cpp
 )
+target_include_directories(aurora_app_core
+    PUBLIC
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/app/composition/include"
+)
 target_link_libraries(aurora_app_core
     PUBLIC
         aurora_app_interface
+        aurora_playback_interface
         aurora_core
 )
 aurora_set_compiler_warnings(aurora_app_core)
@@ -115,6 +121,7 @@ if(AURORA_BUILD_TESTS)
         tests/playback/test_engine_contract.cpp
         tests/playback/test_engine_interface.cpp
         tests/app/test_app_interfaces.cpp
+        tests/app/test_composition.cpp
         tests/app/test_dispatch.cpp
         tests/app/test_settings_store.cpp
     )
@@ -146,6 +153,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME playback.interface COMMAND aurora_core_tests "[interface]")
     add_test(NAME playback.engine_contract COMMAND aurora_core_tests "[engine_contract]")
     add_test(NAME app.interfaces COMMAND aurora_core_tests "[app_interfaces]")
+    add_test(NAME app.composition COMMAND aurora_core_tests "[composition]")
     add_test(NAME app.dispatch COMMAND aurora_core_tests "[dispatch]")
     add_test(NAME app.settings_store COMMAND aurora_core_tests "[settings_store]")
 

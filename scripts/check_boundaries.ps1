@@ -58,6 +58,19 @@ if (Test-Path $appIncludeRoot) {
     }
 }
 
+$appRoot = Join-Path $srcRoot "app"
+if (Test-Path $appRoot) {
+    $allAppFiles = Get-ChildItem -Path $appRoot -Recurse -File | Where-Object {
+        $codeExtensions -contains $_.Extension.ToLowerInvariant()
+    }
+    foreach ($file in $allAppFiles) {
+        $singletonMatches = Select-String -Path $file.FullName -Pattern '(\bstatic\s+[A-Za-z_][A-Za-z0-9_:<>]*\s*\*?\s*instance\s*\(|\bthread_local\b)' -AllMatches
+        foreach ($m in $singletonMatches) {
+            $violations += "$($file.FullName):$($m.LineNumber): [singleton-forbidden] $($m.Line.Trim())"
+        }
+    }
+}
+
 if ($violations.Count -gt 0) {
     Write-Error ("Architectural boundary violation(s) detected:`n" + ($violations -join "`n"))
     exit 1

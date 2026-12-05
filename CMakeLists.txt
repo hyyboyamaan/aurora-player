@@ -73,4 +73,12 @@ if(AURORA_BUILD_TESTS)
 
     include(CTest)
     add_test(NAME domain.build_info COMMAND aurora_core_tests)
+
+    find_package(Python3 COMPONENTS Interpreter QUIET)
+    if(Python3_Interpreter_FOUND)
+        add_test(
+            NAME policy.check_pins
+            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/scripts/check-pins.py"
+        )
+    endif()
 endif()

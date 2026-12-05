@@ -11,3 +11,4 @@ This directory holds the Architecture Decision Records for **Aurora Player** *(p
 | [0004](0004-sqlite-persistence.md) | SQLite for Local Persistence | `accepted` | 2026-12-05 |
 | [0005](0005-optional-isolated-rust-services.md) | Optional Isolated Rust Services (Not in MVP Hot Path) | `proposed` | 2026-12-05 |
 | [0006](0006-test-framework-catch2.md) | Catch2 v3 as C++20 Unit Test Framework | `accepted` | 2026-12-05 |
+| [0007](0007-dependency-manager-vcpkg.md) | Dependency Management via vcpkg Manifest Mode | `accepted` *(desktop)* / `proposed` *(Android)* | 2026-12-05 |

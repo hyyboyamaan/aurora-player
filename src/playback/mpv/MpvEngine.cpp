@@ -3,6 +3,8 @@
 #include "MpvError.hpp"
 #include "MpvEventPump.hpp"
 #include "MpvHandle.hpp"
+#include "MpvPropertyTable.hpp"
+#include "aurora/domain/logging/LogSinks.hpp"
 
 #include <mpv/client.h>
 
@@ -18,6 +20,79 @@ namespace aurora::playback::mpv {
 using namespace aurora::domain::errors;
 using namespace aurora::domain::media;
 using namespace aurora::domain::playback;
+
+namespace {
+
+mpv_format toMpvFormat(MpvPropertyFormat fmt) noexcept {
+    switch (fmt) {
+    case MpvPropertyFormat::Double:
+        return MPV_FORMAT_DOUBLE;
+    case MpvPropertyFormat::Flag:
+        return MPV_FORMAT_FLAG;
+    case MpvPropertyFormat::Int64:
+        return MPV_FORMAT_INT64;
+    case MpvPropertyFormat::String:
+        return MPV_FORMAT_STRING;
+    case MpvPropertyFormat::Node:
+        return MPV_FORMAT_NODE;
+    }
+    return MPV_FORMAT_NONE;
+}
+
+class LibMpvPropertyBackend final : public IMpvPropertyBackend {
+public:
+    explicit LibMpvPropertyBackend(mpv_handle* h) noexcept : handle_(h) {}
+
+    bool probeProperty(std::string_view name, MpvPropertyFormat fmt) override {
+        if (handle_ == nullptr) {
+            return false;
+        }
+        const std::string propName(name);
+        const mpv_format mf = toMpvFormat(fmt);
+        if (mf == MPV_FORMAT_STRING) {
+            char* s = nullptr;
+            const int rc = mpv_get_property(handle_, propName.c_str(), mf, &s);
+            if (s != nullptr) {
+                mpv_free(s);
+            }
+            return rc >= 0 || rc == MPV_ERROR_PROPERTY_UNAVAILABLE;
+        }
+        if (mf == MPV_FORMAT_NODE) {
+            mpv_node node{};
+            const int rc = mpv_get_property(handle_, propName.c_str(), mf, &node);
+            if (rc >= 0) {
+                mpv_free_node_contents(&node);
+            }
+            return rc >= 0 || rc == MPV_ERROR_PROPERTY_UNAVAILABLE;
+        }
+        double dummy = 0.0;
+        const int rc = mpv_get_property(handle_, propName.c_str(), mf, &dummy);
+        return rc >= 0 || rc == MPV_ERROR_PROPERTY_UNAVAILABLE;
+    }
+
+    bool observeProperty(
+        std::uint64_t replyUserdata,
+        std::string_view name,
+        MpvPropertyFormat fmt
+    ) override {
+        if (handle_ == nullptr) {
+            return false;
+        }
+        const std::string propName(name);
+        return mpv_observe_property(handle_, replyUserdata, propName.c_str(), toMpvFormat(fmt)) >= 0;
+    }
+
+    void unobserveByUserdata(std::uint64_t replyUserdata) override {
+        if (handle_ != nullptr) {
+            (void)mpv_unobserve_property(handle_, replyUserdata);
+        }
+    }
+
+private:
+    mpv_handle* handle_;
+};
+
+} // namespace
 
 struct MpvEngine::Impl {
     explicit Impl(MpvEngineConfig cfg) : config(std::move(cfg)) {
@@ -61,6 +136,9 @@ struct MpvEngine::Impl {
 
         handle = std::move(candidate);
         initialized = true;
+
+        propBackend = std::make_unique<LibMpvPropertyBackend>(handle.get());
+        derivedCapabilities = observationSession.begin(*propBackend, propLogger);
 
         mpv_handle* rawHandle = handle.get();
         eventPump = std::make_unique<MpvEventPump>(
@@ -135,6 +213,10 @@ struct MpvEngine::Impl {
     MpvEngineConfig config;
     mutable std::mutex mutex{};
     MpvHandle handle{};
+    domain::logging::NullLogger propLogger{};
+    std::unique_ptr<LibMpvPropertyBackend> propBackend{};
+    MpvObservationSession observationSession{};
+    PlaybackCapabilities derivedCapabilities{PlaybackCapabilities::none()};
     std::unique_ptr<MpvEventPump> eventPump{};
     bool initialized{false};
     bool shutDown{false};
@@ -151,7 +233,8 @@ MpvEngine::~MpvEngine() {
 }
 
 PlaybackCapabilities MpvEngine::capabilities() const noexcept {
-    return PlaybackCapabilities::allMvpDesktop();
+    std::lock_guard<std::mutex> lock(impl_->mutex);
+    return impl_->derivedCapabilities;
 }
 
 bool MpvEngine::isInitialized() const noexcept {
@@ -471,6 +554,9 @@ void MpvEngine::shutdown() noexcept {
         impl_->initialized = false;
         impl_->state = PlaybackState::Idle;
         impl_->listeners.clear();
+        if (impl_->handle && impl_->propBackend) {
+            impl_->observationSession.end(*impl_->propBackend);
+        }
         if (impl_->handle) {
             mpv_set_wakeup_callback(impl_->handle.get(), nullptr, nullptr);
         }

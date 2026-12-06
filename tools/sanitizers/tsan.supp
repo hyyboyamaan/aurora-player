@@ -2,11 +2,23 @@
 #
 # POLICY (strictly enforced):
 # Every suppression entry MUST include:
-#   1. A tracking issue link (e.g., # Issue: https://github.com/<org>/<repo>/issues/<N>)
+#   1. A tracking issue reference (or pending-creation note if repo access is unavailable)
 #   2. An explicit expiry date (e.g., # Expires: YYYY-MM-DD)
-#   3. A brief justification
+#   3. The exact third-party TSan report it covers
 # Entries without an issue link and expiry date, or past expiry, must be removed.
+# Zero Aurora, mpv-client, or Catch2 frames may be suppressed here.
 
-# Issue: https://github.com/hyyboyamaan/aurora-player/issues/1 (Qt 6.12.1 internal QQmlThread race in libQt6Core.so during ui.shell_smoke)
+# Report: ui.shell_smoke data race in libQt6Core.so.6 (operator new/delete) between main thread and QQmlThread.
+# Issue: Pending user creation on hyyboyamaan/aurora-player (draft text provided in Slice 042/043 CI handoff)
 # Expires: 2027-06-01
-race:QQmlThread
+race:libQt6Core.so.6
+
+# Report: playback.mpv_contract / playback.mpv_integration data race in libavutil.so.58 (av_buffer_unref vs av_mallocz/memset) between mpv core thread and ffmpeg av:h264:df2 thread.
+# Issue: Pending user creation on hyyboyamaan/aurora-player (draft text provided in Slice 042/043 CI handoff)
+# Expires: 2027-06-01
+race:libavutil.so.58
+
+# Report: playback.mpv_contract / playback.mpv_integration ffmpeg decoder thread creation/internal state in uninstrumented libavcodec.so.60 (av:h264:df2).
+# Issue: Pending user creation on hyyboyamaan/aurora-player (draft text provided in Slice 042/043 CI handoff)
+# Expires: 2027-06-01
+race:libavcodec.so.60

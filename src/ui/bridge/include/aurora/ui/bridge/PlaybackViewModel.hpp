@@ -3,6 +3,7 @@
 #include "aurora/app/IPlaybackService.hpp"
 #include "aurora/app/concurrency/IDispatcher.hpp"
 #include "aurora/app/concurrency/ThreadAffinity.hpp"
+#include "aurora/playback/IVideoRenderer.hpp"
 
 #include <QObject>
 #include <QString>
@@ -61,6 +62,16 @@ public:
     [[nodiscard]] qint64 maxDelayMs() const noexcept { return 60000; }
     [[nodiscard]] QString errorMessageKey() const noexcept { return errorMessageKey_; }
 
+    void setVideoRenderer(aurora::playback::IVideoRenderer* renderer) noexcept {
+        if (videoRenderer_ != renderer) {
+            videoRenderer_ = renderer;
+            emit videoRendererChanged();
+        }
+    }
+    [[nodiscard]] aurora::playback::IVideoRenderer* videoRenderer() const noexcept {
+        return videoRenderer_;
+    }
+
     Q_INVOKABLE void play();
     Q_INVOKABLE void pause();
     Q_INVOKABLE void stop();
@@ -94,6 +105,7 @@ signals:
     void audioDelayMsChanged();
     void subDelayMsChanged();
     void errorMessageKeyChanged();
+    void videoRendererChanged();
 
 private:
     void applyState(aurora::domain::playback::PlaybackState state);
@@ -103,6 +115,7 @@ private:
 
     aurora::app::IPlaybackService* service_;
     aurora::app::concurrency::IDispatcher* uiDispatcher_;
+    aurora::playback::IVideoRenderer* videoRenderer_{nullptr};
     aurora::app::concurrency::ThreadAffinityChecker uiAffinity_{};
 
     QString playbackState_{QStringLiteral("Idle")};

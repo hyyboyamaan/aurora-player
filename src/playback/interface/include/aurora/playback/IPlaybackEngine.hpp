@@ -6,6 +6,7 @@
 #include "aurora/domain/playback/TrackInfo.hpp"
 #include "aurora/playback/EngineEvents.hpp"
 #include "aurora/playback/EngineTypes.hpp"
+#include "aurora/playback/IVideoRenderer.hpp"
 
 #include <chrono>
 #include <cstdint>
@@ -71,6 +72,8 @@ public:
     virtual void unsubscribe(SubscriptionId id) = 0;
 
     virtual void shutdown() noexcept = 0;
+
+    [[nodiscard]] virtual IVideoRenderer* videoRenderer() noexcept { return nullptr; }
 };
 
 } // namespace aurora::playback

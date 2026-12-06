@@ -4,6 +4,8 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include <QQuickStyle>
+#include <QQuickWindow>
+#include <QSGRendererInterface>
 #include <QTimer>
 #include <QUrl>
 
@@ -19,6 +21,13 @@
 #endif
 
 int main(int argc, char* argv[]) {
+    // Qt 6 on Windows defaults to Direct3D 11; force OpenGL before any QQuickWindow exists.
+    QQuickWindow::setGraphicsApi(QSGRendererInterface::OpenGL);
+    if (QQuickWindow::graphicsApi() != QSGRendererInterface::OpenGL) {
+        std::cerr << "FATAL: OpenGL graphics API is unavailable for Qt Quick.\n";
+        return 1;
+    }
+
     QGuiApplication app(argc, argv);
     QGuiApplication::setOrganizationDomain(QStringLiteral(AURORA_APP_ID));
     QGuiApplication::setOrganizationName(QStringLiteral(AURORA_APP_ID));

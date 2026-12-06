@@ -28,6 +28,8 @@ qt_add_qml_module(aurora_desktop
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/AppViewModel.cpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/PlaybackViewModel.hpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/PlaybackViewModel.cpp
+        ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/VideoSurface.hpp
+        ${CMAKE_SOURCE_DIR}/src/ui/bridge/VideoSurface.cpp
     QML_FILES
         ${CMAKE_SOURCE_DIR}/src/ui/qml/Main.qml
         ${CMAKE_SOURCE_DIR}/src/ui/qml/PlayerScreen.qml
@@ -49,6 +51,7 @@ target_link_libraries(aurora_desktop
         Qt6::Qml
         Qt6::Quick
         Qt6::QuickControls2
+        Qt6::OpenGL
 )
 
 target_compile_definitions(aurora_desktop
@@ -89,5 +92,40 @@ if(AURORA_BUILD_TESTS)
         )
         aurora_set_compiler_warnings(aurora_viewmodel_tests)
         add_test(NAME ui.viewmodel COMMAND aurora_viewmodel_tests)
+    endif()
+
+    if(AURORA_BUILD_MPV)
+        qt_add_executable(aurora_render_smoke_tests
+            ${CMAKE_SOURCE_DIR}/tests/ui/test_render_smoke.cpp
+            ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/PlaybackViewModel.hpp
+            ${CMAKE_SOURCE_DIR}/src/ui/bridge/PlaybackViewModel.cpp
+            ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/VideoSurface.hpp
+            ${CMAKE_SOURCE_DIR}/src/ui/bridge/VideoSurface.cpp
+        )
+        target_include_directories(aurora_render_smoke_tests
+            PRIVATE
+                ${CMAKE_SOURCE_DIR}/src/ui/bridge/include
+        )
+        target_compile_definitions(aurora_render_smoke_tests
+            PRIVATE
+                AURORA_FIXTURES_DIR="${CMAKE_BINARY_DIR}/fixtures"
+        )
+        target_link_libraries(aurora_render_smoke_tests
+            PRIVATE
+                aurora_app_core
+                aurora_mpv
+                Qt6::Core
+                Qt6::Gui
+                Qt6::Qml
+                Qt6::Quick
+                Qt6::OpenGL
+        )
+        aurora_set_compiler_warnings(aurora_render_smoke_tests)
+        add_test(NAME ui.render_smoke COMMAND aurora_render_smoke_tests)
+        set_tests_properties(ui.render_smoke PROPERTIES
+            ENVIRONMENT "QT_QPA_PLATFORM=windows"
+            LABELS "needs-hw;interactive-session-only"
+            TIMEOUT 30
+        )
     endif()
 endif()

@@ -67,6 +67,7 @@ public:
     void unsubscribe(SubscriptionId id) override;
 
     void shutdown() noexcept override;
+    [[nodiscard]] IVideoRenderer* videoRenderer() noexcept override;
 
     void pumpEvents();
     [[nodiscard]] bool waitForState(

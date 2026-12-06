@@ -4,11 +4,13 @@
 #include "MpvEventPump.hpp"
 #include "MpvHandle.hpp"
 #include "MpvPropertyTable.hpp"
+#include "MpvVideoRenderer.hpp"
 #include "aurora/domain/logging/LogSinks.hpp"
 
 #include <mpv/client.h>
 
 #include <algorithm>
+#include <cassert>
 #include <cmath>
 #include <condition_variable>
 #include <deque>
@@ -199,6 +201,11 @@ struct MpvEngine::Impl {
 
         handle = std::move(candidate);
         initialized = true;
+
+        // Render context can only be created AFTER mpv_initialize() succeeds.
+        if (config.vo == "libmpv") {
+            videoRenderer = std::make_unique<MpvVideoRenderer>(handle.get());
+        }
 
         propBackend = std::make_unique<LibMpvPropertyBackend>(handle.get());
         derivedCapabilities = observationSession.begin(*propBackend, propLogger);
@@ -417,6 +424,7 @@ struct MpvEngine::Impl {
     mutable std::mutex mutex{};
     std::condition_variable stateCv{};
     MpvHandle handle{};
+    std::unique_ptr<MpvVideoRenderer> videoRenderer{};
     domain::logging::NullLogger propLogger{};
     std::unique_ptr<LibMpvPropertyBackend> propBackend{};
     MpvObservationSession observationSession{};
@@ -896,7 +904,22 @@ void MpvEngine::shutdown() noexcept {
         pumpToStop.reset();
     }
     std::lock_guard<std::mutex> lock(impl_->mutex);
+    // Lifecycle order: mpv_render_context_free() MUST have completed before mpv_terminate_destroy().
+    assert(!impl_->videoRenderer || !impl_->videoRenderer->isInitialized());
+    if (impl_->videoRenderer) {
+        impl_->videoRenderer->setUpdateCallback({});
+        impl_->videoRenderer->releaseOpenGL();
+        impl_->videoRenderer->detachHandle();
+    }
     impl_->handle.reset();
+}
+
+IVideoRenderer* MpvEngine::videoRenderer() noexcept {
+    std::lock_guard<std::mutex> lock(impl_->mutex);
+    if (impl_->shutDown) {
+        return nullptr;
+    }
+    return impl_->videoRenderer.get();
 }
 
 } // namespace aurora::playback::mpv

@@ -3,6 +3,7 @@ add_library(aurora_mpv STATIC
     MpvEventMapper.cpp
     MpvEventPump.cpp
     MpvPropertyTable.cpp
+    MpvVideoRenderer.cpp
     MpvEngine.cpp
 )
 target_include_directories(aurora_mpv

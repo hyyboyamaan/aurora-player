@@ -6,6 +6,13 @@ Item {
     id: root
     property PlaybackViewModel viewModel: PlaybackViewModel {}
 
+    VideoSurface {
+        id: videoSurface
+        objectName: "videoSurface"
+        anchors.fill: parent
+        viewModel: root.viewModel
+    }
+
     Label {
         id: stateLabel
         objectName: "playerStateLabel"

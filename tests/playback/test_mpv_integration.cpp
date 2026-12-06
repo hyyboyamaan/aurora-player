@@ -331,19 +331,13 @@ TEST_CASE("Slice 044: PlaybackService + MpvEngine volume, mute, speed, and pitch
     IntegrationHarness h(&ctx);
     bool opened = false;
     h.service.open(
-        PlaybackOpenRequest{MediaLocator::fromLocalPath(fixturePath("h264_aac.mp4").string()).value()},
+        PlaybackOpenRequest{.locator = MediaLocator::fromLocalPath(fixturePath("h264_aac.mp4").string()).value(), .startPaused = true},
         [&](Result<void> r) {
             REQUIRE(r.isOk());
             opened = true;
         }
     );
-    REQUIRE(h.waitUntil([&]() { return opened && h.service.state() == PlaybackState::Playing; }));
-    bool paused = false;
-    h.service.pause([&](Result<void> r) {
-        REQUIRE(r.isOk());
-        paused = true;
-    });
-    REQUIRE(h.waitUntil([&]() { return paused && h.service.state() == PlaybackState::Paused; }));
+    REQUIRE(h.waitUntil([&]() { return opened && h.service.state() == PlaybackState::Paused; }));
 
     REQUIRE(h.service.setVolume(0.45).isOk());
     auto vol = h.engine.getProperty("volume");
@@ -389,19 +383,13 @@ TEST_CASE("Slice 044: PlaybackService + MpvEngine multi-track MKV enumeration an
     IntegrationHarness h(&ctx);
     bool opened = false;
     h.service.open(
-        PlaybackOpenRequest{MediaLocator::fromLocalPath(fixturePath("multi_track.mkv").string()).value()},
+        PlaybackOpenRequest{.locator = MediaLocator::fromLocalPath(fixturePath("multi_track.mkv").string()).value(), .startPaused = true},
         [&](Result<void> r) {
             REQUIRE(r.isOk());
             opened = true;
         }
     );
-    REQUIRE(h.waitUntil([&]() { return opened && h.service.tracks().size() >= 5; }));
-    bool paused = false;
-    h.service.pause([&](Result<void> r) {
-        REQUIRE(r.isOk());
-        paused = true;
-    });
-    REQUIRE(h.waitUntil([&]() { return paused && h.service.state() == PlaybackState::Paused; }));
+    REQUIRE(h.waitUntil([&]() { return opened && h.service.state() == PlaybackState::Paused && h.service.tracks().size() >= 5; }));
 
     std::vector<TrackInfo> audioTracks;
     std::vector<TrackInfo> subTracks;
@@ -449,19 +437,13 @@ TEST_CASE("Slice 044: PlaybackService + MpvEngine external subtitle loading (SRT
     IntegrationHarness h(&ctx);
     bool opened = false;
     h.service.open(
-        PlaybackOpenRequest{MediaLocator::fromLocalPath(fixturePath("h264_aac.mp4").string()).value()},
+        PlaybackOpenRequest{.locator = MediaLocator::fromLocalPath(fixturePath("h264_aac.mp4").string()).value(), .startPaused = true},
         [&](Result<void> r) {
             REQUIRE(r.isOk());
             opened = true;
         }
     );
-    REQUIRE(h.waitUntil([&]() { return opened && h.service.state() == PlaybackState::Playing; }));
-    bool paused = false;
-    h.service.pause([&](Result<void> r) {
-        REQUIRE(r.isOk());
-        paused = true;
-    });
-    REQUIRE(h.waitUntil([&]() { return paused && h.service.state() == PlaybackState::Paused; }));
+    REQUIRE(h.waitUntil([&]() { return opened && h.service.state() == PlaybackState::Paused; }));
 
     const std::size_t initialTracks = h.service.tracks().size();
     bool srtDone = false;
@@ -515,19 +497,13 @@ TEST_CASE("Slice 044: PlaybackService + MpvEngine audio/subtitle delays and pre-
 
     bool opened = false;
     h.service.open(
-        PlaybackOpenRequest{MediaLocator::fromLocalPath(fixturePath("h264_aac.mp4").string()).value()},
+        PlaybackOpenRequest{.locator = MediaLocator::fromLocalPath(fixturePath("h264_aac.mp4").string()).value(), .startPaused = true},
         [&](Result<void> r) {
             REQUIRE(r.isOk());
             opened = true;
         }
     );
-    REQUIRE(h.waitUntil([&]() { return opened && h.service.state() == PlaybackState::Playing; }));
-    bool paused = false;
-    h.service.pause([&](Result<void> r) {
-        REQUIRE(r.isOk());
-        paused = true;
-    });
-    REQUIRE(h.waitUntil([&]() { return paused && h.service.state() == PlaybackState::Paused; }));
+    REQUIRE(h.waitUntil([&]() { return opened && h.service.state() == PlaybackState::Paused; }));
 
     auto aDelay = h.engine.getProperty("audio-delay");
     REQUIRE(aDelay.isOk());

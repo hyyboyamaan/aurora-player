@@ -9,14 +9,14 @@ Item {
     VideoSurface {
         id: videoSurface
         objectName: "videoSurface"
-        anchors.fill: parent
+        anchors.fill: root
         viewModel: root.viewModel
     }
 
     Label {
         id: stateLabel
         objectName: "playerStateLabel"
-        anchors.centerIn: parent
+        anchors.centerIn: root
         text: qsTr("Player State: %1").arg(root.viewModel.playbackState)
     }
 }

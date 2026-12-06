@@ -30,3 +30,7 @@ Aurora Player *(provisional codename)* requires a reproducible, pinned `libmpv` 
 ## Revisit Triggers
 
 - Prebuilt Windows/macOS `libmpv` archives are unavailable in an LGPL-compatible build when the application license is finalized (before Slice 021/release).
+
+## Linux CI Note
+
+- **Linux CI (`ubuntu-24.04`)**: Ubuntu 24.04's `libmpv-dev` (`0.37.0`) and `libplacebo-dev` (`6.338.x`) are older than the pinned `mpv v0.42.0` (`>=7.387.0` `libplacebo` floor in `meson.build`). Linux CI builds `libplacebo` (`v7.387.0`) and `libmpv` (`v0.42.0`) into a cached prefix via `tools/scripts/build-linux-deps.sh` and resolves them through `PKG_CONFIG_PATH`.

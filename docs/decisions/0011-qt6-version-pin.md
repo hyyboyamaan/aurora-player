@@ -16,3 +16,7 @@ Record the currently installed MSYS2 UCRT64 Qt 6 packages:
 - `mingw-w64-ucrt-x86_64-qt6-svg` `6.12.1-1`
 
 **Non-reproducibility notice**: MSYS2 is a rolling distribution (`msys2-package, not hash-pinned`); this local environment build is **not reproducible**. Release/CI builds must pin an explicit Qt 6 version and archive/installer hash before shipping.
+
+## Linux CI Note
+
+- **Linux CI (`ubuntu-24.04`)**: Ubuntu 24.04's `qt6-base-dev` (`6.4.2`) is below the `CMakeLists.txt` minimum (`6.5`). Linux CI installs pinned `Qt 6.12.1` (`linux_gcc_64`) via pinned `aqtinstall==3.3.0` in `tools/scripts/build-linux-deps.sh` (cached by version and script hash) and verifies `Qt6_VERSION=6.12.1` during configure.

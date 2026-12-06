@@ -21,13 +21,32 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends ca-certificates curl gnupg lsb-release python3 qt6-declarative-dev-tools
+          sudo apt-get install -y --no-install-recommends ca-certificates curl gnupg lsb-release python3 python3-venv
           curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key | sudo gpg --dearmor -o /usr/share/keyrings/llvm-archive-keyring.gpg
           echo "deb [signed-by=/usr/share/keyrings/llvm-archive-keyring.gpg] http://apt.llvm.org/noble/ llvm-toolchain-noble-23 main" | sudo tee /etc/apt/sources.list.d/llvm-23.list
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends clang-format-23
           sudo ln -sf /usr/bin/clang-format-23 /usr/bin/clang-format
           clang-format --version
+
+      - name: Cache Qt 6.12.1 (qmllint)
+        uses: actions/cache@0c907a75c2c80ebcb7f088228285e798b750cf8f # v4.2.1
+        with:
+          path: ${{ runner.temp }}/aurora-qt-lint
+          key: ${{ runner.os }}-qt-lint-6.12.1-aqt3.3.0
+
+      - name: Install qmllint from pinned Qt 6.12.1
+        run: |
+          set -euo pipefail
+          QT_DIR="${{ runner.temp }}/aurora-qt-lint"
+          if [ ! -x "${QT_DIR}/6.12.1/gcc_64/bin/qmllint" ]; then
+            TMP_VENV="$(mktemp -d)"
+            python3 -m venv "${TMP_VENV}/venv"
+            "${TMP_VENV}/venv/bin/pip" install --no-cache-dir "aqtinstall==3.3.0"
+            "${TMP_VENV}/venv/bin/aqt" install-qt linux desktop 6.12.1 linux_gcc_64 -O "${QT_DIR}"
+            rm -rf "${TMP_VENV}"
+          fi
+          echo "${QT_DIR}/6.12.1/gcc_64/bin" >> "${GITHUB_PATH}"
 
       - name: Verify GitHub Action pins
         run: python3 tools/scripts/verify-action-pins.py
@@ -44,6 +63,7 @@ jobs:
       - name: Check QML lint
         run: |
           set -euo pipefail
+          qmllint --version
           mapfile -t QML_FILES < <(find src ui -type f -name '*.qml')
           qmllint "${QML_FILES[@]}"
 
@@ -99,6 +119,7 @@ jobs:
             libdbus-1-dev \
             libfontconfig1-dev \
             libfreetype-dev \
+            zlib1g-dev \
             ffmpeg
 
       - name: Cache Qt 6.12.1 + libplacebo v7.387.0 + libmpv v0.42.0
@@ -108,7 +129,10 @@ jobs:
           key: ${{ runner.os }}-aurora-deps-qt6.12.1-mpv0.42.0-placebo7.387.0-${{ hashFiles('tools/scripts/build-linux-deps.sh') }}
 
       - name: Build or restore Qt 6.12.1, libplacebo v7.387.0, and libmpv v0.42.0
-        run: bash tools/scripts/build-linux-deps.sh "${{ runner.temp }}/aurora-deps"
+        run: |
+          set -euo pipefail
+          mkdir -p ci-logs
+          bash tools/scripts/build-linux-deps.sh "${{ runner.temp }}/aurora-deps" 2>&1 | tee ci-logs/build-deps.log
 
       - name: Cache dependency downloads (pin-hash keyed)
         uses: actions/cache@0c907a75c2c80ebcb7f088228285e798b750cf8f # v4.2.1
@@ -157,7 +181,7 @@ jobs:
         with:
           name: ci-linux-logs
           path: ci-logs/
-          if-no-files-found: error
+          if-no-files-found: warn
 
   asan:
     name: ASan + UBSan (Linux)
@@ -195,6 +219,7 @@ jobs:
             libdbus-1-dev \
             libfontconfig1-dev \
             libfreetype-dev \
+            zlib1g-dev \
             ffmpeg
 
       - name: Cache Qt 6.12.1 + libplacebo v7.387.0 + libmpv v0.42.0
@@ -204,7 +229,10 @@ jobs:
           key: ${{ runner.os }}-aurora-deps-qt6.12.1-mpv0.42.0-placebo7.387.0-${{ hashFiles('tools/scripts/build-linux-deps.sh') }}
 
       - name: Build or restore Qt 6.12.1, libplacebo v7.387.0, and libmpv v0.42.0
-        run: bash tools/scripts/build-linux-deps.sh "${{ runner.temp }}/aurora-deps"
+        run: |
+          set -euo pipefail
+          mkdir -p ci-logs
+          bash tools/scripts/build-linux-deps.sh "${{ runner.temp }}/aurora-deps" 2>&1 | tee ci-logs/build-deps.log
 
       - name: Configure via asan preset (require ui=ON, mpv=ON, and pinned versions)
         env:
@@ -246,7 +274,7 @@ jobs:
         with:
           name: ci-asan-logs
           path: ci-logs/
-          if-no-files-found: error
+          if-no-files-found: warn
 
   tsan:
     name: TSan (Linux)
@@ -284,6 +312,7 @@ jobs:
             libdbus-1-dev \
             libfontconfig1-dev \
             libfreetype-dev \
+            zlib1g-dev \
             ffmpeg
 
       - name: Cache Qt 6.12.1 + libplacebo v7.387.0 + libmpv v0.42.0
@@ -293,7 +322,10 @@ jobs:
           key: ${{ runner.os }}-aurora-deps-qt6.12.1-mpv0.42.0-placebo7.387.0-${{ hashFiles('tools/scripts/build-linux-deps.sh') }}
 
       - name: Build or restore Qt 6.12.1, libplacebo v7.387.0, and libmpv v0.42.0
-        run: bash tools/scripts/build-linux-deps.sh "${{ runner.temp }}/aurora-deps"
+        run: |
+          set -euo pipefail
+          mkdir -p ci-logs
+          bash tools/scripts/build-linux-deps.sh "${{ runner.temp }}/aurora-deps" 2>&1 | tee ci-logs/build-deps.log
 
       - name: Configure via tsan preset (require ui=ON, mpv=ON, and pinned versions)
         env:
@@ -333,7 +365,7 @@ jobs:
         with:
           name: ci-tsan-logs
           path: ci-logs/
-          if-no-files-found: error
+          if-no-files-found: warn
 
   ci-gate:
     name: Required CI Gate

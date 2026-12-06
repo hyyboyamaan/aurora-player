@@ -2,6 +2,23 @@ qt_add_executable(aurora_desktop
     main.cpp
 )
 
+set_source_files_properties(
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/Main.qml
+    PROPERTIES QT_RESOURCE_ALIAS Main.qml
+)
+set_source_files_properties(
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/PlayerScreen.qml
+    PROPERTIES QT_RESOURCE_ALIAS PlayerScreen.qml
+)
+set_source_files_properties(
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/LibraryScreen.qml
+    PROPERTIES QT_RESOURCE_ALIAS LibraryScreen.qml
+)
+set_source_files_properties(
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/SettingsScreen.qml
+    PROPERTIES QT_RESOURCE_ALIAS SettingsScreen.qml
+)
+
 qt_add_qml_module(aurora_desktop
     URI Aurora.Ui
     VERSION 1.0
@@ -21,6 +38,7 @@ qt_add_qml_module(aurora_desktop
 target_include_directories(aurora_desktop
     PRIVATE
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/include
+        ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge
 )
 
 target_link_libraries(aurora_desktop

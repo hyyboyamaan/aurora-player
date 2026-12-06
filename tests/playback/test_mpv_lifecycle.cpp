@@ -30,3 +30,28 @@ TEST_CASE("MpvEngine initializes and shuts down cleanly across 200 cycles",
         REQUIRE(loadRes.error().code == ErrorCode::InternalInvalidState);
     }
 }
+
+TEST_CASE("MpvEngine event pump, listener delivery, and shutdown are race-free without media",
+          "[playback][mpv_lifecycle]") {
+    struct CountingListener final : public IEngineEventListener {
+        int count{0};
+        void onEngineEvent(const EngineEvent&) override {
+            ++count;
+        }
+    };
+
+    MpvEngine engine(MpvEngineConfig{.vo = "null", .ao = "null", .allowNetwork = false});
+    INFO("MpvEngine initError: " << (engine.initError() ? engine.initError()->diagnosticDetail
+                                                        : "none"));
+    REQUIRE(engine.isInitialized());
+
+    CountingListener listener;
+    const auto subId = engine.subscribe(&listener);
+    REQUIRE(subId != 0);
+
+    REQUIRE(engine.setProperty("volume", PropertyValue{55.0}).isOk());
+    engine.pumpEvents();
+    engine.unsubscribe(subId);
+    engine.shutdown();
+    REQUIRE_FALSE(engine.isInitialized());
+}

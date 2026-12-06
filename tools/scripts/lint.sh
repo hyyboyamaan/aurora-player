@@ -25,7 +25,11 @@ fi
 if command -v qmllint >/dev/null 2>&1; then
     mapfile -t QML_FILES < <(find src ui -type f -name '*.qml' 2>/dev/null || true)
     if [ "${#QML_FILES[@]}" -gt 0 ]; then
-        qmllint "${QML_FILES[@]}"
+        if [ -d "$BUILD_DIR/apps/desktop" ]; then
+            qmllint -I "$BUILD_DIR/apps/desktop" "${QML_FILES[@]}"
+        else
+            qmllint "${QML_FILES[@]}"
+        fi
     fi
 else
     echo "INFO: qmllint not found (Qt not installed); skipping QML lint."

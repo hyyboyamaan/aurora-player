@@ -92,3 +92,12 @@ TEST_CASE("Default Error::format never leaks raw paths or URLs", "[domain][error
     REQUIRE(rawFormatted.find(winPath) != std::string::npos);
     REQUIRE(rawFormatted.find(secretUrl) != std::string::npos);
 }
+
+TEST_CASE("redactSensitiveText handles home, forward-slash drive, and non-path tokens",
+          "[domain][errors]") {
+    REQUIRE(redactSensitiveText("").empty());
+    REQUIRE(redactSensitiveText("open ~/Videos/clip.mp4 failed") == "open <redacted-path> failed");
+    REQUIRE(redactSensitiveText("path=D:/Media/show.mkv") == "path=<redacted-path>");
+    REQUIRE(redactSensitiveText("rtsp://user:pass@cam.local/live") == "<redacted-url>");
+    REQUIRE(redactSensitiveText("ratio 1/2 and single /tmp ok") == "ratio 1/2 and single /tmp ok");
+}

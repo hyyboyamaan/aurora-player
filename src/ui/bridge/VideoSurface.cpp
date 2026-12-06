@@ -28,6 +28,11 @@ class VideoSurfaceRenderer final : public QQuickFramebufferObject::Renderer {
     ~VideoSurfaceRenderer() override {
         // Runs on the Qt Quick render thread: release the video renderer before engine shutdown.
         if (renderer_ != nullptr) {
+            if (hasFbo_) {
+                renderer_->resourceCounters().framebuffersDestroyed.fetch_add(
+                    1, std::memory_order_acq_rel);
+                hasFbo_ = false;
+            }
             renderer_->setUpdateCallback({});
             renderer_->releaseOpenGL();
         }
@@ -36,6 +41,15 @@ class VideoSurfaceRenderer final : public QQuickFramebufferObject::Renderer {
     QOpenGLFramebufferObject* createFramebufferObject(const QSize& size) override {
         QOpenGLFramebufferObjectFormat format;
         format.setAttachment(QOpenGLFramebufferObject::NoAttachment);
+        if (renderer_ != nullptr) {
+            if (hasFbo_) {
+                renderer_->resourceCounters().framebuffersDestroyed.fetch_add(
+                    1, std::memory_order_acq_rel);
+            }
+            renderer_->resourceCounters().framebuffersCreated.fetch_add(1,
+                                                                        std::memory_order_acq_rel);
+            hasFbo_ = true;
+        }
         if (size.width() <= 0 || size.height() <= 0) {
             zeroSize_ = true;
             return new QOpenGLFramebufferObject(QSize(1, 1), format);
@@ -57,20 +71,24 @@ class VideoSurfaceRenderer final : public QQuickFramebufferObject::Renderer {
         aurora::playback::IVideoRenderer* nextRenderer = surface->activeRenderer();
         if (nextRenderer != renderer_) {
             if (renderer_ != nullptr) {
+                if (hasFbo_) {
+                    renderer_->resourceCounters().framebuffersDestroyed.fetch_add(
+                        1, std::memory_order_acq_rel);
+                    hasFbo_ = false;
+                }
                 renderer_->setUpdateCallback({});
                 renderer_->releaseOpenGL();
             }
             renderer_ = nextRenderer;
-            initAttempted_ = false;
             initFailed_ = false;
         }
 
+        // Keep existing render context alive across zero-size (minimize) and rapid resize.
         if (renderer_ == nullptr || zeroSize_) {
             return;
         }
 
         if (!renderer_->isInitialized() && !initFailed_) {
-            initAttempted_ = true;
             aurora::playback::OpenGLInitParams params{
                 &qtGetProcAddress,
                 nullptr,
@@ -85,6 +103,7 @@ class VideoSurfaceRenderer final : public QQuickFramebufferObject::Renderer {
                         if (weak) {
                             weak->notifyRenderReady(false);
                             weak->notifyRenderError(msg);
+                            weak->notifySurfaceNotice(QStringLiteral("error.video.surface_lost"));
                         }
                     },
                     Qt::QueuedConnection);
@@ -140,8 +159,8 @@ class VideoSurfaceRenderer final : public QQuickFramebufferObject::Renderer {
     QQuickWindow* window_{nullptr};
     aurora::playback::IVideoRenderer* renderer_{nullptr};
     bool zeroSize_{false};
-    bool initAttempted_{false};
     bool initFailed_{false};
+    bool hasFbo_{false};
 };
 
 } // namespace
@@ -177,6 +196,10 @@ void VideoSurface::notifyRenderReady(bool ready) {
         videoReady_ = ready;
         emit videoReadyChanged();
     }
+    if (ready && surfaceLost_) {
+        surfaceLost_ = false;
+        notifySurfaceNotice(QStringLiteral("notice.video.surface_recovered"));
+    }
 }
 
 void VideoSurface::notifyRenderError(const QString& message) {
@@ -184,6 +207,46 @@ void VideoSurface::notifyRenderError(const QString& message) {
         renderError_ = message;
         emit renderErrorChanged();
     }
+}
+
+void VideoSurface::notifySurfaceNotice(const QString& notice) {
+    if (surfaceNotice_ != notice) {
+        surfaceNotice_ = notice;
+        emit surfaceNoticeChanged();
+    }
+    if (viewModel_ != nullptr) {
+        viewModel_->setSurfaceNotice(notice);
+    }
+}
+
+void VideoSurface::handleSurfaceLoss() {
+    if (auto* renderer = activeRenderer()) {
+        renderer->setUpdateCallback({});
+        renderer->releaseOpenGL();
+    }
+    surfaceLost_ = true;
+    notifyRenderReady(false);
+    notifySurfaceNotice(QStringLiteral("notice.video.surface_lost_recovering"));
+}
+
+bool VideoSurface::synchronizeRendererForTest(aurora::playback::IVideoRenderer* renderer,
+                                              const aurora::playback::OpenGLInitParams& params,
+                                              int width, int height) {
+    if (renderer == nullptr || width <= 0 || height <= 0) {
+        return false;
+    }
+    if (!renderer->isInitialized()) {
+        const auto res = renderer->initializeOpenGL(params);
+        if (res.isErr()) {
+            notifyRenderReady(false);
+            notifyRenderError(QString::fromStdString(res.error().diagnosticDetail));
+            notifySurfaceNotice(QStringLiteral("error.video.surface_lost"));
+            return false;
+        }
+        notifyRenderReady(true);
+        notifyRenderError(QString{});
+    }
+    return true;
 }
 
 QQuickFramebufferObject::Renderer* VideoSurface::createRenderer() const {
@@ -211,6 +274,16 @@ void VideoSurface::onSceneGraphInvalidated() {
         renderer->setUpdateCallback({});
         renderer->releaseOpenGL();
     }
+    surfaceLost_ = true;
+    QMetaObject::invokeMethod(
+        this,
+        [weak = QPointer<VideoSurface>(this)]() {
+            if (weak) {
+                weak->notifyRenderReady(false);
+                weak->notifySurfaceNotice(QStringLiteral("notice.video.surface_lost_recovering"));
+            }
+        },
+        Qt::QueuedConnection);
 }
 
 } // namespace aurora::ui::bridge

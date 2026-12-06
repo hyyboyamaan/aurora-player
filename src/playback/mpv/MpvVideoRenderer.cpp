@@ -67,6 +67,7 @@ domain::errors::Result<void> MpvVideoRenderer::initializeOpenGL(const OpenGLInit
 
     renderCtx_ = ctx;
     initialized_.store(true, std::memory_order_release);
+    counters_.contextsCreated.fetch_add(1, std::memory_order_acq_rel);
     mpv_render_context_set_update_callback(renderCtx_, &MpvVideoRenderer::onMpvUpdate, this);
     return Result<void>::ok();
 }
@@ -128,6 +129,7 @@ void MpvVideoRenderer::releaseOpenGL() noexcept {
         mpv_render_context_set_update_callback(renderCtx_, nullptr, nullptr);
         mpv_render_context_free(renderCtx_);
         renderCtx_ = nullptr;
+        counters_.contextsDestroyed.fetch_add(1, std::memory_order_acq_rel);
     }
     initialized_.store(false, std::memory_order_release);
 }

@@ -30,6 +30,13 @@ class MpvVideoRenderer final : public IVideoRenderer {
     void releaseOpenGL() noexcept override;
     [[nodiscard]] bool isInitialized() const noexcept override;
 
+    [[nodiscard]] RenderResourceCounters& resourceCounters() noexcept override {
+        return counters_;
+    }
+    [[nodiscard]] const RenderResourceCounters& resourceCounters() const noexcept override {
+        return counters_;
+    }
+
     void detachHandle() noexcept;
 
   private:
@@ -40,6 +47,7 @@ class MpvVideoRenderer final : public IVideoRenderer {
     mutable std::mutex callbackMutex_{};
     std::function<void()> onFrameAvailable_{};
     std::atomic<bool> initialized_{false};
+    RenderResourceCounters counters_{};
 };
 
 } // namespace aurora::playback::mpv

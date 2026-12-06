@@ -141,7 +141,9 @@ jobs:
           LD_LIBRARY_PATH: ${{ runner.temp }}/aurora-deps/qt/6.12.1/gcc_64/lib:${{ runner.temp }}/aurora-deps/mpv/lib
         run: |
           set -euo pipefail
-          ctest --preset ci-linux -LE needs-hw --output-on-failure --output-junit ci-logs/ctest-results.xml 2>&1 | tee ci-logs/ctest.log
+          echo "=== Excluded needs-hw / interactive-session-only tests on headless Linux CI ===" | tee ci-logs/ctest.log
+          ctest --preset ci-linux -L needs-hw -N | tee -a ci-logs/ctest.log
+          ctest --preset ci-linux -LE needs-hw --output-on-failure --output-junit ci-logs/ctest-results.xml 2>&1 | tee -a ci-logs/ctest.log
 
       - name: Run static analysis (clang-tidy)
         run: |
@@ -240,7 +242,9 @@ jobs:
           LSAN_OPTIONS: "suppressions=${{ github.workspace }}/tools/sanitizers/lsan.supp"
         run: |
           set -euo pipefail
-          ctest --preset asan -LE needs-hw --output-on-failure --output-junit ci-logs/ctest-asan.xml 2>&1 | tee ci-logs/ctest-asan.log
+          echo "=== Excluded needs-hw / interactive-session-only tests on headless Linux CI (asan) ===" | tee ci-logs/ctest-asan.log
+          ctest --preset asan -L needs-hw -N | tee -a ci-logs/ctest-asan.log
+          ctest --preset asan -LE needs-hw --output-on-failure --output-junit ci-logs/ctest-asan.xml 2>&1 | tee -a ci-logs/ctest-asan.log
 
       - name: Upload ASan logs
         if: always()
@@ -332,7 +336,9 @@ jobs:
           TSAN_OPTIONS: "halt_on_error=1:print_suppressions=1:suppressions=${{ github.workspace }}/tools/sanitizers/tsan.supp"
         run: |
           set -euo pipefail
-          ctest --preset tsan -LE needs-hw --output-on-failure --output-junit ci-logs/ctest-tsan.xml 2>&1 | tee ci-logs/ctest-tsan.log
+          echo "=== Excluded needs-hw / interactive-session-only tests on headless Linux CI (tsan) ===" | tee ci-logs/ctest-tsan.log
+          ctest --preset tsan -L needs-hw -N | tee -a ci-logs/ctest-tsan.log
+          ctest --preset tsan -LE needs-hw --output-on-failure --output-junit ci-logs/ctest-tsan.xml 2>&1 | tee -a ci-logs/ctest-tsan.log
 
       - name: Upload TSan logs
         if: always()

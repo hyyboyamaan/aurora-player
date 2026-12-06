@@ -32,6 +32,12 @@
     - Auto-advance only on `EndOfFileReason::Natural` (never on user `stop`, `EndOfFileReason::Stopped`, or error); `RepeatMode::Off` / `One` (in-place seek when `Seek` capable, reload fallback otherwise) / `All`.
     - Error policy skips failed items with notification and terminates all-error queues after one full pass (`error.queue.all_items_failed`).
     - Added `PlaybackCapability::Gapless` (false by default) and design note in `docs/architecture/GAPLESS.md`.
+  - **042** (`cc83bb0`): `IVideoRenderer`, `MpvVideoRenderer`, `VideoSurface` (`QQuickFramebufferObject`), forced `QSGRendererInterface::OpenGL`, and `ui.render_smoke` (pixel-verified non-black frame).
+  - **043** (`fix(ui): harden render lifecycle across resize and shutdown`):
+    - Added `RenderResourceCounters` (`contextsCreated/Destroyed`, `framebuffersCreated/Destroyed`, `texturesCreated/Destroyed`) to `IVideoRenderer` + `MpvVideoRenderer` + `VideoSurfaceRenderer` + `MpvEngine::shutdown()` (`assertAllZero`).
+    - Preserved `mpv_render_context` across rapid resize, zero-size minimize/restore, monitor moves, and fullscreen toggles (`contextsCreated == 1`).
+    - Added surface-loss recovery & non-modal `surfaceNotice` (`notice.video.surface_lost_recovering` -> `notice.video.surface_recovered` / `error.video.surface_lost`).
+    - Added headless `ui.render_lifecycle` (resize storm, 3 shutdown paths, surface-loss recover/error; runs on Linux ASan/TSan CI) and windowed 500-toggle `ui.render_stress` (`needs-hw;interactive-session-only`, excluded from headless Linux CI via `-LE needs-hw`).
   - **044** (`test(playback): add real MpvEngine + PlaybackService integration suite`):
     - Exercised `PlaybackService` + `MpvEngine` (`vo=null`, `ao=null`, `config=no`, `load-scripts=no`) against real `ffmpeg`-generated fixtures in `tests/playback/test_mpv_integration.cpp` via the `PlaybackScenario` DSL (`tests/playback/support/PlaybackScenario.hpp`: hard per-scenario timeout, `needs-hw` flag, timing JSON output at `build/dev-debug/playback_scenario_timings.json`; `playback.mpv_integration`, 8 test cases / 123 assertions).
     - **Findings**:
@@ -97,5 +103,5 @@ pwsh -File tools/scripts/check_boundaries.ps1
 
 ## 6. Next Slice / What Is Left
 
-- **Next**: **Slice 042** (Sanitizer & CI hardening / next Phase 2/3 slice) — not started.
+- **Next**: **Slice 045** (or next Phase 2/3 slice) — `ui.render_smoke` and `ui.render_stress` remain **BLOCKED** on headless Linux CI (`ubuntu-24.04` `QT_QPA_PLATFORM=offscreen` has no interactive GPU/display session) and are verified on Windows (`QT_QPA_PLATFORM=windows`).
 - **Later**: **Slice 042** prerequisite (add ASan preset + Linux ASan/TSan CI job in `.github/workflows/ci.yml`), and **Slice 044** (real-media `libmpv` + `ffmpeg` fixture seeks/open checks listed in Section 2).

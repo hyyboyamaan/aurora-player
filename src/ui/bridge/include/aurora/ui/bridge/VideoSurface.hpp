@@ -19,6 +19,7 @@ class VideoSurface : public QQuickFramebufferObject {
                    NOTIFY viewModelChanged)
     Q_PROPERTY(bool videoReady READ videoReady NOTIFY videoReadyChanged)
     Q_PROPERTY(QString renderError READ renderError NOTIFY renderErrorChanged)
+    Q_PROPERTY(QString surfaceNotice READ surfaceNotice NOTIFY surfaceNoticeChanged)
 
   public:
     explicit VideoSurface(QQuickItem* parent = nullptr);
@@ -35,10 +36,24 @@ class VideoSurface : public QQuickFramebufferObject {
     [[nodiscard]] QString renderError() const noexcept {
         return renderError_;
     }
+    [[nodiscard]] QString surfaceNotice() const noexcept {
+        return surfaceNotice_;
+    }
 
     [[nodiscard]] aurora::playback::IVideoRenderer* activeRenderer() const noexcept;
     void notifyRenderReady(bool ready);
     void notifyRenderError(const QString& message);
+    void notifySurfaceNotice(const QString& notice);
+
+    /// Handles surface loss (GPU reset, display sleep, sceneGraphInvalidated) by releasing
+    /// the render context and emitting a non-modal recovery notice.
+    void handleSurfaceLoss();
+
+    /// Headless lifecycle helper for testing resize/zero-size/surface-loss recovery
+    /// against a fake IVideoRenderer without requiring a platform OpenGL context.
+    bool synchronizeRendererForTest(aurora::playback::IVideoRenderer* renderer,
+                                    const aurora::playback::OpenGLInitParams& params, int width,
+                                    int height);
 
     Renderer* createRenderer() const override;
 
@@ -46,6 +61,7 @@ class VideoSurface : public QQuickFramebufferObject {
     void viewModelChanged();
     void videoReadyChanged();
     void renderErrorChanged();
+    void surfaceNoticeChanged();
 
   private slots:
     void onWindowChanged(QQuickWindow* window);
@@ -55,7 +71,9 @@ class VideoSurface : public QQuickFramebufferObject {
     PlaybackViewModel* viewModel_{nullptr};
     QQuickWindow* connectedWindow_{nullptr};
     bool videoReady_{false};
+    bool surfaceLost_{false};
     QString renderError_{};
+    QString surfaceNotice_{};
 };
 
 } // namespace aurora::ui::bridge

@@ -101,6 +101,15 @@ Qt 6 selects a platform-native RHI backend by default instead of OpenGL:
    - `mpv_handle` is created and initialized (`mpv_create` + `mpv_initialize`) in `MpvEngine` **before** `mpv_render_context_create()` can run.
    - `mpv_render_context_free()` **must** run **before** `mpv_terminate_destroy()` in `MpvEngine::shutdown()`.
    - `MpvEngine::shutdown()` asserts (`assert(!videoRenderer->isInitialized())`) that the render context has already been destroyed before `mpv_terminate_destroy()` is invoked.
-5. **Zero-Size Surfaces & Context Loss**:
-   - If the `VideoSurface` item has width `<= 0` or height `<= 0`, `VideoSurfaceRenderer` skips FBO creation / `renderOpenGL()` safely without calling `mpv_render_context_render()` with invalid dimensions.
-   - If the scene graph invalidates (`invalidateFramebufferObject` / `QQuickWindow::sceneGraphInvalidated`) or context loss occurs, `releaseOpenGL()` frees `mpv_render_context`; a subsequent `synchronize()` / `createFramebufferObject()` recreates it cleanly if the engine is still active, or surfaces an error if initialization fails.
+5. **Zero-Size Surfaces & Context Loss / Surface Loss**:
+   - If the `VideoSurface` item has width `<= 0` or height `<= 0` (e.g., window minimized), `VideoSurfaceRenderer` skips `renderOpenGL()` **without** destroying the active `mpv_render_context`, so restoring or toggling fullscreen/resize reuses the single context (`contextsCreated == 1`).
+   - On `QQuickWindow::sceneGraphInvalidated` (GPU reset, display sleep, context loss) or `VideoSurface::handleSurfaceLoss()`, `releaseOpenGL()` frees `mpv_render_context` and emits a non-modal `surfaceNotice` (`"notice.video.surface_lost_recovering"`). The next `synchronize()` recreates the context (`"notice.video.surface_recovered"`) or reports `"error.video.surface_lost"` without crashing.
+6. **Resource Accounting (`RenderResourceCounters`)**:
+   - `IVideoRenderer::resourceCounters()` tracks `contextsCreated/Destroyed`, `framebuffersCreated/Destroyed`, and `texturesCreated/Destroyed` for both `MpvVideoRenderer` (windowed) and `FakeVideoRenderer` (headless).
+   - `MpvEngine::shutdown()` enforces `resourceCounters().assertAllZero("MpvEngine::shutdown")` (debug assertion + release `std::cerr` error log).
+
+## 4. Known Issues & Platform Status (Slice 043)
+
+- **Windows 11 (`QT_QPA_PLATFORM=windows`, Intel Iris Xe OpenGL 4.6)**: **Tested** (`ui.render_smoke`, `ui.render_stress` 500 resize/fullscreen toggles with `contextsCreated=1`, `activeContexts=0`, `activeFbos=0`). `QT_QPA_PLATFORM=offscreen` has no OpenGL (`opengl32sw.dll` absent).
+- **Linux (`ubuntu-24.04` CI, `QT_QPA_PLATFORM=offscreen`)**: Headless `ui.render_lifecycle` runs under ASan + TSan; windowed OpenGL (`ui.render_smoke`, `ui.render_stress`) is **untested / excluded** (`-LE needs-hw`) on headless runners without an interactive GPU/display session.
+- **macOS / Linux X11 / Linux Wayland / Android windowed rendering**: **Untested**.

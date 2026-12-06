@@ -913,6 +913,7 @@ void MpvEngine::shutdown() noexcept {
     if (impl_->videoRenderer) {
         impl_->videoRenderer->setUpdateCallback({});
         impl_->videoRenderer->releaseOpenGL();
+        (void)impl_->videoRenderer->resourceCounters().assertAllZero("MpvEngine::shutdown");
         impl_->videoRenderer->detachHandle();
     }
     impl_->handle.reset();

@@ -127,5 +127,66 @@ if(AURORA_BUILD_TESTS)
             LABELS "needs-hw;interactive-session-only"
             TIMEOUT 30
         )
+
+        qt_add_executable(aurora_render_lifecycle_tests
+            ${CMAKE_SOURCE_DIR}/tests/ui/test_render_lifecycle.cpp
+            ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/PlaybackViewModel.hpp
+            ${CMAKE_SOURCE_DIR}/src/ui/bridge/PlaybackViewModel.cpp
+            ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/VideoSurface.hpp
+            ${CMAKE_SOURCE_DIR}/src/ui/bridge/VideoSurface.cpp
+        )
+        target_include_directories(aurora_render_lifecycle_tests
+            PRIVATE
+                ${CMAKE_SOURCE_DIR}/src/ui/bridge/include
+        )
+        target_link_libraries(aurora_render_lifecycle_tests
+            PRIVATE
+                aurora_app_core
+                aurora_mpv
+                Qt6::Core
+                Qt6::Gui
+                Qt6::Qml
+                Qt6::Quick
+                Qt6::OpenGL
+                Qt6::Test
+        )
+        aurora_set_compiler_warnings(aurora_render_lifecycle_tests)
+        add_test(NAME ui.render_lifecycle COMMAND aurora_render_lifecycle_tests)
+        set_tests_properties(ui.render_lifecycle PROPERTIES
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+        )
+
+        qt_add_executable(aurora_render_stress_tests
+            ${CMAKE_SOURCE_DIR}/tests/ui/test_render_stress.cpp
+            ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/PlaybackViewModel.hpp
+            ${CMAKE_SOURCE_DIR}/src/ui/bridge/PlaybackViewModel.cpp
+            ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/VideoSurface.hpp
+            ${CMAKE_SOURCE_DIR}/src/ui/bridge/VideoSurface.cpp
+        )
+        target_include_directories(aurora_render_stress_tests
+            PRIVATE
+                ${CMAKE_SOURCE_DIR}/src/ui/bridge/include
+        )
+        target_compile_definitions(aurora_render_stress_tests
+            PRIVATE
+                AURORA_FIXTURES_DIR="${CMAKE_BINARY_DIR}/fixtures"
+        )
+        target_link_libraries(aurora_render_stress_tests
+            PRIVATE
+                aurora_app_core
+                aurora_mpv
+                Qt6::Core
+                Qt6::Gui
+                Qt6::Qml
+                Qt6::Quick
+                Qt6::OpenGL
+        )
+        aurora_set_compiler_warnings(aurora_render_stress_tests)
+        add_test(NAME ui.render_stress COMMAND aurora_render_stress_tests)
+        set_tests_properties(ui.render_stress PROPERTIES
+            ENVIRONMENT "QT_QPA_PLATFORM=windows"
+            LABELS "needs-hw;interactive-session-only"
+            TIMEOUT 45
+        )
     endif()
 endif()

@@ -37,6 +37,7 @@ class PlaybackViewModel : public QObject {
     Q_PROPERTY(qint64 minDelayMs READ minDelayMs CONSTANT)
     Q_PROPERTY(qint64 maxDelayMs READ maxDelayMs CONSTANT)
     Q_PROPERTY(QString errorMessageKey READ errorMessageKey NOTIFY errorMessageKeyChanged)
+    Q_PROPERTY(QString surfaceNotice READ surfaceNotice NOTIFY surfaceNoticeChanged)
 
   public:
     explicit PlaybackViewModel(aurora::app::IPlaybackService* service = nullptr,
@@ -94,6 +95,15 @@ class PlaybackViewModel : public QObject {
     [[nodiscard]] QString errorMessageKey() const noexcept {
         return errorMessageKey_;
     }
+    [[nodiscard]] QString surfaceNotice() const noexcept {
+        return surfaceNotice_;
+    }
+    void setSurfaceNotice(const QString& notice) {
+        if (surfaceNotice_ != notice) {
+            surfaceNotice_ = notice;
+            emit surfaceNoticeChanged();
+        }
+    }
 
     void setVideoRenderer(aurora::playback::IVideoRenderer* renderer) noexcept {
         if (videoRenderer_ != renderer) {
@@ -138,6 +148,7 @@ class PlaybackViewModel : public QObject {
     void audioDelayMsChanged();
     void subDelayMsChanged();
     void errorMessageKeyChanged();
+    void surfaceNoticeChanged();
     void videoRendererChanged();
 
   private:
@@ -165,6 +176,7 @@ class PlaybackViewModel : public QObject {
     qint64 audioDelayMs_{0};
     qint64 subDelayMs_{0};
     QString errorMessageKey_{};
+    QString surfaceNotice_{};
 };
 
 } // namespace aurora::ui::bridge

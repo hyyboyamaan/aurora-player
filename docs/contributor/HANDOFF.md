@@ -90,11 +90,11 @@ pwsh -File tools/scripts/check_boundaries.ps1
   - `mingw-w64-ucrt-x86_64-ffmpeg` `9.1-2`, `gcc` `16.2.0-7`
 - **Real verification results**:
   - `ui.shell_smoke` (027), `ui.viewmodel` (028), `playback.mpv_link` (030), and `playback.mpv_lifecycle` (031 — 200 `mpv_create`/`mpv_initialize`/`mpv_destroy` cycles) **PASS** (`32/33` CTest passed).
-  - `playback.mpv_contract` (031) **NOT MET** (`24/25` assertions pass across 2 test cases): `MpvEventMapper` is now wired into `MpvEngine::Impl::eventPump` with `ListenerState` delivery outside `mutex_`, `waitForState()` / `pumpEvents()`, and `seek()` from `Ended`; `load` -> `pause` -> `play` -> `seek` -> `volume`/`mute`/`speed`/`delays` and the re-entrancy test all pass on real `libmpv`, and **only** `EngineContractTests.hpp:93` (`setProperty("aurora.test_prop", true)`) fails because `"aurora.test_prop"` is not a real `libmpv` property (`MPV_ERROR_PROPERTY_NOT_FOUND`).
+  - `ui.shell_smoke` (027), `ui.viewmodel` (028), `playback.mpv_link` (030), `playback.mpv_lifecycle` (031 — 200 cycles), and `playback.mpv_contract` (031 — `EngineContractTests`, re-entrancy, typed `getProperty`, and live `multi_track.mkv` `TracksChanged`) **ALL PASS** (`33/33` CTest passed).
   - **OpenGL offscreen**: `QT_QPA_PLATFORM=windows` creates a real `QOpenGLContext` (`Intel(R) Iris(R) Xe Graphics`, OpenGL `4.6.0 - Build 31.0.101.4032`), whereas `QT_QPA_PLATFORM=offscreen` fails (`opengl32sw.dll` is not present). Unattended render smoke tests can run under `QT_QPA_PLATFORM=windows`.
 - **MpvEngine `IPlaybackEngine` Method Status**:
-  - **Real `libmpv`**: `load`, `play`, `pause`, `stop`, `seek` (incl. `Ended`), `setVolume`, `setMute`, `setSpeed`, `selectTrack`, `addExternalSubtitle`, `setAudioDelay`, `setSubtitleDelay`, `getProperty` (`MPV_FORMAT_STRING`), `setProperty`, `subscribe`/`unsubscribe`, `shutdown`, `observationSession`, and `eventPump` (`MpvEventMapper` + `pumpEvents()`).
-  - **Partial / Gap**: `getProperty` returns `std::string` only (cannot return typed `bool`/`double` for `aurora.test_prop`), and `PollFn` does not yet parse `track-list` node trees into `MpvNodeTrack` on live `MPV_EVENT_PROPERTY_CHANGE`.
+  - **Real `libmpv`**: `load`, `play`, `pause`, `stop`, `seek` (incl. `Ended`), `setVolume`, `setMute`, `setSpeed`, `selectTrack`, `addExternalSubtitle`, `setAudioDelay`, `setSubtitleDelay`, `getProperty` (typed via `MPV_FORMAT_NODE`: `bool`/`int64_t`/`double`/`std::string`), `setProperty`, `subscribe`/`unsubscribe`, `shutdown`, `observationSession`, and `eventPump` (`MpvEventMapper` + live `track-list` node parsing + `pumpEvents()`).
+  - **Partial / Gap**: `chapter-list` node parsing in `PollFn` is not yet wired.
 
 ## 6. Next Slice / What Is Left
 

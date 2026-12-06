@@ -11,12 +11,18 @@
 
 namespace aurora::tests::playback {
 
+struct PropertyProbe {
+    std::string name{};
+    aurora::playback::PropertyValue value{false};
+};
+
 struct EngineContractConfig {
     std::function<std::unique_ptr<aurora::playback::IPlaybackEngine>()> createEngine;
     aurora::domain::media::MediaLocator validLocator;
     std::function<void(aurora::playback::IPlaybackEngine&)> driveLoadToReady;
     std::function<void(aurora::playback::IPlaybackEngine&)> driveToEnded{};
     std::function<void(aurora::playback::IPlaybackEngine&)> drainEvents{};
+    std::vector<PropertyProbe> propertyProbes{};
 };
 
 struct RecordingEventListener final : public aurora::playback::IEngineEventListener {
@@ -90,10 +96,17 @@ inline void runEngineContractSuite(const EngineContractConfig& cfg) {
         REQUIRE(engine->setAudioDelay(50ms).isOk());
         REQUIRE(engine->setSubtitleDelay(-50ms).isOk());
 
-        REQUIRE(engine->setProperty("aurora.test_prop", PropertyValue{true}).isOk());
-        const auto prop = engine->getProperty("aurora.test_prop");
-        REQUIRE(prop.isOk());
-        REQUIRE(std::get<bool>(prop.value()) == true);
+        std::vector<PropertyProbe> probes = cfg.propertyProbes;
+        if (probes.empty()) {
+            probes.push_back(PropertyProbe{"aurora.test_prop", PropertyValue{true}});
+        }
+        for (const auto& probe : probes) {
+            REQUIRE(engine->setProperty(probe.name, probe.value).isOk());
+            const auto prop = engine->getProperty(probe.name);
+            REQUIRE(prop.isOk());
+            REQUIRE(prop.value().index() == probe.value.index());
+            REQUIRE(prop.value() == probe.value);
+        }
         REQUIRE(engine->getProperty("nonexistent.property.key").isErr());
 
         REQUIRE(engine->stop().isOk());

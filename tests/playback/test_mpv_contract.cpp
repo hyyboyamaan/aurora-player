@@ -32,8 +32,69 @@ TEST_CASE("EngineContractTests pass for MpvEngine with synthetic fixture", "[pla
         .drainEvents = [](IPlaybackEngine& engine) {
             static_cast<MpvEngine&>(engine).pumpEvents();
         },
+        .propertyProbes = {
+            PropertyProbe{"mute", PropertyValue{true}},
+            PropertyProbe{"volume", PropertyValue{75.0}},
+        },
     };
     runEngineContractSuite(cfg);
+}
+
+TEST_CASE("MpvEngine getProperty returns typed bool, int64, double, and string values", "[playback][engine_contract][mpv]") {
+    MpvEngine engine(MpvEngineConfig{.vo = "null", .ao = "null", .allowNetwork = false});
+    REQUIRE(engine.isInitialized());
+
+    REQUIRE(engine.setProperty("mute", PropertyValue{true}).isOk());
+    const auto muteProp = engine.getProperty("mute");
+    REQUIRE(muteProp.isOk());
+    REQUIRE(std::holds_alternative<bool>(muteProp.value()));
+    REQUIRE(std::get<bool>(muteProp.value()) == true);
+
+    REQUIRE(engine.setProperty("volume", PropertyValue{65.0}).isOk());
+    const auto volProp = engine.getProperty("volume");
+    REQUIRE(volProp.isOk());
+    REQUIRE(std::holds_alternative<double>(volProp.value()));
+    REQUIRE(std::get<double>(volProp.value()) == 65.0);
+
+    const auto countProp = engine.getProperty("track-list/count");
+    REQUIRE(countProp.isOk());
+    REQUIRE(std::holds_alternative<std::int64_t>(countProp.value()));
+    REQUIRE(std::get<std::int64_t>(countProp.value()) == 0);
+
+    const auto voProp = engine.getProperty("vo");
+    REQUIRE(voProp.isOk());
+    REQUIRE(std::holds_alternative<std::string>(voProp.value()));
+    REQUIRE(std::get<std::string>(voProp.value()) == "null");
+
+    REQUIRE(engine.getProperty("nonexistent.property.key").isErr());
+    engine.shutdown();
+}
+
+TEST_CASE("MpvEngine emits live TracksChanged from multi_track.mkv", "[playback][engine_contract][mpv]") {
+    const std::filesystem::path fixturePath =
+        std::filesystem::path(AURORA_FIXTURES_DIR) / "multi_track.mkv";
+    if (!std::filesystem::exists(fixturePath)) {
+        SKIP("multi_track.mkv fixture not present");
+    }
+
+    MpvEngine engine(MpvEngineConfig{.vo = "null", .ao = "null", .allowNetwork = false});
+    REQUIRE(engine.isInitialized());
+    RecordingEventListener listener;
+    const auto subId = engine.subscribe(&listener);
+
+    REQUIRE(engine.load(MediaLocator::fromLocalPath(fixturePath.string()).value()).isOk());
+    REQUIRE(engine.waitForState(aurora::domain::playback::PlaybackState::Playing));
+
+    std::vector<aurora::domain::playback::TrackInfo> observedTracks;
+    for (const auto& ev : listener.events) {
+        if (const auto* tc = std::get_if<events::TracksChanged>(&ev)) {
+            observedTracks = tc->tracks;
+        }
+    }
+    REQUIRE(observedTracks.size() >= 2);
+
+    engine.unsubscribe(subId);
+    engine.shutdown();
 }
 
 TEST_CASE("MpvEngine delivers events outside mutex without deadlocking on re-entrant engine calls", "[playback][engine_contract][mpv]") {

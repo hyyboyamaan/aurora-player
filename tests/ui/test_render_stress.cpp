@@ -128,6 +128,11 @@ int main(int argc, char* argv[]) {
     bool frameVerified = false;
     std::int64_t contextsCreatedDuringStress = -1;
     int completedToggles = 0;
+    std::uint64_t lastBatchFrame = 0;
+    std::uint64_t framesRendered = 0;
+    std::int64_t startPosMs = -1;
+    std::int64_t maxPosMs = 0;
+    std::int64_t endPosMs = 0;
 
     {
         QQuickView view;
@@ -201,6 +206,16 @@ int main(int argc, char* argv[]) {
                     PlaybackOpenRequest{MediaLocator::fromLocalPath(fixturePath.string()).value()},
                     [](Result<void>) {});
             }
+            if (mediaOpened && surface->videoReady() && service.state() == PlaybackState::Playing) {
+                const auto curPos = service.position().position.count();
+                if (startPosMs < 0) {
+                    startPosMs = curPos;
+                }
+                if (curPos > maxPosMs) {
+                    maxPosMs = curPos;
+                }
+                endPosMs = curPos;
+            }
             if (mediaOpened && surface->videoReady() && service.state() == PlaybackState::Ended) {
                 service.seek(PlaybackSeekTarget{.relative = false,
                                                 .exact = false,
@@ -209,21 +224,26 @@ int main(int argc, char* argv[]) {
             }
             if (mediaOpened && surface->videoReady() && !stressCompleted) {
                 constexpr int kTargetToggles = 500;
-                for (int i = 0; i < 50 && completedToggles < kTargetToggles;
-                     ++i, ++completedToggles) {
-                    const int mod = completedToggles % 4;
-                    if (mod == 0) {
-                        view.resize(640, 480);
-                    } else if (mod == 1) {
-                        view.setWindowStates(Qt::WindowFullScreen);
-                    } else if (mod == 2) {
-                        view.setWindowStates(Qt::WindowNoState);
-                        view.resize(320, 240);
-                    } else {
-                        view.resize(480, 360);
-                    }
-                    if ((i % 5) == 4) {
-                        QCoreApplication::processEvents();
+                const std::uint64_t curFrames = surface->renderedFrameCount();
+                // Event-driven pacing: run each 20-toggle batch only after >=1 new frame rendered.
+                if (completedToggles < kTargetToggles && curFrames > lastBatchFrame) {
+                    lastBatchFrame = curFrames;
+                    for (int i = 0; i < 20 && completedToggles < kTargetToggles;
+                         ++i, ++completedToggles) {
+                        const int mod = completedToggles % 4;
+                        if (mod == 0) {
+                            view.resize(640, 480);
+                        } else if (mod == 1) {
+                            view.setWindowStates(Qt::WindowFullScreen);
+                        } else if (mod == 2) {
+                            view.setWindowStates(Qt::WindowNoState);
+                            view.resize(320, 240);
+                        } else {
+                            view.resize(480, 360);
+                        }
+                        if ((i % 5) == 4) {
+                            QCoreApplication::processEvents();
+                        }
                     }
                 }
                 if (completedToggles >= kTargetToggles) {
@@ -232,6 +252,7 @@ int main(int argc, char* argv[]) {
                     QCoreApplication::processEvents();
                     contextsCreatedDuringStress =
                         engine.videoRenderer()->resourceCounters().contextsCreated.load();
+                    framesRendered = surface->renderedFrameCount();
                     if (service.state() == PlaybackState::Playing) {
                         const QImage frame = view.grabWindow();
                         if (!frame.isNull() && frame.width() > 0 && frame.height() > 0) {
@@ -281,13 +302,25 @@ int main(int argc, char* argv[]) {
         std::cerr << "FAIL: Frame verification failed after 500 toggles.\n";
         return 1;
     }
+    if (framesRendered < 20) {
+        std::cerr << "FAIL: Too few frames rendered during 500 toggles (framesRendered="
+                  << framesRendered << ").\n";
+        return 1;
+    }
+    if (startPosMs < 0 || maxPosMs <= startPosMs) {
+        std::cerr << "FAIL: Playback position did not advance (startPosMs=" << startPosMs
+                  << ", maxPosMs=" << maxPosMs << ", endPosMs=" << endPosMs << ").\n";
+        return 1;
+    }
     if (!countersClean) {
         std::cerr << "FAIL: Non-zero render resource counters at shutdown.\n";
         return 1;
     }
 
     std::cout << "PASS: ui.render_stress completed " << completedToggles
-              << " resize/fullscreen toggles (contextsCreated=" << contextsCreatedDuringStress
+              << " resize/fullscreen toggles (framesRendered=" << framesRendered
+              << ", startPosMs=" << startPosMs << ", maxPosMs=" << maxPosMs
+              << ", endPosMs=" << endPosMs << ", contextsCreated=" << contextsCreatedDuringStress
               << ", activeContexts=" << counters.activeContexts()
               << ", activeFbos=" << counters.activeFramebuffers() << ")\n";
     return 0;

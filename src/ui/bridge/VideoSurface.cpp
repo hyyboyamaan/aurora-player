@@ -148,7 +148,9 @@ class VideoSurfaceRenderer final : public QQuickFramebufferObject::Renderer {
                 .internalFormat = 0,
                 .flipY = false,
             };
-            (void)renderer_->renderOpenGL(target);
+            if (renderer_->renderOpenGL(target).isOk() && surface_) {
+                surface_->incrementRenderedFrameCount();
+            }
             renderer_->reportSwap();
         }
         QQuickOpenGLUtils::resetOpenGLState();

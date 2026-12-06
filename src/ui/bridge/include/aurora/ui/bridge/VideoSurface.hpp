@@ -6,6 +6,8 @@
 #include <QQuickWindow>
 #include <QString>
 #include <QtQml/qqmlregistration.h>
+#include <atomic>
+#include <cstdint>
 
 namespace aurora::ui::bridge {
 
@@ -38,6 +40,12 @@ class VideoSurface : public QQuickFramebufferObject {
     }
     [[nodiscard]] QString surfaceNotice() const noexcept {
         return surfaceNotice_;
+    }
+    [[nodiscard]] std::uint64_t renderedFrameCount() const noexcept {
+        return renderedFrameCount_.load(std::memory_order_acquire);
+    }
+    void incrementRenderedFrameCount() noexcept {
+        renderedFrameCount_.fetch_add(1, std::memory_order_acq_rel);
     }
 
     [[nodiscard]] aurora::playback::IVideoRenderer* activeRenderer() const noexcept;
@@ -74,6 +82,7 @@ class VideoSurface : public QQuickFramebufferObject {
     bool surfaceLost_{false};
     QString renderError_{};
     QString surfaceNotice_{};
+    std::atomic<std::uint64_t> renderedFrameCount_{0};
 };
 
 } // namespace aurora::ui::bridge

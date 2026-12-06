@@ -15,3 +15,4 @@ This directory holds the Architecture Decision Records for **Aurora Player** *(p
 | [0008](0008-libmpv-desktop-acquisition.md) | libmpv Desktop Acquisition Strategy | `accepted` *(desktop)* | 2026-12-05 |
 | [0009](0009-layered-architecture-and-mpv-isolation.md) | Layered Architecture and libmpv Isolation | `accepted` | 2026-12-05 |
 | [0010](0010-offline-privacy-and-persistence.md) | Offline-First Privacy, Zero Telemetry, and SQLite Persistence | `accepted` | 2026-12-05 |
+| [0011](0011-qt6-version-pin.md) | Qt 6 Version Pin (MSYS2 UCRT64 Dev Environment) | `proposed` | 2026-12-06 |

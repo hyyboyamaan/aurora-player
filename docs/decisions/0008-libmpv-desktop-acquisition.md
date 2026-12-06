@@ -10,7 +10,7 @@ Aurora Player *(provisional codename)* requires a reproducible, pinned `libmpv` 
 ## Decision
 
 1. **Linux**: Use `pkg-config` (`libmpv-dev` from the pinned CI/distro image) for developer and CI builds, and a pinned LGPL source build (`meson setup -Dgpl=false`) for portable release artifacts (Flatpak/AppImage).
-2. **Windows & macOS**: Use pinned release archives (`mpv 0.39.0` / `vcpkg` baseline or SHA-256-verified prebuilt archive recorded in `cmake/mpv-pins.json`), never floating nightly URLs or moving Git branches.
+2. **Windows & macOS**: Current local Windows UCRT64 development uses the rolling MSYS2 package `mingw-w64-ucrt-x86_64-mpv` (`0.42.0-2`, client API `2.6`, `msys2-package, not hash-pinned` in `cmake/mpv-pins.json`). **This MSYS2 rolling build is not reproducible**; release builds will switch to a SHA-256-verified prebuilt archive or source build.
 3. **CMake Isolation**: Wrap discovery in `cmake/FindAuroraMpv.cmake` producing `Aurora::mpv`, linked **PRIVATE**ly only by targets inside `src/playback/mpv/`.
 
 ## Alternatives Considered

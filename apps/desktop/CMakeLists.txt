@@ -54,6 +54,11 @@ target_link_libraries(aurora_desktop
         Qt6::OpenGL
 )
 
+if(AURORA_BUILD_MPV)
+    target_link_libraries(aurora_desktop PRIVATE aurora_mpv)
+    target_compile_definitions(aurora_desktop PRIVATE AURORA_HAS_MPV=1)
+endif()
+
 target_compile_definitions(aurora_desktop
     PRIVATE
         AURORA_APP_ID="${AURORA_APP_ID}"
@@ -187,6 +192,25 @@ if(AURORA_BUILD_TESTS)
             ENVIRONMENT "QT_QPA_PLATFORM=windows"
             LABELS "needs-hw;interactive-session-only"
             TIMEOUT 45
+        )
+    endif()
+
+    if(AURORA_BUILD_MPV)
+        if(WIN32)
+            add_test(NAME ui.e2e_smoke
+                COMMAND powershell -NoProfile -ExecutionPolicy Bypass -File
+                    ${CMAKE_SOURCE_DIR}/tools/scripts/e2e-smoke.ps1
+                    -Executable $<TARGET_FILE:aurora_desktop>
+                    -BuildDir ${CMAKE_BINARY_DIR}
+            )
+        else()
+            add_test(NAME ui.e2e_smoke
+                COMMAND $<TARGET_FILE:aurora_desktop> --e2e-smoke
+            )
+        endif()
+        set_tests_properties(ui.e2e_smoke PROPERTIES
+            LABELS "needs-hw;interactive-session-only"
+            TIMEOUT 60
         )
     endif()
 endif()

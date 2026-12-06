@@ -1,13 +1,19 @@
 # Aurora Player *(Provisional Codename)*
 
 > **Codename Disclaimer**: "Aurora Player" is a **provisional engineering codename** only (see [`docs/IDENTITY.md`](docs/IDENTITY.md)).
-> **Project Status**: Phase 0 — Framing & Repository Bootstrap
+> **Project Status**: Early Alpha (Phase 2 — First Playable Vertical Slice; **developer preview only, not for end users**)
 >
-> [![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml) *(replace `OWNER/REPO` once remote is hosted)*
+> [![CI](https://github.com/hyyboyamaan/aurora-player/actions/workflows/ci.yml/badge.svg)](https://github.com/hyyboyamaan/aurora-player/actions/workflows/ci.yml)
 
 An open-source, ad-free, telemetry-free, offline-first cross-platform media player built with **Qt 6 / Qt Quick (QML)**, **C++20**, **libmpv**, and **SQLite**.
 
+### Current Alpha Scope (Honest Status)
+- **What works**: Local file playback via `libmpv` + OpenGL `VideoSurface`, Open File dialog & CLI file path argument, Play/Pause, seek bar with elapsed/total time, volume slider, mute toggle, and inline error banner (`docs/contributor/QUICKSTART.md`).
+- **What does not exist yet**: No end-user installer/packaging, no Android target, no media library browser implementation, and no settings screen implementation.
+
 ## Documentation
+
+- [Developer Quickstart](docs/contributor/QUICKSTART.md)
 
 - [Product Charter](docs/PRODUCT_CHARTER.md)
 - [Project Identity & Naming Rules](docs/IDENTITY.md)

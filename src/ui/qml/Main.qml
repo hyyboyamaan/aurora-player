@@ -1,9 +1,11 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import Aurora.Ui 1.0
 
 ApplicationWindow {
     id: root
+    property PlaybackViewModel playbackViewModel: PlaybackViewModel {}
     visible: true
     width: 1024
     height: 640
@@ -40,7 +42,9 @@ ApplicationWindow {
 
     Component {
         id: playerComponent
-        PlayerScreen {}
+        PlayerScreen {
+            viewModel: root.playbackViewModel
+        }
     }
 
     Component {

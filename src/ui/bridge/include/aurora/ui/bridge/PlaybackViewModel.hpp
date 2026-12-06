@@ -115,6 +115,8 @@ class PlaybackViewModel : public QObject {
         return videoRenderer_;
     }
 
+    Q_INVOKABLE void openLocalFile(const QString& pathOrUrl);
+    Q_INVOKABLE void togglePlayPause();
     Q_INVOKABLE void play();
     Q_INVOKABLE void pause();
     Q_INVOKABLE void stop();

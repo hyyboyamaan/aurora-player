@@ -16,6 +16,7 @@ MPV_REF_RE = re.compile(r"(#\s*include\s*[<\"']mpv/|\bmpv_[A-Za-z0-9_]+\s*\()")
 APP_INCLUDE_RE = re.compile(r"#\s*include\s*[<\"](aurora/playback/|mpv/|Q|Qt)")
 APP_SINGLETON_RE = re.compile(r"(\bstatic\s+[A-Za-z_][A-Za-z0-9_:<>]*\s*\*?\s*instance\s*\(|\bthread_local\b)")
 UI_ENGINE_RE = re.compile(r"(#\s*include\s*[<\"](aurora/playback/IPlaybackEngine|mpv/)|\bIPlaybackEngine\b|\bmpv_[A-Za-z0-9_]+\s*\()")
+QML_FORBIDDEN_RE = re.compile(r"(\bengine\b|\bIPlaybackEngine\b|\bmpv\b|\blibmpv\b|\bmpv_[A-Za-z0-9_]+\b)")
 
 
 def iter_code_files(root: Path) -> list[Path]:
@@ -60,6 +61,14 @@ def scan_repo(repo_root: Path) -> list[str]:
         for lineno, line in enumerate(file_path.read_text(encoding="utf-8", errors="replace").splitlines(), start=1):
             if UI_ENGINE_RE.search(line):
                 violations.append(f"{rel}:{lineno}: [ui-engine-forbidden] {line.strip()}")
+
+    for file_path in iter_code_files(repo_root / "src"):
+        if file_path.suffix.lower() != ".qml":
+            continue
+        rel = file_path.relative_to(repo_root).as_posix()
+        for lineno, line in enumerate(file_path.read_text(encoding="utf-8", errors="replace").splitlines(), start=1):
+            if QML_FORBIDDEN_RE.search(line):
+                violations.append(f"{rel}:{lineno}: [qml-boundary-forbidden] {line.strip()}")
 
     return violations
 

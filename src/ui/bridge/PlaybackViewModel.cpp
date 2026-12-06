@@ -1,17 +1,66 @@
 #include "aurora/ui/bridge/PlaybackViewModel.hpp"
 
+#include "aurora/domain/media/MediaLocator.hpp"
+
+#include <QFileInfo>
+#include <QUrl>
 #include <chrono>
 #include <utility>
 
 namespace aurora::ui::bridge {
 
 using namespace aurora::domain::errors;
+using namespace aurora::domain::media;
 using namespace aurora::domain::playback;
 
 PlaybackViewModel::PlaybackViewModel(aurora::app::IPlaybackService* service,
                                      aurora::app::concurrency::IDispatcher* uiDispatcher,
                                      QObject* parent)
     : QObject(parent), service_(service), uiDispatcher_(uiDispatcher) {}
+
+void PlaybackViewModel::openLocalFile(const QString& pathOrUrl) {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::openLocalFile");
+    if (!service_) {
+        return;
+    }
+
+    QString localPath = pathOrUrl.trimmed();
+    const QUrl parsed(localPath);
+    if (parsed.isValid() && parsed.isLocalFile()) {
+        localPath = parsed.toLocalFile();
+    }
+
+    auto locatorRes = MediaLocator::fromLocalPath(localPath.toUtf8().toStdString());
+    if (locatorRes.isErr()) {
+        postErrorUpdate(locatorRes.error());
+        return;
+    }
+
+    if (!errorMessageKey_.isEmpty()) {
+        errorMessageKey_.clear();
+        emit errorMessageKeyChanged();
+    }
+
+    aurora::app::PlaybackOpenRequest request{
+        .locator = std::move(locatorRes.value()),
+        .startPosition = std::nullopt,
+        .startPaused = false,
+    };
+    service_->open(request, [this](Result<void> res) {
+        if (res.isErr()) {
+            postErrorUpdate(res.error());
+        }
+    });
+}
+
+void PlaybackViewModel::togglePlayPause() {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::togglePlayPause");
+    if (playbackState_ == QStringLiteral("Playing")) {
+        pause();
+    } else {
+        play();
+    }
+}
 
 void PlaybackViewModel::play() {
     AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::play");

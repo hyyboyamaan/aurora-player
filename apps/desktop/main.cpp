@@ -1,16 +1,31 @@
 #include "aurora/app/composition/AppComposition.hpp"
+#include "aurora/app/concurrency/IDispatcher.hpp"
+#include "aurora/app/playback/PlaybackService.hpp"
 #include "aurora/domain/BuildInfo.hpp"
+#include "aurora/ui/bridge/PlaybackViewModel.hpp"
+#include "aurora/ui/bridge/VideoSurface.hpp"
 
+#ifdef AURORA_HAS_MPV
+#include "aurora/playback/mpv/MpvEngine.hpp"
+#endif
+
+#include <QCoreApplication>
+#include <QElapsedTimer>
 #include <QGuiApplication>
+#include <QMetaObject>
 #include <QQmlApplicationEngine>
+#include <QQmlContext>
 #include <QQuickStyle>
 #include <QQuickWindow>
 #include <QSGRendererInterface>
+#include <QThread>
 #include <QTimer>
 #include <QUrl>
-
+#include <chrono>
+#include <cstdint>
 #include <cstdlib>
 #include <iostream>
+#include <memory>
 
 #ifndef AURORA_APP_ID
 #define AURORA_APP_ID "org.example.aurora"
@@ -19,6 +34,78 @@
 #ifndef AURORA_DISPLAY_NAME
 #define AURORA_DISPLAY_NAME "Aurora Player (Provisional)"
 #endif
+
+namespace {
+
+class QtMainThreadDispatcher final : public aurora::app::concurrency::IDispatcher {
+  public:
+    explicit QtMainThreadDispatcher(QObject* target)
+        : target_(target), targetThread_(QThread::currentThread()) {}
+
+    void post(aurora::app::concurrency::Task task) override {
+        if (!task || !target_) {
+            return;
+        }
+        QMetaObject::invokeMethod(
+            target_, [fn = std::move(task)]() mutable { fn(); }, Qt::QueuedConnection);
+    }
+
+    void postDelayed(std::chrono::milliseconds delay,
+                     aurora::app::concurrency::Task task) override {
+        if (!task || !target_) {
+            return;
+        }
+        QTimer::singleShot(static_cast<int>(delay.count()), target_,
+                           [fn = std::move(task)]() mutable { fn(); });
+    }
+
+    [[nodiscard]] bool isCurrentThread() const noexcept override {
+        return QThread::currentThread() == targetThread_;
+    }
+
+  private:
+    QObject* target_;
+    QThread* targetThread_;
+};
+
+class PlaybackObserverBridge final : public aurora::app::playback::IPlaybackServiceObserver {
+  public:
+    explicit PlaybackObserverBridge(aurora::ui::bridge::PlaybackViewModel& vm) : vm_(vm) {}
+
+    void onPlaybackStateChanged(aurora::domain::playback::PlaybackState state) override {
+        vm_.postStateUpdate(state);
+    }
+    void onPlaybackPositionChanged(const aurora::domain::playback::PlaybackPosition& pos) override {
+        vm_.postPositionUpdate(pos);
+    }
+    void onPlaybackError(const aurora::domain::errors::Error& err) override {
+        vm_.postErrorUpdate(err);
+    }
+    void onPlaybackVolumeChanged(double volume01) override {
+        vm_.postVolumeUpdate(volume01);
+    }
+    void onPlaybackMuteChanged(bool muted) override {
+        vm_.postMuteUpdate(muted);
+    }
+    void onPlaybackSpeedChanged(double speed) override {
+        vm_.postSpeedUpdate(speed);
+    }
+    void onPlaybackTracksChanged(
+        const std::vector<aurora::domain::playback::TrackInfo>& tracks) override {
+        vm_.postTracksUpdate(tracks);
+    }
+    void onPlaybackAudioDelayChanged(std::int64_t delayMs) override {
+        vm_.postAudioDelayUpdate(delayMs);
+    }
+    void onPlaybackSubDelayChanged(std::int64_t delayMs) override {
+        vm_.postSubDelayUpdate(delayMs);
+    }
+
+  private:
+    aurora::ui::bridge::PlaybackViewModel& vm_;
+};
+
+} // namespace
 
 int main(int argc, char* argv[]) {
     // Qt 6 on Windows defaults to Direct3D 11; force OpenGL before any QQuickWindow exists.
@@ -34,39 +121,196 @@ int main(int argc, char* argv[]) {
     QGuiApplication::setApplicationName(QStringLiteral(AURORA_DISPLAY_NAME));
     QGuiApplication::setApplicationVersion(
         QString::fromUtf8(aurora::domain::BuildInfo::version().data(),
-                          static_cast<qsizetype>(aurora::domain::BuildInfo::version().size()))
-    );
+                          static_cast<qsizetype>(aurora::domain::BuildInfo::version().size())));
+
+    const bool smokeExit = qEnvironmentVariableIsSet("AURORA_SMOKE_TEST_EXIT");
+    bool e2eSmoke = qEnvironmentVariableIsSet("AURORA_E2E_SMOKE");
+    QString initialFilePath;
+    const QStringList args = QCoreApplication::arguments();
+    for (int i = 1; i < args.size(); ++i) {
+        if (args[i] == QStringLiteral("--e2e-smoke")) {
+            e2eSmoke = true;
+            continue;
+        }
+        if (!args[i].startsWith(QLatin1Char('-')) && initialFilePath.isEmpty()) {
+            initialFilePath = args[i];
+        }
+    }
 
     auto composition = aurora::app::composition::AppComposition::createDefault();
+    QtMainThreadDispatcher uiDispatcher(&app);
 
-    QQmlApplicationEngine engine;
-    bool loadFailed = false;
-    QObject::connect(
-        &engine,
-        &QQmlApplicationEngine::objectCreationFailed,
-        &app,
-        [&loadFailed]() {
-            loadFailed = true;
-            std::cerr << "FATAL: Failed to load Aurora QML shell (Main.qml).\n";
-            QCoreApplication::exit(1);
-        },
-        Qt::QueuedConnection
-    );
+#ifdef AURORA_HAS_MPV
+    std::unique_ptr<aurora::playback::mpv::MpvEngine> mpvEngine;
+    std::unique_ptr<aurora::app::playback::PlaybackService> playbackService;
+    std::unique_ptr<PlaybackObserverBridge> observerBridge;
+#endif
+    std::unique_ptr<aurora::ui::bridge::PlaybackViewModel> viewModel;
 
-    const QUrl mainQmlUrl(QStringLiteral("qrc:/qt/qml/Aurora/Ui/Main.qml"));
-    engine.load(mainQmlUrl);
-    if (engine.rootObjects().isEmpty() || loadFailed) {
-        std::cerr << "FATAL: QML root objects empty; exiting non-zero.\n";
-        composition->shutdown();
-        return 1;
+#ifdef AURORA_HAS_MPV
+    if (!smokeExit) {
+        mpvEngine = std::make_unique<aurora::playback::mpv::MpvEngine>(
+            aurora::playback::mpv::MpvEngineConfig{
+                .vo = "libmpv",
+                .ao = e2eSmoke ? "null" : "auto",
+                .allowNetwork = false,
+                .dispatchFn =
+                    [&app](std::function<void()> fn) {
+                        QMetaObject::invokeMethod(
+                            &app, [f = std::move(fn)]() mutable { f(); }, Qt::QueuedConnection);
+                    },
+            });
+        if (!mpvEngine->isInitialized() || mpvEngine->videoRenderer() == nullptr) {
+            std::cerr << "FATAL: MpvEngine (vo=libmpv) failed to initialize.\n";
+            composition->shutdown();
+            return 1;
+        }
+
+        playbackService = std::make_unique<aurora::app::playback::PlaybackService>(
+            *mpvEngine, uiDispatcher, composition->fileSystem(), composition->logger(),
+            &composition->settingsStore(), &composition->clock());
+        viewModel = std::make_unique<aurora::ui::bridge::PlaybackViewModel>(playbackService.get(),
+                                                                            &uiDispatcher);
+        viewModel->setVideoRenderer(mpvEngine->videoRenderer());
+        observerBridge = std::make_unique<PlaybackObserverBridge>(*viewModel);
+        playbackService->addObserver(observerBridge.get());
+    } else {
+        viewModel = std::make_unique<aurora::ui::bridge::PlaybackViewModel>(nullptr, &uiDispatcher);
+    }
+#else
+    viewModel = std::make_unique<aurora::ui::bridge::PlaybackViewModel>(nullptr, &uiDispatcher);
+#endif
+
+    int exitCode = 0;
+    {
+        QQmlApplicationEngine engine;
+        engine.rootContext()->setContextProperty(QStringLiteral("appPlaybackViewModel"),
+                                                 viewModel.get());
+
+        bool loadFailed = false;
+        QObject::connect(
+            &engine, &QQmlApplicationEngine::objectCreationFailed, &app,
+            [&loadFailed]() {
+                loadFailed = true;
+                std::cerr << "FATAL: Failed to load Aurora QML shell (Main.qml).\n";
+                QCoreApplication::exit(1);
+            },
+            Qt::QueuedConnection);
+
+        const QUrl mainQmlUrl(QStringLiteral("qrc:/qt/qml/Aurora/Ui/Main.qml"));
+        engine.load(mainQmlUrl);
+        if (engine.rootObjects().isEmpty() || loadFailed) {
+            std::cerr << "FATAL: QML root objects empty; exiting non-zero.\n";
+#ifdef AURORA_HAS_MPV
+            if (mpvEngine) {
+                mpvEngine->shutdown();
+            }
+#endif
+            composition->shutdown();
+            return 1;
+        }
+
+        engine.rootObjects().first()->setProperty("playbackViewModel",
+                                                  QVariant::fromValue(viewModel.get()));
+
+        auto* videoSurface =
+            engine.rootObjects().first()->findChild<aurora::ui::bridge::VideoSurface*>(
+                QStringLiteral("videoSurface"));
+
+        if (!initialFilePath.isEmpty() && !smokeExit) {
+            if (videoSurface != nullptr && videoSurface->videoReady()) {
+                viewModel->openLocalFile(initialFilePath);
+            } else if (videoSurface != nullptr) {
+                auto conn = std::make_shared<QMetaObject::Connection>();
+                *conn = QObject::connect(
+                    videoSurface, &aurora::ui::bridge::VideoSurface::videoReadyChanged, &app,
+                    [videoSurface, vm = viewModel.get(), initialFilePath, conn]() {
+                        if (videoSurface->videoReady()) {
+                            QObject::disconnect(*conn);
+                            vm->openLocalFile(initialFilePath);
+                        }
+                    });
+            }
+        }
+
+#ifdef AURORA_HAS_MPV
+        QTimer pumpTimer(&app);
+        if (mpvEngine) {
+            QObject::connect(&pumpTimer, &QTimer::timeout, &app,
+                             [raw = mpvEngine.get()]() { raw->pumpEvents(); });
+            pumpTimer.start(16);
+        }
+#endif
+
+        QTimer e2eTimer(&app);
+        QElapsedTimer totalTimer;
+        QElapsedTimer playTimer;
+        qint64 startPosMs = -1;
+        if (e2eSmoke && !smokeExit) {
+            totalTimer.start();
+            QObject::connect(
+                &e2eTimer, &QTimer::timeout, &app,
+                [&totalTimer, &playTimer, &startPosMs, videoSurface, vm = viewModel.get()]() {
+                    if (totalTimer.elapsed() > 25000) {
+                        std::cerr << "FAIL: e2e-smoke timed out waiting for playback progress.\n";
+                        QCoreApplication::exit(1);
+                        return;
+                    }
+                    if (!vm->errorMessageKey().isEmpty()) {
+                        std::cerr << "FAIL: e2e-smoke playback error: "
+                                  << vm->errorMessageKey().toStdString() << "\n";
+                        QCoreApplication::exit(1);
+                        return;
+                    }
+                    if (videoSurface != nullptr && !videoSurface->renderError().isEmpty()) {
+                        std::cerr << "FAIL: e2e-smoke render error: "
+                                  << videoSurface->renderError().toStdString() << "\n";
+                        QCoreApplication::exit(1);
+                        return;
+                    }
+                    if (vm->playbackState() == QStringLiteral("Playing")) {
+                        if (!playTimer.isValid()) {
+                            playTimer.start();
+                            startPosMs = vm->positionMs();
+                        } else if (playTimer.elapsed() >= 2200) {
+                            const std::uint64_t frames =
+                                videoSurface ? videoSurface->renderedFrameCount() : 0;
+                            const qint64 endPosMs = vm->positionMs();
+                            if (frames >= 20 && endPosMs > startPosMs) {
+                                std::cout << "PASS: e2e-smoke frames=" << frames
+                                          << " startMs=" << startPosMs << " endMs=" << endPosMs
+                                          << " elapsedMs=" << playTimer.elapsed() << "\n";
+                                QCoreApplication::exit(0);
+                            } else if (playTimer.elapsed() >= 5000) {
+                                std::cerr
+                                    << "FAIL: e2e-smoke insufficient progress frames=" << frames
+                                    << " startMs=" << startPosMs << " endMs=" << endPosMs << "\n";
+                                QCoreApplication::exit(1);
+                            }
+                        }
+                    }
+                });
+            e2eTimer.start(50);
+        }
+
+        // Smoke-test exit hook (used with QT_QPA_PLATFORM=offscreen in CI/CTest)
+        if (smokeExit) {
+            QTimer::singleShot(0, &app, &QCoreApplication::quit);
+        }
+
+        exitCode = QGuiApplication::exec();
     }
 
-    // Smoke-test exit hook (used with QT_QPA_PLATFORM=offscreen in CI/CTest)
-    if (qEnvironmentVariableIsSet("AURORA_SMOKE_TEST_EXIT")) {
-        QTimer::singleShot(0, &app, &QCoreApplication::quit);
+    // Destroy QQmlApplicationEngine & VideoSurface, then service/VM, before shutting down
+    // MpvEngine.
+    viewModel.reset();
+#ifdef AURORA_HAS_MPV
+    observerBridge.reset();
+    playbackService.reset();
+    if (mpvEngine) {
+        mpvEngine->shutdown();
     }
-
-    const int exitCode = QGuiApplication::exec();
+#endif
     composition->shutdown();
     return exitCode;
 }

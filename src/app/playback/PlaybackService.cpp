@@ -106,6 +106,21 @@ void PlaybackService::removeObserver(IPlaybackServiceObserver* observer) {
 }
 
 void PlaybackService::open(const PlaybackOpenRequest& request, CompletionCallback onDone) {
+    openInternal(request, false, std::move(onDone));
+}
+
+void PlaybackService::openInternal(
+    const PlaybackOpenRequest& request,
+    bool fromQueue,
+    CompletionCallback onDone
+) {
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        queuePlaybackActive_ = fromQueue;
+        if (!fromQueue) {
+            consecutiveQueueFailures_ = 0;
+        }
+    }
     if (request.locator.rawString().empty()) {
         const auto err = makeError(
             ErrorCode::ConfigurationInvalid,
@@ -146,12 +161,19 @@ void PlaybackService::open(const PlaybackOpenRequest& request, CompletionCallbac
         if (onDone) {
             onDone(Result<void>::err(err));
         }
+        if (fromQueue) {
+            handleQueueOpenFailure({});
+        }
         return;
     }
 
     {
         std::lock_guard<std::mutex> lock(mutex_);
         ++loadGeneration_;
+        queuePlaybackActive_ = fromQueue;
+        if (!fromQueue) {
+            consecutiveQueueFailures_ = 0;
+        }
         const auto tr = PlaybackStateMachine::transition(state_, PlaybackEvent::LoadRequested);
         if (tr.isErr()) {
             if (onDone) {
@@ -222,6 +244,9 @@ void PlaybackService::open(const PlaybackOpenRequest& request, CompletionCallbac
         notifyError(loadRes.error());
         if (onDone) {
             onDone(loadRes);
+        }
+        if (fromQueue) {
+            handleQueueOpenFailure({});
         }
         return;
     }
@@ -335,6 +360,8 @@ void PlaybackService::stop(CompletionCallback onDone) {
         }
         ++loadGeneration_; // Supersede any pending async load events
         pendingSeek_.reset();
+        queuePlaybackActive_ = false;
+        consecutiveQueueFailures_ = 0;
         tracks_.clear();
         selectedAudioTrackId_.reset();
         selectedSubtitleTrackId_.reset();
@@ -1194,25 +1221,191 @@ Result<void> PlaybackService::removeExternalSubtitle(std::int64_t trackId) {
     return Result<void>::ok();
 }
 
-Result<std::uint64_t> PlaybackService::enqueue(MediaItem) {
-    return Result<std::uint64_t>::err(
-        makeError(ErrorCode::InternalNotImplemented, "error.not_implemented")
-    );
+Result<std::uint64_t> PlaybackService::enqueue(MediaItem item) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return Result<std::uint64_t>::ok(queue_.add(std::move(item)));
 }
 
-Result<void> PlaybackService::removeFromQueue(std::size_t) {
-    return Result<void>::err(makeError(ErrorCode::InternalNotImplemented, "error.not_implemented"));
+Result<void> PlaybackService::removeFromQueue(std::size_t index) {
+    bool needStop = false;
+    std::optional<MediaLocator> nextToOpen;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        const auto oldCurrent = queue_.currentIndex();
+        const bool removingCurrent = oldCurrent.has_value() && (*oldCurrent == index);
+        const auto res = queue_.removeAt(index);
+        if (res.isErr()) {
+            return res;
+        }
+        if (removingCurrent && queuePlaybackActive_) {
+            if (const auto* entry = queue_.currentEntry()) {
+                nextToOpen = entry->item.locator();
+            } else {
+                needStop = true;
+            }
+        }
+    }
+    if (nextToOpen.has_value()) {
+        openInternal(PlaybackOpenRequest{*nextToOpen}, true, {});
+    } else if (needStop) {
+        stop({});
+    }
+    return Result<void>::ok();
 }
 
-void PlaybackService::next(CompletionCallback onDone) {
-    if (onDone) {
-        onDone(Result<void>::err(makeError(ErrorCode::InternalNotImplemented, "error.not_implemented")));
+Result<void> PlaybackService::moveQueueItem(std::size_t fromIndex, std::size_t toIndex) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return queue_.move(fromIndex, toIndex);
+}
+
+void PlaybackService::clearQueue() {
+    bool needStop = false;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        queue_.clear();
+        needStop = queuePlaybackActive_ && state_ != PlaybackState::Idle;
+        queuePlaybackActive_ = false;
+        consecutiveQueueFailures_ = 0;
+    }
+    if (needStop) {
+        stop({});
     }
 }
 
+void PlaybackService::playQueueIndex(std::size_t index, CompletionCallback onDone) {
+    std::optional<MediaLocator> loc;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        const auto res = queue_.setCurrentIndex(index);
+        if (res.isErr()) {
+            if (onDone) {
+                onDone(res);
+            }
+            return;
+        }
+        consecutiveQueueFailures_ = 0;
+        if (const auto* entry = queue_.currentEntry()) {
+            loc = entry->item.locator();
+        }
+    }
+    if (loc.has_value()) {
+        openInternal(PlaybackOpenRequest{*loc}, true, std::move(onDone));
+    }
+}
+
+void PlaybackService::openCurrentQueueItem(CompletionCallback onDone) {
+    std::optional<MediaLocator> loc;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (queue_.empty()) {
+            if (onDone) {
+                onDone(Result<void>::err(makeError(
+                    ErrorCode::InternalInvalidState,
+                    "error.queue.empty",
+                    "playback queue is empty"
+                )));
+            }
+            return;
+        }
+        if (!queue_.currentIndex().has_value()) {
+            (void)queue_.setCurrentIndex(0);
+        }
+        consecutiveQueueFailures_ = 0;
+        if (const auto* entry = queue_.currentEntry()) {
+            loc = entry->item.locator();
+        }
+    }
+    if (loc.has_value()) {
+        openInternal(PlaybackOpenRequest{*loc}, true, std::move(onDone));
+    }
+}
+
+void PlaybackService::setRepeatMode(aurora::domain::queue::RepeatMode mode) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    queue_.setRepeatMode(mode);
+}
+
+aurora::domain::queue::RepeatMode PlaybackService::repeatMode() const noexcept {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return queue_.repeatMode();
+}
+
+void PlaybackService::next(CompletionCallback onDone) {
+    std::optional<MediaLocator> loc;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        consecutiveQueueFailures_ = 0;
+        const auto nextIdx = queue_.next();
+        if (nextIdx.has_value()) {
+            if (const auto* entry = queue_.currentEntry()) {
+                loc = entry->item.locator();
+            }
+        }
+    }
+    if (loc.has_value()) {
+        openInternal(PlaybackOpenRequest{*loc}, true, std::move(onDone));
+        return;
+    }
+    stop(std::move(onDone));
+}
+
 void PlaybackService::previous(CompletionCallback onDone) {
+    std::optional<MediaLocator> loc;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        consecutiveQueueFailures_ = 0;
+        const auto prevIdx = queue_.previous();
+        if (prevIdx.has_value()) {
+            if (const auto* entry = queue_.currentEntry()) {
+                loc = entry->item.locator();
+            }
+        }
+    }
+    if (loc.has_value()) {
+        openInternal(PlaybackOpenRequest{*loc}, true, std::move(onDone));
+        return;
+    }
     if (onDone) {
-        onDone(Result<void>::err(makeError(ErrorCode::InternalNotImplemented, "error.not_implemented")));
+        onDone(Result<void>::ok());
+    }
+}
+
+void PlaybackService::handleQueueOpenFailure(CompletionCallback onDone) {
+    std::optional<MediaLocator> nextLoc;
+    bool allFailed = false;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!queuePlaybackActive_ || queue_.empty()) {
+            return;
+        }
+        ++consecutiveQueueFailures_;
+        if (consecutiveQueueFailures_ >= queue_.size()) {
+            allFailed = true;
+            queuePlaybackActive_ = false;
+        } else {
+            const auto nextIdx = queue_.next();
+            if (nextIdx.has_value()) {
+                if (const auto* entry = queue_.currentEntry()) {
+                    nextLoc = entry->item.locator();
+                }
+            }
+        }
+    }
+
+    if (allFailed) {
+        const auto err = makeError(
+            ErrorCode::PlaybackOpenFailed,
+            "error.queue.all_items_failed",
+            "all items in playback queue failed to open"
+        );
+        notifyError(err);
+        if (onDone) {
+            onDone(Result<void>::err(err));
+        }
+        return;
+    }
+    if (nextLoc.has_value()) {
+        openInternal(PlaybackOpenRequest{*nextLoc}, true, std::move(onDone));
     }
 }
 
@@ -1280,6 +1473,7 @@ void PlaybackService::onEngineEventForGeneration(
     std::optional<aurora::playback::SeekRequest> seekToDispatch;
     std::vector<PendingTrackSelection> trackSelectionsToDispatch;
     bool reapplyDelays = false;
+    PendingQueueAction queueAction{};
     {
         std::lock_guard<std::mutex> lock(mutex_);
         if (generationId != loadGeneration_) {
@@ -1290,7 +1484,7 @@ void PlaybackService::onEngineEventForGeneration(
             );
             return;
         }
-        handleEventLocked(event, seekToDispatch, trackSelectionsToDispatch, reapplyDelays);
+        handleEventLocked(event, seekToDispatch, trackSelectionsToDispatch, reapplyDelays, queueAction);
     }
 
     for (const auto& sel : trackSelectionsToDispatch) {
@@ -1300,6 +1494,29 @@ void PlaybackService::onEngineEventForGeneration(
 
     if (reapplyDelays) {
         reapplyDelaysAfterEngineRecreation();
+    }
+
+    if (queueAction.restartInPlace) {
+        Result<void> seekRes = Result<void>::ok();
+        {
+            EngineCallScope scope(mutex_, inEngineCall_, engineCallThread_);
+            seekRes = engine_.seek(aurora::playback::SeekRequest{
+                aurora::playback::SeekMode::Absolute,
+                aurora::playback::SeekPrecision::Keyframe,
+                std::chrono::milliseconds{0},
+            });
+        }
+        if (seekRes.isOk()) {
+            PlaybackPosition updated{};
+            {
+                std::lock_guard<std::mutex> lock(mutex_);
+                position_ = PlaybackPosition::create(std::chrono::milliseconds{0}, position_.duration);
+                updated = position_;
+            }
+            notifyPosition(updated);
+        }
+    } else if (queueAction.openLocator.has_value()) {
+        openInternal(PlaybackOpenRequest{*queueAction.openLocator}, true, {});
     }
 
     if (seekToDispatch.has_value()) {
@@ -1324,12 +1541,16 @@ void PlaybackService::handleEventLocked(
     const aurora::playback::EngineEvent& event,
     std::optional<aurora::playback::SeekRequest>& seekToDispatch,
     std::vector<PendingTrackSelection>& trackSelectionsToDispatch,
-    bool& reapplyDelays
+    bool& reapplyDelays,
+    PendingQueueAction& queueAction
 ) {
     if (const auto* sc = std::get_if<aurora::playback::events::StateChanged>(&event)) {
         if (state_ != sc->current) {
             state_ = sc->current;
             notifyState(state_);
+        }
+        if (state_ == PlaybackState::Playing || state_ == PlaybackState::Paused) {
+            consecutiveQueueFailures_ = 0;
         }
         if ((state_ == PlaybackState::Playing || state_ == PlaybackState::Paused) &&
             pendingDelayReapply_) {
@@ -1491,7 +1712,39 @@ void PlaybackService::handleEventLocked(
         state_ = PlaybackState::Error;
         notifyState(state_);
         notifyError(err->error.error);
-    } else if (std::holds_alternative<aurora::playback::events::EndOfFile>(event)) {
+        if (queuePlaybackActive_ && !queue_.empty()) {
+            ++consecutiveQueueFailures_;
+            if (consecutiveQueueFailures_ >= queue_.size()) {
+                queuePlaybackActive_ = false;
+                notifyError(makeError(
+                    ErrorCode::PlaybackOpenFailed,
+                    "error.queue.all_items_failed",
+                    "all items in playback queue failed to open"
+                ));
+            } else if (const auto nextIdx = queue_.next(); nextIdx.has_value()) {
+                if (const auto* entry = queue_.currentEntry()) {
+                    queueAction.openLocator = entry->item.locator();
+                }
+            }
+        }
+    } else if (const auto* eof = std::get_if<aurora::playback::events::EndOfFile>(&event)) {
+        if (eof->reason == aurora::playback::EndOfFileReason::Natural &&
+            queuePlaybackActive_ && !queue_.empty() && queue_.currentIndex().has_value()) {
+            if (queue_.repeatMode() == aurora::domain::queue::RepeatMode::One) {
+                if (engine_.capabilities().has(PlaybackCapability::Seek)) {
+                    queueAction.restartInPlace = true;
+                } else if (const auto* entry = queue_.currentEntry()) {
+                    queueAction.openLocator = entry->item.locator();
+                }
+                return;
+            }
+            if (const auto nextIdx = queue_.next(); nextIdx.has_value()) {
+                if (const auto* entry = queue_.currentEntry()) {
+                    queueAction.openLocator = entry->item.locator();
+                }
+                return;
+            }
+        }
         const auto tr = PlaybackStateMachine::transition(state_, PlaybackEvent::EndReached);
         if (tr.isOk()) {
             state_ = tr.value().to;
@@ -1653,6 +1906,18 @@ std::chrono::milliseconds PlaybackService::audioDelay() const noexcept {
 std::chrono::milliseconds PlaybackService::subDelay() const noexcept {
     std::lock_guard<std::mutex> lock(mutex_);
     return subDelay_;
+}
+
+bool PlaybackService::isGaplessSupported() const noexcept {
+    return engine_.capabilities().has(PlaybackCapability::Gapless);
+}
+
+aurora::domain::queue::PlaybackQueue& PlaybackService::queue() noexcept {
+    return queue_;
+}
+
+const aurora::domain::queue::PlaybackQueue& PlaybackService::queue() const noexcept {
+    return queue_;
 }
 
 void PlaybackService::notifyAudioDelay(std::int64_t delayMs) {

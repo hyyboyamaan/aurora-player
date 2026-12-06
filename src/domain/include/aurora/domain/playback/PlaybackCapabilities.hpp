@@ -18,6 +18,7 @@ enum class PlaybackCapability : std::uint32_t {
     AudioTrackSelect = 1U << 9U,
     SubtitleTrackSelect = 1U << 10U,
     PitchCorrection = 1U << 11U,
+    Gapless = 1U << 12U,
 };
 
 [[nodiscard]] constexpr PlaybackCapability operator|(

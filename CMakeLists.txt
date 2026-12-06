@@ -152,6 +152,7 @@ if(AURORA_BUILD_TESTS)
         tests/app/test_dispatch.cpp
         tests/app/test_ext_subs.cpp
         tests/app/test_playback_transport.cpp
+        tests/app/test_queue_playback.cpp
         tests/app/test_seek.cpp
         tests/app/test_settings_store.cpp
         tests/app/test_tracks.cpp
@@ -194,6 +195,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME app.dispatch COMMAND aurora_core_tests "[dispatch]")
     add_test(NAME app.ext_subs COMMAND aurora_core_tests "[ext_subs]")
     add_test(NAME app.playback_transport COMMAND aurora_core_tests "[playback_transport]")
+    add_test(NAME app.queue_playback COMMAND aurora_core_tests "[queue_playback]")
     add_test(NAME app.seek COMMAND aurora_core_tests "[seek]")
     add_test(NAME app.settings_store COMMAND aurora_core_tests "[settings_store]")
     add_test(NAME app.tracks COMMAND aurora_core_tests "[tracks]")

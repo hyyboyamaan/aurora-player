@@ -27,6 +27,11 @@
     - `PlaybackService::setSubDelay`, `setSubDelaySeconds`, `adjustSubDelay`, `resetSubDelay`, `setAudioDelay`, `setAudioDelaySeconds`, `adjustAudioDelay`, `resetAudioDelay`, and `reapplyDelaysAfterEngineRecreation`: +/-60 s bounds, 50 ms / 100 ms steps, strict NaN/Inf/overflow rejection (`ErrorCode::ConfigurationInvalid`), echo-suppressed `audio-delay` / `sub-delay` `PropertyChanged` handling, and `EngineCallScope` race safety.
     - Persistence semantics: **per-session by default** (reapplied after initial load & engine recreation; reset to `0 ms` on a new file), **per-item only when `privacy.recordHistory` is enabled** (`history.delay.<hash>.{audioMs,subMs}`).
     - `PlaybackViewModel` updated with `audioDelayMs`, `subDelayMs`, `minDelayMs`, `maxDelayMs`, and marshaled update hooks.
+  - **041** (`feat(app): wire playback queue to engine`):
+    - Connected `PlaybackQueue` to `PlaybackService`: `openCurrentQueueItem`, `playQueueIndex`, `next`, `previous`, `moveQueueItem`, `removeFromQueue`, `clearQueue`, and `setRepeatMode`.
+    - Auto-advance only on `EndOfFileReason::Natural` (never on user `stop`, `EndOfFileReason::Stopped`, or error); `RepeatMode::Off` / `One` (in-place seek when `Seek` capable, reload fallback otherwise) / `All`.
+    - Error policy skips failed items with notification and terminates all-error queues after one full pass (`error.queue.all_items_failed`).
+    - Added `PlaybackCapability::Gapless` (false by default) and design note in `docs/architecture/GAPLESS.md`.
 
 ## 2. Deferred to Slice 044
 
@@ -46,6 +51,8 @@
   - Loading and rendering real SRT and ASS external subtitle files via `libmpv` `sub-add` (currently exercised against `MockEngine`, in-memory byte buffers, `FakePropertyBackend`, and an in-memory filesystem).
 - **Real-playback delay checks (Slice 040)**:
   - Verifying `audio-delay` and `sub-delay` synchronization against real `libmpv` playback (currently exercised against `MockEngine` and `ManualDispatcher`).
+- **Real-media queue checks (Slice 041)**:
+  - Playing through a real multi-file queue and repeat modes against real `libmpv` + `ffmpeg` media fixtures (currently exercised via `MockEngine` scripted timelines).
 
 ## 3. Concurrency & Contract Hygiene
 
@@ -80,5 +87,5 @@ pwsh -File tools/scripts/check_boundaries.ps1
 
 ## 6. Next Slice / What Is Left
 
-- **Next**: **Slice 041** (Frame step & playback info) — not started.
+- **Next**: **Slice 042** (Sanitizer & CI hardening / next Phase 2/3 slice) — not started.
 - **Later**: **Slice 042** prerequisite (add ASan preset + Linux ASan/TSan CI job in `.github/workflows/ci.yml`), and **Slice 044** (real-media `libmpv` + `ffmpeg` fixture seeks/open checks listed in Section 2).

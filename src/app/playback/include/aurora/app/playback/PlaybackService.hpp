@@ -9,6 +9,7 @@
 #include "aurora/domain/logging/ILogger.hpp"
 #include "aurora/domain/playback/PlaybackError.hpp"
 #include "aurora/domain/playback/PlaybackStateMachine.hpp"
+#include "aurora/domain/queue/PlaybackQueue.hpp"
 #include "aurora/playback/IPlaybackEngine.hpp"
 
 #include <array>
@@ -134,6 +135,12 @@ public:
 
     domain::errors::Result<std::uint64_t> enqueue(domain::media::MediaItem item) override;
     domain::errors::Result<void> removeFromQueue(std::size_t index) override;
+    domain::errors::Result<void> moveQueueItem(std::size_t fromIndex, std::size_t toIndex);
+    void clearQueue();
+    void playQueueIndex(std::size_t index, CompletionCallback onDone);
+    void openCurrentQueueItem(CompletionCallback onDone);
+    void setRepeatMode(domain::queue::RepeatMode mode);
+    [[nodiscard]] domain::queue::RepeatMode repeatMode() const noexcept;
     void next(CompletionCallback onDone) override;
     void previous(CompletionCallback onDone) override;
 
@@ -163,6 +170,9 @@ public:
     [[nodiscard]] std::string lastSubtitleWarningKey() const;
     [[nodiscard]] std::chrono::milliseconds audioDelay() const noexcept;
     [[nodiscard]] std::chrono::milliseconds subDelay() const noexcept;
+    [[nodiscard]] bool isGaplessSupported() const noexcept;
+    [[nodiscard]] domain::queue::PlaybackQueue& queue() noexcept;
+    [[nodiscard]] const domain::queue::PlaybackQueue& queue() const noexcept;
 
     void onEngineEvent(const aurora::playback::EngineEvent& event) override;
     void onEngineEventForGeneration(
@@ -176,11 +186,24 @@ private:
         std::optional<std::int64_t> trackId;
     };
 
+    struct PendingQueueAction {
+        bool restartInPlace{false};
+        std::optional<domain::media::MediaLocator> openLocator{};
+    };
+
+    void openInternal(
+        const PlaybackOpenRequest& request,
+        bool fromQueue,
+        CompletionCallback onDone
+    );
+    void handleQueueOpenFailure(CompletionCallback onDone);
+
     void handleEventLocked(
         const aurora::playback::EngineEvent& event,
         std::optional<aurora::playback::SeekRequest>& seekToDispatch,
         std::vector<PendingTrackSelection>& trackSelectionsToDispatch,
-        bool& reapplyDelays
+        bool& reapplyDelays,
+        PendingQueueAction& queueAction
     );
     [[nodiscard]] std::optional<std::int64_t> resolveDefaultTrackLocked(
         domain::playback::TrackKind kind
@@ -259,6 +282,9 @@ private:
     std::optional<std::int64_t> selectedSubtitleTrackId_{};
     std::optional<std::int64_t> selectedVideoTrackId_{};
     std::set<std::int64_t> removedExternalTrackIds_{};
+    domain::queue::PlaybackQueue queue_{};
+    bool queuePlaybackActive_{false};
+    std::size_t consecutiveQueueFailures_{0};
     std::vector<IPlaybackServiceObserver*> observers_{};
 };
 

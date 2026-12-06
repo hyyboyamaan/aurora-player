@@ -319,6 +319,10 @@ Result<void> MockEngine::setAudioDelay(std::chrono::milliseconds delay) {
         return postShutdownError();
     }
     audioDelay_ = delay;
+    ++setAudioDelayCount_;
+    const double sec = static_cast<double>(delay.count()) / 1000.0;
+    properties_["audio-delay"] = sec;
+    emit(events::PropertyChanged{"audio-delay", sec});
     return Result<void>::ok();
 }
 
@@ -328,6 +332,10 @@ Result<void> MockEngine::setSubtitleDelay(std::chrono::milliseconds delay) {
         return postShutdownError();
     }
     subtitleDelay_ = delay;
+    ++setSubDelayCount_;
+    const double sec = static_cast<double>(delay.count()) / 1000.0;
+    properties_["sub-delay"] = sec;
+    emit(events::PropertyChanged{"sub-delay", sec});
     return Result<void>::ok();
 }
 
@@ -520,6 +528,32 @@ std::size_t MockEngine::setMuteCount() const noexcept {
 std::size_t MockEngine::setSpeedCount() const noexcept {
     std::lock_guard<std::mutex> lock(mutex_);
     return setSpeedCount_;
+}
+
+std::size_t MockEngine::setAudioDelayCount() const noexcept {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return setAudioDelayCount_;
+}
+
+std::size_t MockEngine::setSubDelayCount() const noexcept {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return setSubDelayCount_;
+}
+
+std::chrono::milliseconds MockEngine::currentAudioDelay() const noexcept {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return audioDelay_;
+}
+
+std::chrono::milliseconds MockEngine::currentSubtitleDelay() const noexcept {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return subtitleDelay_;
+}
+
+void MockEngine::simulateRecreationReset() noexcept {
+    std::lock_guard<std::mutex> lock(mutex_);
+    audioDelay_ = std::chrono::milliseconds{0};
+    subtitleDelay_ = std::chrono::milliseconds{0};
 }
 
 std::size_t MockEngine::addExternalSubtitleCount() const noexcept {

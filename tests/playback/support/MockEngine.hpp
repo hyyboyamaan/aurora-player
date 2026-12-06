@@ -91,6 +91,11 @@ public:
     [[nodiscard]] std::size_t setVolumeCount() const noexcept;
     [[nodiscard]] std::size_t setMuteCount() const noexcept;
     [[nodiscard]] std::size_t setSpeedCount() const noexcept;
+    [[nodiscard]] std::size_t setAudioDelayCount() const noexcept;
+    [[nodiscard]] std::size_t setSubDelayCount() const noexcept;
+    [[nodiscard]] std::chrono::milliseconds currentAudioDelay() const noexcept;
+    [[nodiscard]] std::chrono::milliseconds currentSubtitleDelay() const noexcept;
+    void simulateRecreationReset() noexcept;
     [[nodiscard]] std::size_t addExternalSubtitleCount() const noexcept;
     [[nodiscard]] std::string lastExternalSubtitlePath() const;
     void injectAddExternalSubtitleFailure(aurora::domain::errors::Error err);
@@ -127,6 +132,8 @@ private:
     std::size_t setVolumeCount_{0};
     std::size_t setMuteCount_{0};
     std::size_t setSpeedCount_{0};
+    std::size_t setAudioDelayCount_{0};
+    std::size_t setSubDelayCount_{0};
     std::size_t addExternalSubtitleCount_{0};
     std::string lastExternalSubtitlePath_{};
     std::optional<aurora::domain::errors::Error> pendingAddSubtitleFailure_{};

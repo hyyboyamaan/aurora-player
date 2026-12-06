@@ -148,6 +148,7 @@ if(AURORA_BUILD_TESTS)
         tests/app/test_app_interfaces.cpp
         tests/app/test_audio_controls.cpp
         tests/app/test_composition.cpp
+        tests/app/test_delays.cpp
         tests/app/test_dispatch.cpp
         tests/app/test_ext_subs.cpp
         tests/app/test_playback_transport.cpp
@@ -189,6 +190,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME app.interfaces COMMAND aurora_core_tests "[app_interfaces]")
     add_test(NAME app.audio_controls COMMAND aurora_core_tests "[audio_controls]")
     add_test(NAME app.composition COMMAND aurora_core_tests "[composition]")
+    add_test(NAME app.delays COMMAND aurora_core_tests "[delays]")
     add_test(NAME app.dispatch COMMAND aurora_core_tests "[dispatch]")
     add_test(NAME app.ext_subs COMMAND aurora_core_tests "[ext_subs]")
     add_test(NAME app.playback_transport COMMAND aurora_core_tests "[playback_transport]")

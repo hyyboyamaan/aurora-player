@@ -204,6 +204,26 @@ void PlaybackViewModel::postTracksUpdate(const std::vector<TrackInfo>& tracks) {
     });
 }
 
+void PlaybackViewModel::postAudioDelayUpdate(qint64 delayMs) {
+    dispatchToUi([this, delayMs]() {
+        AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::postAudioDelayUpdate");
+        if (audioDelayMs_ != delayMs) {
+            audioDelayMs_ = delayMs;
+            emit audioDelayMsChanged();
+        }
+    });
+}
+
+void PlaybackViewModel::postSubDelayUpdate(qint64 delayMs) {
+    dispatchToUi([this, delayMs]() {
+        AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::postSubDelayUpdate");
+        if (subDelayMs_ != delayMs) {
+            subDelayMs_ = delayMs;
+            emit subDelayMsChanged();
+        }
+    });
+}
+
 void PlaybackViewModel::applyState(PlaybackState state) {
     AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::applyState");
     const auto sv = toString(state);

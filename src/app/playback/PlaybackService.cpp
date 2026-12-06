@@ -167,7 +167,33 @@ void PlaybackService::open(const PlaybackOpenRequest& request, CompletionCallbac
         selectedVideoTrackId_.reset();
         removedExternalTrackIds_.clear();
         currentItemKey_ = hashLocatorKey(request.locator.rawString());
+        if (!lastLoadedItemKey_.empty() && currentItemKey_ != lastLoadedItemKey_) {
+            if (recordHistoryEnabled_) {
+                audioDelay_ = loadPersistedDelayPreference(currentItemKey_, true)
+                                  .value_or(std::chrono::milliseconds{0});
+                subDelay_ = loadPersistedDelayPreference(currentItemKey_, false)
+                                .value_or(std::chrono::milliseconds{0});
+            } else {
+                audioDelay_ = std::chrono::milliseconds{0};
+                subDelay_ = std::chrono::milliseconds{0};
+            }
+            notifyAudioDelay(audioDelay_.count());
+            notifySubDelay(subDelay_.count());
+        } else if (recordHistoryEnabled_ && lastLoadedItemKey_.empty()) {
+            const auto savedAudio = loadPersistedDelayPreference(currentItemKey_, true);
+            const auto savedSub = loadPersistedDelayPreference(currentItemKey_, false);
+            if (savedAudio.has_value()) {
+                audioDelay_ = *savedAudio;
+                notifyAudioDelay(audioDelay_.count());
+            }
+            if (savedSub.has_value()) {
+                subDelay_ = *savedSub;
+                notifySubDelay(subDelay_.count());
+            }
+        }
+        lastLoadedItemKey_ = currentItemKey_;
         pendingDefaultTrackPolicy_ = true;
+        pendingDelayReapply_ = true;
         ++trackListGeneration_;
         position_ = PlaybackPosition::create(
             request.startPosition.value_or(std::chrono::milliseconds{0}),
@@ -664,6 +690,185 @@ Result<void> PlaybackService::setPitchCorrectionEnabled(bool enabled) {
     return Result<void>::ok();
 }
 
+Result<void> PlaybackService::setSubDelay(std::chrono::milliseconds delay) {
+    if (delay < kMinDelay || delay > kMaxDelay) {
+        return Result<void>::err(makeError(
+            ErrorCode::ConfigurationInvalid,
+            "error.playback.invalid_delay",
+            "subtitle delay must be within +/-60000 ms"
+        ));
+    }
+
+    std::chrono::milliseconds prevDelay{0};
+    std::uint64_t expectedGen = 0;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        prevDelay = subDelay_;
+        subDelay_ = delay;
+        pendingDelayReapply_ = true;
+        expectedGen = loadGeneration_;
+    }
+
+    Result<void> res = Result<void>::ok();
+    {
+        EngineCallScope scope(mutex_, inEngineCall_, engineCallThread_);
+        res = engine_.setSubtitleDelay(delay);
+    }
+
+    std::string itemKeyCopy;
+    bool allowHistory = false;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (loadGeneration_ != expectedGen) {
+            return Result<void>::err(makeError(
+                ErrorCode::InternalInvalidState,
+                "error.playback.stale_delay",
+                "playback changed while subtitle delay update was in flight"
+            ));
+        }
+        if (res.isErr()) {
+            subDelay_ = prevDelay;
+            return res;
+        }
+        notifySubDelay(subDelay_.count());
+        itemKeyCopy = currentItemKey_;
+        allowHistory = recordHistoryEnabled_;
+    }
+    if (allowHistory && !itemKeyCopy.empty()) {
+        persistDelayPreferenceIfAllowed(itemKeyCopy, false, delay);
+    }
+    return Result<void>::ok();
+}
+
+Result<void> PlaybackService::setSubDelaySeconds(double seconds) {
+    if (!std::isfinite(seconds) || seconds < -60.0 || seconds > 60.0) {
+        return Result<void>::err(makeError(
+            ErrorCode::ConfigurationInvalid,
+            "error.playback.invalid_delay",
+            "subtitle delay seconds must be finite and within +/-60.0 s"
+        ));
+    }
+    const auto ms = std::chrono::milliseconds{static_cast<std::int64_t>(std::llround(seconds * 1000.0))};
+    return setSubDelay(ms);
+}
+
+Result<void> PlaybackService::adjustSubDelay(std::chrono::milliseconds delta) {
+    std::chrono::milliseconds target{0};
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if ((delta.count() > 0 && subDelay_ > kMaxDelay - delta) ||
+            (delta.count() < 0 && subDelay_ < kMinDelay - delta)) {
+            return Result<void>::err(makeError(
+                ErrorCode::ConfigurationInvalid,
+                "error.playback.invalid_delay",
+                "adjusted subtitle delay exceeds +/-60000 ms bounds"
+            ));
+        }
+        target = subDelay_ + delta;
+    }
+    return setSubDelay(target);
+}
+
+Result<void> PlaybackService::resetSubDelay() {
+    return setSubDelay(std::chrono::milliseconds{0});
+}
+
+Result<void> PlaybackService::setAudioDelay(std::chrono::milliseconds delay) {
+    if (delay < kMinDelay || delay > kMaxDelay) {
+        return Result<void>::err(makeError(
+            ErrorCode::ConfigurationInvalid,
+            "error.playback.invalid_delay",
+            "audio delay must be within +/-60000 ms"
+        ));
+    }
+
+    std::chrono::milliseconds prevDelay{0};
+    std::uint64_t expectedGen = 0;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        prevDelay = audioDelay_;
+        audioDelay_ = delay;
+        pendingDelayReapply_ = true;
+        expectedGen = loadGeneration_;
+    }
+
+    Result<void> res = Result<void>::ok();
+    {
+        EngineCallScope scope(mutex_, inEngineCall_, engineCallThread_);
+        res = engine_.setAudioDelay(delay);
+    }
+
+    std::string itemKeyCopy;
+    bool allowHistory = false;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (loadGeneration_ != expectedGen) {
+            return Result<void>::err(makeError(
+                ErrorCode::InternalInvalidState,
+                "error.playback.stale_delay",
+                "playback changed while audio delay update was in flight"
+            ));
+        }
+        if (res.isErr()) {
+            audioDelay_ = prevDelay;
+            return res;
+        }
+        notifyAudioDelay(audioDelay_.count());
+        itemKeyCopy = currentItemKey_;
+        allowHistory = recordHistoryEnabled_;
+    }
+    if (allowHistory && !itemKeyCopy.empty()) {
+        persistDelayPreferenceIfAllowed(itemKeyCopy, true, delay);
+    }
+    return Result<void>::ok();
+}
+
+Result<void> PlaybackService::setAudioDelaySeconds(double seconds) {
+    if (!std::isfinite(seconds) || seconds < -60.0 || seconds > 60.0) {
+        return Result<void>::err(makeError(
+            ErrorCode::ConfigurationInvalid,
+            "error.playback.invalid_delay",
+            "audio delay seconds must be finite and within +/-60.0 s"
+        ));
+    }
+    const auto ms = std::chrono::milliseconds{static_cast<std::int64_t>(std::llround(seconds * 1000.0))};
+    return setAudioDelay(ms);
+}
+
+Result<void> PlaybackService::adjustAudioDelay(std::chrono::milliseconds delta) {
+    std::chrono::milliseconds target{0};
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if ((delta.count() > 0 && audioDelay_ > kMaxDelay - delta) ||
+            (delta.count() < 0 && audioDelay_ < kMinDelay - delta)) {
+            return Result<void>::err(makeError(
+                ErrorCode::ConfigurationInvalid,
+                "error.playback.invalid_delay",
+                "adjusted audio delay exceeds +/-60000 ms bounds"
+            ));
+        }
+        target = audioDelay_ + delta;
+    }
+    return setAudioDelay(target);
+}
+
+Result<void> PlaybackService::resetAudioDelay() {
+    return setAudioDelay(std::chrono::milliseconds{0});
+}
+
+void PlaybackService::reapplyDelaysAfterEngineRecreation() {
+    std::chrono::milliseconds aDelay{0};
+    std::chrono::milliseconds sDelay{0};
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        aDelay = audioDelay_;
+        sDelay = subDelay_;
+    }
+    EngineCallScope scope(mutex_, inEngineCall_, engineCallThread_);
+    (void)engine_.setAudioDelay(aDelay);
+    (void)engine_.setSubtitleDelay(sDelay);
+}
+
 void PlaybackService::flushSettings() {
     persistAudioSettingsIfDue(true);
 }
@@ -1074,6 +1279,7 @@ void PlaybackService::onEngineEventForGeneration(
 ) {
     std::optional<aurora::playback::SeekRequest> seekToDispatch;
     std::vector<PendingTrackSelection> trackSelectionsToDispatch;
+    bool reapplyDelays = false;
     {
         std::lock_guard<std::mutex> lock(mutex_);
         if (generationId != loadGeneration_) {
@@ -1084,12 +1290,16 @@ void PlaybackService::onEngineEventForGeneration(
             );
             return;
         }
-        handleEventLocked(event, seekToDispatch, trackSelectionsToDispatch);
+        handleEventLocked(event, seekToDispatch, trackSelectionsToDispatch, reapplyDelays);
     }
 
     for (const auto& sel : trackSelectionsToDispatch) {
         EngineCallScope scope(mutex_, inEngineCall_, engineCallThread_);
         (void)engine_.selectTrack(sel.kind, sel.trackId);
+    }
+
+    if (reapplyDelays) {
+        reapplyDelaysAfterEngineRecreation();
     }
 
     if (seekToDispatch.has_value()) {
@@ -1113,12 +1323,18 @@ void PlaybackService::onEngineEventForGeneration(
 void PlaybackService::handleEventLocked(
     const aurora::playback::EngineEvent& event,
     std::optional<aurora::playback::SeekRequest>& seekToDispatch,
-    std::vector<PendingTrackSelection>& trackSelectionsToDispatch
+    std::vector<PendingTrackSelection>& trackSelectionsToDispatch,
+    bool& reapplyDelays
 ) {
     if (const auto* sc = std::get_if<aurora::playback::events::StateChanged>(&event)) {
         if (state_ != sc->current) {
             state_ = sc->current;
             notifyState(state_);
+        }
+        if ((state_ == PlaybackState::Playing || state_ == PlaybackState::Paused) &&
+            pendingDelayReapply_) {
+            pendingDelayReapply_ = false;
+            reapplyDelays = true;
         }
         if ((state_ == PlaybackState::Playing || state_ == PlaybackState::Paused) &&
             pendingSeek_.has_value()) {
@@ -1244,6 +1460,30 @@ void PlaybackService::handleEventLocked(
                     pitchCorrectionEnabled_ = *val;
                     settingsDirty_ = true;
                     notifyPitchCorrection(pitchCorrectionEnabled_);
+                }
+            }
+        } else if (propChanged->name == "audio-delay") {
+            if (const auto* val = std::get_if<double>(&propChanged->value)) {
+                if (std::isfinite(*val) && *val >= -60.0 && *val <= 60.0) {
+                    const auto ms = std::chrono::milliseconds{
+                        static_cast<std::int64_t>(std::llround(*val * 1000.0))
+                    };
+                    if (ms != audioDelay_) {
+                        audioDelay_ = ms;
+                        notifyAudioDelay(audioDelay_.count());
+                    }
+                }
+            }
+        } else if (propChanged->name == "sub-delay") {
+            if (const auto* val = std::get_if<double>(&propChanged->value)) {
+                if (std::isfinite(*val) && *val >= -60.0 && *val <= 60.0) {
+                    const auto ms = std::chrono::milliseconds{
+                        static_cast<std::int64_t>(std::llround(*val * 1000.0))
+                    };
+                    if (ms != subDelay_) {
+                        subDelay_ = ms;
+                        notifySubDelay(subDelay_.count());
+                    }
                 }
             }
         }
@@ -1403,6 +1643,72 @@ bool PlaybackService::subtitleAutoDiscoveryEnabled() const noexcept {
 std::string PlaybackService::lastSubtitleWarningKey() const {
     std::lock_guard<std::mutex> lock(mutex_);
     return lastSubtitleWarningKey_;
+}
+
+std::chrono::milliseconds PlaybackService::audioDelay() const noexcept {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return audioDelay_;
+}
+
+std::chrono::milliseconds PlaybackService::subDelay() const noexcept {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return subDelay_;
+}
+
+void PlaybackService::notifyAudioDelay(std::int64_t delayMs) {
+    const auto obsCopy = observers_;
+    uiDispatcher_.post([obsCopy, delayMs]() {
+        for (auto* obs : obsCopy) {
+            if (obs != nullptr) {
+                obs->onPlaybackAudioDelayChanged(delayMs);
+            }
+        }
+    });
+}
+
+void PlaybackService::notifySubDelay(std::int64_t delayMs) {
+    const auto obsCopy = observers_;
+    uiDispatcher_.post([obsCopy, delayMs]() {
+        for (auto* obs : obsCopy) {
+            if (obs != nullptr) {
+                obs->onPlaybackSubDelayChanged(delayMs);
+            }
+        }
+    });
+}
+
+void PlaybackService::persistDelayPreferenceIfAllowed(
+    const std::string& itemKey,
+    bool isAudio,
+    std::chrono::milliseconds delay
+) {
+    if (settingsStore_ == nullptr || itemKey.empty()) {
+        return;
+    }
+    const std::string key =
+        "history.delay." + itemKey + (isAudio ? ".audioMs" : ".subMs");
+    (void)settingsStore_->set(key, SettingValue{static_cast<std::int64_t>(delay.count())});
+}
+
+std::optional<std::chrono::milliseconds> PlaybackService::loadPersistedDelayPreference(
+    const std::string& itemKey,
+    bool isAudio
+) const {
+    if (settingsStore_ == nullptr || itemKey.empty()) {
+        return std::nullopt;
+    }
+    const std::string key =
+        "history.delay." + itemKey + (isAudio ? ".audioMs" : ".subMs");
+    const auto res = settingsStore_->get(key);
+    if (res.isErr() || !res.value().has_value()) {
+        return std::nullopt;
+    }
+    if (const auto* msVal = std::get_if<std::int64_t>(&*res.value())) {
+        if (*msVal >= kMinDelay.count() && *msVal <= kMaxDelay.count()) {
+            return std::chrono::milliseconds{*msVal};
+        }
+    }
+    return std::nullopt;
 }
 
 std::optional<std::int64_t> PlaybackService::resolveDefaultTrackLocked(TrackKind kind) const {

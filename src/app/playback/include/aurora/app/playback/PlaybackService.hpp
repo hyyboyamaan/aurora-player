@@ -37,6 +37,8 @@ public:
         std::optional<std::int64_t> /*subtitleTrackId*/,
         std::optional<std::int64_t> /*videoTrackId*/
     ) {}
+    virtual void onPlaybackAudioDelayChanged(std::int64_t /*delayMs*/) {}
+    virtual void onPlaybackSubDelayChanged(std::int64_t /*delayMs*/) {}
 };
 
 /// Application-layer playback service driving PlaybackStateMachine and IPlaybackEngine.
@@ -57,6 +59,10 @@ public:
     static constexpr double kMaxSoftBoostVolume01 = 1.5;
     static constexpr double kMinSpeed = 0.25;
     static constexpr double kMaxSpeed = 4.0;
+    static constexpr std::chrono::milliseconds kMinDelay{-60000};
+    static constexpr std::chrono::milliseconds kMaxDelay{60000};
+    static constexpr std::chrono::milliseconds kDelayStepSmall{50};
+    static constexpr std::chrono::milliseconds kDelayStepLarge{100};
     static constexpr std::array<double, 9> kSpeedPresets{
         0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 3.0, 4.0
     };
@@ -92,6 +98,15 @@ public:
     domain::errors::Result<void> stepSpeed(int delta);
     domain::errors::Result<void> setSoftBoostEnabled(bool enabled);
     domain::errors::Result<void> setPitchCorrectionEnabled(bool enabled);
+    domain::errors::Result<void> setSubDelay(std::chrono::milliseconds delay);
+    domain::errors::Result<void> setSubDelaySeconds(double seconds);
+    domain::errors::Result<void> adjustSubDelay(std::chrono::milliseconds delta);
+    domain::errors::Result<void> resetSubDelay();
+    domain::errors::Result<void> setAudioDelay(std::chrono::milliseconds delay);
+    domain::errors::Result<void> setAudioDelaySeconds(double seconds);
+    domain::errors::Result<void> adjustAudioDelay(std::chrono::milliseconds delta);
+    domain::errors::Result<void> resetAudioDelay();
+    void reapplyDelaysAfterEngineRecreation();
     void flushSettings();
 
     /// Default-Selection Precedence Table (applied on load when no prior valid selection exists):
@@ -146,6 +161,8 @@ public:
     [[nodiscard]] std::string subtitleFallbackCodepage() const;
     [[nodiscard]] bool subtitleAutoDiscoveryEnabled() const noexcept;
     [[nodiscard]] std::string lastSubtitleWarningKey() const;
+    [[nodiscard]] std::chrono::milliseconds audioDelay() const noexcept;
+    [[nodiscard]] std::chrono::milliseconds subDelay() const noexcept;
 
     void onEngineEvent(const aurora::playback::EngineEvent& event) override;
     void onEngineEventForGeneration(
@@ -162,7 +179,8 @@ private:
     void handleEventLocked(
         const aurora::playback::EngineEvent& event,
         std::optional<aurora::playback::SeekRequest>& seekToDispatch,
-        std::vector<PendingTrackSelection>& trackSelectionsToDispatch
+        std::vector<PendingTrackSelection>& trackSelectionsToDispatch,
+        bool& reapplyDelays
     );
     [[nodiscard]] std::optional<std::int64_t> resolveDefaultTrackLocked(
         domain::playback::TrackKind kind
@@ -189,6 +207,13 @@ private:
     void notifyPitchCorrection(bool enabled);
     void notifyTracks(const std::vector<domain::playback::TrackInfo>& tracks);
     void notifySelectedTracks();
+    void notifyAudioDelay(std::int64_t delayMs);
+    void notifySubDelay(std::int64_t delayMs);
+    void persistDelayPreferenceIfAllowed(const std::string& itemKey, bool isAudio, std::chrono::milliseconds delay);
+    [[nodiscard]] std::optional<std::chrono::milliseconds> loadPersistedDelayPreference(
+        const std::string& itemKey,
+        bool isAudio
+    ) const;
     void loadPersistedAudioSettings();
     void persistAudioSettingsIfDue(bool force);
 
@@ -224,7 +249,11 @@ private:
     bool subtitleAutoDiscoveryEnabled_{false};
     std::string lastSubtitleWarningKey_{};
     std::string currentItemKey_{};
+    std::string lastLoadedItemKey_{};
     bool pendingDefaultTrackPolicy_{false};
+    bool pendingDelayReapply_{false};
+    std::chrono::milliseconds audioDelay_{0};
+    std::chrono::milliseconds subDelay_{0};
     std::uint64_t trackListGeneration_{0};
     std::optional<std::int64_t> selectedAudioTrackId_{};
     std::optional<std::int64_t> selectedSubtitleTrackId_{};

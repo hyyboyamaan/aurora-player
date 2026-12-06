@@ -30,6 +30,10 @@ class PlaybackViewModel : public QObject {
     Q_PROPERTY(bool pitchCorrectionEnabled READ pitchCorrectionEnabled NOTIFY pitchCorrectionChanged)
     Q_PROPERTY(qint64 selectedAudioTrackId READ selectedAudioTrackId NOTIFY tracksChanged)
     Q_PROPERTY(qint64 selectedSubtitleTrackId READ selectedSubtitleTrackId NOTIFY tracksChanged)
+    Q_PROPERTY(qint64 audioDelayMs READ audioDelayMs NOTIFY audioDelayMsChanged)
+    Q_PROPERTY(qint64 subDelayMs READ subDelayMs NOTIFY subDelayMsChanged)
+    Q_PROPERTY(qint64 minDelayMs READ minDelayMs CONSTANT)
+    Q_PROPERTY(qint64 maxDelayMs READ maxDelayMs CONSTANT)
     Q_PROPERTY(QString errorMessageKey READ errorMessageKey NOTIFY errorMessageKeyChanged)
 
 public:
@@ -51,6 +55,10 @@ public:
     [[nodiscard]] bool pitchCorrectionEnabled() const noexcept { return pitchCorrectionEnabled_; }
     [[nodiscard]] qint64 selectedAudioTrackId() const noexcept { return selectedAudioTrackId_; }
     [[nodiscard]] qint64 selectedSubtitleTrackId() const noexcept { return selectedSubtitleTrackId_; }
+    [[nodiscard]] qint64 audioDelayMs() const noexcept { return audioDelayMs_; }
+    [[nodiscard]] qint64 subDelayMs() const noexcept { return subDelayMs_; }
+    [[nodiscard]] qint64 minDelayMs() const noexcept { return -60000; }
+    [[nodiscard]] qint64 maxDelayMs() const noexcept { return 60000; }
     [[nodiscard]] QString errorMessageKey() const noexcept { return errorMessageKey_; }
 
     Q_INVOKABLE void play();
@@ -70,6 +78,8 @@ public:
     void postSpeedUpdate(double speed);
     void postCapabilitiesUpdate(aurora::domain::playback::PlaybackCapabilities caps);
     void postTracksUpdate(const std::vector<aurora::domain::playback::TrackInfo>& tracks);
+    void postAudioDelayUpdate(qint64 delayMs);
+    void postSubDelayUpdate(qint64 delayMs);
 
 signals:
     void playbackStateChanged();
@@ -81,6 +91,8 @@ signals:
     void capabilitiesChanged();
     void pitchCorrectionChanged();
     void tracksChanged();
+    void audioDelayMsChanged();
+    void subDelayMsChanged();
     void errorMessageKeyChanged();
 
 private:
@@ -104,6 +116,8 @@ private:
     bool pitchCorrectionEnabled_{true};
     qint64 selectedAudioTrackId_{-1};
     qint64 selectedSubtitleTrackId_{-1};
+    qint64 audioDelayMs_{0};
+    qint64 subDelayMs_{0};
     QString errorMessageKey_{};
 };
 

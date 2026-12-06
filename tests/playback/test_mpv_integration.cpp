@@ -167,6 +167,8 @@ TEST_CASE("Slice 044: PlaybackService + MpvEngine open, transport, and real EndO
          .needsHw = false,
          .body = [](aurora::tests::playback::ScenarioContext& ctx) {
              IntegrationHarness h(&ctx);
+             INFO("MpvEngine initError: "
+                  << (h.engine.initError() ? h.engine.initError()->diagnosticDetail : "none"));
              REQUIRE(h.engine.isInitialized());
 
              std::optional<Result<void>> openRes;

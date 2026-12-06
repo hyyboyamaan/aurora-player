@@ -11,6 +11,8 @@ TEST_CASE("MpvEngine initializes and shuts down cleanly across 200 cycles",
           "[playback][mpv_lifecycle]") {
     for (int i = 0; i < 200; ++i) {
         MpvEngine engine(MpvEngineConfig{.vo = "null", .ao = "null", .allowNetwork = false});
+        INFO("MpvEngine initError: " << (engine.initError() ? engine.initError()->diagnosticDetail
+                                                            : "none"));
         REQUIRE(engine.isInitialized());
         REQUIRE(engine.stop().isOk());
 

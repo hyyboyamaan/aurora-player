@@ -50,6 +50,8 @@ TEST_CASE("EngineContractTests pass for MpvEngine with synthetic fixture",
 TEST_CASE("MpvEngine getProperty returns typed bool, int64, double, and string values",
           "[playback][engine_contract][mpv]") {
     MpvEngine engine(MpvEngineConfig{.vo = "null", .ao = "null", .allowNetwork = false});
+    INFO("MpvEngine initError: " << (engine.initError() ? engine.initError()->diagnosticDetail
+                                                        : "none"));
     REQUIRE(engine.isInitialized());
 
     REQUIRE(engine.setProperty("mute", PropertyValue{true}).isOk());
@@ -87,6 +89,8 @@ TEST_CASE("MpvEngine emits live TracksChanged from multi_track.mkv",
     }
 
     MpvEngine engine(MpvEngineConfig{.vo = "null", .ao = "null", .allowNetwork = false});
+    INFO("MpvEngine initError: " << (engine.initError() ? engine.initError()->diagnosticDetail
+                                                        : "none"));
     REQUIRE(engine.isInitialized());
     RecordingEventListener listener;
     const auto subId = engine.subscribe(&listener);
@@ -109,6 +113,8 @@ TEST_CASE("MpvEngine emits live TracksChanged from multi_track.mkv",
 TEST_CASE("MpvEngine delivers events outside mutex without deadlocking on re-entrant engine calls",
           "[playback][engine_contract][mpv]") {
     MpvEngine engine(MpvEngineConfig{.vo = "null", .ao = "null", .allowNetwork = false});
+    INFO("MpvEngine initError: " << (engine.initError() ? engine.initError()->diagnosticDetail
+                                                        : "none"));
     REQUIRE(engine.isInitialized());
 
     struct ReentrantProbeListener final : public IEngineEventListener {

@@ -171,26 +171,46 @@ struct MpvEngine::Impl {
         }
 
         // Explicitly disable user config, user scripts, ytdl, and terminal input
-        // per Slice 031 security/isolation requirements (verified against mpv 0.39.0).
-        const auto setOpt = [&](const char* k, const char* v) -> bool {
+        // per Slice 031 security/isolation requirements.
+        const auto setOpt = [&](const char* k, const char* v, bool allowNotFound = false) -> bool {
             const int rc = mpv_set_option_string(candidate.get(), k, v);
             if (rc < 0) {
-                initError = translateMpvError(rc, k);
+                if (allowNotFound && rc == MPV_ERROR_OPTION_NOT_FOUND) {
+                    return true;
+                }
+                initError = translateMpvError(rc, std::string("setOpt(") + k + "=" + v +
+                                                      "): " + mpv_error_string(rc));
                 return false;
             }
             return true;
         };
 
-        if (!setOpt("config", "no") || !setOpt("load-scripts", "no") || !setOpt("ytdl", "no") ||
-            !setOpt("terminal", "no") || !setOpt("input-terminal", "no") ||
-            !setOpt("idle", "yes") || !setOpt("vo", config.vo.c_str()) ||
-            !setOpt("ao", config.ao.c_str())) {
+        // Note: "ytdl" only exists when libmpv is built with Lua (#if HAVE_LUA);
+        // "load-scripts=no" already disables all scripts when Lua is absent.
+        if (!setOpt("config", "no") || !setOpt("load-scripts", "no") ||
+            !setOpt("ytdl", "no", true) || !setOpt("terminal", "no") ||
+            !setOpt("input-terminal", "no") || !setOpt("idle", "yes") ||
+            !setOpt("vo", config.vo.c_str()) || !setOpt("ao", config.ao.c_str())) {
             return;
         }
 
+        (void)mpv_request_log_messages(candidate.get(), "warn");
         const int initRc = mpv_initialize(candidate.get());
         if (initRc < 0) {
-            initError = translateMpvError(initRc, "mpv_initialize");
+            std::string detail = std::string("mpv_initialize: ") + mpv_error_string(initRc);
+            while (const mpv_event* ev = mpv_wait_event(candidate.get(), 0.0)) {
+                if (ev->event_id == MPV_EVENT_NONE) {
+                    break;
+                }
+                if (ev->event_id == MPV_EVENT_LOG_MESSAGE && ev->data != nullptr) {
+                    const auto* msg = static_cast<const mpv_event_log_message*>(ev->data);
+                    if (msg->text != nullptr) {
+                        detail += " | ";
+                        detail += msg->text;
+                    }
+                }
+            }
+            initError = translateMpvError(initRc, detail);
             return;
         }
 
@@ -442,6 +462,11 @@ PlaybackCapabilities MpvEngine::capabilities() const noexcept {
 bool MpvEngine::isInitialized() const noexcept {
     std::lock_guard<std::mutex> lock(impl_->mutex);
     return impl_->initialized && !impl_->shutDown;
+}
+
+std::optional<Error> MpvEngine::initError() const noexcept {
+    std::lock_guard<std::mutex> lock(impl_->mutex);
+    return impl_->initError;
 }
 
 Result<void> MpvEngine::load(const MediaLocator& locator, const LoadOptions& options) {

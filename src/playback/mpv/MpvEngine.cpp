@@ -428,6 +428,7 @@ struct MpvEngine::Impl {
     std::optional<Error> initError{};
     PlaybackState state{PlaybackState::Idle};
     std::optional<std::chrono::milliseconds> knownDuration{};
+    std::optional<MediaLocator> lastLocator{};
     SubscriptionId nextSubId{1};
     std::shared_ptr<ListenerState> listenerState{std::make_shared<ListenerState>()};
     std::deque<std::function<void()>> pendingDeliveries{};
@@ -466,6 +467,7 @@ Result<void> MpvEngine::load(const MediaLocator& locator, const LoadOptions& opt
 
         impl_->startPausedPending = options.startPaused;
         impl_->knownDuration.reset();
+        impl_->lastLocator = locator;
         const int pauseFlag = options.startPaused ? 1 : 0;
         (void)mpv_set_property(impl_->handle.get(), "pause", MPV_FORMAT_FLAG, const_cast<int*>(&pauseFlag));
 
@@ -586,20 +588,41 @@ Result<void> MpvEngine::seek(const SeekRequest& request) {
         }
         const bool wasEnded = (impl_->state == PlaybackState::Ended);
         if (wasEnded) {
+            if (!impl_->lastLocator.has_value()) {
+                return Result<void>::err(makeError(
+                    ErrorCode::InternalInvalidState,
+                    "error.engine.invalid_state",
+                    "seek() in Ended state has no previous media locator"
+                ));
+            }
+            impl_->startPausedPending = false;
             int flag = 0;
             (void)mpv_set_property(impl_->handle.get(), "pause", MPV_FORMAT_FLAG, &flag);
-        }
-        const double sec = static_cast<double>(request.offset.count()) / 1000.0;
-        const std::string secStr = std::to_string(sec);
-        std::string flags = (request.mode == SeekMode::Absolute) ? "absolute" : "relative";
-        flags += (request.precision == SeekPrecision::Exact) ? "+exact" : "+keyframes";
-        const char* cmd[] = {"seek", secStr.c_str(), flags.c_str(), nullptr};
-        const int rc = mpv_command(impl_->handle.get(), cmd);
-        if (rc < 0) {
-            return Result<void>::err(translateMpvError(rc, "seek"));
-        }
-        if (wasEnded) {
+
+            const double baseSec = (request.mode == SeekMode::Relative && impl_->knownDuration.has_value())
+                ? static_cast<double>(impl_->knownDuration->count()) / 1000.0
+                : 0.0;
+            const double offsetSec = static_cast<double>(request.offset.count()) / 1000.0;
+            const double startSec = std::max(0.0, baseSec + offsetSec);
+            const std::string target(impl_->lastLocator->rawString());
+            const std::string startOpt = "start=" + std::to_string(startSec);
+            // mpv 0.42 loadfile signature: loadfile <url> [<flags> [<index> [<options>]]]
+            const char* cmd[] = {"loadfile", target.c_str(), "replace", "-1", startOpt.c_str(), nullptr};
+            const int rc = mpv_command(impl_->handle.get(), cmd);
+            if (rc < 0) {
+                return Result<void>::err(translateMpvError(rc, "seek"));
+            }
             impl_->transitionToLocked(PlaybackState::Playing, externalTasks);
+        } else {
+            const double sec = static_cast<double>(request.offset.count()) / 1000.0;
+            const std::string secStr = std::to_string(sec);
+            std::string flags = (request.mode == SeekMode::Absolute) ? "absolute" : "relative";
+            flags += (request.precision == SeekPrecision::Exact) ? "+exact" : "+keyframes";
+            const char* cmd[] = {"seek", secStr.c_str(), flags.c_str(), nullptr};
+            const int rc = mpv_command(impl_->handle.get(), cmd);
+            if (rc < 0) {
+                return Result<void>::err(translateMpvError(rc, "seek"));
+            }
         }
     }
     for (auto& t : externalTasks) {

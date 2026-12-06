@@ -440,7 +440,6 @@ void PlaybackService::seek(const PlaybackSeekTarget& target, CompletionCallback 
     }
 
     aurora::playback::SeekRequest req{};
-    bool transitionedFromEnded = false;
     {
         std::lock_guard<std::mutex> lock(mutex_);
         if (state_ == PlaybackState::Idle || state_ == PlaybackState::Error) {
@@ -461,18 +460,7 @@ void PlaybackService::seek(const PlaybackSeekTarget& target, CompletionCallback 
             }
             return;
         }
-        if (state_ == PlaybackState::Ended) {
-            const auto tr = PlaybackStateMachine::transition(state_, PlaybackEvent::PlayRequested);
-            if (tr.isOk()) {
-                state_ = tr.value().to;
-                transitionedFromEnded = true;
-            }
-        }
         req = buildClampedSeekLocked(target);
-    }
-
-    if (transitionedFromEnded) {
-        notifyState(PlaybackState::Playing);
     }
 
     Result<void> res = Result<void>::ok();
@@ -480,14 +468,29 @@ void PlaybackService::seek(const PlaybackSeekTarget& target, CompletionCallback 
         EngineCallScope scope(mutex_, inEngineCall_, engineCallThread_);
         res = engine_.seek(req);
     }
-    if (res.isOk() && req.mode == aurora::playback::SeekMode::Absolute) {
-        PlaybackPosition updated{};
+    if (res.isOk()) {
+        bool transitionedFromEnded = false;
+        std::optional<PlaybackPosition> updatedPosition;
         {
             std::lock_guard<std::mutex> lock(mutex_);
-            position_ = PlaybackPosition::create(req.offset, position_.duration);
-            updated = position_;
+            if (state_ == PlaybackState::Ended) {
+                const auto tr = PlaybackStateMachine::transition(state_, PlaybackEvent::PlayRequested);
+                if (tr.isOk()) {
+                    state_ = tr.value().to;
+                    transitionedFromEnded = true;
+                }
+            }
+            if (req.mode == aurora::playback::SeekMode::Absolute) {
+                position_ = PlaybackPosition::create(req.offset, position_.duration);
+                updatedPosition = position_;
+            }
         }
-        notifyPosition(updated);
+        if (transitionedFromEnded) {
+            notifyState(PlaybackState::Playing);
+        }
+        if (updatedPosition.has_value()) {
+            notifyPosition(*updatedPosition);
+        }
     }
     if (onDone) {
         onDone(res);

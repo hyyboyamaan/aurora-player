@@ -36,7 +36,7 @@
   - **043** (`fix(ui): harden render lifecycle across resize and shutdown`):
     - Added `RenderResourceCounters` (`contextsCreated/Destroyed`, `framebuffersCreated/Destroyed`, `texturesCreated/Destroyed`) to `IVideoRenderer` + `MpvVideoRenderer` + `VideoSurfaceRenderer` + `MpvEngine::shutdown()` (`assertAllZero`).
     - Preserved `mpv_render_context` across rapid resize, zero-size minimize/restore, monitor moves, and fullscreen toggles (`contextsCreated == 1`).
-    - Added surface-loss recovery & non-modal `surfaceNotice` (`notice.video.surface_lost_recovering` -> `notice.video.surface_recovered` / `error.video.surface_lost`).
+    - Added surface-loss recovery & non-modal `surfaceNotice` (`notice.video.surface_lost_recovering` -> `notice.video.surface_recovered` / `error.video.surface_lost`) — **simulated only (`FakeVideoRenderer`); real GPU reset / display sleep not yet tested on hardware**.
     - Added headless `ui.render_lifecycle` (resize storm, 3 shutdown paths, surface-loss recover/error; runs on Linux ASan/TSan CI) and windowed 500-toggle `ui.render_stress` (`needs-hw;interactive-session-only`, excluded from headless Linux CI via `-LE needs-hw`).
   - **044** (`test(playback): add real MpvEngine + PlaybackService integration suite`):
     - Exercised `PlaybackService` + `MpvEngine` (`vo=null`, `ao=null`, `config=no`, `load-scripts=no`) against real `ffmpeg`-generated fixtures in `tests/playback/test_mpv_integration.cpp` via the `PlaybackScenario` DSL (`tests/playback/support/PlaybackScenario.hpp`: hard per-scenario timeout, `needs-hw` flag, timing JSON output at `build/dev-debug/playback_scenario_timings.json`; `playback.mpv_integration`, 8 test cases / 123 assertions).

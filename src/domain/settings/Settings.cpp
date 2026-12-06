@@ -195,11 +195,12 @@ class MiniJsonParser {
 
     std::optional<JsonVal> parseArray(std::size_t depth) {
         ++pos_;
-        JsonArr arr;
+        std::optional<JsonVal> out(std::in_place, JsonVal{JsonArr{}});
+        auto& arr = std::get<JsonArr>(out->data);
         skipWs();
         if (pos_ < input_.size() && input_[pos_] == ']') {
             ++pos_;
-            return JsonVal{std::move(arr)};
+            return out;
         }
         while (true) {
             auto elem = parseValue(depth);
@@ -213,7 +214,7 @@ class MiniJsonParser {
             }
             if (input_[pos_] == ']') {
                 ++pos_;
-                return JsonVal{std::move(arr)};
+                return out;
             }
             if (input_[pos_] != ',') {
                 return std::nullopt;
@@ -224,11 +225,12 @@ class MiniJsonParser {
 
     std::optional<JsonVal> parseObject(std::size_t depth) {
         ++pos_;
-        JsonObj obj;
+        std::optional<JsonVal> out(std::in_place, JsonVal{JsonObj{}});
+        auto& obj = std::get<JsonObj>(out->data);
         skipWs();
         if (pos_ < input_.size() && input_[pos_] == '}') {
             ++pos_;
-            return JsonVal{std::move(obj)};
+            return out;
         }
         while (true) {
             skipWs();
@@ -252,7 +254,7 @@ class MiniJsonParser {
             }
             if (input_[pos_] == '}') {
                 ++pos_;
-                return JsonVal{std::move(obj)};
+                return out;
             }
             if (input_[pos_] != ',') {
                 return std::nullopt;

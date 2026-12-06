@@ -54,8 +54,16 @@ public:
     ) = 0;
     virtual void addExternalSubtitle(
         const domain::media::MediaLocator& subtitleLocator,
+        bool selectNow,
         CompletionCallback onDone
     ) = 0;
+    void addExternalSubtitle(
+        const domain::media::MediaLocator& subtitleLocator,
+        CompletionCallback onDone
+    ) {
+        addExternalSubtitle(subtitleLocator, true, std::move(onDone));
+    }
+    virtual domain::errors::Result<void> removeExternalSubtitle(std::int64_t trackId) = 0;
 
     virtual domain::errors::Result<std::uint64_t> enqueue(domain::media::MediaItem item) = 0;
     virtual domain::errors::Result<void> removeFromQueue(std::size_t index) = 0;

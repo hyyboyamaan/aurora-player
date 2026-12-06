@@ -65,6 +65,7 @@ public:
     virtual void unobserveByUserdata(std::uint64_t replyUserdata) = 0;
     virtual bool setPropertyInt64(std::string_view /*name*/, std::int64_t /*value*/) { return false; }
     virtual bool setPropertyString(std::string_view /*name*/, std::string_view /*value*/) { return false; }
+    virtual bool executeCommandArgs(const std::vector<std::string>& /*args*/) { return false; }
 };
 
 struct MpvNodeTrack {
@@ -125,6 +126,18 @@ bool applyMpvTrackSelection(
     IMpvPropertyBackend& backend,
     domain::playback::TrackKind kind,
     std::optional<std::int64_t> trackId
+);
+
+/// Builds discrete argv items for mpv's `sub-add` command (never string-concatenated).
+[[nodiscard]] std::vector<std::string> buildMpvSubAddCommand(
+    std::string_view path,
+    bool selectNow
+);
+
+bool applyMpvSubAdd(
+    IMpvPropertyBackend& backend,
+    std::string_view path,
+    bool selectNow
 );
 
 } // namespace aurora::playback::mpv

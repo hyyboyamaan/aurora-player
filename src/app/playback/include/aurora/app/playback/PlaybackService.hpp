@@ -4,6 +4,7 @@
 #include "aurora/app/ISettingsStore.hpp"
 #include "aurora/app/ISystemServices.hpp"
 #include "aurora/app/concurrency/IDispatcher.hpp"
+#include "aurora/app/playback/SubtitleLoader.hpp"
 #include "aurora/app/storage/IFileSystem.hpp"
 #include "aurora/domain/logging/ILogger.hpp"
 #include "aurora/domain/playback/PlaybackError.hpp"
@@ -14,6 +15,7 @@
 #include <cstdint>
 #include <functional>
 #include <mutex>
+#include <set>
 #include <thread>
 #include <vector>
 
@@ -106,10 +108,14 @@ public:
     void setPreferredAudioLanguage(std::string language);
     void setPreferredSubtitleLanguage(std::string language);
     void setRecordHistoryEnabled(bool enabled);
+    void setSubtitleFallbackCodepage(std::string codepage);
+    void setSubtitleAutoDiscoveryEnabled(bool enabled);
     void addExternalSubtitle(
         const domain::media::MediaLocator& subtitleLocator,
+        bool selectNow,
         CompletionCallback onDone
     ) override;
+    domain::errors::Result<void> removeExternalSubtitle(std::int64_t trackId) override;
 
     domain::errors::Result<std::uint64_t> enqueue(domain::media::MediaItem item) override;
     domain::errors::Result<void> removeFromQueue(std::size_t index) override;
@@ -137,6 +143,9 @@ public:
     [[nodiscard]] std::string preferredAudioLanguage() const;
     [[nodiscard]] std::string preferredSubtitleLanguage() const;
     [[nodiscard]] bool recordHistoryEnabled() const noexcept;
+    [[nodiscard]] std::string subtitleFallbackCodepage() const;
+    [[nodiscard]] bool subtitleAutoDiscoveryEnabled() const noexcept;
+    [[nodiscard]] std::string lastSubtitleWarningKey() const;
 
     void onEngineEvent(const aurora::playback::EngineEvent& event) override;
     void onEngineEventForGeneration(
@@ -211,12 +220,16 @@ private:
     std::string preferredAudioLanguage_{};
     std::string preferredSubtitleLanguage_{};
     bool recordHistoryEnabled_{false};
+    std::string subtitleFallbackCodepage_{};
+    bool subtitleAutoDiscoveryEnabled_{false};
+    std::string lastSubtitleWarningKey_{};
     std::string currentItemKey_{};
     bool pendingDefaultTrackPolicy_{false};
     std::uint64_t trackListGeneration_{0};
     std::optional<std::int64_t> selectedAudioTrackId_{};
     std::optional<std::int64_t> selectedSubtitleTrackId_{};
     std::optional<std::int64_t> selectedVideoTrackId_{};
+    std::set<std::int64_t> removedExternalTrackIds_{};
     std::vector<IPlaybackServiceObserver*> observers_{};
 };
 

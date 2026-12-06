@@ -19,6 +19,10 @@
     - `PlaybackService::selectTrack` & `tracks()` with track-id/kind validation, `EngineCallScope` in-flight track-list re-validation, 4-tier default-selection policy (user language -> forced subtitle -> container default -> first audio / off subtitle), mid-playback `TracksChanged` retention/invalidation, and privacy-gated per-item preference persistence (`privacy.recordHistory`).
     - `TrackInfo::displayName()` sanitized for ASCII/C1 control characters and UTF-8-safely capped at 128 bytes.
     - `src/playback/mpv/MpvPropertyTable.{hpp,cpp}` maps `Audio`/`Subtitle`/`Video` selections to `aid`/`sid`/`vid` (`"no"` when off), tested via `FakePropertyBackend`.
+  - **039** (`feat(app): add external subtitle loading`):
+    - `IPlaybackService` / `PlaybackService::addExternalSubtitle(locator, selectNow, onDone)` and `removeExternalSubtitle(trackId)` with pre-engine validation (10 MB size cap, `.srt`/`.ass`/`.ssa`/`.vtt`/`.sub` allow-list, readability, binary check).
+    - `SubtitleLoader`: pure `detectSubtitleEncoding` (UTF-8, UTF-8/UTF-16 LE/BE BOMs, fallback codepage setting empty by default, replacement-character ratio `> 5%` poor-decode warning) and pure `discoverSiblingSubtitles` policy (OFF by default).
+    - `src/playback/mpv/MpvPropertyTable.{hpp,cpp}` maps `sub-add` to discrete argv items (`{"sub-add", path, "select"|"auto"}`), tested via `FakePropertyBackend`.
 
 ## 2. Deferred to Slice 044
 
@@ -34,6 +38,8 @@
   - `MpvEngine` round-trip verification for `volume`, `mute`, `speed`, and `audio-pitch-correction` properties against real `libmpv` (currently exercised against `MockEngine` + `ManualDispatcher` + `FakeAppClock`).
 - **Real multi-track MKV checks (Slice 038)**:
   - Multi-track MKV audio/subtitle enumeration and live `aid`/`sid`/`vid` switching against real `libmpv` (currently exercised against `MockEngine` and `FakePropertyBackend`).
+- **Real external subtitle checks (Slice 039)**:
+  - Loading and rendering real SRT and ASS external subtitle files via `libmpv` `sub-add` (currently exercised against `MockEngine`, in-memory byte buffers, `FakePropertyBackend`, and an in-memory filesystem).
 
 ## 3. Concurrency & Contract Hygiene
 
@@ -68,5 +74,5 @@ pwsh -File tools/scripts/check_boundaries.ps1
 
 ## 6. Next Slice / What Is Left
 
-- **Next**: **Slice 039** (External subtitles & audio/subtitle delay) — not started.
+- **Next**: **Slice 040** (Audio/subtitle delay & frame step) — not started.
 - **Later**: **Slice 042** prerequisite (add ASan preset + Linux ASan/TSan CI job in `.github/workflows/ci.yml`), and **Slice 044** (real-media `libmpv` + `ffmpeg` fixture seeks/open checks listed in Section 2).

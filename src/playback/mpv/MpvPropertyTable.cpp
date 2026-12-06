@@ -164,4 +164,19 @@ bool applyMpvTrackSelection(
     return false;
 }
 
+std::vector<std::string> buildMpvSubAddCommand(std::string_view path, bool selectNow) {
+    return {
+        "sub-add",
+        std::string(path),
+        selectNow ? "select" : "auto",
+    };
+}
+
+bool applyMpvSubAdd(IMpvPropertyBackend& backend, std::string_view path, bool selectNow) {
+    if (path.empty()) {
+        return false;
+    }
+    return backend.executeCommandArgs(buildMpvSubAddCommand(path, selectNow));
+}
+
 } // namespace aurora::playback::mpv

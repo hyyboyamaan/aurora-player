@@ -74,6 +74,7 @@ add_library(aurora_app_core STATIC
     src/app/playback/AudioControlsModel.cpp
     src/app/playback/PlaybackService.cpp
     src/app/playback/SeekBarModel.cpp
+    src/app/playback/SubtitleLoader.cpp
     src/app/storage/JsonSettingsStore.cpp
     src/app/storage/StdFileSystem.cpp
 )
@@ -148,6 +149,7 @@ if(AURORA_BUILD_TESTS)
         tests/app/test_audio_controls.cpp
         tests/app/test_composition.cpp
         tests/app/test_dispatch.cpp
+        tests/app/test_ext_subs.cpp
         tests/app/test_playback_transport.cpp
         tests/app/test_seek.cpp
         tests/app/test_settings_store.cpp
@@ -188,6 +190,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME app.audio_controls COMMAND aurora_core_tests "[audio_controls]")
     add_test(NAME app.composition COMMAND aurora_core_tests "[composition]")
     add_test(NAME app.dispatch COMMAND aurora_core_tests "[dispatch]")
+    add_test(NAME app.ext_subs COMMAND aurora_core_tests "[ext_subs]")
     add_test(NAME app.playback_transport COMMAND aurora_core_tests "[playback_transport]")
     add_test(NAME app.seek COMMAND aurora_core_tests "[seek]")
     add_test(NAME app.settings_store COMMAND aurora_core_tests "[settings_store]")

@@ -281,10 +281,17 @@ Result<void> MockEngine::selectTrack(TrackKind kind, std::optional<std::int64_t>
     return Result<void>::ok();
 }
 
-Result<void> MockEngine::addExternalSubtitle(const MediaLocator&) {
+Result<void> MockEngine::addExternalSubtitle(const MediaLocator& locator) {
     std::lock_guard<std::mutex> lock(mutex_);
     if (shutDown_) {
         return postShutdownError();
+    }
+    ++addExternalSubtitleCount_;
+    lastExternalSubtitlePath_ = std::string(locator.rawString());
+    if (pendingAddSubtitleFailure_.has_value()) {
+        auto err = std::move(*pendingAddSubtitleFailure_);
+        pendingAddSubtitleFailure_.reset();
+        return Result<void>::err(std::move(err));
     }
     if (state_ != PlaybackState::Playing && state_ != PlaybackState::Paused &&
         state_ != PlaybackState::Buffering) {
@@ -513,6 +520,21 @@ std::size_t MockEngine::setMuteCount() const noexcept {
 std::size_t MockEngine::setSpeedCount() const noexcept {
     std::lock_guard<std::mutex> lock(mutex_);
     return setSpeedCount_;
+}
+
+std::size_t MockEngine::addExternalSubtitleCount() const noexcept {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return addExternalSubtitleCount_;
+}
+
+std::string MockEngine::lastExternalSubtitlePath() const {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return lastExternalSubtitlePath_;
+}
+
+void MockEngine::injectAddExternalSubtitleFailure(Error err) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    pendingAddSubtitleFailure_ = std::move(err);
 }
 
 double MockEngine::currentVolume() const noexcept {

@@ -49,8 +49,14 @@ public:
         return true;
     }
 
+    bool executeCommandArgs(const std::vector<std::string>& args) override {
+        commands.push_back(args);
+        return true;
+    }
+
     std::map<std::string, std::int64_t> intProps{};
     std::map<std::string, std::string> stringProps{};
+    std::vector<std::vector<std::string>> commands{};
 };
 
 } // namespace
@@ -140,4 +146,26 @@ TEST_CASE("Track selection maps to mpv aid/sid/vid properties via fake property 
 
     REQUIRE(applyMpvTrackSelection(backend, TrackKind::Audio, std::nullopt));
     REQUIRE(backend.stringProps["aid"] == "no");
+}
+
+TEST_CASE("External subtitle maps to discrete mpv sub-add argv command", "[playback][mpv_props][ext_subs]") {
+    FakePropertyBackend backend;
+
+    REQUIRE(applyMpvSubAdd(backend, "/subs/movie with spaces; --flag.srt", true));
+    REQUIRE(backend.commands.size() == 1);
+    REQUIRE(backend.commands[0] == std::vector<std::string>{
+        "sub-add",
+        "/subs/movie with spaces; --flag.srt",
+        "select",
+    });
+
+    REQUIRE(applyMpvSubAdd(backend, "/subs/auto.ass", false));
+    REQUIRE(backend.commands.size() == 2);
+    REQUIRE(backend.commands[1] == std::vector<std::string>{
+        "sub-add",
+        "/subs/auto.ass",
+        "auto",
+    });
+
+    REQUIRE_FALSE(applyMpvSubAdd(backend, "", true));
 }

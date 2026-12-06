@@ -165,6 +165,7 @@ void PlaybackService::open(const PlaybackOpenRequest& request, CompletionCallbac
         selectedAudioTrackId_.reset();
         selectedSubtitleTrackId_.reset();
         selectedVideoTrackId_.reset();
+        removedExternalTrackIds_.clear();
         currentItemKey_ = hashLocatorKey(request.locator.rawString());
         pendingDefaultTrackPolicy_ = true;
         ++trackListGeneration_;
@@ -312,6 +313,7 @@ void PlaybackService::stop(CompletionCallback onDone) {
         selectedAudioTrackId_.reset();
         selectedSubtitleTrackId_.reset();
         selectedVideoTrackId_.reset();
+        removedExternalTrackIds_.clear();
         currentItemKey_.clear();
         pendingDefaultTrackPolicy_ = false;
         ++trackListGeneration_;
@@ -775,10 +777,216 @@ void PlaybackService::setRecordHistoryEnabled(bool enabled) {
     recordHistoryEnabled_ = enabled;
 }
 
-void PlaybackService::addExternalSubtitle(const MediaLocator&, CompletionCallback onDone) {
-    if (onDone) {
-        onDone(Result<void>::err(makeError(ErrorCode::InternalNotImplemented, "error.not_implemented")));
+void PlaybackService::setSubtitleFallbackCodepage(std::string codepage) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    subtitleFallbackCodepage_ = std::move(codepage);
+}
+
+void PlaybackService::setSubtitleAutoDiscoveryEnabled(bool enabled) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    subtitleAutoDiscoveryEnabled_ = enabled;
+}
+
+void PlaybackService::addExternalSubtitle(
+    const MediaLocator& subtitleLocator,
+    bool selectNow,
+    CompletionCallback onDone
+) {
+    if (!engine_.capabilities().has(PlaybackCapability::ExternalSubtitles)) {
+        if (onDone) {
+            onDone(Result<void>::err(makeError(
+                ErrorCode::InternalInvalidState,
+                "error.subtitle.unsupported",
+                "external subtitles are unsupported by engine"
+            )));
+        }
+        return;
     }
+
+    if (!subtitleLocator.isLocalPath() ||
+        !isAllowedSubtitleExtension(subtitleLocator.rawString())) {
+        if (onDone) {
+            onDone(Result<void>::err(makeError(
+                ErrorCode::ConfigurationInvalid,
+                "error.subtitle.unsupported_extension",
+                "unsupported subtitle file extension"
+            )));
+        }
+        return;
+    }
+
+    if (!fileSystem_.exists(subtitleLocator.rawString())) {
+        if (onDone) {
+            onDone(Result<void>::err(makeError(
+                ErrorCode::FileNotFound,
+                "error.subtitle.unreadable",
+                "external subtitle file not found"
+            )));
+        }
+        return;
+    }
+
+    const auto readRes = fileSystem_.readFile(subtitleLocator.rawString());
+    if (readRes.isErr()) {
+        if (onDone) {
+            onDone(Result<void>::err(makeError(
+                ErrorCode::FileReadFailed,
+                "error.subtitle.unreadable",
+                "failed to read external subtitle file"
+            )));
+        }
+        return;
+    }
+
+    const std::string& bytes = readRes.value();
+    if (bytes.empty()) {
+        if (onDone) {
+            onDone(Result<void>::err(makeError(
+                ErrorCode::ConfigurationInvalid,
+                "error.subtitle.empty",
+                "external subtitle file is empty"
+            )));
+        }
+        return;
+    }
+    if (bytes.size() > kMaxExternalSubtitleBytes) {
+        if (onDone) {
+            onDone(Result<void>::err(makeError(
+                ErrorCode::ConfigurationInvalid,
+                "error.subtitle.too_large",
+                "external subtitle file exceeds 10 MB cap"
+            )));
+        }
+        return;
+    }
+
+    std::string fallbackCodepageCopy;
+    std::uint64_t expectedGen = 0;
+    std::optional<std::int64_t> priorSubId;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (state_ != PlaybackState::Playing && state_ != PlaybackState::Paused &&
+            state_ != PlaybackState::Buffering) {
+            if (onDone) {
+                onDone(Result<void>::err(makeError(
+                    ErrorCode::InternalInvalidState,
+                    "error.engine.invalid_state",
+                    "cannot add external subtitle in current playback state"
+                )));
+            }
+            return;
+        }
+        fallbackCodepageCopy = subtitleFallbackCodepage_;
+        expectedGen = loadGeneration_;
+        priorSubId = selectedSubtitleTrackId_;
+        lastSubtitleWarningKey_.clear();
+    }
+
+    const auto enc = detectSubtitleEncoding(bytes, fallbackCodepageCopy);
+    if (enc.isBinary) {
+        if (onDone) {
+            onDone(Result<void>::err(makeError(
+                ErrorCode::ConfigurationInvalid,
+                "error.subtitle.binary_file",
+                "external subtitle file appears to be binary"
+            )));
+        }
+        return;
+    }
+    if (enc.poorDecodeWarning) {
+        {
+            std::lock_guard<std::mutex> lock(mutex_);
+            lastSubtitleWarningKey_ = enc.warningKey;
+        }
+        AURORA_LOG_WARN(
+            logger_,
+            "app.playback",
+            "external subtitle decoded with high replacement-character ratio"
+        );
+    }
+
+    Result<void> engRes = Result<void>::ok();
+    {
+        EngineCallScope scope(mutex_, inEngineCall_, engineCallThread_);
+        engRes = engine_.addExternalSubtitle(subtitleLocator);
+    }
+
+    bool superseded = false;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (loadGeneration_ != expectedGen) {
+            superseded = true;
+        }
+    }
+    if (superseded) {
+        AURORA_LOG_DEBUG(
+            logger_,
+            "app.playback",
+            "discarding stale addExternalSubtitle result after media stop/reopen"
+        );
+        if (onDone) {
+            onDone(Result<void>::err(makeError(
+                ErrorCode::InternalInvalidState,
+                "error.subtitle.stale_load",
+                "media changed while adding external subtitle"
+            )));
+        }
+        return;
+    }
+
+    if (engRes.isErr()) {
+        if (onDone) {
+            onDone(engRes);
+        }
+        return;
+    }
+
+    if (!selectNow) {
+        EngineCallScope scope(mutex_, inEngineCall_, engineCallThread_);
+        (void)engine_.selectTrack(TrackKind::Subtitle, priorSubId);
+        std::lock_guard<std::mutex> lock(mutex_);
+        selectedSubtitleTrackId_ = priorSubId;
+        syncSelectedFlagsLocked();
+        notifyTracks(tracks_);
+        notifySelectedTracks();
+    }
+
+    if (onDone) {
+        onDone(Result<void>::ok());
+    }
+}
+
+Result<void> PlaybackService::removeExternalSubtitle(std::int64_t trackId) {
+    bool wasSelected = false;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        const auto it = std::find_if(tracks_.begin(), tracks_.end(), [&](const TrackInfo& t) {
+            return t.id == trackId && t.kind == TrackKind::Subtitle && t.isExternal;
+        });
+        if (it == tracks_.end()) {
+            return Result<void>::err(makeError(
+                ErrorCode::PlaybackTrackNotFound,
+                "error.playback.track_not_found",
+                "external subtitle track not found"
+            ));
+        }
+        wasSelected = selectedSubtitleTrackId_.has_value() && (*selectedSubtitleTrackId_ == trackId);
+        tracks_.erase(it);
+        removedExternalTrackIds_.insert(trackId);
+        if (wasSelected) {
+            selectedSubtitleTrackId_.reset();
+        }
+        ++trackListGeneration_;
+        syncSelectedFlagsLocked();
+        notifyTracks(tracks_);
+        notifySelectedTracks();
+    }
+
+    if (wasSelected) {
+        EngineCallScope scope(mutex_, inEngineCall_, engineCallThread_);
+        return engine_.selectTrack(TrackKind::Subtitle, std::nullopt);
+    }
+    return Result<void>::ok();
 }
 
 Result<std::uint64_t> PlaybackService::enqueue(MediaItem) {
@@ -925,8 +1133,18 @@ void PlaybackService::handleEventLocked(
         position_ = PlaybackPosition::create(position_.position, dc->duration);
         notifyPosition(position_);
     } else if (const auto* tc = std::get_if<aurora::playback::events::TracksChanged>(&event)) {
+        if (state_ == PlaybackState::Idle) {
+            return;
+        }
         ++trackListGeneration_;
-        tracks_ = tc->tracks;
+        tracks_.clear();
+        tracks_.reserve(tc->tracks.size());
+        for (const auto& t : tc->tracks) {
+            if (t.isExternal && removedExternalTrackIds_.count(t.id) > 0) {
+                continue;
+            }
+            tracks_.push_back(t);
+        }
 
         auto validateExisting = [&](TrackKind kind, std::optional<std::int64_t>& sel) {
             if (!sel.has_value()) {
@@ -944,6 +1162,14 @@ void PlaybackService::handleEventLocked(
         validateExisting(TrackKind::Audio, selectedAudioTrackId_);
         validateExisting(TrackKind::Subtitle, selectedSubtitleTrackId_);
         validateExisting(TrackKind::Video, selectedVideoTrackId_);
+
+        // Reflect newly added external subtitle selection when engine marks an external track selected
+        for (const auto& t : tracks_) {
+            if (t.kind == TrackKind::Subtitle && t.isExternal && t.isSelected) {
+                selectedSubtitleTrackId_ = t.id;
+                break;
+            }
+        }
 
         if (pendingDefaultTrackPolicy_) {
             pendingDefaultTrackPolicy_ = false;
@@ -1162,6 +1388,21 @@ std::string PlaybackService::preferredSubtitleLanguage() const {
 bool PlaybackService::recordHistoryEnabled() const noexcept {
     std::lock_guard<std::mutex> lock(mutex_);
     return recordHistoryEnabled_;
+}
+
+std::string PlaybackService::subtitleFallbackCodepage() const {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return subtitleFallbackCodepage_;
+}
+
+bool PlaybackService::subtitleAutoDiscoveryEnabled() const noexcept {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return subtitleAutoDiscoveryEnabled_;
+}
+
+std::string PlaybackService::lastSubtitleWarningKey() const {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return lastSubtitleWarningKey_;
 }
 
 std::optional<std::int64_t> PlaybackService::resolveDefaultTrackLocked(TrackKind kind) const {

@@ -85,11 +85,16 @@ public:
 
     void addExternalSubtitle(
         const aurora::domain::media::MediaLocator&,
+        bool,
         CompletionCallback onDone
     ) override {
         if (onDone) {
             onDone(aurora::domain::errors::Result<void>::ok());
         }
+    }
+
+    aurora::domain::errors::Result<void> removeExternalSubtitle(std::int64_t) override {
+        return aurora::domain::errors::Result<void>::ok();
     }
 
     aurora::domain::errors::Result<std::uint64_t> enqueue(aurora::domain::media::MediaItem item) override {

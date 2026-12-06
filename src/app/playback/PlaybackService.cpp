@@ -921,21 +921,24 @@ Result<void> PlaybackService::selectTrack(TrackKind kind, std::optional<std::int
     {
         std::lock_guard<std::mutex> lock(mutex_);
         if (trackId.has_value()) {
-            const auto it = std::find_if(tracks_.begin(), tracks_.end(), [&](const TrackInfo& t) {
-                return t.id == *trackId;
+            const auto exactIt = std::find_if(tracks_.begin(), tracks_.end(), [&](const TrackInfo& t) {
+                return t.id == *trackId && t.kind == kind;
             });
-            if (it == tracks_.end()) {
+            if (exactIt == tracks_.end()) {
+                const auto anyKindIt = std::find_if(tracks_.begin(), tracks_.end(), [&](const TrackInfo& t) {
+                    return t.id == *trackId;
+                });
+                if (anyKindIt != tracks_.end()) {
+                    return Result<void>::err(makeError(
+                        ErrorCode::PlaybackTrackNotFound,
+                        "error.playback.track_wrong_kind",
+                        "track id does not match requested track kind"
+                    ));
+                }
                 return Result<void>::err(makeError(
                     ErrorCode::PlaybackTrackNotFound,
                     "error.playback.track_not_found",
                     "unknown or stale track id"
-                ));
-            }
-            if (it->kind != kind) {
-                return Result<void>::err(makeError(
-                    ErrorCode::PlaybackTrackNotFound,
-                    "error.playback.track_wrong_kind",
-                    "track id does not match requested track kind"
                 ));
             }
         }

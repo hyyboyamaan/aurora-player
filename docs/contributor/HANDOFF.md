@@ -83,16 +83,15 @@ pwsh -File tools/scripts/check_boundaries.ps1
 - Untracked Slice 0 placeholder files/directories in working tree: `src/persistence/`, `src/platform/`, `src/playback/include/`, `src/playback/mpv/README.md`, `src/ui/README.md`.
 - Real tree is authoritative (`AGENTS.md` and `docs/architecture/OVERVIEW.md` updated to match); duplicate `docs/architecture/adr/` ADRs merged into `docs/decisions/` (`0009`, `0010`) and `scripts/check_boundaries.ps1` moved to `tools/scripts/check_boundaries.ps1`.
 - **CI gap (needed before Slice 042)**: `.github/workflows/ci.yml` runs `build-and-test` on `ubuntu-24.04` (`ci-linux`), but has **no ASan preset (`CMakePresets.json`) or Linux ASan/TSan sanitizer CI job** yet (`CMakePresets.json` only has `tsan`).
-- `AURORA_BUILD_MPV` and `AURORA_BUILD_UI` are `OFF` by default in `dev-debug`.
+- `AURORA_BUILD_MPV` and `AURORA_BUILD_UI` are auto-enabled in `dev-debug` via `AURORA_AUTO_ENABLE_BACKENDS=ON` when Qt 6 and `libmpv` are found (`core=ON tests=ON ui=ON mpv=ON`, 33 CTest suites total).
 - **Local MSYS2 UCRT64 toolchain (rolling, NOT reproducible)**:
   - `mingw-w64-ucrt-x86_64-qt6-base` `6.12.1-2`, `qt6-declarative` `6.12.1-1`, `qt6-shadertools` `6.12.1-1`, `qt6-svg` `6.12.1-1`
   - `mingw-w64-ucrt-x86_64-mpv` `0.42.0-2` (client API `2.6`, `msys2-package, not hash-pinned`)
   - `mingw-w64-ucrt-x86_64-ffmpeg` `9.1-2`, `gcc` `16.2.0-7`
-- **Discovered pre-Slice-042 blockers (not fixed here)**:
-  1. `apps/desktop/CMakeLists.txt:5` (`qt_add_qml_module`) fails under Qt 6.12 because absolute QML paths require `QT_RESOURCE_ALIAS` (blocking `ui.shell_smoke` and `ui.viewmodel`).
-  2. `CMakeLists.txt:108-124` evaluates `AURORA_BUILD_MPV` before `find_package(Catch2 3)`, so `aurora_mpv_tests` fails CMake generation on `Catch2::Catch2WithMain`.
-  3. `QT_QPA_PLATFORM=offscreen` on Windows reports `OpenGL offscreen context created: false` (`QOpenGLContext`).
-  4. `tests/ui/test_viewmodel.cpp` calls `engine.completeLoad()` without `engine.pumpEvents()` after `MockEngine` switched to `ManualDispatcher`.
+- **Real verification results**:
+  - `ui.shell_smoke` (027), `ui.viewmodel` (028), `playback.mpv_link` (030), and `playback.mpv_lifecycle` (031 — 200 `mpv_create`/`mpv_initialize`/`mpv_destroy` cycles) **PASS** (`32/33` CTest passed).
+  - `playback.mpv_contract` (031) **FAILS** at `EngineContractTests.hpp:84` (`seek(1000ms)`): `MpvEngine::Impl::eventPump` has an empty `DispatchFn` (never wires `MpvEventMapper` to transition `Loading -> Playing` asynchronously), `test_mpv_contract.cpp` has `.driveLoadToReady = {}`, and `MpvEngine::seek()` does not yet allow `PlaybackState::Ended`.
+  - **OpenGL offscreen**: `QT_QPA_PLATFORM=windows` creates a real `QOpenGLContext` (`Intel(R) Iris(R) Xe Graphics`, OpenGL `4.6.0 - Build 31.0.101.4032`), whereas `QT_QPA_PLATFORM=offscreen` fails (`opengl32sw.dll` is not present). Unattended render smoke tests can run under `QT_QPA_PLATFORM=windows`.
 
 ## 6. Next Slice / What Is Left
 

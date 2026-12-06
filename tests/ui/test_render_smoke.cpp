@@ -19,6 +19,7 @@
 #include <QSGRendererInterface>
 #include <QTimer>
 
+#include <cmath>
 #include <cstdint>
 #include <filesystem>
 #include <fstream>
@@ -106,7 +107,7 @@ int main(int argc, char* argv[]) {
     QGuiApplication app(argc, argv);
 
     const std::filesystem::path fixturePath =
-        std::filesystem::path(AURORA_FIXTURES_DIR) / "h264_aac.mp4";
+        std::filesystem::path(AURORA_FIXTURES_DIR) / "chapters.mkv";
     if (!std::filesystem::exists(fixturePath)) {
         std::cerr << "FAIL: Fixture not found: " << fixturePath.string() << "\n";
         return 1;
@@ -136,11 +137,13 @@ int main(int argc, char* argv[]) {
     std::uint64_t verifiedTotal = 0;
     std::uint64_t verifiedHash = 0;
     bool frameVerified = false;
+    bool colorCheckPassed = false;
     bool lastVideoReady = false;
     QString lastRenderError;
     PlaybackState lastState = PlaybackState::Idle;
     std::uint64_t lastNonBlack = 0;
     std::uint64_t lastTotal = 0;
+    qint64 verifiedElapsedMs = 0;
 
     {
         QQuickView view;
@@ -223,19 +226,38 @@ int main(int argc, char* argv[]) {
                     [](Result<void>) {}
                 );
             }
-            if (mediaOpened && surface->videoReady() && service.state() == PlaybackState::Playing) {
+            if (mediaOpened && surface->videoReady() && service.state() == PlaybackState::Playing &&
+                timer.elapsed() >= 2000) {
                 const QImage frame = view.grabWindow();
                 if (!frame.isNull() && frame.width() > 0 && frame.height() > 0) {
                     const FrameStats stats = analyzeFrame(frame);
                     lastNonBlack = stats.nonBlackPixels;
                     lastTotal = stats.totalPixels;
                     if (stats.nonBlackPixels > stats.totalPixels / 10) {
-                        frameVerified = true;
-                        verifiedNonBlack = stats.nonBlackPixels;
-                        verifiedTotal = stats.totalPixels;
-                        verifiedHash = stats.fnv1aHash;
-                        app.quit();
-                        return;
+                        const QImage rgba = frame.convertToFormat(QImage::Format_RGBA8888);
+                        const int w = rgba.width();
+                        const int h = rgba.height();
+                        const auto p1 = rgba.pixelColor(w / 24, h / 18);     // testsrc2 red bar
+                        const auto p2 = rgba.pixelColor(w / 3, h / 18);      // testsrc2 cyan bar
+                        const auto p3 = rgba.pixelColor((w * 3) / 5, h / 18); // testsrc2 blue bar
+                        const auto nearColor = [](const QColor& c, int er, int eg, int eb, int tol) {
+                            return std::abs(c.red() - er) <= tol &&
+                                   std::abs(c.green() - eg) <= tol &&
+                                   std::abs(c.blue() - eb) <= tol;
+                        };
+                        colorCheckPassed =
+                            nearColor(p1, 255, 0, 0, 35) &&
+                            nearColor(p2, 0, 255, 212, 35) &&
+                            nearColor(p3, 0, 0, 255, 35);
+                        if (colorCheckPassed) {
+                            frameVerified = true;
+                            verifiedNonBlack = stats.nonBlackPixels;
+                            verifiedTotal = stats.totalPixels;
+                            verifiedHash = stats.fnv1aHash;
+                            verifiedElapsedMs = timer.elapsed();
+                            app.quit();
+                            return;
+                        }
                     }
                 }
             }
@@ -263,8 +285,9 @@ int main(int argc, char* argv[]) {
         return 1;
     }
     if (!frameVerified) {
-        std::cerr << "FAIL: Timed out without capturing a non-black rendered video frame. "
+        std::cerr << "FAIL: Timed out without capturing a valid rendered video frame. "
                   << "videoReady=" << (lastVideoReady ? "true" : "false")
+                  << " colorCheckPassed=" << (colorCheckPassed ? "true" : "false")
                   << " renderError='" << lastRenderError.toStdString() << "'"
                   << " state=" << static_cast<int>(lastState)
                   << " lastNonBlack=" << lastNonBlack << "/" << lastTotal
@@ -272,8 +295,10 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    std::cout << "PASS: ui.render_smoke rendered non-black frame ("
+    std::cout << "PASS: ui.render_smoke rendered verified testsrc2 frame after "
+              << verifiedElapsedMs << "ms ("
               << verifiedNonBlack << "/" << verifiedTotal
-              << " non-black pixels, fnv1a=0x" << std::hex << verifiedHash << std::dec << ")\n";
+              << " non-black pixels, 3-point RGB tolerance +-35 OK, info fnv1a=0x"
+              << std::hex << verifiedHash << std::dec << ")\n";
     return 0;
 }

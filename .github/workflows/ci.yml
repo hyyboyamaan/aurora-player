@@ -64,7 +64,6 @@ jobs:
     name: Build, CTest & Lint (Linux)
     runs-on: ubuntu-24.04
     env:
-      AURORA_DEPS_PREFIX: ${{ runner.temp }}/aurora-deps
       QT_QPA_PLATFORM: offscreen
     steps:
       - name: Checkout repository
@@ -109,7 +108,7 @@ jobs:
           key: ${{ runner.os }}-aurora-deps-qt6.12.1-mpv0.42.0-placebo7.387.0-${{ hashFiles('tools/scripts/build-linux-deps.sh') }}
 
       - name: Build or restore Qt 6.12.1, libplacebo v7.387.0, and libmpv v0.42.0
-        run: bash tools/scripts/build-linux-deps.sh "${AURORA_DEPS_PREFIX}"
+        run: bash tools/scripts/build-linux-deps.sh "${{ runner.temp }}/aurora-deps"
 
       - name: Cache dependency downloads (pin-hash keyed)
         uses: actions/cache@0c907a75c2c80ebcb7f088228285e798b750cf8f # v4.2.1
@@ -163,8 +162,6 @@ jobs:
   asan:
     name: ASan + UBSan (Linux)
     runs-on: ubuntu-24.04
-    env:
-      AURORA_DEPS_PREFIX: ${{ runner.temp }}/aurora-deps
     steps:
       - name: Checkout repository
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -207,7 +204,7 @@ jobs:
           key: ${{ runner.os }}-aurora-deps-qt6.12.1-mpv0.42.0-placebo7.387.0-${{ hashFiles('tools/scripts/build-linux-deps.sh') }}
 
       - name: Build or restore Qt 6.12.1, libplacebo v7.387.0, and libmpv v0.42.0
-        run: bash tools/scripts/build-linux-deps.sh "${AURORA_DEPS_PREFIX}"
+        run: bash tools/scripts/build-linux-deps.sh "${{ runner.temp }}/aurora-deps"
 
       - name: Configure via asan preset (require ui=ON, mpv=ON, and pinned versions)
         env:
@@ -254,8 +251,6 @@ jobs:
   tsan:
     name: TSan (Linux)
     runs-on: ubuntu-24.04
-    env:
-      AURORA_DEPS_PREFIX: ${{ runner.temp }}/aurora-deps
     steps:
       - name: Checkout repository
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -298,7 +293,7 @@ jobs:
           key: ${{ runner.os }}-aurora-deps-qt6.12.1-mpv0.42.0-placebo7.387.0-${{ hashFiles('tools/scripts/build-linux-deps.sh') }}
 
       - name: Build or restore Qt 6.12.1, libplacebo v7.387.0, and libmpv v0.42.0
-        run: bash tools/scripts/build-linux-deps.sh "${AURORA_DEPS_PREFIX}"
+        run: bash tools/scripts/build-linux-deps.sh "${{ runner.temp }}/aurora-deps"
 
       - name: Configure via tsan preset (require ui=ON, mpv=ON, and pinned versions)
         env:

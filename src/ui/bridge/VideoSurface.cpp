@@ -26,7 +26,7 @@ class VideoSurfaceRenderer final : public QQuickFramebufferObject::Renderer {
     explicit VideoSurfaceRenderer(VideoSurface* surface) : surface_(surface) {}
 
     ~VideoSurfaceRenderer() override {
-        // Runs on the Qt Quick render thread: free mpv_render_context before MpvEngine::shutdown().
+        // Runs on the Qt Quick render thread: release the video renderer before engine shutdown.
         if (renderer_ != nullptr) {
             renderer_->setUpdateCallback({});
             renderer_->releaseOpenGL();
@@ -206,7 +206,7 @@ void VideoSurface::onWindowChanged(QQuickWindow* window) {
 }
 
 void VideoSurface::onSceneGraphInvalidated() {
-    // Runs on the render thread on context loss/shutdown: release mpv_render_context.
+    // Runs on the render thread on context loss/shutdown: release the video renderer.
     if (auto* renderer = activeRenderer()) {
         renderer->setUpdateCallback({});
         renderer->releaseOpenGL();

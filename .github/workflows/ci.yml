@@ -42,17 +42,7 @@ jobs:
         run: ./tools/scripts/format-check.sh
 
       - name: Check architectural boundaries (libmpv isolation)
-        run: |
-          set -euo pipefail
-          if grep -rnE '(#\s*include\s*[<"]mpv/|\bmpv_[a-zA-Z0-9_]+\s*\()' \
-            src/ui src/app src/domain src/platform src/persistence; then
-            echo "ERROR: libmpv reference found outside src/playback/mpv/" >&2
-            exit 1
-          fi
-          if find src/playback -maxdepth 1 -type f | xargs -r grep -nE '(#\s*include\s*[<"]mpv/|\bmpv_[a-zA-Z0-9_]+\s*\()'; then
-            echo "ERROR: libmpv reference found in src/playback/ root" >&2
-            exit 1
-          fi
+        run: python3 tools/scripts/check_boundaries.py
 
   build-and-test:
     name: Build, CTest & Lint (Linux)

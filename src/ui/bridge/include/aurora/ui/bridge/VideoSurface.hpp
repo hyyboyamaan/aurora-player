@@ -10,7 +10,7 @@
 namespace aurora::ui::bridge {
 
 /// QML-exposed video surface item driven solely by PlaybackViewModel.
-/// QML never touches libmpv or IPlaybackEngine directly.
+/// QML never touches backend playback engines directly.
 class VideoSurface : public QQuickFramebufferObject {
     Q_OBJECT
     QML_ELEMENT

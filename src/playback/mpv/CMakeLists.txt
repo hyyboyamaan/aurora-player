@@ -51,4 +51,25 @@ if(AURORA_BUILD_TESTS)
 
     add_test(NAME playback.mpv_lifecycle COMMAND aurora_mpv_tests "[mpv_lifecycle]")
     add_test(NAME playback.mpv_contract COMMAND aurora_mpv_tests "[engine_contract]")
+
+    add_executable(aurora_mpv_integration_tests
+        ${CMAKE_SOURCE_DIR}/tests/playback/test_mpv_integration.cpp
+    )
+    target_include_directories(aurora_mpv_integration_tests
+        PRIVATE
+            ${CMAKE_SOURCE_DIR}/tests/playback
+    )
+    target_compile_definitions(aurora_mpv_integration_tests
+        PRIVATE
+            AURORA_FIXTURES_DIR="${CMAKE_BINARY_DIR}/fixtures"
+    )
+    target_link_libraries(aurora_mpv_integration_tests
+        PRIVATE
+            aurora_mpv
+            aurora_app_core
+            Catch2::Catch2WithMain
+    )
+    aurora_set_compiler_warnings(aurora_mpv_integration_tests)
+
+    add_test(NAME playback.mpv_integration COMMAND aurora_mpv_integration_tests "[mpv_integration]")
 endif()

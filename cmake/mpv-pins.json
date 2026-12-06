@@ -1,13 +1,15 @@
 {
   "schemaVersion": 1,
-  "mpvVersion": "0.39.0",
-  "clientApiMinimum": "2.0",
+  "mpvVersion": "0.42.0-2",
+  "clientApiMinimum": "2.6",
+  "reproducible": false,
   "platforms": {
     "windows-x64": {
-      "acquisition": "pinned-prebuilt-archive",
-      "version": "0.39.0",
-      "buildFlags": "-Dgpl=false (target LGPL) or default GPL (audit before release)",
-      "sha256": "PENDING_RELEASE_ARCHIVE_HASH"
+      "acquisition": "msys2-ucrt64-package",
+      "package": "mingw-w64-ucrt-x86_64-mpv",
+      "version": "0.42.0-2",
+      "buildFlags": "MSYS2 rolling UCRT64 build (NOT reproducible)",
+      "sha256": "msys2-package, not hash-pinned"
     },
     "macos-universal": {
       "acquisition": "pinned-bottle-or-dylib",

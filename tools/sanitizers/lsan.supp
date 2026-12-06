@@ -1,0 +1,8 @@
+# Aurora Player LeakSanitizer (LSan) Suppressions
+#
+# POLICY (strictly enforced):
+# Every suppression entry MUST include:
+#   1. A tracking issue link (e.g., # Issue: https://github.com/<org>/<repo>/issues/<N>)
+#   2. An explicit expiry date (e.g., # Expires: YYYY-MM-DD)
+#   3. A brief justification (e.g., third-party Qt/libmpv/Mesa driver one-time init)
+# Entries without an issue link and expiry date, or past expiry, must be removed.

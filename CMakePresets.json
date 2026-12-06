@@ -93,12 +93,25 @@
       }
     },
     {
+      "name": "asan",
+      "displayName": "Address + UndefinedBehaviorSanitizer (Linux/macOS)",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "AURORA_BUILD_TESTS": "ON",
+        "AURORA_AUTO_ENABLE_BACKENDS": "ON",
+        "AURORA_WARNINGS_AS_ERRORS": "ON",
+        "CMAKE_CXX_FLAGS": "-fsanitize=address,undefined -fno-omit-frame-pointer -g -O1"
+      }
+    },
+    {
       "name": "tsan",
       "displayName": "ThreadSanitizer (Linux/macOS)",
       "inherits": "base",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "RelWithDebInfo",
         "AURORA_BUILD_TESTS": "ON",
+        "AURORA_AUTO_ENABLE_BACKENDS": "ON",
         "AURORA_WARNINGS_AS_ERRORS": "ON",
         "CMAKE_CXX_FLAGS": "-fsanitize=thread -fno-omit-frame-pointer -g -O1"
       }
@@ -124,6 +137,10 @@
     {
       "name": "ci-macos",
       "configurePreset": "ci-macos"
+    },
+    {
+      "name": "asan",
+      "configurePreset": "asan"
     },
     {
       "name": "tsan",
@@ -162,6 +179,13 @@
     {
       "name": "ci-macos",
       "configurePreset": "ci-macos",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "asan",
+      "configurePreset": "asan",
       "output": {
         "outputOnFailure": true
       }

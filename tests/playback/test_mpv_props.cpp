@@ -3,6 +3,7 @@
 
 #include <catch2/catch_test_macros.hpp>
 
+#include <map>
 #include <set>
 #include <string>
 #include <vector>
@@ -37,6 +38,19 @@ public:
     void unobserveByUserdata(std::uint64_t replyUserdata) override {
         unobservedIds.push_back(replyUserdata);
     }
+
+    bool setPropertyInt64(std::string_view name, std::int64_t value) override {
+        intProps[std::string(name)] = value;
+        return true;
+    }
+
+    bool setPropertyString(std::string_view name, std::string_view value) override {
+        stringProps[std::string(name)] = std::string(value);
+        return true;
+    }
+
+    std::map<std::string, std::int64_t> intProps{};
+    std::map<std::string, std::string> stringProps{};
 };
 
 } // namespace
@@ -107,4 +121,23 @@ TEST_CASE("parseTrackListNodes handles valid, malformed, missing-key, and oversi
     std::vector<MpvNodeTrack> huge(kMaxTrackListEntries + 50, MpvNodeTrack{.id = 1, .type = "audio"});
     const auto capped = parseTrackListNodes(huge, logger);
     REQUIRE(capped.size() == kMaxTrackListEntries);
+}
+
+TEST_CASE("Track selection maps to mpv aid/sid/vid properties via fake property backend", "[playback][mpv_props][tracks]") {
+    FakePropertyBackend backend;
+
+    REQUIRE(applyMpvTrackSelection(backend, TrackKind::Audio, 3));
+    REQUIRE(backend.intProps["aid"] == 3);
+
+    REQUIRE(applyMpvTrackSelection(backend, TrackKind::Subtitle, 7));
+    REQUIRE(backend.intProps["sid"] == 7);
+
+    REQUIRE(applyMpvTrackSelection(backend, TrackKind::Video, 1));
+    REQUIRE(backend.intProps["vid"] == 1);
+
+    REQUIRE(applyMpvTrackSelection(backend, TrackKind::Subtitle, std::nullopt));
+    REQUIRE(backend.stringProps["sid"] == "no");
+
+    REQUIRE(applyMpvTrackSelection(backend, TrackKind::Audio, std::nullopt));
+    REQUIRE(backend.stringProps["aid"] == "no");
 }

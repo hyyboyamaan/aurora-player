@@ -2,6 +2,8 @@
 
 #include <algorithm>
 #include <cmath>
+#include <iomanip>
+#include <sstream>
 #include <utility>
 
 namespace aurora::app::playback {
@@ -29,6 +31,29 @@ private:
     bool& inCall_;
     std::thread::id& threadId_;
 };
+
+std::string hashLocatorKey(std::string_view raw) {
+    std::uint64_t h = 14695981039346656037ULL;
+    for (const char c : raw) {
+        h ^= static_cast<unsigned char>(c);
+        h *= 1099511628211ULL;
+    }
+    std::ostringstream oss;
+    oss << std::hex << std::setw(16) << std::setfill('0') << h;
+    return oss.str();
+}
+
+const char* trackKindKeySuffix(aurora::domain::playback::TrackKind kind) noexcept {
+    switch (kind) {
+    case aurora::domain::playback::TrackKind::Video:
+        return "video";
+    case aurora::domain::playback::TrackKind::Audio:
+        return "audio";
+    case aurora::domain::playback::TrackKind::Subtitle:
+        return "subtitle";
+    }
+    return "audio";
+}
 
 } // namespace
 
@@ -136,6 +161,13 @@ void PlaybackService::open(const PlaybackOpenRequest& request, CompletionCallbac
         }
         state_ = tr.value().to;
         pendingSeek_.reset();
+        tracks_.clear();
+        selectedAudioTrackId_.reset();
+        selectedSubtitleTrackId_.reset();
+        selectedVideoTrackId_.reset();
+        currentItemKey_ = hashLocatorKey(request.locator.rawString());
+        pendingDefaultTrackPolicy_ = true;
+        ++trackListGeneration_;
         position_ = PlaybackPosition::create(
             request.startPosition.value_or(std::chrono::milliseconds{0}),
             std::nullopt
@@ -276,6 +308,13 @@ void PlaybackService::stop(CompletionCallback onDone) {
         }
         ++loadGeneration_; // Supersede any pending async load events
         pendingSeek_.reset();
+        tracks_.clear();
+        selectedAudioTrackId_.reset();
+        selectedSubtitleTrackId_.reset();
+        selectedVideoTrackId_.reset();
+        currentItemKey_.clear();
+        pendingDefaultTrackPolicy_ = false;
+        ++trackListGeneration_;
         const auto tr = PlaybackStateMachine::transition(state_, PlaybackEvent::StopRequested);
         if (tr.isErr()) {
             if (onDone) {
@@ -627,8 +666,113 @@ void PlaybackService::flushSettings() {
     persistAudioSettingsIfDue(true);
 }
 
-Result<void> PlaybackService::selectTrack(TrackKind, std::optional<std::int64_t>) {
-    return Result<void>::err(makeError(ErrorCode::InternalNotImplemented, "error.not_implemented"));
+Result<void> PlaybackService::selectTrack(TrackKind kind, std::optional<std::int64_t> trackId) {
+    const auto caps = engine_.capabilities();
+    if (kind == TrackKind::Audio && !caps.has(PlaybackCapability::AudioTrackSelect)) {
+        return Result<void>::err(makeError(
+            ErrorCode::InternalInvalidState,
+            "error.playback.track_select_unsupported",
+            "audio track selection is unsupported by engine"
+        ));
+    }
+    if (kind == TrackKind::Subtitle && !caps.has(PlaybackCapability::SubtitleTrackSelect)) {
+        return Result<void>::err(makeError(
+            ErrorCode::InternalInvalidState,
+            "error.playback.track_select_unsupported",
+            "subtitle track selection is unsupported by engine"
+        ));
+    }
+
+    std::uint64_t expectedTrackGen = 0;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (trackId.has_value()) {
+            const auto it = std::find_if(tracks_.begin(), tracks_.end(), [&](const TrackInfo& t) {
+                return t.id == *trackId;
+            });
+            if (it == tracks_.end()) {
+                return Result<void>::err(makeError(
+                    ErrorCode::PlaybackTrackNotFound,
+                    "error.playback.track_not_found",
+                    "unknown or stale track id"
+                ));
+            }
+            if (it->kind != kind) {
+                return Result<void>::err(makeError(
+                    ErrorCode::PlaybackTrackNotFound,
+                    "error.playback.track_wrong_kind",
+                    "track id does not match requested track kind"
+                ));
+            }
+        }
+        expectedTrackGen = trackListGeneration_;
+    }
+
+    Result<void> res = Result<void>::ok();
+    {
+        EngineCallScope scope(mutex_, inEngineCall_, engineCallThread_);
+        res = engine_.selectTrack(kind, trackId);
+    }
+    if (res.isErr()) {
+        return res;
+    }
+
+    std::string itemKeyCopy;
+    bool allowHistory = false;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (trackId.has_value() && trackListGeneration_ != expectedTrackGen) {
+            const bool stillPresent = std::any_of(
+                tracks_.begin(),
+                tracks_.end(),
+                [&](const TrackInfo& t) { return t.id == *trackId && t.kind == kind; }
+            );
+            if (!stillPresent) {
+                return Result<void>::err(makeError(
+                    ErrorCode::PlaybackTrackNotFound,
+                    "error.playback.track_stale",
+                    "track disappeared while selection was in flight"
+                ));
+            }
+        }
+
+        switch (kind) {
+        case TrackKind::Audio:
+            selectedAudioTrackId_ = trackId;
+            break;
+        case TrackKind::Subtitle:
+            selectedSubtitleTrackId_ = trackId;
+            break;
+        case TrackKind::Video:
+            selectedVideoTrackId_ = trackId;
+            break;
+        }
+        syncSelectedFlagsLocked();
+        notifyTracks(tracks_);
+        notifySelectedTracks();
+        itemKeyCopy = currentItemKey_;
+        allowHistory = recordHistoryEnabled_;
+    }
+
+    if (allowHistory && !itemKeyCopy.empty()) {
+        persistTrackPreferenceIfAllowed(itemKeyCopy, kind, trackId);
+    }
+    return Result<void>::ok();
+}
+
+void PlaybackService::setPreferredAudioLanguage(std::string language) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    preferredAudioLanguage_ = std::move(language);
+}
+
+void PlaybackService::setPreferredSubtitleLanguage(std::string language) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    preferredSubtitleLanguage_ = std::move(language);
+}
+
+void PlaybackService::setRecordHistoryEnabled(bool enabled) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    recordHistoryEnabled_ = enabled;
 }
 
 void PlaybackService::addExternalSubtitle(const MediaLocator&, CompletionCallback onDone) {
@@ -721,6 +865,7 @@ void PlaybackService::onEngineEventForGeneration(
     const aurora::playback::EngineEvent& event
 ) {
     std::optional<aurora::playback::SeekRequest> seekToDispatch;
+    std::vector<PendingTrackSelection> trackSelectionsToDispatch;
     {
         std::lock_guard<std::mutex> lock(mutex_);
         if (generationId != loadGeneration_) {
@@ -731,7 +876,12 @@ void PlaybackService::onEngineEventForGeneration(
             );
             return;
         }
-        handleEventLocked(event, seekToDispatch);
+        handleEventLocked(event, seekToDispatch, trackSelectionsToDispatch);
+    }
+
+    for (const auto& sel : trackSelectionsToDispatch) {
+        EngineCallScope scope(mutex_, inEngineCall_, engineCallThread_);
+        (void)engine_.selectTrack(sel.kind, sel.trackId);
     }
 
     if (seekToDispatch.has_value()) {
@@ -754,7 +904,8 @@ void PlaybackService::onEngineEventForGeneration(
 
 void PlaybackService::handleEventLocked(
     const aurora::playback::EngineEvent& event,
-    std::optional<aurora::playback::SeekRequest>& seekToDispatch
+    std::optional<aurora::playback::SeekRequest>& seekToDispatch,
+    std::vector<PendingTrackSelection>& trackSelectionsToDispatch
 ) {
     if (const auto* sc = std::get_if<aurora::playback::events::StateChanged>(&event)) {
         if (state_ != sc->current) {
@@ -774,7 +925,64 @@ void PlaybackService::handleEventLocked(
         position_ = PlaybackPosition::create(position_.position, dc->duration);
         notifyPosition(position_);
     } else if (const auto* tc = std::get_if<aurora::playback::events::TracksChanged>(&event)) {
+        ++trackListGeneration_;
         tracks_ = tc->tracks;
+
+        auto validateExisting = [&](TrackKind kind, std::optional<std::int64_t>& sel) {
+            if (!sel.has_value()) {
+                return;
+            }
+            const bool stillValid = std::any_of(
+                tracks_.begin(),
+                tracks_.end(),
+                [&](const TrackInfo& t) { return t.kind == kind && t.id == *sel; }
+            );
+            if (!stillValid) {
+                sel.reset();
+            }
+        };
+        validateExisting(TrackKind::Audio, selectedAudioTrackId_);
+        validateExisting(TrackKind::Subtitle, selectedSubtitleTrackId_);
+        validateExisting(TrackKind::Video, selectedVideoTrackId_);
+
+        if (pendingDefaultTrackPolicy_) {
+            pendingDefaultTrackPolicy_ = false;
+            auto applyPolicyForKind = [&](TrackKind kind, std::optional<std::int64_t>& sel) {
+                if (sel.has_value()) {
+                    return;
+                }
+                if (recordHistoryEnabled_ && !currentItemKey_.empty()) {
+                    const auto saved = loadPersistedTrackPreference(currentItemKey_, kind);
+                    if (saved.has_value()) {
+                        const bool exists = std::any_of(
+                            tracks_.begin(),
+                            tracks_.end(),
+                            [&](const TrackInfo& t) { return t.kind == kind && t.id == *saved; }
+                        );
+                        if (exists) {
+                            sel = saved;
+                            trackSelectionsToDispatch.push_back(PendingTrackSelection{kind, sel});
+                            return;
+                        }
+                    }
+                }
+                const auto resolved = resolveDefaultTrackLocked(kind);
+                if (resolved.has_value()) {
+                    sel = resolved;
+                    trackSelectionsToDispatch.push_back(PendingTrackSelection{kind, sel});
+                } else if (kind == TrackKind::Subtitle) {
+                    // Explicit off when no subtitle tier matched
+                    trackSelectionsToDispatch.push_back(PendingTrackSelection{kind, std::nullopt});
+                }
+            };
+            applyPolicyForKind(TrackKind::Audio, selectedAudioTrackId_);
+            applyPolicyForKind(TrackKind::Subtitle, selectedSubtitleTrackId_);
+            applyPolicyForKind(TrackKind::Video, selectedVideoTrackId_);
+        }
+
+        syncSelectedFlagsLocked();
+        notifyTracks(tracks_);
+        notifySelectedTracks();
     } else if (const auto* propChanged = std::get_if<aurora::playback::events::PropertyChanged>(&event)) {
         if (propChanged->name == "volume") {
             if (const auto* val = std::get_if<double>(&propChanged->value)) {
@@ -903,6 +1111,157 @@ void PlaybackService::notifyPitchCorrection(bool enabled) {
     });
 }
 
+void PlaybackService::notifyTracks(const std::vector<TrackInfo>& trackList) {
+    const auto obsCopy = observers_;
+    uiDispatcher_.post([obsCopy, trackList]() {
+        for (auto* obs : obsCopy) {
+            if (obs != nullptr) {
+                obs->onPlaybackTracksChanged(trackList);
+            }
+        }
+    });
+}
+
+void PlaybackService::notifySelectedTracks() {
+    const auto obsCopy = observers_;
+    const auto aid = selectedAudioTrackId_;
+    const auto sid = selectedSubtitleTrackId_;
+    const auto vid = selectedVideoTrackId_;
+    uiDispatcher_.post([obsCopy, aid, sid, vid]() {
+        for (auto* obs : obsCopy) {
+            if (obs != nullptr) {
+                obs->onPlaybackSelectedTracksChanged(aid, sid, vid);
+            }
+        }
+    });
+}
+
+std::optional<std::int64_t> PlaybackService::selectedTrackId(TrackKind kind) const noexcept {
+    std::lock_guard<std::mutex> lock(mutex_);
+    switch (kind) {
+    case TrackKind::Audio:
+        return selectedAudioTrackId_;
+    case TrackKind::Subtitle:
+        return selectedSubtitleTrackId_;
+    case TrackKind::Video:
+        return selectedVideoTrackId_;
+    }
+    return std::nullopt;
+}
+
+std::string PlaybackService::preferredAudioLanguage() const {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return preferredAudioLanguage_;
+}
+
+std::string PlaybackService::preferredSubtitleLanguage() const {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return preferredSubtitleLanguage_;
+}
+
+bool PlaybackService::recordHistoryEnabled() const noexcept {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return recordHistoryEnabled_;
+}
+
+std::optional<std::int64_t> PlaybackService::resolveDefaultTrackLocked(TrackKind kind) const {
+    const std::string& prefLang =
+        (kind == TrackKind::Audio) ? preferredAudioLanguage_
+                                   : (kind == TrackKind::Subtitle ? preferredSubtitleLanguage_
+                                                                  : std::string{});
+
+    // Tier 1: User preferred language (if configured)
+    if (!prefLang.empty()) {
+        for (const auto& t : tracks_) {
+            if (t.kind == kind && t.language.has_value() && *t.language == prefLang) {
+                return t.id;
+            }
+        }
+    }
+
+    // Tier 2: Forced subtitle flag (subtitles only)
+    if (kind == TrackKind::Subtitle) {
+        for (const auto& t : tracks_) {
+            if (t.kind == TrackKind::Subtitle && t.isForced) {
+                return t.id;
+            }
+        }
+    }
+
+    // Tier 3: Container default flag
+    for (const auto& t : tracks_) {
+        if (t.kind == kind && t.isDefault) {
+            return t.id;
+        }
+    }
+
+    // Tier 4: First track for audio/video; Off (std::nullopt) for subtitles
+    if (kind != TrackKind::Subtitle) {
+        for (const auto& t : tracks_) {
+            if (t.kind == kind) {
+                return t.id;
+            }
+        }
+    }
+    return std::nullopt;
+}
+
+void PlaybackService::syncSelectedFlagsLocked() {
+    for (auto& t : tracks_) {
+        std::optional<std::int64_t> target;
+        switch (t.kind) {
+        case TrackKind::Audio:
+            target = selectedAudioTrackId_;
+            break;
+        case TrackKind::Subtitle:
+            target = selectedSubtitleTrackId_;
+            break;
+        case TrackKind::Video:
+            target = selectedVideoTrackId_;
+            break;
+        }
+        t.isSelected = target.has_value() && (t.id == *target);
+    }
+}
+
+void PlaybackService::persistTrackPreferenceIfAllowed(
+    const std::string& itemKey,
+    TrackKind kind,
+    std::optional<std::int64_t> trackId
+) {
+    if (settingsStore_ == nullptr || itemKey.empty()) {
+        return;
+    }
+    const std::string key =
+        "history.track." + itemKey + "." + trackKindKeySuffix(kind);
+    if (trackId.has_value()) {
+        (void)settingsStore_->set(key, SettingValue{*trackId});
+    } else {
+        (void)settingsStore_->set(key, SettingValue{std::int64_t{-1}});
+    }
+}
+
+std::optional<std::int64_t> PlaybackService::loadPersistedTrackPreference(
+    const std::string& itemKey,
+    TrackKind kind
+) const {
+    if (settingsStore_ == nullptr || itemKey.empty()) {
+        return std::nullopt;
+    }
+    const std::string key =
+        "history.track." + itemKey + "." + trackKindKeySuffix(kind);
+    const auto res = settingsStore_->get(key);
+    if (res.isErr() || !res.value().has_value()) {
+        return std::nullopt;
+    }
+    if (const auto* idVal = std::get_if<std::int64_t>(&*res.value())) {
+        if (*idVal >= 0) {
+            return *idVal;
+        }
+    }
+    return std::nullopt;
+}
+
 double PlaybackService::volume() const noexcept {
     std::lock_guard<std::mutex> lock(mutex_);
     return volume_;
@@ -992,6 +1351,14 @@ void PlaybackService::loadPersistedAudioSettings() {
         }
     }
 
+    bool recordHist = false;
+    if (const auto r = settingsStore_->get("privacy.recordHistory");
+        r.isOk() && r.value().has_value()) {
+        if (const auto* b = std::get_if<bool>(&*r.value())) {
+            recordHist = *b;
+        }
+    }
+
     {
         std::lock_guard<std::mutex> lock(mutex_);
         softBoostEnabled_ = softBoost;
@@ -999,6 +1366,7 @@ void PlaybackService::loadPersistedAudioSettings() {
         muted_ = muted;
         speed_ = spd;
         pitchCorrectionEnabled_ = pitch;
+        recordHistoryEnabled_ = recordHist;
         settingsDirty_ = false;
     }
 

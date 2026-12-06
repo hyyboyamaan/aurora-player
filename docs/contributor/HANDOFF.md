@@ -15,6 +15,10 @@
     - `PlaybackService` volume (`0.0..1.0`, optional soft-boost `0.0..1.5` off by default with `clippingWarning()`), mute/unmute exact restoration, volume-while-muted rule, speed (`0.25..4.0` + `kSpeedPresets` + `stepSpeed`), strict NaN/Inf/out-of-range rejection (`ErrorCode::ConfigurationInvalid`), capability-gated `PitchCorrection`, and throttled `ISettingsStore` persistence (**global** across sessions via `playback.defaultVolume`, `playback.muted`, `playback.defaultSpeed`, `playback.softBoostEnabled`, `playback.pitchCorrectionEnabled`).
     - `AudioControlsModel` with `IClock` slider debouncing, echo suppression (`PropertyChanged` -> `PlaybackService` -> `IPlaybackServiceObserver` -> UI with zero feedback loop), and capability-disabled pitch toggle.
     - `PlaybackViewModel` updated with `clippingWarning`, `pitchCorrectionSupported`, `pitchCorrectionEnabled`, and marshaled update hooks.
+  - **038** (`feat(app): add audio and subtitle track selection`):
+    - `PlaybackService::selectTrack` & `tracks()` with track-id/kind validation, `EngineCallScope` in-flight track-list re-validation, 4-tier default-selection policy (user language -> forced subtitle -> container default -> first audio / off subtitle), mid-playback `TracksChanged` retention/invalidation, and privacy-gated per-item preference persistence (`privacy.recordHistory`).
+    - `TrackInfo::displayName()` sanitized for ASCII/C1 control characters and UTF-8-safely capped at 128 bytes.
+    - `src/playback/mpv/MpvPropertyTable.{hpp,cpp}` maps `Audio`/`Subtitle`/`Video` selections to `aid`/`sid`/`vid` (`"no"` when off), tested via `FakePropertyBackend`.
 
 ## 2. Deferred to Slice 044
 
@@ -28,11 +32,14 @@
   - `test_seek.cpp`: real-demuxer keyframe vs exact seek accuracy and duration probing (currently exercised against `MockEngine` + `FakeAppClock`).
 - **Real-mpv audio controls (Slice 037)**:
   - `MpvEngine` round-trip verification for `volume`, `mute`, `speed`, and `audio-pitch-correction` properties against real `libmpv` (currently exercised against `MockEngine` + `ManualDispatcher` + `FakeAppClock`).
+- **Real multi-track MKV checks (Slice 038)**:
+  - Multi-track MKV audio/subtitle enumeration and live `aid`/`sid`/`vid` switching against real `libmpv` (currently exercised against `MockEngine` and `FakePropertyBackend`).
 
 ## 3. Concurrency & Contract Hygiene
 
 - `PlaybackService` uses a plain `std::mutex` (no `std::recursive_mutex`) and guards against synchronous/re-entrant `IEngineEventListener::onEngineEvent()` delivery during active `engine_.*` calls (`error.engine.reentrant_delivery`).
 - `MockEngine` uses a plain `std::mutex` and delivers `EngineEvent`s asynchronously via `aurora::app::concurrency::IDispatcher` (`ManualDispatcher` by default, pumpable via `MockEngine::pumpEvents()` or an injected `ManualDispatcher`).
+- **Listener lifetime note (`MockEngine` vs `MpvEventPump`)**: `MockEngine::emit()` previously captured raw `IEngineEventListener*` in queued `ManualDispatcher` lambdas, causing a use-after-free segfault when `PlaybackService` unsubscribed/destroyed before `pumpAll()`; fixed with shared `ListenerState`. `MpvEventPump` joins its dedicated thread in `~MpvEventPump()` before handle destruction, so its own loop is safe—**however**, once `MpvEngine` posts `EngineEvent`s onto a UI/app `IDispatcher`, it must use the same `shared_ptr<ListenerState>` / `weak_ptr` guard so queued events never touch an unsubscribed listener.
 - `EngineContractTests` (`tests/playback/contract/EngineContractTests.hpp`) includes a contract check that seeking from `Ended` resumes playback (`Playing`) when `driveToEnded` is provided.
 
 ## 4. Windows Build & Test Toolchain
@@ -61,5 +68,5 @@ pwsh -File tools/scripts/check_boundaries.ps1
 
 ## 6. Next Slice / What Is Left
 
-- **Next**: **Slice 038** (Audio/subtitle track selection & external subtitles) — not started.
+- **Next**: **Slice 039** (External subtitles & audio/subtitle delay) — not started.
 - **Later**: **Slice 042** prerequisite (add ASan preset + Linux ASan/TSan CI job in `.github/workflows/ci.yml`), and **Slice 044** (real-media `libmpv` + `ffmpeg` fixture seeks/open checks listed in Section 2).

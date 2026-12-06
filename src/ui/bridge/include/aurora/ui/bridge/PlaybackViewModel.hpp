@@ -28,6 +28,8 @@ class PlaybackViewModel : public QObject {
     Q_PROPERTY(bool clippingWarning READ clippingWarning NOTIFY volumeChanged)
     Q_PROPERTY(bool pitchCorrectionSupported READ pitchCorrectionSupported NOTIFY capabilitiesChanged)
     Q_PROPERTY(bool pitchCorrectionEnabled READ pitchCorrectionEnabled NOTIFY pitchCorrectionChanged)
+    Q_PROPERTY(qint64 selectedAudioTrackId READ selectedAudioTrackId NOTIFY tracksChanged)
+    Q_PROPERTY(qint64 selectedSubtitleTrackId READ selectedSubtitleTrackId NOTIFY tracksChanged)
     Q_PROPERTY(QString errorMessageKey READ errorMessageKey NOTIFY errorMessageKeyChanged)
 
 public:
@@ -47,6 +49,8 @@ public:
     [[nodiscard]] bool clippingWarning() const noexcept { return volume_ > 1.0; }
     [[nodiscard]] bool pitchCorrectionSupported() const noexcept { return pitchCorrectionSupported_; }
     [[nodiscard]] bool pitchCorrectionEnabled() const noexcept { return pitchCorrectionEnabled_; }
+    [[nodiscard]] qint64 selectedAudioTrackId() const noexcept { return selectedAudioTrackId_; }
+    [[nodiscard]] qint64 selectedSubtitleTrackId() const noexcept { return selectedSubtitleTrackId_; }
     [[nodiscard]] QString errorMessageKey() const noexcept { return errorMessageKey_; }
 
     Q_INVOKABLE void play();
@@ -65,6 +69,7 @@ public:
     void postMuteUpdate(bool muted);
     void postSpeedUpdate(double speed);
     void postCapabilitiesUpdate(aurora::domain::playback::PlaybackCapabilities caps);
+    void postTracksUpdate(const std::vector<aurora::domain::playback::TrackInfo>& tracks);
 
 signals:
     void playbackStateChanged();
@@ -75,6 +80,7 @@ signals:
     void speedChanged();
     void capabilitiesChanged();
     void pitchCorrectionChanged();
+    void tracksChanged();
     void errorMessageKeyChanged();
 
 private:
@@ -96,6 +102,8 @@ private:
     double speed_{1.0};
     bool pitchCorrectionSupported_{true};
     bool pitchCorrectionEnabled_{true};
+    qint64 selectedAudioTrackId_{-1};
+    qint64 selectedSubtitleTrackId_{-1};
     QString errorMessageKey_{};
 };
 

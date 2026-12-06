@@ -181,6 +181,29 @@ void PlaybackViewModel::postCapabilitiesUpdate(PlaybackCapabilities caps) {
     });
 }
 
+void PlaybackViewModel::postTracksUpdate(const std::vector<TrackInfo>& tracks) {
+    dispatchToUi([this, tracks]() {
+        AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::postTracksUpdate");
+        qint64 nextAudio = -1;
+        qint64 nextSub = -1;
+        for (const auto& t : tracks) {
+            if (!t.isSelected) {
+                continue;
+            }
+            if (t.kind == TrackKind::Audio) {
+                nextAudio = static_cast<qint64>(t.id);
+            } else if (t.kind == TrackKind::Subtitle) {
+                nextSub = static_cast<qint64>(t.id);
+            }
+        }
+        if (selectedAudioTrackId_ != nextAudio || selectedSubtitleTrackId_ != nextSub) {
+            selectedAudioTrackId_ = nextAudio;
+            selectedSubtitleTrackId_ = nextSub;
+        }
+        emit tracksChanged();
+    });
+}
+
 void PlaybackViewModel::applyState(PlaybackState state) {
     AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::applyState");
     const auto sv = toString(state);

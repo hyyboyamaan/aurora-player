@@ -126,4 +126,42 @@ std::vector<TrackInfo> parseTrackListNodes(
     return tracks;
 }
 
+MpvTrackPropertyAssignment mapTrackSelectionToMpvProperty(
+    domain::playback::TrackKind kind,
+    std::optional<std::int64_t> trackId
+) noexcept {
+    std::string_view prop = "aid";
+    switch (kind) {
+    case domain::playback::TrackKind::Video:
+        prop = "vid";
+        break;
+    case domain::playback::TrackKind::Audio:
+        prop = "aid";
+        break;
+    case domain::playback::TrackKind::Subtitle:
+        prop = "sid";
+        break;
+    }
+
+    if (trackId.has_value()) {
+        return MpvTrackPropertyAssignment{prop, *trackId};
+    }
+    return MpvTrackPropertyAssignment{prop, std::string("no")};
+}
+
+bool applyMpvTrackSelection(
+    IMpvPropertyBackend& backend,
+    domain::playback::TrackKind kind,
+    std::optional<std::int64_t> trackId
+) {
+    const auto mapped = mapTrackSelectionToMpvProperty(kind, trackId);
+    if (const auto* idVal = std::get_if<std::int64_t>(&mapped.value)) {
+        return backend.setPropertyInt64(mapped.propertyName, *idVal);
+    }
+    if (const auto* strVal = std::get_if<std::string>(&mapped.value)) {
+        return backend.setPropertyString(mapped.propertyName, *strVal);
+    }
+    return false;
+}
+
 } // namespace aurora::playback::mpv

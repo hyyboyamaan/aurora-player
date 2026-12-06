@@ -10,6 +10,7 @@
 #include <optional>
 #include <string>
 #include <string_view>
+#include <variant>
 #include <vector>
 
 namespace aurora::playback::mpv {
@@ -62,6 +63,8 @@ public:
         MpvPropertyFormat format
     ) = 0;
     virtual void unobserveByUserdata(std::uint64_t replyUserdata) = 0;
+    virtual bool setPropertyInt64(std::string_view /*name*/, std::int64_t /*value*/) { return false; }
+    virtual bool setPropertyString(std::string_view /*name*/, std::string_view /*value*/) { return false; }
 };
 
 struct MpvNodeTrack {
@@ -105,6 +108,23 @@ private:
 [[nodiscard]] std::vector<domain::playback::TrackInfo> parseTrackListNodes(
     const std::vector<MpvNodeTrack>& nodes,
     domain::logging::ILogger& logger
+);
+
+struct MpvTrackPropertyAssignment {
+    std::string_view propertyName{};
+    std::variant<std::int64_t, std::string> value{};
+};
+
+/// Maps TrackKind + optional id to mpv's aid/sid/vid property name and value ("no" when off).
+[[nodiscard]] MpvTrackPropertyAssignment mapTrackSelectionToMpvProperty(
+    domain::playback::TrackKind kind,
+    std::optional<std::int64_t> trackId
+) noexcept;
+
+bool applyMpvTrackSelection(
+    IMpvPropertyBackend& backend,
+    domain::playback::TrackKind kind,
+    std::optional<std::int64_t> trackId
 );
 
 } // namespace aurora::playback::mpv

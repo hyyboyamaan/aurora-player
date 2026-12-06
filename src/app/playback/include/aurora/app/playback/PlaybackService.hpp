@@ -29,6 +29,12 @@ public:
     virtual void onPlaybackMuteChanged(bool /*muted*/) {}
     virtual void onPlaybackSpeedChanged(double /*speed*/) {}
     virtual void onPlaybackPitchCorrectionChanged(bool /*enabled*/) {}
+    virtual void onPlaybackTracksChanged(const std::vector<domain::playback::TrackInfo>& /*tracks*/) {}
+    virtual void onPlaybackSelectedTracksChanged(
+        std::optional<std::int64_t> /*audioTrackId*/,
+        std::optional<std::int64_t> /*subtitleTrackId*/,
+        std::optional<std::int64_t> /*videoTrackId*/
+    ) {}
 };
 
 /// Application-layer playback service driving PlaybackStateMachine and IPlaybackEngine.
@@ -86,10 +92,20 @@ public:
     domain::errors::Result<void> setPitchCorrectionEnabled(bool enabled);
     void flushSettings();
 
+    /// Default-Selection Precedence Table (applied on load when no prior valid selection exists):
+    /// | Tier | Audio                              | Subtitle                              |
+    /// |------|------------------------------------|---------------------------------------|
+    /// |  1   | User preferred language (if set)   | User preferred language (if set)      |
+    /// |  2   | (N/A)                              | Forced subtitle flag (isForced)       |
+    /// |  3   | Container default (isDefault)      | Container default (isDefault)         |
+    /// |  4   | First available audio track        | Off (std::nullopt)                    |
     domain::errors::Result<void> selectTrack(
         domain::playback::TrackKind kind,
         std::optional<std::int64_t> trackId
     ) override;
+    void setPreferredAudioLanguage(std::string language);
+    void setPreferredSubtitleLanguage(std::string language);
+    void setRecordHistoryEnabled(bool enabled);
     void addExternalSubtitle(
         const domain::media::MediaLocator& subtitleLocator,
         CompletionCallback onDone
@@ -115,6 +131,12 @@ public:
     [[nodiscard]] bool clippingWarning() const noexcept;
     [[nodiscard]] bool isPitchCorrectionSupported() const noexcept;
     [[nodiscard]] bool pitchCorrectionEnabled() const noexcept;
+    [[nodiscard]] std::optional<std::int64_t> selectedTrackId(
+        domain::playback::TrackKind kind
+    ) const noexcept;
+    [[nodiscard]] std::string preferredAudioLanguage() const;
+    [[nodiscard]] std::string preferredSubtitleLanguage() const;
+    [[nodiscard]] bool recordHistoryEnabled() const noexcept;
 
     void onEngineEvent(const aurora::playback::EngineEvent& event) override;
     void onEngineEventForGeneration(
@@ -123,10 +145,29 @@ public:
     );
 
 private:
+    struct PendingTrackSelection {
+        domain::playback::TrackKind kind;
+        std::optional<std::int64_t> trackId;
+    };
+
     void handleEventLocked(
         const aurora::playback::EngineEvent& event,
-        std::optional<aurora::playback::SeekRequest>& seekToDispatch
+        std::optional<aurora::playback::SeekRequest>& seekToDispatch,
+        std::vector<PendingTrackSelection>& trackSelectionsToDispatch
     );
+    [[nodiscard]] std::optional<std::int64_t> resolveDefaultTrackLocked(
+        domain::playback::TrackKind kind
+    ) const;
+    void syncSelectedFlagsLocked();
+    void persistTrackPreferenceIfAllowed(
+        const std::string& itemKey,
+        domain::playback::TrackKind kind,
+        std::optional<std::int64_t> trackId
+    );
+    [[nodiscard]] std::optional<std::int64_t> loadPersistedTrackPreference(
+        const std::string& itemKey,
+        domain::playback::TrackKind kind
+    ) const;
     [[nodiscard]] aurora::playback::SeekRequest buildClampedSeekLocked(
         const PlaybackSeekTarget& target
     ) const noexcept;
@@ -137,6 +178,8 @@ private:
     void notifyMute(bool muted);
     void notifySpeed(double speed);
     void notifyPitchCorrection(bool enabled);
+    void notifyTracks(const std::vector<domain::playback::TrackInfo>& tracks);
+    void notifySelectedTracks();
     void loadPersistedAudioSettings();
     void persistAudioSettingsIfDue(bool force);
 
@@ -165,6 +208,15 @@ private:
     bool pitchCorrectionEnabled_{true};
     bool settingsDirty_{false};
     std::int64_t lastSettingsSaveMs_{-1000000};
+    std::string preferredAudioLanguage_{};
+    std::string preferredSubtitleLanguage_{};
+    bool recordHistoryEnabled_{false};
+    std::string currentItemKey_{};
+    bool pendingDefaultTrackPolicy_{false};
+    std::uint64_t trackListGeneration_{0};
+    std::optional<std::int64_t> selectedAudioTrackId_{};
+    std::optional<std::int64_t> selectedSubtitleTrackId_{};
+    std::optional<std::int64_t> selectedVideoTrackId_{};
     std::vector<IPlaybackServiceObserver*> observers_{};
 };
 

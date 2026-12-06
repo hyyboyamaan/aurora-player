@@ -151,6 +151,7 @@ if(AURORA_BUILD_TESTS)
         tests/app/test_playback_transport.cpp
         tests/app/test_seek.cpp
         tests/app/test_settings_store.cpp
+        tests/app/test_tracks.cpp
     )
     target_include_directories(aurora_core_tests
         PRIVATE
@@ -190,6 +191,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME app.playback_transport COMMAND aurora_core_tests "[playback_transport]")
     add_test(NAME app.seek COMMAND aurora_core_tests "[seek]")
     add_test(NAME app.settings_store COMMAND aurora_core_tests "[settings_store]")
+    add_test(NAME app.tracks COMMAND aurora_core_tests "[tracks]")
 
     find_package(Python3 COMPONENTS Interpreter QUIET)
     if(Python3_Interpreter_FOUND)

@@ -91,16 +91,14 @@ struct SettingsLoadResult {
 };
 
 class Settings {
-public:
+  public:
     static constexpr std::uint32_t kCurrentSchemaVersion = 1;
 
     using Data = SettingsLoadResult::SettingsData;
-    using MigrationHook = std::function<bool(
-        std::uint32_t fromVersion,
-        const std::map<std::string, std::string, std::less<>>& legacyFlatFields,
-        Data& target,
-        std::vector<std::string>& fallbackFields
-    )>;
+    using MigrationHook =
+        std::function<bool(std::uint32_t fromVersion,
+                           const std::map<std::string, std::string, std::less<>>& legacyFlatFields,
+                           Data& target, std::vector<std::string>& fallbackFields)>;
 
     [[nodiscard]] static Data defaults() noexcept {
         return Data{};
@@ -108,10 +106,8 @@ public:
 
     /// Parses settings JSON without throwing. Any invalid, out-of-range,
     /// wrong-type, or missing field falls back safely and is recorded in fallbackFields.
-    [[nodiscard]] static SettingsLoadResult fromJson(
-        std::string_view json,
-        const MigrationHook& migrationHook = {}
-    ) noexcept;
+    [[nodiscard]] static SettingsLoadResult
+    fromJson(std::string_view json, const MigrationHook& migrationHook = {}) noexcept;
 
     [[nodiscard]] static std::string toJson(const Data& data);
 };

@@ -3,7 +3,6 @@
 #include "aurora/playback/IPlaybackEngine.hpp"
 
 #include <catch2/catch_test_macros.hpp>
-
 #include <chrono>
 #include <functional>
 #include <memory>
@@ -87,7 +86,8 @@ inline void runEngineContractSuite(const EngineContractConfig& cfg) {
         REQUIRE(engine->play().isOk()); // idempotent in Playing
 
         if (engine->capabilities().has(PlaybackCapability::Seek)) {
-            REQUIRE(engine->seek(SeekRequest{SeekMode::Absolute, SeekPrecision::Keyframe, 1000ms}).isOk());
+            REQUIRE(engine->seek(SeekRequest{SeekMode::Absolute, SeekPrecision::Keyframe, 1000ms})
+                        .isOk());
         }
 
         REQUIRE(engine->setVolume(0.75).isOk());
@@ -178,7 +178,8 @@ inline void runEngineContractSuite(const EngineContractConfig& cfg) {
         REQUIRE(engine->setMute(false).error().code == ErrorCode::InternalInvalidState);
         REQUIRE(engine->setSpeed(1.0).error().code == ErrorCode::InternalInvalidState);
         REQUIRE(engine->getProperty("pause").error().code == ErrorCode::InternalInvalidState);
-        REQUIRE(engine->setProperty("pause", false).error().code == ErrorCode::InternalInvalidState);
+        REQUIRE(engine->setProperty("pause", false).error().code ==
+                ErrorCode::InternalInvalidState);
     }
 }
 

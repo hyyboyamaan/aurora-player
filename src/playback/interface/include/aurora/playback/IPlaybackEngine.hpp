@@ -30,15 +30,13 @@ namespace aurora::playback {
 ///    after `shutdown()` must return `Result::err(ErrorCode::InternalInvalidState)`
 ///    and must never cause undefined behavior.
 class IPlaybackEngine {
-public:
+  public:
     virtual ~IPlaybackEngine() = default;
 
     [[nodiscard]] virtual domain::playback::PlaybackCapabilities capabilities() const noexcept = 0;
 
-    virtual domain::errors::Result<void> load(
-        const domain::media::MediaLocator& locator,
-        const LoadOptions& options = {}
-    ) = 0;
+    virtual domain::errors::Result<void> load(const domain::media::MediaLocator& locator,
+                                              const LoadOptions& options = {}) = 0;
 
     virtual domain::errors::Result<void> play() = 0;
     virtual domain::errors::Result<void> pause() = 0;
@@ -49,31 +47,27 @@ public:
     virtual domain::errors::Result<void> setMute(bool muted) = 0;
     virtual domain::errors::Result<void> setSpeed(double speed) = 0;
 
-    virtual domain::errors::Result<void> selectTrack(
-        domain::playback::TrackKind kind,
-        std::optional<std::int64_t> trackId
-    ) = 0;
-    virtual domain::errors::Result<void> addExternalSubtitle(
-        const domain::media::MediaLocator& subtitleLocator
-    ) = 0;
+    virtual domain::errors::Result<void> selectTrack(domain::playback::TrackKind kind,
+                                                     std::optional<std::int64_t> trackId) = 0;
+    virtual domain::errors::Result<void>
+    addExternalSubtitle(const domain::media::MediaLocator& subtitleLocator) = 0;
 
     virtual domain::errors::Result<void> setAudioDelay(std::chrono::milliseconds delay) = 0;
     virtual domain::errors::Result<void> setSubtitleDelay(std::chrono::milliseconds delay) = 0;
 
-    [[nodiscard]] virtual domain::errors::Result<PropertyValue> getProperty(
-        std::string_view name
-    ) const = 0;
-    virtual domain::errors::Result<void> setProperty(
-        std::string_view name,
-        const PropertyValue& value
-    ) = 0;
+    [[nodiscard]] virtual domain::errors::Result<PropertyValue>
+    getProperty(std::string_view name) const = 0;
+    virtual domain::errors::Result<void> setProperty(std::string_view name,
+                                                     const PropertyValue& value) = 0;
 
     virtual SubscriptionId subscribe(IEngineEventListener* listener) = 0;
     virtual void unsubscribe(SubscriptionId id) = 0;
 
     virtual void shutdown() noexcept = 0;
 
-    [[nodiscard]] virtual IVideoRenderer* videoRenderer() noexcept { return nullptr; }
+    [[nodiscard]] virtual IVideoRenderer* videoRenderer() noexcept {
+        return nullptr;
+    }
 };
 
 } // namespace aurora::playback

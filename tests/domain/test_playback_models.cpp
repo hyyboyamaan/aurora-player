@@ -5,7 +5,6 @@
 #include "aurora/domain/playback/TrackInfo.hpp"
 
 #include <catch2/catch_test_macros.hpp>
-
 #include <chrono>
 #include <cmath>
 #include <string>
@@ -25,7 +24,8 @@ TEST_CASE("PlaybackState exposes expected values", "[domain][playback_models]") 
     REQUIRE(toString(PlaybackState::Error) == "Error");
 }
 
-TEST_CASE("PlaybackPosition handles unknown duration and zero-length safely", "[domain][playback_models]") {
+TEST_CASE("PlaybackPosition handles unknown duration and zero-length safely",
+          "[domain][playback_models]") {
     // Unknown duration (live/stream)
     const auto live = PlaybackPosition::create(45000ms, std::nullopt);
     REQUIRE_FALSE(live.isKnownDuration());
@@ -77,14 +77,11 @@ TEST_CASE("TrackInfo displayName formats metadata and flags safely", "[domain][p
     REQUIRE(rich.displayName() == "Japanese 5.1 (jpn, FLAC) [Default] [External]");
 }
 
-TEST_CASE("PlaybackError preserves Error redaction and adds media context", "[domain][playback_models]") {
+TEST_CASE("PlaybackError preserves Error redaction and adds media context",
+          "[domain][playback_models]") {
     const PlaybackError err{
-        .error = makeError(
-            ErrorCode::PlaybackOpenFailed,
-            "error.playback.open_failed",
-            R"(failed to open C:\Users\alice\secret.mkv)",
-            false
-        ),
+        .error = makeError(ErrorCode::PlaybackOpenFailed, "error.playback.open_failed",
+                           R"(failed to open C:\Users\alice\secret.mkv)", false),
         .mediaItemId = "item-42",
         .locatorKind = LocatorKind::LocalPath,
     };

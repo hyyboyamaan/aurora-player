@@ -7,7 +7,6 @@
 
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
-
 #include <chrono>
 #include <filesystem>
 #include <fstream>
@@ -33,7 +32,7 @@ using namespace std::chrono_literals;
 namespace {
 
 class RealFixtureFs final : public IFileSystem {
-public:
+  public:
     bool exists(std::string_view path) const noexcept override {
         std::error_code ec;
         return std::filesystem::exists(std::filesystem::path(path), ec);
@@ -46,22 +45,29 @@ public:
     Result<std::string> readFile(std::string_view path) const override {
         std::ifstream ifs(std::filesystem::path(path), std::ios::binary);
         if (!ifs.is_open()) {
-            return Result<std::string>::err(makeError(ErrorCode::FileNotFound, "error.file.not_found"));
+            return Result<std::string>::err(
+                makeError(ErrorCode::FileNotFound, "error.file.not_found"));
         }
-        std::string contents(
-            (std::istreambuf_iterator<char>(ifs)),
-            std::istreambuf_iterator<char>()
-        );
+        std::string contents((std::istreambuf_iterator<char>(ifs)),
+                             std::istreambuf_iterator<char>());
         return Result<std::string>::ok(std::move(contents));
     }
 
     Result<void> writeTempAndSync(std::string_view, std::string_view) override {
         return Result<void>::ok();
     }
-    Result<void> renameFile(std::string_view, std::string_view) override { return Result<void>::ok(); }
-    Result<void> copyFile(std::string_view, std::string_view) override { return Result<void>::ok(); }
-    Result<void> removeFile(std::string_view) override { return Result<void>::ok(); }
-    Result<void> removeDirectoryRecursive(std::string_view) override { return Result<void>::ok(); }
+    Result<void> renameFile(std::string_view, std::string_view) override {
+        return Result<void>::ok();
+    }
+    Result<void> copyFile(std::string_view, std::string_view) override {
+        return Result<void>::ok();
+    }
+    Result<void> removeFile(std::string_view) override {
+        return Result<void>::ok();
+    }
+    Result<void> removeDirectoryRecursive(std::string_view) override {
+        return Result<void>::ok();
+    }
 };
 
 struct RecordingServiceObserver final : public IPlaybackServiceObserver {
@@ -71,13 +77,19 @@ struct RecordingServiceObserver final : public IPlaybackServiceObserver {
     std::vector<Error> errors{};
     int trackEvents{0};
 
-    void onPlaybackStateChanged(PlaybackState state) override { lastState = state; }
-    void onPlaybackPositionChanged(const PlaybackPosition& pos) override { lastPosition = pos; }
+    void onPlaybackStateChanged(PlaybackState state) override {
+        lastState = state;
+    }
+    void onPlaybackPositionChanged(const PlaybackPosition& pos) override {
+        lastPosition = pos;
+    }
     void onPlaybackTracksChanged(const std::vector<TrackInfo>& tracks) override {
         lastTracks = tracks;
         ++trackEvents;
     }
-    void onPlaybackError(const Error& err) override { errors.push_back(err); }
+    void onPlaybackError(const Error& err) override {
+        errors.push_back(err);
+    }
 };
 
 struct IntegrationHarness {
@@ -96,8 +108,7 @@ struct IntegrationHarness {
               .allowNetwork = false,
               .dispatchFn = [this](std::function<void()> fn) { dispatcher.post(std::move(fn)); },
           }),
-          service(engine, dispatcher, fs, logger),
-          scenarioCtx(ctx) {
+          service(engine, dispatcher, fs, logger), scenarioCtx(ctx) {
         service.addObserver(&observer);
     }
 
@@ -136,444 +147,480 @@ bool requireFixture(std::string_view filename) {
 }
 
 MediaItem makeFixtureItem(std::string id, std::string_view filename) {
-    return MediaItem::create(
-        std::move(id),
-        MediaLocator::fromLocalPath(fixturePath(filename).string()).value(),
-        std::string(filename)
-    ).value();
+    return MediaItem::create(std::move(id),
+                             MediaLocator::fromLocalPath(fixturePath(filename).string()).value(),
+                             std::string(filename))
+        .value();
 }
 
 } // namespace
 
-TEST_CASE("Slice 044: PlaybackService + MpvEngine open, transport, and real EndOfFile(Natural)", "[playback][mpv_integration]") {
+TEST_CASE("Slice 044: PlaybackService + MpvEngine open, transport, and real EndOfFile(Natural)",
+          "[playback][mpv_integration]") {
     if (!requireFixture("h264_aac.mp4") || !requireFixture("av1.mkv")) {
         SKIP("Required fixtures h264_aac.mp4 / av1.mkv not present");
     }
 
-    aurora::tests::playback::runPlaybackScenario({
-        .name = "open_transport_and_real_eof",
-        .timeout = 12s,
-        .needsHw = false,
-        .body = [](aurora::tests::playback::ScenarioContext& ctx) {
-    IntegrationHarness h(&ctx);
-    REQUIRE(h.engine.isInitialized());
+    aurora::tests::playback::runPlaybackScenario(
+        {.name = "open_transport_and_real_eof",
+         .timeout = 12s,
+         .needsHw = false,
+         .body = [](aurora::tests::playback::ScenarioContext& ctx) {
+             IntegrationHarness h(&ctx);
+             REQUIRE(h.engine.isInitialized());
 
-    std::optional<Result<void>> openRes;
-    h.service.open(
-        PlaybackOpenRequest{MediaLocator::fromLocalPath(fixturePath("h264_aac.mp4").string()).value()},
-        [&](Result<void> r) {
-            openRes = std::move(r);
-        }
-    );
-    REQUIRE(h.waitUntil([&]() { return openRes.has_value() && h.service.state() == PlaybackState::Playing; }));
-    REQUIRE(openRes->isOk());
+             std::optional<Result<void>> openRes;
+             h.service.open(
+                 PlaybackOpenRequest{
+                     MediaLocator::fromLocalPath(fixturePath("h264_aac.mp4").string()).value()},
+                 [&](Result<void> r) { openRes = std::move(r); });
+             REQUIRE(h.waitUntil([&]() {
+                 return openRes.has_value() && h.service.state() == PlaybackState::Playing;
+             }));
+             REQUIRE(openRes->isOk());
 
-    bool pauseDone = false;
-    h.service.pause([&](Result<void> r) {
-        REQUIRE(r.isOk());
-        pauseDone = true;
-    });
-    REQUIRE(h.waitUntil([&]() { return pauseDone && h.service.state() == PlaybackState::Paused; }));
+             bool pauseDone = false;
+             h.service.pause([&](Result<void> r) {
+                 REQUIRE(r.isOk());
+                 pauseDone = true;
+             });
+             REQUIRE(h.waitUntil(
+                 [&]() { return pauseDone && h.service.state() == PlaybackState::Paused; }));
 
-    bool playDone = false;
-    h.service.play([&](Result<void> r) {
-        REQUIRE(r.isOk());
-        playDone = true;
-    });
-    REQUIRE(h.waitUntil([&]() { return playDone && h.service.state() == PlaybackState::Playing; }));
+             bool playDone = false;
+             h.service.play([&](Result<void> r) {
+                 REQUIRE(r.isOk());
+                 playDone = true;
+             });
+             REQUIRE(h.waitUntil(
+                 [&]() { return playDone && h.service.state() == PlaybackState::Playing; }));
 
-    bool stopDone = false;
-    h.service.stop([&](Result<void> r) {
-        REQUIRE(r.isOk());
-        stopDone = true;
-    });
-    REQUIRE(h.waitUntil([&]() { return stopDone && h.service.state() == PlaybackState::Idle; }));
+             bool stopDone = false;
+             h.service.stop([&](Result<void> r) {
+                 REQUIRE(r.isOk());
+                 stopDone = true;
+             });
+             REQUIRE(h.waitUntil(
+                 [&]() { return stopDone && h.service.state() == PlaybackState::Idle; }));
 
-    // Play short 1s av1.mkv to real EndOfFile(Natural)
-    bool eofOpenDone = false;
-    h.service.open(
-        PlaybackOpenRequest{MediaLocator::fromLocalPath(fixturePath("av1.mkv").string()).value()},
-        [&](Result<void> r) {
-            REQUIRE(r.isOk());
-            eofOpenDone = true;
-        }
-    );
-    REQUIRE(h.waitUntil([&]() { return eofOpenDone && h.service.state() == PlaybackState::Playing; }));
-    REQUIRE(h.waitUntil([&]() { return h.service.state() == PlaybackState::Ended; }, 10s));
-        }
-    });
+             // Play short 1s av1.mkv to real EndOfFile(Natural)
+             bool eofOpenDone = false;
+             h.service.open(
+                 PlaybackOpenRequest{
+                     MediaLocator::fromLocalPath(fixturePath("av1.mkv").string()).value()},
+                 [&](Result<void> r) {
+                     REQUIRE(r.isOk());
+                     eofOpenDone = true;
+                 });
+             REQUIRE(h.waitUntil(
+                 [&]() { return eofOpenDone && h.service.state() == PlaybackState::Playing; }));
+             REQUIRE(h.waitUntil([&]() { return h.service.state() == PlaybackState::Ended; }, 10s));
+         }});
 }
 
-TEST_CASE("Slice 044: PlaybackService + MpvEngine fails cleanly on corrupt/truncated media and recovers", "[playback][mpv_integration]") {
-    if (!requireFixture("zero_duration_corrupt.mp4") || !requireFixture("truncated.mp4") || !requireFixture("h264_aac.mp4")) {
+TEST_CASE(
+    "Slice 044: PlaybackService + MpvEngine fails cleanly on corrupt/truncated media and recovers",
+    "[playback][mpv_integration]") {
+    if (!requireFixture("zero_duration_corrupt.mp4") || !requireFixture("truncated.mp4") ||
+        !requireFixture("h264_aac.mp4")) {
         SKIP("Required corrupt/valid fixtures not present");
     }
 
-    aurora::tests::playback::runPlaybackScenario({
-        .name = "corrupt_and_truncated_recovery",
-        .timeout = 12s,
-        .needsHw = false,
-        .body = [](aurora::tests::playback::ScenarioContext& ctx) {
-    IntegrationHarness h(&ctx);
+    aurora::tests::playback::runPlaybackScenario(
+        {.name = "corrupt_and_truncated_recovery",
+         .timeout = 12s,
+         .needsHw = false,
+         .body = [](aurora::tests::playback::ScenarioContext& ctx) {
+             IntegrationHarness h(&ctx);
 
-    for (const auto* badFile : {"zero_duration_corrupt.mp4", "truncated.mp4"}) {
-        bool finished = false;
-        Result<void> res = Result<void>::ok();
-        h.service.open(
-            PlaybackOpenRequest{MediaLocator::fromLocalPath(fixturePath(badFile).string()).value()},
-            [&](Result<void> r) {
-                res = std::move(r);
-                finished = true;
-            }
-        );
-        REQUIRE(h.waitUntil([&]() {
-            return finished && (h.service.state() == PlaybackState::Error || !h.observer.errors.empty());
-        }));
-    }
+             for (const auto* badFile : {"zero_duration_corrupt.mp4", "truncated.mp4"}) {
+                 bool finished = false;
+                 Result<void> res = Result<void>::ok();
+                 h.service.open(
+                     PlaybackOpenRequest{
+                         MediaLocator::fromLocalPath(fixturePath(badFile).string()).value()},
+                     [&](Result<void> r) {
+                         res = std::move(r);
+                         finished = true;
+                     });
+                 REQUIRE(h.waitUntil([&]() {
+                     return finished && (h.service.state() == PlaybackState::Error ||
+                                         !h.observer.errors.empty());
+                 }));
+             }
 
-    // Recovery on valid media
-    h.observer.errors.clear();
-    bool recovered = false;
-    h.service.open(
-        PlaybackOpenRequest{MediaLocator::fromLocalPath(fixturePath("h264_aac.mp4").string()).value()},
-        [&](Result<void> r) {
-            REQUIRE(r.isOk());
-            recovered = true;
-        }
-    );
-    REQUIRE(h.waitUntil([&]() { return recovered && h.service.state() == PlaybackState::Playing; }));
-        }
-    });
+             // Recovery on valid media
+             h.observer.errors.clear();
+             bool recovered = false;
+             h.service.open(
+                 PlaybackOpenRequest{
+                     MediaLocator::fromLocalPath(fixturePath("h264_aac.mp4").string()).value()},
+                 [&](Result<void> r) {
+                     REQUIRE(r.isOk());
+                     recovered = true;
+                 });
+             REQUIRE(h.waitUntil(
+                 [&]() { return recovered && h.service.state() == PlaybackState::Playing; }));
+         }});
 }
 
-TEST_CASE("Slice 044: PlaybackService + MpvEngine real-media seeks (MP4, MKV, audio-only, Ended->Playing)", "[playback][mpv_integration]") {
+TEST_CASE("Slice 044: PlaybackService + MpvEngine real-media seeks (MP4, MKV, audio-only, "
+          "Ended->Playing)",
+          "[playback][mpv_integration]") {
     if (!requireFixture("h264_aac.mp4") || !requireFixture("hevc.mkv") ||
-        !requireFixture("audio.flac") || !requireFixture("audio.mp3") || !requireFixture("audio.opus") ||
-        !requireFixture("av1.mkv")) {
+        !requireFixture("audio.flac") || !requireFixture("audio.mp3") ||
+        !requireFixture("audio.opus") || !requireFixture("av1.mkv")) {
         SKIP("Required seek media fixtures not present");
     }
 
-    aurora::tests::playback::runPlaybackScenario({
-        .name = "real_media_seeks_mp4_mkv_audio_ended",
-        .timeout = 20s,
-        .needsHw = false,
-        .body = [](aurora::tests::playback::ScenarioContext& ctx) {
-    IntegrationHarness h(&ctx);
+    aurora::tests::playback::runPlaybackScenario(
+        {.name = "real_media_seeks_mp4_mkv_audio_ended",
+         .timeout = 20s,
+         .needsHw = false,
+         .body = [](aurora::tests::playback::ScenarioContext& ctx) {
+             IntegrationHarness h(&ctx);
 
-    const auto openAndSeek = [&](std::string_view file, bool exact, std::int64_t targetMs) {
-        bool opened = false;
-        h.service.open(
-            PlaybackOpenRequest{MediaLocator::fromLocalPath(fixturePath(file).string()).value()},
-            [&](Result<void> r) {
-                REQUIRE(r.isOk());
-                opened = true;
-            }
-        );
-        REQUIRE(h.waitUntil([&]() {
-            return opened && h.service.state() == PlaybackState::Playing &&
-                   h.observer.lastPosition.duration.value_or(0ms) > 0ms;
-        }));
+             const auto openAndSeek = [&](std::string_view file, bool exact,
+                                          std::int64_t targetMs) {
+                 bool opened = false;
+                 h.service.open(
+                     PlaybackOpenRequest{
+                         MediaLocator::fromLocalPath(fixturePath(file).string()).value()},
+                     [&](Result<void> r) {
+                         REQUIRE(r.isOk());
+                         opened = true;
+                     });
+                 REQUIRE(h.waitUntil([&]() {
+                     return opened && h.service.state() == PlaybackState::Playing &&
+                            h.observer.lastPosition.duration.value_or(0ms) > 0ms;
+                 }));
 
-        bool sought = false;
-        h.service.seek(
-            PlaybackSeekTarget{.relative = false, .exact = exact, .offset = std::chrono::milliseconds{targetMs}},
-            [&](Result<void> r) {
-                REQUIRE(r.isOk());
-                sought = true;
-            }
-        );
-        REQUIRE(h.waitUntil([&]() {
-            return sought && h.observer.lastPosition.position.count() >= targetMs - 300;
-        }));
-    };
+                 bool sought = false;
+                 h.service.seek(PlaybackSeekTarget{.relative = false,
+                                                   .exact = exact,
+                                                   .offset = std::chrono::milliseconds{targetMs}},
+                                [&](Result<void> r) {
+                                    REQUIRE(r.isOk());
+                                    sought = true;
+                                });
+                 REQUIRE(h.waitUntil([&]() {
+                     return sought && h.observer.lastPosition.position.count() >= targetMs - 300;
+                 }));
+             };
 
-    openAndSeek("h264_aac.mp4", true, 1000);
-    openAndSeek("h264_aac.mp4", false, 500);
-    openAndSeek("hevc.mkv", true, 1000);
-    openAndSeek("audio.flac", true, 1000);
-    openAndSeek("audio.mp3", true, 1000);
-    openAndSeek("audio.opus", true, 1000);
+             openAndSeek("h264_aac.mp4", true, 1000);
+             openAndSeek("h264_aac.mp4", false, 500);
+             openAndSeek("hevc.mkv", true, 1000);
+             openAndSeek("audio.flac", true, 1000);
+             openAndSeek("audio.mp3", true, 1000);
+             openAndSeek("audio.opus", true, 1000);
 
-    // Ended -> seek -> Playing resume on real MpvEngine (reloads with start= offset)
-    bool eofOpened = false;
-    h.service.open(
-        PlaybackOpenRequest{MediaLocator::fromLocalPath(fixturePath("av1.mkv").string()).value()},
-        [&](Result<void> r) {
-            REQUIRE(r.isOk());
-            eofOpened = true;
-        }
-    );
-    REQUIRE(h.waitUntil([&]() { return eofOpened && h.service.state() == PlaybackState::Ended; }, 10s));
+             // Ended -> seek -> Playing resume on real MpvEngine (reloads with start= offset)
+             bool eofOpened = false;
+             h.service.open(
+                 PlaybackOpenRequest{
+                     MediaLocator::fromLocalPath(fixturePath("av1.mkv").string()).value()},
+                 [&](Result<void> r) {
+                     REQUIRE(r.isOk());
+                     eofOpened = true;
+                 });
+             REQUIRE(h.waitUntil(
+                 [&]() { return eofOpened && h.service.state() == PlaybackState::Ended; }, 10s));
 
-    bool seekFromEndedDone = false;
-    h.service.seek(
-        PlaybackSeekTarget{.relative = false, .exact = true, .offset = 200ms},
-        [&](Result<void> r) {
-            REQUIRE(r.isOk());
-            seekFromEndedDone = true;
-        }
-    );
-    REQUIRE(h.waitUntil([&]() { return seekFromEndedDone && h.service.state() == PlaybackState::Playing; }));
-        }
-    });
+             bool seekFromEndedDone = false;
+             h.service.seek(PlaybackSeekTarget{.relative = false, .exact = true, .offset = 200ms},
+                            [&](Result<void> r) {
+                                REQUIRE(r.isOk());
+                                seekFromEndedDone = true;
+                            });
+             REQUIRE(h.waitUntil([&]() {
+                 return seekFromEndedDone && h.service.state() == PlaybackState::Playing;
+             }));
+         }});
 }
 
-TEST_CASE("Slice 044: PlaybackService + MpvEngine volume, mute, speed, and pitch correction", "[playback][mpv_integration]") {
+TEST_CASE("Slice 044: PlaybackService + MpvEngine volume, mute, speed, and pitch correction",
+          "[playback][mpv_integration]") {
     if (!requireFixture("h264_aac.mp4")) {
         SKIP("h264_aac.mp4 not present");
     }
 
-    aurora::tests::playback::runPlaybackScenario({
-        .name = "volume_mute_speed_pitch_roundtrip",
-        .timeout = 12s,
-        .needsHw = false,
-        .body = [](aurora::tests::playback::ScenarioContext& ctx) {
-    IntegrationHarness h(&ctx);
-    bool opened = false;
-    h.service.open(
-        PlaybackOpenRequest{.locator = MediaLocator::fromLocalPath(fixturePath("h264_aac.mp4").string()).value(), .startPaused = true},
-        [&](Result<void> r) {
-            REQUIRE(r.isOk());
-            opened = true;
-        }
-    );
-    REQUIRE(h.waitUntil([&]() { return opened && h.service.state() == PlaybackState::Paused; }));
+    aurora::tests::playback::runPlaybackScenario(
+        {.name = "volume_mute_speed_pitch_roundtrip",
+         .timeout = 12s,
+         .needsHw = false,
+         .body = [](aurora::tests::playback::ScenarioContext& ctx) {
+             IntegrationHarness h(&ctx);
+             bool opened = false;
+             h.service.open(
+                 PlaybackOpenRequest{
+                     .locator =
+                         MediaLocator::fromLocalPath(fixturePath("h264_aac.mp4").string()).value(),
+                     .startPaused = true},
+                 [&](Result<void> r) {
+                     REQUIRE(r.isOk());
+                     opened = true;
+                 });
+             REQUIRE(h.waitUntil(
+                 [&]() { return opened && h.service.state() == PlaybackState::Paused; }));
 
-    REQUIRE(h.service.setVolume(0.45).isOk());
-    auto vol = h.engine.getProperty("volume");
-    REQUIRE(vol.isOk());
-    REQUIRE(std::get<double>(vol.value()) == Catch::Approx(45.0).margin(0.5));
+             REQUIRE(h.service.setVolume(0.45).isOk());
+             auto vol = h.engine.getProperty("volume");
+             REQUIRE(vol.isOk());
+             REQUIRE(std::get<double>(vol.value()) == Catch::Approx(45.0).margin(0.5));
 
-    REQUIRE(h.service.setMute(true).isOk());
-    auto muteProp = h.engine.getProperty("mute");
-    REQUIRE(muteProp.isOk());
-    REQUIRE(std::get<bool>(muteProp.value()) == true);
+             REQUIRE(h.service.setMute(true).isOk());
+             auto muteProp = h.engine.getProperty("mute");
+             REQUIRE(muteProp.isOk());
+             REQUIRE(std::get<bool>(muteProp.value()) == true);
 
-    // Volume change while muted updates stored volume without unmuting
-    REQUIRE(h.service.setVolume(0.80).isOk());
-    REQUIRE(h.service.isMuted());
-    muteProp = h.engine.getProperty("mute");
-    REQUIRE(muteProp.isOk());
-    REQUIRE(std::get<bool>(muteProp.value()) == true);
+             // Volume change while muted updates stored volume without unmuting
+             REQUIRE(h.service.setVolume(0.80).isOk());
+             REQUIRE(h.service.isMuted());
+             muteProp = h.engine.getProperty("mute");
+             REQUIRE(muteProp.isOk());
+             REQUIRE(std::get<bool>(muteProp.value()) == true);
 
-    REQUIRE(h.service.setMute(false).isOk());
-    REQUIRE_FALSE(h.service.isMuted());
-    vol = h.engine.getProperty("volume");
-    REQUIRE(vol.isOk());
-    REQUIRE(std::get<double>(vol.value()) == Catch::Approx(80.0).margin(0.5));
+             REQUIRE(h.service.setMute(false).isOk());
+             REQUIRE_FALSE(h.service.isMuted());
+             vol = h.engine.getProperty("volume");
+             REQUIRE(vol.isOk());
+             REQUIRE(std::get<double>(vol.value()) == Catch::Approx(80.0).margin(0.5));
 
-    REQUIRE(h.service.setSpeed(1.5).isOk());
-    auto speedProp = h.engine.getProperty("speed");
-    REQUIRE(speedProp.isOk());
-    REQUIRE(std::get<double>(speedProp.value()) == Catch::Approx(1.5).margin(0.01));
-        }
-    });
+             REQUIRE(h.service.setSpeed(1.5).isOk());
+             auto speedProp = h.engine.getProperty("speed");
+             REQUIRE(speedProp.isOk());
+             REQUIRE(std::get<double>(speedProp.value()) == Catch::Approx(1.5).margin(0.01));
+         }});
 }
 
-TEST_CASE("Slice 044: PlaybackService + MpvEngine multi-track MKV enumeration and live aid/sid/vid switching", "[playback][mpv_integration]") {
+TEST_CASE("Slice 044: PlaybackService + MpvEngine multi-track MKV enumeration and live aid/sid/vid "
+          "switching",
+          "[playback][mpv_integration]") {
     if (!requireFixture("multi_track.mkv")) {
         SKIP("multi_track.mkv not present");
     }
 
-    aurora::tests::playback::runPlaybackScenario({
-        .name = "multitrack_mkv_live_aid_sid_vid",
-        .timeout = 12s,
-        .needsHw = false,
-        .body = [](aurora::tests::playback::ScenarioContext& ctx) {
-    IntegrationHarness h(&ctx);
-    bool opened = false;
-    h.service.open(
-        PlaybackOpenRequest{.locator = MediaLocator::fromLocalPath(fixturePath("multi_track.mkv").string()).value(), .startPaused = true},
-        [&](Result<void> r) {
-            REQUIRE(r.isOk());
-            opened = true;
-        }
-    );
-    REQUIRE(h.waitUntil([&]() { return opened && h.service.state() == PlaybackState::Paused && h.service.tracks().size() >= 5; }));
+    aurora::tests::playback::runPlaybackScenario(
+        {.name = "multitrack_mkv_live_aid_sid_vid",
+         .timeout = 12s,
+         .needsHw = false,
+         .body = [](aurora::tests::playback::ScenarioContext& ctx) {
+             IntegrationHarness h(&ctx);
+             bool opened = false;
+             h.service.open(
+                 PlaybackOpenRequest{
+                     .locator = MediaLocator::fromLocalPath(fixturePath("multi_track.mkv").string())
+                                    .value(),
+                     .startPaused = true},
+                 [&](Result<void> r) {
+                     REQUIRE(r.isOk());
+                     opened = true;
+                 });
+             REQUIRE(h.waitUntil([&]() {
+                 return opened && h.service.state() == PlaybackState::Paused &&
+                        h.service.tracks().size() >= 5;
+             }));
 
-    std::vector<TrackInfo> audioTracks;
-    std::vector<TrackInfo> subTracks;
-    std::vector<TrackInfo> videoTracks;
-    for (const auto& t : h.service.tracks()) {
-        if (t.kind == TrackKind::Audio) audioTracks.push_back(t);
-        if (t.kind == TrackKind::Subtitle) subTracks.push_back(t);
-        if (t.kind == TrackKind::Video) videoTracks.push_back(t);
-    }
-    REQUIRE(audioTracks.size() == 2);
-    REQUIRE(subTracks.size() == 2);
-    REQUIRE(videoTracks.size() == 1);
+             std::vector<TrackInfo> audioTracks;
+             std::vector<TrackInfo> subTracks;
+             std::vector<TrackInfo> videoTracks;
+             for (const auto& t : h.service.tracks()) {
+                 if (t.kind == TrackKind::Audio)
+                     audioTracks.push_back(t);
+                 if (t.kind == TrackKind::Subtitle)
+                     subTracks.push_back(t);
+                 if (t.kind == TrackKind::Video)
+                     videoTracks.push_back(t);
+             }
+             REQUIRE(audioTracks.size() == 2);
+             REQUIRE(subTracks.size() == 2);
+             REQUIRE(videoTracks.size() == 1);
 
-    REQUIRE(h.service.selectTrack(TrackKind::Audio, audioTracks[1].id).isOk());
-    auto aid = h.engine.getProperty("aid");
-    REQUIRE(aid.isOk());
-    REQUIRE(std::get<std::int64_t>(aid.value()) == audioTracks[1].id);
+             REQUIRE(h.service.selectTrack(TrackKind::Audio, audioTracks[1].id).isOk());
+             auto aid = h.engine.getProperty("aid");
+             REQUIRE(aid.isOk());
+             REQUIRE(std::get<std::int64_t>(aid.value()) == audioTracks[1].id);
 
-    REQUIRE(h.service.selectTrack(TrackKind::Subtitle, subTracks[0].id).isOk());
-    auto sid = h.engine.getProperty("sid");
-    REQUIRE(sid.isOk());
-    REQUIRE(std::get<std::int64_t>(sid.value()) == subTracks[0].id);
+             REQUIRE(h.service.selectTrack(TrackKind::Subtitle, subTracks[0].id).isOk());
+             auto sid = h.engine.getProperty("sid");
+             REQUIRE(sid.isOk());
+             REQUIRE(std::get<std::int64_t>(sid.value()) == subTracks[0].id);
 
-    REQUIRE(h.service.selectTrack(TrackKind::Subtitle, std::nullopt).isOk());
-    sid = h.engine.getProperty("sid");
-    REQUIRE(sid.isOk());
-    REQUIRE((std::holds_alternative<bool>(sid.value()) && std::get<bool>(sid.value()) == false));
+             REQUIRE(h.service.selectTrack(TrackKind::Subtitle, std::nullopt).isOk());
+             sid = h.engine.getProperty("sid");
+             REQUIRE(sid.isOk());
+             REQUIRE((std::holds_alternative<bool>(sid.value()) &&
+                      std::get<bool>(sid.value()) == false));
 
-    REQUIRE(h.service.selectTrack(TrackKind::Video, std::nullopt).isOk());
-    REQUIRE(h.service.selectTrack(TrackKind::Video, videoTracks[0].id).isOk());
-        }
-    });
+             REQUIRE(h.service.selectTrack(TrackKind::Video, std::nullopt).isOk());
+             REQUIRE(h.service.selectTrack(TrackKind::Video, videoTracks[0].id).isOk());
+         }});
 }
 
-TEST_CASE("Slice 044: PlaybackService + MpvEngine external subtitle loading (SRT, ASS) and removal", "[playback][mpv_integration]") {
-    if (!requireFixture("h264_aac.mp4") || !requireFixture("sample_utf8.srt") || !requireFixture("sample_styled.ass")) {
+TEST_CASE("Slice 044: PlaybackService + MpvEngine external subtitle loading (SRT, ASS) and removal",
+          "[playback][mpv_integration]") {
+    if (!requireFixture("h264_aac.mp4") || !requireFixture("sample_utf8.srt") ||
+        !requireFixture("sample_styled.ass")) {
         SKIP("Required subtitle fixtures not present");
     }
 
-    aurora::tests::playback::runPlaybackScenario({
-        .name = "external_subtitle_srt_ass_load_remove",
-        .timeout = 12s,
-        .needsHw = false,
-        .body = [](aurora::tests::playback::ScenarioContext& ctx) {
-    IntegrationHarness h(&ctx);
-    bool opened = false;
-    h.service.open(
-        PlaybackOpenRequest{.locator = MediaLocator::fromLocalPath(fixturePath("h264_aac.mp4").string()).value(), .startPaused = true},
-        [&](Result<void> r) {
-            REQUIRE(r.isOk());
-            opened = true;
-        }
-    );
-    REQUIRE(h.waitUntil([&]() { return opened && h.service.state() == PlaybackState::Paused; }));
+    aurora::tests::playback::runPlaybackScenario(
+        {.name = "external_subtitle_srt_ass_load_remove",
+         .timeout = 12s,
+         .needsHw = false,
+         .body = [](aurora::tests::playback::ScenarioContext& ctx) {
+             IntegrationHarness h(&ctx);
+             bool opened = false;
+             h.service.open(
+                 PlaybackOpenRequest{
+                     .locator =
+                         MediaLocator::fromLocalPath(fixturePath("h264_aac.mp4").string()).value(),
+                     .startPaused = true},
+                 [&](Result<void> r) {
+                     REQUIRE(r.isOk());
+                     opened = true;
+                 });
+             REQUIRE(h.waitUntil(
+                 [&]() { return opened && h.service.state() == PlaybackState::Paused; }));
 
-    const std::size_t initialTracks = h.service.tracks().size();
-    bool srtDone = false;
-    h.service.addExternalSubtitle(
-        MediaLocator::fromLocalPath(fixturePath("sample_utf8.srt").string()).value(),
-        true,
-        [&](Result<void> r) {
-            REQUIRE(r.isOk());
-            srtDone = true;
-        }
-    );
-    REQUIRE(h.waitUntil([&]() { return srtDone && h.service.tracks().size() > initialTracks; }));
+             const std::size_t initialTracks = h.service.tracks().size();
+             bool srtDone = false;
+             h.service.addExternalSubtitle(
+                 MediaLocator::fromLocalPath(fixturePath("sample_utf8.srt").string()).value(), true,
+                 [&](Result<void> r) {
+                     REQUIRE(r.isOk());
+                     srtDone = true;
+                 });
+             REQUIRE(h.waitUntil(
+                 [&]() { return srtDone && h.service.tracks().size() > initialTracks; }));
 
-    bool assDone = false;
-    h.service.addExternalSubtitle(
-        MediaLocator::fromLocalPath(fixturePath("sample_styled.ass").string()).value(),
-        false,
-        [&](Result<void> r) {
-            REQUIRE(r.isOk());
-            assDone = true;
-        }
-    );
-    REQUIRE(h.waitUntil([&]() { return assDone; }));
+             bool assDone = false;
+             h.service.addExternalSubtitle(
+                 MediaLocator::fromLocalPath(fixturePath("sample_styled.ass").string()).value(),
+                 false, [&](Result<void> r) {
+                     REQUIRE(r.isOk());
+                     assDone = true;
+                 });
+             REQUIRE(h.waitUntil([&]() { return assDone; }));
 
-    std::optional<std::int64_t> extSubId;
-    for (const auto& t : h.service.tracks()) {
-        if (t.kind == TrackKind::Subtitle && t.isExternal) {
-            extSubId = t.id;
-            break;
-        }
-    }
-    REQUIRE(extSubId.has_value());
-    REQUIRE(h.service.removeExternalSubtitle(*extSubId).isOk());
-        }
-    });
+             std::optional<std::int64_t> extSubId;
+             for (const auto& t : h.service.tracks()) {
+                 if (t.kind == TrackKind::Subtitle && t.isExternal) {
+                     extSubId = t.id;
+                     break;
+                 }
+             }
+             REQUIRE(extSubId.has_value());
+             REQUIRE(h.service.removeExternalSubtitle(*extSubId).isOk());
+         }});
 }
 
-TEST_CASE("Slice 044: PlaybackService + MpvEngine audio/subtitle delays and pre-load reapplication", "[playback][mpv_integration]") {
+TEST_CASE("Slice 044: PlaybackService + MpvEngine audio/subtitle delays and pre-load reapplication",
+          "[playback][mpv_integration]") {
     if (!requireFixture("h264_aac.mp4")) {
         SKIP("h264_aac.mp4 not present");
     }
 
-    aurora::tests::playback::runPlaybackScenario({
-        .name = "audio_sub_delay_preload_and_live",
-        .timeout = 12s,
-        .needsHw = false,
-        .body = [](aurora::tests::playback::ScenarioContext& ctx) {
-    IntegrationHarness h(&ctx);
-    REQUIRE(h.service.setAudioDelay(150ms).isOk());
-    REQUIRE(h.service.setSubDelay(-250ms).isOk());
+    aurora::tests::playback::runPlaybackScenario(
+        {.name = "audio_sub_delay_preload_and_live",
+         .timeout = 12s,
+         .needsHw = false,
+         .body = [](aurora::tests::playback::ScenarioContext& ctx) {
+             IntegrationHarness h(&ctx);
+             REQUIRE(h.service.setAudioDelay(150ms).isOk());
+             REQUIRE(h.service.setSubDelay(-250ms).isOk());
 
-    bool opened = false;
-    h.service.open(
-        PlaybackOpenRequest{.locator = MediaLocator::fromLocalPath(fixturePath("h264_aac.mp4").string()).value(), .startPaused = true},
-        [&](Result<void> r) {
-            REQUIRE(r.isOk());
-            opened = true;
-        }
-    );
-    REQUIRE(h.waitUntil([&]() { return opened && h.service.state() == PlaybackState::Paused; }));
+             bool opened = false;
+             h.service.open(
+                 PlaybackOpenRequest{
+                     .locator =
+                         MediaLocator::fromLocalPath(fixturePath("h264_aac.mp4").string()).value(),
+                     .startPaused = true},
+                 [&](Result<void> r) {
+                     REQUIRE(r.isOk());
+                     opened = true;
+                 });
+             REQUIRE(h.waitUntil(
+                 [&]() { return opened && h.service.state() == PlaybackState::Paused; }));
 
-    auto aDelay = h.engine.getProperty("audio-delay");
-    REQUIRE(aDelay.isOk());
-    REQUIRE(std::get<double>(aDelay.value()) == Catch::Approx(0.15).margin(0.01));
+             auto aDelay = h.engine.getProperty("audio-delay");
+             REQUIRE(aDelay.isOk());
+             REQUIRE(std::get<double>(aDelay.value()) == Catch::Approx(0.15).margin(0.01));
 
-    auto sDelay = h.engine.getProperty("sub-delay");
-    REQUIRE(sDelay.isOk());
-    REQUIRE(std::get<double>(sDelay.value()) == Catch::Approx(-0.25).margin(0.01));
+             auto sDelay = h.engine.getProperty("sub-delay");
+             REQUIRE(sDelay.isOk());
+             REQUIRE(std::get<double>(sDelay.value()) == Catch::Approx(-0.25).margin(0.01));
 
-    REQUIRE(h.service.adjustAudioDelay(50ms).isOk());
-    aDelay = h.engine.getProperty("audio-delay");
-    REQUIRE(std::get<double>(aDelay.value()) == Catch::Approx(0.20).margin(0.01));
+             REQUIRE(h.service.adjustAudioDelay(50ms).isOk());
+             aDelay = h.engine.getProperty("audio-delay");
+             REQUIRE(std::get<double>(aDelay.value()) == Catch::Approx(0.20).margin(0.01));
 
-    REQUIRE(h.service.resetAudioDelay().isOk());
-    REQUIRE(h.service.resetSubDelay().isOk());
-        }
-    });
+             REQUIRE(h.service.resetAudioDelay().isOk());
+             REQUIRE(h.service.resetSubDelay().isOk());
+         }});
 }
 
-TEST_CASE("Slice 044: PlaybackService + MpvEngine real-media queue auto-advance, repeat, and error-skip guard", "[playback][mpv_integration]") {
+TEST_CASE("Slice 044: PlaybackService + MpvEngine real-media queue auto-advance, repeat, and "
+          "error-skip guard",
+          "[playback][mpv_integration]") {
     if (!requireFixture("av1.mkv") || !requireFixture("audio.mp3") ||
         !requireFixture("zero_duration_corrupt.mp4") || !requireFixture("truncated.mp4")) {
         SKIP("Required queue fixtures not present");
     }
 
-    aurora::tests::playback::runPlaybackScenario({
-        .name = "queue_auto_advance_repeat_error_guard",
-        .timeout = 20s,
-        .needsHw = false,
-        .body = [](aurora::tests::playback::ScenarioContext& ctx) {
-    {
-        IntegrationHarness h(&ctx);
-        REQUIRE(h.service.enqueue(makeFixtureItem("1", "av1.mkv")).isOk());
-        REQUIRE(h.service.enqueue(makeFixtureItem("2", "audio.mp3")).isOk());
-        h.service.setRepeatMode(RepeatMode::Off);
-        h.service.openCurrentQueueItem({});
+    aurora::tests::playback::runPlaybackScenario(
+        {.name = "queue_auto_advance_repeat_error_guard",
+         .timeout = 20s,
+         .needsHw = false,
+         .body = [](aurora::tests::playback::ScenarioContext& ctx) {
+             {
+                 IntegrationHarness h(&ctx);
+                 REQUIRE(h.service.enqueue(makeFixtureItem("1", "av1.mkv")).isOk());
+                 REQUIRE(h.service.enqueue(makeFixtureItem("2", "audio.mp3")).isOk());
+                 h.service.setRepeatMode(RepeatMode::Off);
+                 h.service.openCurrentQueueItem({});
 
-        // Auto-advance from 0 (av1.mkv, 1s) -> 1 (audio.mp3) on natural EndOfFile
-        REQUIRE(h.waitUntil([&]() {
-            return h.service.queue().currentIndex() == 1 && h.service.state() == PlaybackState::Playing;
-        }, 12s));
+                 // Auto-advance from 0 (av1.mkv, 1s) -> 1 (audio.mp3) on natural EndOfFile
+                 REQUIRE(h.waitUntil(
+                     [&]() {
+                         return h.service.queue().currentIndex() == 1 &&
+                                h.service.state() == PlaybackState::Playing;
+                     },
+                     12s));
 
-        h.service.previous({});
-        REQUIRE(h.waitUntil([&]() {
-            return h.service.queue().currentIndex() == 0 && h.service.state() == PlaybackState::Playing;
-        }));
+                 h.service.previous({});
+                 REQUIRE(h.waitUntil([&]() {
+                     return h.service.queue().currentIndex() == 0 &&
+                            h.service.state() == PlaybackState::Playing;
+                 }));
 
-        h.service.setRepeatMode(RepeatMode::One);
-        // After av1.mkv hits EOF under RepeatMode::One, index remains 0
-        REQUIRE(h.waitUntil([&]() {
-            return h.service.queue().currentIndex() == 0 && h.service.state() == PlaybackState::Playing;
-        }));
-    }
+                 h.service.setRepeatMode(RepeatMode::One);
+                 // After av1.mkv hits EOF under RepeatMode::One, index remains 0
+                 REQUIRE(h.waitUntil([&]() {
+                     return h.service.queue().currentIndex() == 0 &&
+                            h.service.state() == PlaybackState::Playing;
+                 }));
+             }
 
-    // All-error queue guard
-    {
-        IntegrationHarness h(&ctx);
-        REQUIRE(h.service.enqueue(makeFixtureItem("bad1", "zero_duration_corrupt.mp4")).isOk());
-        REQUIRE(h.service.enqueue(makeFixtureItem("bad2", "truncated.mp4")).isOk());
-        h.service.openCurrentQueueItem({});
+             // All-error queue guard
+             {
+                 IntegrationHarness h(&ctx);
+                 REQUIRE(h.service.enqueue(makeFixtureItem("bad1", "zero_duration_corrupt.mp4"))
+                             .isOk());
+                 REQUIRE(h.service.enqueue(makeFixtureItem("bad2", "truncated.mp4")).isOk());
+                 h.service.openCurrentQueueItem({});
 
-        REQUIRE(h.waitUntil([&]() {
-            for (const auto& e : h.observer.errors) {
-                if (e.userMessageKey == "error.queue.all_items_failed") {
-                    return true;
-                }
-            }
-            return false;
-        }, 10s));
-    }
-        }
-    });
+                 REQUIRE(h.waitUntil(
+                     [&]() {
+                         for (const auto& e : h.observer.errors) {
+                             if (e.userMessageKey == "error.queue.all_items_failed") {
+                                 return true;
+                             }
+                         }
+                         return false;
+                     },
+                     10s));
+             }
+         }});
 }

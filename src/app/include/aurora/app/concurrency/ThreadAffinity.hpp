@@ -11,7 +11,7 @@ namespace aurora::app::concurrency {
 /// Supports an injectable violation callback so unit tests can verify negative
 /// affinity checks deterministically without aborting the test process.
 class ThreadAffinityChecker {
-public:
+  public:
     using ViolationHandler = std::function<void(std::string_view)>;
 
     explicit ThreadAffinityChecker(ViolationHandler onViolation = {}) noexcept
@@ -41,7 +41,7 @@ public:
         return false;
     }
 
-private:
+  private:
     std::thread::id owningThread_;
     ViolationHandler onViolation_;
 };
@@ -49,9 +49,9 @@ private:
 } // namespace aurora::app::concurrency
 
 #ifndef NDEBUG
-#define AURORA_ASSERT_THREAD_AFFINITY(checker, context) \
-    do {                                                \
-        (void)(checker).check((context));               \
+#define AURORA_ASSERT_THREAD_AFFINITY(checker, context)                                            \
+    do {                                                                                           \
+        (void)(checker).check((context));                                                          \
     } while (false)
 #else
 #define AURORA_ASSERT_THREAD_AFFINITY(checker, context) ((void)0)

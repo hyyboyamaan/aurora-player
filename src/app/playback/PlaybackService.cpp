@@ -11,7 +11,7 @@ namespace aurora::app::playback {
 namespace {
 
 class EngineCallScope final {
-public:
+  public:
     EngineCallScope(std::mutex& mutex, bool& inCall, std::thread::id& threadId)
         : mutex_(mutex), inCall_(inCall), threadId_(threadId) {
         std::lock_guard<std::mutex> lock(mutex_);
@@ -26,7 +26,7 @@ public:
     EngineCallScope(const EngineCallScope&) = delete;
     EngineCallScope& operator=(const EngineCallScope&) = delete;
 
-private:
+  private:
     std::mutex& mutex_;
     bool& inCall_;
     std::thread::id& threadId_;
@@ -62,21 +62,13 @@ using namespace aurora::domain::logging;
 using namespace aurora::domain::media;
 using namespace aurora::domain::playback;
 
-PlaybackService::PlaybackService(
-    aurora::playback::IPlaybackEngine& engine,
-    concurrency::IDispatcher& uiDispatcher,
-    storage::IFileSystem& fileSystem,
-    ILogger& logger,
-    ISettingsStore* settingsStore,
-    const IClock* clock,
-    std::int64_t settingsThrottleMs
-)
-    : engine_(engine),
-      uiDispatcher_(uiDispatcher),
-      fileSystem_(fileSystem),
-      logger_(logger),
-      settingsStore_(settingsStore),
-      clock_(clock),
+PlaybackService::PlaybackService(aurora::playback::IPlaybackEngine& engine,
+                                 concurrency::IDispatcher& uiDispatcher,
+                                 storage::IFileSystem& fileSystem, ILogger& logger,
+                                 ISettingsStore* settingsStore, const IClock* clock,
+                                 std::int64_t settingsThrottleMs)
+    : engine_(engine), uiDispatcher_(uiDispatcher), fileSystem_(fileSystem), logger_(logger),
+      settingsStore_(settingsStore), clock_(clock),
       settingsThrottleMs_(settingsThrottleMs < 0 ? 0 : settingsThrottleMs) {
     subId_ = engine_.subscribe(this);
     loadPersistedAudioSettings();
@@ -109,11 +101,8 @@ void PlaybackService::open(const PlaybackOpenRequest& request, CompletionCallbac
     openInternal(request, false, std::move(onDone));
 }
 
-void PlaybackService::openInternal(
-    const PlaybackOpenRequest& request,
-    bool fromQueue,
-    CompletionCallback onDone
-) {
+void PlaybackService::openInternal(const PlaybackOpenRequest& request, bool fromQueue,
+                                   CompletionCallback onDone) {
     {
         std::lock_guard<std::mutex> lock(mutex_);
         queuePlaybackActive_ = fromQueue;
@@ -122,11 +111,8 @@ void PlaybackService::openInternal(
         }
     }
     if (request.locator.rawString().empty()) {
-        const auto err = makeError(
-            ErrorCode::ConfigurationInvalid,
-            "error.media.invalid_locator",
-            "empty media locator"
-        );
+        const auto err = makeError(ErrorCode::ConfigurationInvalid, "error.media.invalid_locator",
+                                   "empty media locator");
         notifyError(err);
         if (onDone) {
             onDone(Result<void>::err(err));
@@ -145,17 +131,11 @@ void PlaybackService::openInternal(
                 state_ = PlaybackState::Error;
             }
         }
-        const auto err = makeError(
-            ErrorCode::FileNotFound,
-            "error.file.not_found",
-            "local media file not found"
-        );
+        const auto err = makeError(ErrorCode::FileNotFound, "error.file.not_found",
+                                   "local media file not found");
         AURORA_LOG_WARN(
-            logger_,
-            "app.playback",
-            "failed to open missing local media",
-            makeField("path", Sensitive<std::string>(std::string(request.locator.rawString())))
-        );
+            logger_, "app.playback", "failed to open missing local media",
+            makeField("path", Sensitive<std::string>(std::string(request.locator.rawString()))));
         notifyState(PlaybackState::Error);
         notifyError(err);
         if (onDone) {
@@ -218,9 +198,7 @@ void PlaybackService::openInternal(
         pendingDelayReapply_ = true;
         ++trackListGeneration_;
         position_ = PlaybackPosition::create(
-            request.startPosition.value_or(std::chrono::milliseconds{0}),
-            std::nullopt
-        );
+            request.startPosition.value_or(std::chrono::milliseconds{0}), std::nullopt);
     }
     notifyState(PlaybackState::Loading);
 
@@ -397,19 +375,18 @@ void PlaybackService::stop(CompletionCallback onDone) {
     }
 }
 
-aurora::playback::SeekRequest PlaybackService::buildClampedSeekLocked(
-    const PlaybackSeekTarget& target
-) const noexcept {
-    const auto mode =
-        target.relative ? aurora::playback::SeekMode::Relative : aurora::playback::SeekMode::Absolute;
+aurora::playback::SeekRequest
+PlaybackService::buildClampedSeekLocked(const PlaybackSeekTarget& target) const noexcept {
+    const auto mode = target.relative ? aurora::playback::SeekMode::Relative
+                                      : aurora::playback::SeekMode::Absolute;
     const auto precision = target.exact ? aurora::playback::SeekPrecision::Exact
                                         : aurora::playback::SeekPrecision::Keyframe;
 
     if (!position_.duration.has_value()) {
         // Unknown duration (live/stream): pass through non-negative absolute or relative offset
-        const auto passOffset =
-            (!target.relative && target.offset.count() < 0) ? std::chrono::milliseconds{0}
-                                                            : target.offset;
+        const auto passOffset = (!target.relative && target.offset.count() < 0)
+                                    ? std::chrono::milliseconds{0}
+                                    : target.offset;
         return aurora::playback::SeekRequest{mode, precision, passOffset};
     }
 
@@ -430,11 +407,9 @@ aurora::playback::SeekRequest PlaybackService::buildClampedSeekLocked(
 void PlaybackService::seek(const PlaybackSeekTarget& target, CompletionCallback onDone) {
     if (!engine_.capabilities().has(PlaybackCapability::Seek)) {
         if (onDone) {
-            onDone(Result<void>::err(makeError(
-                ErrorCode::PlaybackSeekFailed,
-                "error.playback.seek_unsupported",
-                "engine does not support seeking"
-            )));
+            onDone(Result<void>::err(makeError(ErrorCode::PlaybackSeekFailed,
+                                               "error.playback.seek_unsupported",
+                                               "engine does not support seeking")));
         }
         return;
     }
@@ -444,11 +419,9 @@ void PlaybackService::seek(const PlaybackSeekTarget& target, CompletionCallback 
         std::lock_guard<std::mutex> lock(mutex_);
         if (state_ == PlaybackState::Idle || state_ == PlaybackState::Error) {
             if (onDone) {
-                onDone(Result<void>::err(makeError(
-                    ErrorCode::InternalInvalidState,
-                    "error.engine.invalid_state",
-                    "seek() invalid in Idle or Error state"
-                )));
+                onDone(Result<void>::err(makeError(ErrorCode::InternalInvalidState,
+                                                   "error.engine.invalid_state",
+                                                   "seek() invalid in Idle or Error state")));
             }
             return;
         }
@@ -474,7 +447,8 @@ void PlaybackService::seek(const PlaybackSeekTarget& target, CompletionCallback 
         {
             std::lock_guard<std::mutex> lock(mutex_);
             if (state_ == PlaybackState::Ended) {
-                const auto tr = PlaybackStateMachine::transition(state_, PlaybackEvent::PlayRequested);
+                const auto tr =
+                    PlaybackStateMachine::transition(state_, PlaybackEvent::PlayRequested);
                 if (tr.isOk()) {
                     state_ = tr.value().to;
                     transitionedFromEnded = true;
@@ -499,11 +473,9 @@ void PlaybackService::seek(const PlaybackSeekTarget& target, CompletionCallback 
 
 Result<void> PlaybackService::setVolume(double volume01) {
     if (!std::isfinite(volume01)) {
-        return Result<void>::err(makeError(
-            ErrorCode::ConfigurationInvalid,
-            "error.playback.invalid_volume",
-            "volume must be finite"
-        ));
+        return Result<void>::err(makeError(ErrorCode::ConfigurationInvalid,
+                                           "error.playback.invalid_volume",
+                                           "volume must be finite"));
     }
 
     double prevVolume = 1.0;
@@ -513,11 +485,9 @@ Result<void> PlaybackService::setVolume(double volume01) {
         allowBoost = softBoostEnabled_;
         const double maxCeil = allowBoost ? kMaxSoftBoostVolume01 : kMaxStandardVolume01;
         if (volume01 < kMinVolume01 || volume01 > maxCeil) {
-            return Result<void>::err(makeError(
-                ErrorCode::ConfigurationInvalid,
-                "error.playback.invalid_volume",
-                "volume out of allowed range"
-            ));
+            return Result<void>::err(makeError(ErrorCode::ConfigurationInvalid,
+                                               "error.playback.invalid_volume",
+                                               "volume out of allowed range"));
         }
         prevVolume = volume_;
         volume_ = volume01;
@@ -545,11 +515,9 @@ Result<void> PlaybackService::setVolume(double volume01) {
 
 Result<void> PlaybackService::setVolumePercent(double percent) {
     if (!std::isfinite(percent)) {
-        return Result<void>::err(makeError(
-            ErrorCode::ConfigurationInvalid,
-            "error.playback.invalid_volume",
-            "volume percent must be finite"
-        ));
+        return Result<void>::err(makeError(ErrorCode::ConfigurationInvalid,
+                                           "error.playback.invalid_volume",
+                                           "volume percent must be finite"));
     }
     double maxPercent = 100.0;
     {
@@ -557,11 +525,9 @@ Result<void> PlaybackService::setVolumePercent(double percent) {
         maxPercent = softBoostEnabled_ ? 150.0 : 100.0;
     }
     if (percent < 0.0 || percent > maxPercent) {
-        return Result<void>::err(makeError(
-            ErrorCode::ConfigurationInvalid,
-            "error.playback.invalid_volume",
-            "volume percent out of allowed range"
-        ));
+        return Result<void>::err(makeError(ErrorCode::ConfigurationInvalid,
+                                           "error.playback.invalid_volume",
+                                           "volume percent out of allowed range"));
     }
     return setVolume(percent / 100.0);
 }
@@ -605,11 +571,9 @@ Result<void> PlaybackService::setMute(bool muted) {
 
 Result<void> PlaybackService::setSpeed(double speed) {
     if (!std::isfinite(speed) || speed < kMinSpeed || speed > kMaxSpeed) {
-        return Result<void>::err(makeError(
-            ErrorCode::ConfigurationInvalid,
-            "error.playback.invalid_speed",
-            "speed must be finite and in [0.25, 4.0]"
-        ));
+        return Result<void>::err(makeError(ErrorCode::ConfigurationInvalid,
+                                           "error.playback.invalid_speed",
+                                           "speed must be finite and in [0.25, 4.0]"));
     }
 
     double prevSpeed = 1.0;
@@ -654,10 +618,10 @@ Result<void> PlaybackService::stepSpeed(int delta) {
             nearestIdx = i;
         }
     }
-    const auto signedIdx = static_cast<std::ptrdiff_t>(nearestIdx) + static_cast<std::ptrdiff_t>(delta);
-    const auto clampedIdx = static_cast<std::size_t>(
-        std::clamp<std::ptrdiff_t>(signedIdx, 0, static_cast<std::ptrdiff_t>(kSpeedPresets.size() - 1))
-    );
+    const auto signedIdx =
+        static_cast<std::ptrdiff_t>(nearestIdx) + static_cast<std::ptrdiff_t>(delta);
+    const auto clampedIdx = static_cast<std::size_t>(std::clamp<std::ptrdiff_t>(
+        signedIdx, 0, static_cast<std::ptrdiff_t>(kSpeedPresets.size() - 1)));
     return setSpeed(kSpeedPresets[clampedIdx]);
 }
 
@@ -683,11 +647,9 @@ Result<void> PlaybackService::setSoftBoostEnabled(bool enabled) {
 
 Result<void> PlaybackService::setPitchCorrectionEnabled(bool enabled) {
     if (!isPitchCorrectionSupported()) {
-        return Result<void>::err(makeError(
-            ErrorCode::InternalInvalidState,
-            "error.playback.pitch_unsupported",
-            "pitch correction is not supported by the active playback engine"
-        ));
+        return Result<void>::err(
+            makeError(ErrorCode::InternalInvalidState, "error.playback.pitch_unsupported",
+                      "pitch correction is not supported by the active playback engine"));
     }
 
     bool prev = true;
@@ -701,10 +663,8 @@ Result<void> PlaybackService::setPitchCorrectionEnabled(bool enabled) {
     Result<void> res = Result<void>::ok();
     {
         EngineCallScope scope(mutex_, inEngineCall_, engineCallThread_);
-        res = engine_.setProperty(
-            "audio-pitch-correction",
-            aurora::playback::PropertyValue{enabled}
-        );
+        res =
+            engine_.setProperty("audio-pitch-correction", aurora::playback::PropertyValue{enabled});
     }
     if (res.isErr()) {
         std::lock_guard<std::mutex> lock(mutex_);
@@ -722,11 +682,9 @@ Result<void> PlaybackService::setPitchCorrectionEnabled(bool enabled) {
 
 Result<void> PlaybackService::setSubDelay(std::chrono::milliseconds delay) {
     if (delay < kMinDelay || delay > kMaxDelay) {
-        return Result<void>::err(makeError(
-            ErrorCode::ConfigurationInvalid,
-            "error.playback.invalid_delay",
-            "subtitle delay must be within +/-60000 ms"
-        ));
+        return Result<void>::err(makeError(ErrorCode::ConfigurationInvalid,
+                                           "error.playback.invalid_delay",
+                                           "subtitle delay must be within +/-60000 ms"));
     }
 
     std::chrono::milliseconds prevDelay{0};
@@ -750,11 +708,9 @@ Result<void> PlaybackService::setSubDelay(std::chrono::milliseconds delay) {
     {
         std::lock_guard<std::mutex> lock(mutex_);
         if (loadGeneration_ != expectedGen) {
-            return Result<void>::err(makeError(
-                ErrorCode::InternalInvalidState,
-                "error.playback.stale_delay",
-                "playback changed while subtitle delay update was in flight"
-            ));
+            return Result<void>::err(
+                makeError(ErrorCode::InternalInvalidState, "error.playback.stale_delay",
+                          "playback changed while subtitle delay update was in flight"));
         }
         if (res.isErr()) {
             subDelay_ = prevDelay;
@@ -772,13 +728,12 @@ Result<void> PlaybackService::setSubDelay(std::chrono::milliseconds delay) {
 
 Result<void> PlaybackService::setSubDelaySeconds(double seconds) {
     if (!std::isfinite(seconds) || seconds < -60.0 || seconds > 60.0) {
-        return Result<void>::err(makeError(
-            ErrorCode::ConfigurationInvalid,
-            "error.playback.invalid_delay",
-            "subtitle delay seconds must be finite and within +/-60.0 s"
-        ));
+        return Result<void>::err(
+            makeError(ErrorCode::ConfigurationInvalid, "error.playback.invalid_delay",
+                      "subtitle delay seconds must be finite and within +/-60.0 s"));
     }
-    const auto ms = std::chrono::milliseconds{static_cast<std::int64_t>(std::llround(seconds * 1000.0))};
+    const auto ms =
+        std::chrono::milliseconds{static_cast<std::int64_t>(std::llround(seconds * 1000.0))};
     return setSubDelay(ms);
 }
 
@@ -788,11 +743,9 @@ Result<void> PlaybackService::adjustSubDelay(std::chrono::milliseconds delta) {
         std::lock_guard<std::mutex> lock(mutex_);
         if ((delta.count() > 0 && subDelay_ > kMaxDelay - delta) ||
             (delta.count() < 0 && subDelay_ < kMinDelay - delta)) {
-            return Result<void>::err(makeError(
-                ErrorCode::ConfigurationInvalid,
-                "error.playback.invalid_delay",
-                "adjusted subtitle delay exceeds +/-60000 ms bounds"
-            ));
+            return Result<void>::err(
+                makeError(ErrorCode::ConfigurationInvalid, "error.playback.invalid_delay",
+                          "adjusted subtitle delay exceeds +/-60000 ms bounds"));
         }
         target = subDelay_ + delta;
     }
@@ -805,11 +758,9 @@ Result<void> PlaybackService::resetSubDelay() {
 
 Result<void> PlaybackService::setAudioDelay(std::chrono::milliseconds delay) {
     if (delay < kMinDelay || delay > kMaxDelay) {
-        return Result<void>::err(makeError(
-            ErrorCode::ConfigurationInvalid,
-            "error.playback.invalid_delay",
-            "audio delay must be within +/-60000 ms"
-        ));
+        return Result<void>::err(makeError(ErrorCode::ConfigurationInvalid,
+                                           "error.playback.invalid_delay",
+                                           "audio delay must be within +/-60000 ms"));
     }
 
     std::chrono::milliseconds prevDelay{0};
@@ -833,11 +784,9 @@ Result<void> PlaybackService::setAudioDelay(std::chrono::milliseconds delay) {
     {
         std::lock_guard<std::mutex> lock(mutex_);
         if (loadGeneration_ != expectedGen) {
-            return Result<void>::err(makeError(
-                ErrorCode::InternalInvalidState,
-                "error.playback.stale_delay",
-                "playback changed while audio delay update was in flight"
-            ));
+            return Result<void>::err(
+                makeError(ErrorCode::InternalInvalidState, "error.playback.stale_delay",
+                          "playback changed while audio delay update was in flight"));
         }
         if (res.isErr()) {
             audioDelay_ = prevDelay;
@@ -855,13 +804,12 @@ Result<void> PlaybackService::setAudioDelay(std::chrono::milliseconds delay) {
 
 Result<void> PlaybackService::setAudioDelaySeconds(double seconds) {
     if (!std::isfinite(seconds) || seconds < -60.0 || seconds > 60.0) {
-        return Result<void>::err(makeError(
-            ErrorCode::ConfigurationInvalid,
-            "error.playback.invalid_delay",
-            "audio delay seconds must be finite and within +/-60.0 s"
-        ));
+        return Result<void>::err(
+            makeError(ErrorCode::ConfigurationInvalid, "error.playback.invalid_delay",
+                      "audio delay seconds must be finite and within +/-60.0 s"));
     }
-    const auto ms = std::chrono::milliseconds{static_cast<std::int64_t>(std::llround(seconds * 1000.0))};
+    const auto ms =
+        std::chrono::milliseconds{static_cast<std::int64_t>(std::llround(seconds * 1000.0))};
     return setAudioDelay(ms);
 }
 
@@ -871,11 +819,9 @@ Result<void> PlaybackService::adjustAudioDelay(std::chrono::milliseconds delta) 
         std::lock_guard<std::mutex> lock(mutex_);
         if ((delta.count() > 0 && audioDelay_ > kMaxDelay - delta) ||
             (delta.count() < 0 && audioDelay_ < kMinDelay - delta)) {
-            return Result<void>::err(makeError(
-                ErrorCode::ConfigurationInvalid,
-                "error.playback.invalid_delay",
-                "adjusted audio delay exceeds +/-60000 ms bounds"
-            ));
+            return Result<void>::err(makeError(ErrorCode::ConfigurationInvalid,
+                                               "error.playback.invalid_delay",
+                                               "adjusted audio delay exceeds +/-60000 ms bounds"));
         }
         target = audioDelay_ + delta;
     }
@@ -906,43 +852,36 @@ void PlaybackService::flushSettings() {
 Result<void> PlaybackService::selectTrack(TrackKind kind, std::optional<std::int64_t> trackId) {
     const auto caps = engine_.capabilities();
     if (kind == TrackKind::Audio && !caps.has(PlaybackCapability::AudioTrackSelect)) {
-        return Result<void>::err(makeError(
-            ErrorCode::InternalInvalidState,
-            "error.playback.track_select_unsupported",
-            "audio track selection is unsupported by engine"
-        ));
+        return Result<void>::err(makeError(ErrorCode::InternalInvalidState,
+                                           "error.playback.track_select_unsupported",
+                                           "audio track selection is unsupported by engine"));
     }
     if (kind == TrackKind::Subtitle && !caps.has(PlaybackCapability::SubtitleTrackSelect)) {
-        return Result<void>::err(makeError(
-            ErrorCode::InternalInvalidState,
-            "error.playback.track_select_unsupported",
-            "subtitle track selection is unsupported by engine"
-        ));
+        return Result<void>::err(makeError(ErrorCode::InternalInvalidState,
+                                           "error.playback.track_select_unsupported",
+                                           "subtitle track selection is unsupported by engine"));
     }
 
     std::uint64_t expectedTrackGen = 0;
     {
         std::lock_guard<std::mutex> lock(mutex_);
         if (trackId.has_value()) {
-            const auto exactIt = std::find_if(tracks_.begin(), tracks_.end(), [&](const TrackInfo& t) {
-                return t.id == *trackId && t.kind == kind;
-            });
-            if (exactIt == tracks_.end()) {
-                const auto anyKindIt = std::find_if(tracks_.begin(), tracks_.end(), [&](const TrackInfo& t) {
-                    return t.id == *trackId;
+            const auto exactIt =
+                std::find_if(tracks_.begin(), tracks_.end(), [&](const TrackInfo& t) {
+                    return t.id == *trackId && t.kind == kind;
                 });
+            if (exactIt == tracks_.end()) {
+                const auto anyKindIt =
+                    std::find_if(tracks_.begin(), tracks_.end(),
+                                 [&](const TrackInfo& t) { return t.id == *trackId; });
                 if (anyKindIt != tracks_.end()) {
                     return Result<void>::err(makeError(
-                        ErrorCode::PlaybackTrackNotFound,
-                        "error.playback.track_wrong_kind",
-                        "track id does not match requested track kind"
-                    ));
+                        ErrorCode::PlaybackTrackNotFound, "error.playback.track_wrong_kind",
+                        "track id does not match requested track kind"));
                 }
-                return Result<void>::err(makeError(
-                    ErrorCode::PlaybackTrackNotFound,
-                    "error.playback.track_not_found",
-                    "unknown or stale track id"
-                ));
+                return Result<void>::err(makeError(ErrorCode::PlaybackTrackNotFound,
+                                                   "error.playback.track_not_found",
+                                                   "unknown or stale track id"));
             }
         }
         expectedTrackGen = trackListGeneration_;
@@ -962,17 +901,13 @@ Result<void> PlaybackService::selectTrack(TrackKind kind, std::optional<std::int
     {
         std::lock_guard<std::mutex> lock(mutex_);
         if (trackId.has_value() && trackListGeneration_ != expectedTrackGen) {
-            const bool stillPresent = std::any_of(
-                tracks_.begin(),
-                tracks_.end(),
-                [&](const TrackInfo& t) { return t.id == *trackId && t.kind == kind; }
-            );
+            const bool stillPresent =
+                std::any_of(tracks_.begin(), tracks_.end(),
+                            [&](const TrackInfo& t) { return t.id == *trackId && t.kind == kind; });
             if (!stillPresent) {
-                return Result<void>::err(makeError(
-                    ErrorCode::PlaybackTrackNotFound,
-                    "error.playback.track_stale",
-                    "track disappeared while selection was in flight"
-                ));
+                return Result<void>::err(
+                    makeError(ErrorCode::PlaybackTrackNotFound, "error.playback.track_stale",
+                              "track disappeared while selection was in flight"));
             }
         }
 
@@ -1025,18 +960,13 @@ void PlaybackService::setSubtitleAutoDiscoveryEnabled(bool enabled) {
     subtitleAutoDiscoveryEnabled_ = enabled;
 }
 
-void PlaybackService::addExternalSubtitle(
-    const MediaLocator& subtitleLocator,
-    bool selectNow,
-    CompletionCallback onDone
-) {
+void PlaybackService::addExternalSubtitle(const MediaLocator& subtitleLocator, bool selectNow,
+                                          CompletionCallback onDone) {
     if (!engine_.capabilities().has(PlaybackCapability::ExternalSubtitles)) {
         if (onDone) {
-            onDone(Result<void>::err(makeError(
-                ErrorCode::InternalInvalidState,
-                "error.subtitle.unsupported",
-                "external subtitles are unsupported by engine"
-            )));
+            onDone(Result<void>::err(makeError(ErrorCode::InternalInvalidState,
+                                               "error.subtitle.unsupported",
+                                               "external subtitles are unsupported by engine")));
         }
         return;
     }
@@ -1044,22 +974,17 @@ void PlaybackService::addExternalSubtitle(
     if (!subtitleLocator.isLocalPath() ||
         !isAllowedSubtitleExtension(subtitleLocator.rawString())) {
         if (onDone) {
-            onDone(Result<void>::err(makeError(
-                ErrorCode::ConfigurationInvalid,
-                "error.subtitle.unsupported_extension",
-                "unsupported subtitle file extension"
-            )));
+            onDone(Result<void>::err(makeError(ErrorCode::ConfigurationInvalid,
+                                               "error.subtitle.unsupported_extension",
+                                               "unsupported subtitle file extension")));
         }
         return;
     }
 
     if (!fileSystem_.exists(subtitleLocator.rawString())) {
         if (onDone) {
-            onDone(Result<void>::err(makeError(
-                ErrorCode::FileNotFound,
-                "error.subtitle.unreadable",
-                "external subtitle file not found"
-            )));
+            onDone(Result<void>::err(makeError(ErrorCode::FileNotFound, "error.subtitle.unreadable",
+                                               "external subtitle file not found")));
         }
         return;
     }
@@ -1067,11 +992,9 @@ void PlaybackService::addExternalSubtitle(
     const auto readRes = fileSystem_.readFile(subtitleLocator.rawString());
     if (readRes.isErr()) {
         if (onDone) {
-            onDone(Result<void>::err(makeError(
-                ErrorCode::FileReadFailed,
-                "error.subtitle.unreadable",
-                "failed to read external subtitle file"
-            )));
+            onDone(
+                Result<void>::err(makeError(ErrorCode::FileReadFailed, "error.subtitle.unreadable",
+                                            "failed to read external subtitle file")));
         }
         return;
     }
@@ -1079,21 +1002,17 @@ void PlaybackService::addExternalSubtitle(
     const std::string& bytes = readRes.value();
     if (bytes.empty()) {
         if (onDone) {
-            onDone(Result<void>::err(makeError(
-                ErrorCode::ConfigurationInvalid,
-                "error.subtitle.empty",
-                "external subtitle file is empty"
-            )));
+            onDone(
+                Result<void>::err(makeError(ErrorCode::ConfigurationInvalid, "error.subtitle.empty",
+                                            "external subtitle file is empty")));
         }
         return;
     }
     if (bytes.size() > kMaxExternalSubtitleBytes) {
         if (onDone) {
-            onDone(Result<void>::err(makeError(
-                ErrorCode::ConfigurationInvalid,
-                "error.subtitle.too_large",
-                "external subtitle file exceeds 10 MB cap"
-            )));
+            onDone(Result<void>::err(makeError(ErrorCode::ConfigurationInvalid,
+                                               "error.subtitle.too_large",
+                                               "external subtitle file exceeds 10 MB cap")));
         }
         return;
     }
@@ -1106,11 +1025,9 @@ void PlaybackService::addExternalSubtitle(
         if (state_ != PlaybackState::Playing && state_ != PlaybackState::Paused &&
             state_ != PlaybackState::Buffering) {
             if (onDone) {
-                onDone(Result<void>::err(makeError(
-                    ErrorCode::InternalInvalidState,
-                    "error.engine.invalid_state",
-                    "cannot add external subtitle in current playback state"
-                )));
+                onDone(Result<void>::err(
+                    makeError(ErrorCode::InternalInvalidState, "error.engine.invalid_state",
+                              "cannot add external subtitle in current playback state")));
             }
             return;
         }
@@ -1123,11 +1040,9 @@ void PlaybackService::addExternalSubtitle(
     const auto enc = detectSubtitleEncoding(bytes, fallbackCodepageCopy);
     if (enc.isBinary) {
         if (onDone) {
-            onDone(Result<void>::err(makeError(
-                ErrorCode::ConfigurationInvalid,
-                "error.subtitle.binary_file",
-                "external subtitle file appears to be binary"
-            )));
+            onDone(Result<void>::err(makeError(ErrorCode::ConfigurationInvalid,
+                                               "error.subtitle.binary_file",
+                                               "external subtitle file appears to be binary")));
         }
         return;
     }
@@ -1136,11 +1051,8 @@ void PlaybackService::addExternalSubtitle(
             std::lock_guard<std::mutex> lock(mutex_);
             lastSubtitleWarningKey_ = enc.warningKey;
         }
-        AURORA_LOG_WARN(
-            logger_,
-            "app.playback",
-            "external subtitle decoded with high replacement-character ratio"
-        );
+        AURORA_LOG_WARN(logger_, "app.playback",
+                        "external subtitle decoded with high replacement-character ratio");
     }
 
     Result<void> engRes = Result<void>::ok();
@@ -1157,17 +1069,12 @@ void PlaybackService::addExternalSubtitle(
         }
     }
     if (superseded) {
-        AURORA_LOG_DEBUG(
-            logger_,
-            "app.playback",
-            "discarding stale addExternalSubtitle result after media stop/reopen"
-        );
+        AURORA_LOG_DEBUG(logger_, "app.playback",
+                         "discarding stale addExternalSubtitle result after media stop/reopen");
         if (onDone) {
-            onDone(Result<void>::err(makeError(
-                ErrorCode::InternalInvalidState,
-                "error.subtitle.stale_load",
-                "media changed while adding external subtitle"
-            )));
+            onDone(Result<void>::err(makeError(ErrorCode::InternalInvalidState,
+                                               "error.subtitle.stale_load",
+                                               "media changed while adding external subtitle")));
         }
         return;
     }
@@ -1202,13 +1109,12 @@ Result<void> PlaybackService::removeExternalSubtitle(std::int64_t trackId) {
             return t.id == trackId && t.kind == TrackKind::Subtitle && t.isExternal;
         });
         if (it == tracks_.end()) {
-            return Result<void>::err(makeError(
-                ErrorCode::PlaybackTrackNotFound,
-                "error.playback.track_not_found",
-                "external subtitle track not found"
-            ));
+            return Result<void>::err(makeError(ErrorCode::PlaybackTrackNotFound,
+                                               "error.playback.track_not_found",
+                                               "external subtitle track not found"));
         }
-        wasSelected = selectedSubtitleTrackId_.has_value() && (*selectedSubtitleTrackId_ == trackId);
+        wasSelected =
+            selectedSubtitleTrackId_.has_value() && (*selectedSubtitleTrackId_ == trackId);
         tracks_.erase(it);
         removedExternalTrackIds_.insert(trackId);
         if (wasSelected) {
@@ -1305,11 +1211,9 @@ void PlaybackService::openCurrentQueueItem(CompletionCallback onDone) {
         std::lock_guard<std::mutex> lock(mutex_);
         if (queue_.empty()) {
             if (onDone) {
-                onDone(Result<void>::err(makeError(
-                    ErrorCode::InternalInvalidState,
-                    "error.queue.empty",
-                    "playback queue is empty"
-                )));
+                onDone(
+                    Result<void>::err(makeError(ErrorCode::InternalInvalidState,
+                                                "error.queue.empty", "playback queue is empty")));
             }
             return;
         }
@@ -1399,11 +1303,8 @@ void PlaybackService::handleQueueOpenFailure(CompletionCallback onDone) {
     }
 
     if (allFailed) {
-        const auto err = makeError(
-            ErrorCode::PlaybackOpenFailed,
-            "error.queue.all_items_failed",
-            "all items in playback queue failed to open"
-        );
+        const auto err = makeError(ErrorCode::PlaybackOpenFailed, "error.queue.all_items_failed",
+                                   "all items in playback queue failed to open");
         notifyError(err);
         if (onDone) {
             onDone(Result<void>::err(err));
@@ -1457,25 +1358,17 @@ void PlaybackService::onEngineEvent(const aurora::playback::EngineEvent& event) 
         }
     }
     if (isReentrant) {
-        AURORA_LOG_ERROR(
-            logger_,
-            "app.playback",
-            "re-entrant engine event delivery detected during active engine call"
-        );
-        notifyError(makeError(
-            ErrorCode::InternalInvalidState,
-            "error.engine.reentrant_delivery",
-            "engine delivered event re-entrantly during command call"
-        ));
+        AURORA_LOG_ERROR(logger_, "app.playback",
+                         "re-entrant engine event delivery detected during active engine call");
+        notifyError(makeError(ErrorCode::InternalInvalidState, "error.engine.reentrant_delivery",
+                              "engine delivered event re-entrantly during command call"));
         return;
     }
     onEngineEventForGeneration(gen, event);
 }
 
-void PlaybackService::onEngineEventForGeneration(
-    std::uint64_t generationId,
-    const aurora::playback::EngineEvent& event
-) {
+void PlaybackService::onEngineEventForGeneration(std::uint64_t generationId,
+                                                 const aurora::playback::EngineEvent& event) {
     std::optional<aurora::playback::SeekRequest> seekToDispatch;
     std::vector<PendingTrackSelection> trackSelectionsToDispatch;
     bool reapplyDelays = false;
@@ -1483,14 +1376,12 @@ void PlaybackService::onEngineEventForGeneration(
     {
         std::lock_guard<std::mutex> lock(mutex_);
         if (generationId != loadGeneration_) {
-            AURORA_LOG_DEBUG(
-                logger_,
-                "app.playback",
-                "ignoring stale engine event from superseded load generation"
-            );
+            AURORA_LOG_DEBUG(logger_, "app.playback",
+                             "ignoring stale engine event from superseded load generation");
             return;
         }
-        handleEventLocked(event, seekToDispatch, trackSelectionsToDispatch, reapplyDelays, queueAction);
+        handleEventLocked(event, seekToDispatch, trackSelectionsToDispatch, reapplyDelays,
+                          queueAction);
     }
 
     for (const auto& sel : trackSelectionsToDispatch) {
@@ -1516,7 +1407,8 @@ void PlaybackService::onEngineEventForGeneration(
             PlaybackPosition updated{};
             {
                 std::lock_guard<std::mutex> lock(mutex_);
-                position_ = PlaybackPosition::create(std::chrono::milliseconds{0}, position_.duration);
+                position_ =
+                    PlaybackPosition::create(std::chrono::milliseconds{0}, position_.duration);
                 updated = position_;
             }
             notifyPosition(updated);
@@ -1546,10 +1438,8 @@ void PlaybackService::onEngineEventForGeneration(
 void PlaybackService::handleEventLocked(
     const aurora::playback::EngineEvent& event,
     std::optional<aurora::playback::SeekRequest>& seekToDispatch,
-    std::vector<PendingTrackSelection>& trackSelectionsToDispatch,
-    bool& reapplyDelays,
-    PendingQueueAction& queueAction
-) {
+    std::vector<PendingTrackSelection>& trackSelectionsToDispatch, bool& reapplyDelays,
+    PendingQueueAction& queueAction) {
     if (const auto* sc = std::get_if<aurora::playback::events::StateChanged>(&event)) {
         if (state_ != sc->current) {
             state_ = sc->current;
@@ -1593,11 +1483,9 @@ void PlaybackService::handleEventLocked(
             if (!sel.has_value()) {
                 return;
             }
-            const bool stillValid = std::any_of(
-                tracks_.begin(),
-                tracks_.end(),
-                [&](const TrackInfo& t) { return t.kind == kind && t.id == *sel; }
-            );
+            const bool stillValid =
+                std::any_of(tracks_.begin(), tracks_.end(),
+                            [&](const TrackInfo& t) { return t.kind == kind && t.id == *sel; });
             if (!stillValid) {
                 sel.reset();
             }
@@ -1606,7 +1494,8 @@ void PlaybackService::handleEventLocked(
         validateExisting(TrackKind::Subtitle, selectedSubtitleTrackId_);
         validateExisting(TrackKind::Video, selectedVideoTrackId_);
 
-        // Reflect newly added external subtitle selection when engine marks an external track selected
+        // Reflect newly added external subtitle selection when engine marks an external track
+        // selected
         for (const auto& t : tracks_) {
             if (t.kind == TrackKind::Subtitle && t.isExternal && t.isSelected) {
                 selectedSubtitleTrackId_ = t.id;
@@ -1623,11 +1512,10 @@ void PlaybackService::handleEventLocked(
                 if (recordHistoryEnabled_ && !currentItemKey_.empty()) {
                     const auto saved = loadPersistedTrackPreference(currentItemKey_, kind);
                     if (saved.has_value()) {
-                        const bool exists = std::any_of(
-                            tracks_.begin(),
-                            tracks_.end(),
-                            [&](const TrackInfo& t) { return t.kind == kind && t.id == *saved; }
-                        );
+                        const bool exists =
+                            std::any_of(tracks_.begin(), tracks_.end(), [&](const TrackInfo& t) {
+                                return t.kind == kind && t.id == *saved;
+                            });
                         if (exists) {
                             sel = saved;
                             trackSelectionsToDispatch.push_back(PendingTrackSelection{kind, sel});
@@ -1652,7 +1540,8 @@ void PlaybackService::handleEventLocked(
         syncSelectedFlagsLocked();
         notifyTracks(tracks_);
         notifySelectedTracks();
-    } else if (const auto* propChanged = std::get_if<aurora::playback::events::PropertyChanged>(&event)) {
+    } else if (const auto* propChanged =
+                   std::get_if<aurora::playback::events::PropertyChanged>(&event)) {
         if (propChanged->name == "volume") {
             if (const auto* val = std::get_if<double>(&propChanged->value)) {
                 if (std::isfinite(*val) && *val >= kMinVolume01 && *val <= kMaxSoftBoostVolume01) {
@@ -1693,8 +1582,7 @@ void PlaybackService::handleEventLocked(
             if (const auto* val = std::get_if<double>(&propChanged->value)) {
                 if (std::isfinite(*val) && *val >= -60.0 && *val <= 60.0) {
                     const auto ms = std::chrono::milliseconds{
-                        static_cast<std::int64_t>(std::llround(*val * 1000.0))
-                    };
+                        static_cast<std::int64_t>(std::llround(*val * 1000.0))};
                     if (ms != audioDelay_) {
                         audioDelay_ = ms;
                         notifyAudioDelay(audioDelay_.count());
@@ -1705,8 +1593,7 @@ void PlaybackService::handleEventLocked(
             if (const auto* val = std::get_if<double>(&propChanged->value)) {
                 if (std::isfinite(*val) && *val >= -60.0 && *val <= 60.0) {
                     const auto ms = std::chrono::milliseconds{
-                        static_cast<std::int64_t>(std::llround(*val * 1000.0))
-                    };
+                        static_cast<std::int64_t>(std::llround(*val * 1000.0))};
                     if (ms != subDelay_) {
                         subDelay_ = ms;
                         notifySubDelay(subDelay_.count());
@@ -1722,11 +1609,8 @@ void PlaybackService::handleEventLocked(
             ++consecutiveQueueFailures_;
             if (consecutiveQueueFailures_ >= queue_.size()) {
                 queuePlaybackActive_ = false;
-                notifyError(makeError(
-                    ErrorCode::PlaybackOpenFailed,
-                    "error.queue.all_items_failed",
-                    "all items in playback queue failed to open"
-                ));
+                notifyError(makeError(ErrorCode::PlaybackOpenFailed, "error.queue.all_items_failed",
+                                      "all items in playback queue failed to open"));
             } else if (const auto nextIdx = queue_.next(); nextIdx.has_value()) {
                 if (const auto* entry = queue_.currentEntry()) {
                     queueAction.openLocator = entry->item.locator();
@@ -1734,8 +1618,8 @@ void PlaybackService::handleEventLocked(
             }
         }
     } else if (const auto* eof = std::get_if<aurora::playback::events::EndOfFile>(&event)) {
-        if (eof->reason == aurora::playback::EndOfFileReason::Natural &&
-            queuePlaybackActive_ && !queue_.empty() && queue_.currentIndex().has_value()) {
+        if (eof->reason == aurora::playback::EndOfFileReason::Natural && queuePlaybackActive_ &&
+            !queue_.empty() && queue_.currentIndex().has_value()) {
             if (queue_.repeatMode() == aurora::domain::queue::RepeatMode::One) {
                 if (engine_.capabilities().has(PlaybackCapability::Seek)) {
                     queueAction.restartInPlace = true;
@@ -1948,28 +1832,21 @@ void PlaybackService::notifySubDelay(std::int64_t delayMs) {
     });
 }
 
-void PlaybackService::persistDelayPreferenceIfAllowed(
-    const std::string& itemKey,
-    bool isAudio,
-    std::chrono::milliseconds delay
-) {
+void PlaybackService::persistDelayPreferenceIfAllowed(const std::string& itemKey, bool isAudio,
+                                                      std::chrono::milliseconds delay) {
     if (settingsStore_ == nullptr || itemKey.empty()) {
         return;
     }
-    const std::string key =
-        "history.delay." + itemKey + (isAudio ? ".audioMs" : ".subMs");
+    const std::string key = "history.delay." + itemKey + (isAudio ? ".audioMs" : ".subMs");
     (void)settingsStore_->set(key, SettingValue{static_cast<std::int64_t>(delay.count())});
 }
 
-std::optional<std::chrono::milliseconds> PlaybackService::loadPersistedDelayPreference(
-    const std::string& itemKey,
-    bool isAudio
-) const {
+std::optional<std::chrono::milliseconds>
+PlaybackService::loadPersistedDelayPreference(const std::string& itemKey, bool isAudio) const {
     if (settingsStore_ == nullptr || itemKey.empty()) {
         return std::nullopt;
     }
-    const std::string key =
-        "history.delay." + itemKey + (isAudio ? ".audioMs" : ".subMs");
+    const std::string key = "history.delay." + itemKey + (isAudio ? ".audioMs" : ".subMs");
     const auto res = settingsStore_->get(key);
     if (res.isErr() || !res.value().has_value()) {
         return std::nullopt;
@@ -1984,9 +1861,9 @@ std::optional<std::chrono::milliseconds> PlaybackService::loadPersistedDelayPref
 
 std::optional<std::int64_t> PlaybackService::resolveDefaultTrackLocked(TrackKind kind) const {
     const std::string& prefLang =
-        (kind == TrackKind::Audio) ? preferredAudioLanguage_
-                                   : (kind == TrackKind::Subtitle ? preferredSubtitleLanguage_
-                                                                  : std::string{});
+        (kind == TrackKind::Audio)
+            ? preferredAudioLanguage_
+            : (kind == TrackKind::Subtitle ? preferredSubtitleLanguage_ : std::string{});
 
     // Tier 1: User preferred language (if configured)
     if (!prefLang.empty()) {
@@ -2042,16 +1919,12 @@ void PlaybackService::syncSelectedFlagsLocked() {
     }
 }
 
-void PlaybackService::persistTrackPreferenceIfAllowed(
-    const std::string& itemKey,
-    TrackKind kind,
-    std::optional<std::int64_t> trackId
-) {
+void PlaybackService::persistTrackPreferenceIfAllowed(const std::string& itemKey, TrackKind kind,
+                                                      std::optional<std::int64_t> trackId) {
     if (settingsStore_ == nullptr || itemKey.empty()) {
         return;
     }
-    const std::string key =
-        "history.track." + itemKey + "." + trackKindKeySuffix(kind);
+    const std::string key = "history.track." + itemKey + "." + trackKindKeySuffix(kind);
     if (trackId.has_value()) {
         (void)settingsStore_->set(key, SettingValue{*trackId});
     } else {
@@ -2059,15 +1932,12 @@ void PlaybackService::persistTrackPreferenceIfAllowed(
     }
 }
 
-std::optional<std::int64_t> PlaybackService::loadPersistedTrackPreference(
-    const std::string& itemKey,
-    TrackKind kind
-) const {
+std::optional<std::int64_t>
+PlaybackService::loadPersistedTrackPreference(const std::string& itemKey, TrackKind kind) const {
     if (settingsStore_ == nullptr || itemKey.empty()) {
         return std::nullopt;
     }
-    const std::string key =
-        "history.track." + itemKey + "." + trackKindKeySuffix(kind);
+    const std::string key = "history.track." + itemKey + "." + trackKindKeySuffix(kind);
     const auto res = settingsStore_->get(key);
     if (res.isErr() || !res.value().has_value()) {
         return std::nullopt;
@@ -2144,8 +2014,7 @@ void PlaybackService::loadPersistedAudioSettings() {
     }
 
     bool muted = false;
-    if (const auto r = settingsStore_->get("playback.muted");
-        r.isOk() && r.value().has_value()) {
+    if (const auto r = settingsStore_->get("playback.muted"); r.isOk() && r.value().has_value()) {
         if (const auto* b = std::get_if<bool>(&*r.value())) {
             muted = *b;
         }
@@ -2194,10 +2063,8 @@ void PlaybackService::loadPersistedAudioSettings() {
         (void)engine_.setMute(muted);
         (void)engine_.setSpeed(spd);
         if (isPitchCorrectionSupported()) {
-            (void)engine_.setProperty(
-                "audio-pitch-correction",
-                aurora::playback::PropertyValue{pitch}
-            );
+            (void)engine_.setProperty("audio-pitch-correction",
+                                      aurora::playback::PropertyValue{pitch});
         }
     }
 }

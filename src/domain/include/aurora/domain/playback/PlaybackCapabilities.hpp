@@ -21,26 +21,20 @@ enum class PlaybackCapability : std::uint32_t {
     Gapless = 1U << 12U,
 };
 
-[[nodiscard]] constexpr PlaybackCapability operator|(
-    PlaybackCapability lhs,
-    PlaybackCapability rhs
-) noexcept {
-    return static_cast<PlaybackCapability>(
-        static_cast<std::uint32_t>(lhs) | static_cast<std::uint32_t>(rhs)
-    );
+[[nodiscard]] constexpr PlaybackCapability operator|(PlaybackCapability lhs,
+                                                     PlaybackCapability rhs) noexcept {
+    return static_cast<PlaybackCapability>(static_cast<std::uint32_t>(lhs) |
+                                           static_cast<std::uint32_t>(rhs));
 }
 
-[[nodiscard]] constexpr PlaybackCapability operator&(
-    PlaybackCapability lhs,
-    PlaybackCapability rhs
-) noexcept {
-    return static_cast<PlaybackCapability>(
-        static_cast<std::uint32_t>(lhs) & static_cast<std::uint32_t>(rhs)
-    );
+[[nodiscard]] constexpr PlaybackCapability operator&(PlaybackCapability lhs,
+                                                     PlaybackCapability rhs) noexcept {
+    return static_cast<PlaybackCapability>(static_cast<std::uint32_t>(lhs) &
+                                           static_cast<std::uint32_t>(rhs));
 }
 
 class PlaybackCapabilities {
-public:
+  public:
     constexpr PlaybackCapabilities() noexcept = default;
     constexpr explicit PlaybackCapabilities(std::uint32_t mask) noexcept : mask_(mask) {}
     constexpr PlaybackCapabilities(PlaybackCapability cap) noexcept
@@ -51,16 +45,13 @@ public:
     }
 
     [[nodiscard]] static constexpr PlaybackCapabilities allMvpDesktop() noexcept {
-        return PlaybackCapabilities{
-            static_cast<std::uint32_t>(
-                PlaybackCapability::Seek | PlaybackCapability::Speed |
-                PlaybackCapability::FrameStep | PlaybackCapability::HardwareDecode |
-                PlaybackCapability::AudioDeviceSelect | PlaybackCapability::SubtitleDelay |
-                PlaybackCapability::Equalizer | PlaybackCapability::VideoAdjust |
-                PlaybackCapability::ExternalSubtitles | PlaybackCapability::AudioTrackSelect |
-                PlaybackCapability::SubtitleTrackSelect | PlaybackCapability::PitchCorrection
-            )
-        };
+        return PlaybackCapabilities{static_cast<std::uint32_t>(
+            PlaybackCapability::Seek | PlaybackCapability::Speed | PlaybackCapability::FrameStep |
+            PlaybackCapability::HardwareDecode | PlaybackCapability::AudioDeviceSelect |
+            PlaybackCapability::SubtitleDelay | PlaybackCapability::Equalizer |
+            PlaybackCapability::VideoAdjust | PlaybackCapability::ExternalSubtitles |
+            PlaybackCapability::AudioTrackSelect | PlaybackCapability::SubtitleTrackSelect |
+            PlaybackCapability::PitchCorrection)};
     }
 
     [[nodiscard]] constexpr bool has(PlaybackCapability cap) const noexcept {
@@ -91,7 +82,7 @@ public:
 
     bool operator==(const PlaybackCapabilities&) const = default;
 
-private:
+  private:
     std::uint32_t mask_{0U};
 };
 

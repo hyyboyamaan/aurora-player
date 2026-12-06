@@ -3,7 +3,6 @@
 #include "aurora/domain/queue/PlaybackQueue.hpp"
 
 #include <catch2/catch_test_macros.hpp>
-
 #include <cstddef>
 #include <cstdint>
 #include <string>
@@ -15,11 +14,8 @@ using namespace aurora::domain::queue;
 namespace {
 
 MediaItem makeItem(const std::string& id) {
-    return MediaItem::create(
-               id,
-               MediaLocator::fromLocalPath("/media/" + id + ".mkv").value(),
-               "Title " + id
-    )
+    return MediaItem::create(id, MediaLocator::fromLocalPath("/media/" + id + ".mkv").value(),
+                             "Title " + id)
         .value();
 }
 
@@ -30,13 +26,19 @@ struct RecordingObserver final : public IQueueObserver {
     int shuffleChanged{0};
     std::optional<std::size_t> lastIndex{std::nullopt};
 
-    void onQueueChanged() override { ++queueChanged; }
+    void onQueueChanged() override {
+        ++queueChanged;
+    }
     void onCurrentIndexChanged(std::optional<std::size_t> newIndex) override {
         ++currentChanged;
         lastIndex = newIndex;
     }
-    void onRepeatModeChanged(RepeatMode) override { ++repeatChanged; }
-    void onShuffleChanged(bool) override { ++shuffleChanged; }
+    void onRepeatModeChanged(RepeatMode) override {
+        ++repeatChanged;
+    }
+    void onShuffleChanged(bool) override {
+        ++shuffleChanged;
+    }
 };
 
 } // namespace
@@ -62,7 +64,8 @@ TEST_CASE("PlaybackQueue handles empty and single-item boundaries", "[domain][qu
     REQUIRE_FALSE(q.previous().has_value()); // RepeatMode::Off stops at start
 }
 
-TEST_CASE("PlaybackQueue repeat modes Off, One, and All behave deterministically", "[domain][queue]") {
+TEST_CASE("PlaybackQueue repeat modes Off, One, and All behave deterministically",
+          "[domain][queue]") {
     PlaybackQueue q;
     q.add(makeItem("1"));
     q.add(makeItem("2"));
@@ -88,7 +91,8 @@ TEST_CASE("PlaybackQueue repeat modes Off, One, and All behave deterministically
     REQUIRE_FALSE(q.next().has_value());
 }
 
-TEST_CASE("PlaybackQueue seeded shuffle is reproducible and preserves played history", "[domain][queue]") {
+TEST_CASE("PlaybackQueue seeded shuffle is reproducible and preserves played history",
+          "[domain][queue]") {
     PlaybackQueue q1;
     PlaybackQueue q2;
     for (int i = 0; i < 6; ++i) {
@@ -121,7 +125,8 @@ TEST_CASE("PlaybackQueue seeded shuffle is reproducible and preserves played his
     REQUIRE(reversed == played);
 }
 
-TEST_CASE("PlaybackQueue remove-current, move-while-playing, and observer notifications", "[domain][queue]") {
+TEST_CASE("PlaybackQueue remove-current, move-while-playing, and observer notifications",
+          "[domain][queue]") {
     PlaybackQueue q;
     RecordingObserver obs;
     q.addObserver(&obs);

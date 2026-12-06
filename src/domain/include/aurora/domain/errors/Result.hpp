@@ -8,9 +8,8 @@
 
 namespace aurora::domain::errors {
 
-template <typename T, typename E = Error>
-class Result {
-public:
+template <typename T, typename E = Error> class Result {
+  public:
     static_assert(!std::is_void_v<T>, "Use Result<void, E> specialization");
 
     static Result ok(T value) {
@@ -57,8 +56,7 @@ public:
         return isOk() ? std::get<0>(storage_) : std::move(fallback);
     }
 
-    template <typename Fn>
-    [[nodiscard]] auto map(Fn&& fn) const& {
+    template <typename Fn> [[nodiscard]] auto map(Fn&& fn) const& {
         using U = std::invoke_result_t<Fn, const T&>;
         if (isErr()) {
             return Result<U, E>::err(std::get<1>(storage_));
@@ -71,8 +69,7 @@ public:
         }
     }
 
-    template <typename Fn>
-    [[nodiscard]] auto andThen(Fn&& fn) const& {
+    template <typename Fn> [[nodiscard]] auto andThen(Fn&& fn) const& {
         using NextResult = std::invoke_result_t<Fn, const T&>;
         if (isErr()) {
             return NextResult::err(std::get<1>(storage_));
@@ -80,8 +77,7 @@ public:
         return std::forward<Fn>(fn)(std::get<0>(storage_));
     }
 
-    template <typename Fn>
-    [[nodiscard]] auto mapError(Fn&& fn) const& {
+    template <typename Fn> [[nodiscard]] auto mapError(Fn&& fn) const& {
         using E2 = std::invoke_result_t<Fn, const E&>;
         if (isOk()) {
             return Result<T, E2>::ok(std::get<0>(storage_));
@@ -89,7 +85,7 @@ public:
         return Result<T, E2>::err(std::forward<Fn>(fn)(std::get<1>(storage_)));
     }
 
-private:
+  private:
     template <std::size_t I, typename Arg>
     explicit Result(std::in_place_index_t<I> idx, Arg&& arg)
         : storage_(idx, std::forward<Arg>(arg)) {}
@@ -97,9 +93,8 @@ private:
     std::variant<T, E> storage_;
 };
 
-template <typename E>
-class Result<void, E> {
-public:
+template <typename E> class Result<void, E> {
+  public:
     static Result ok() {
         return Result(std::in_place_index<0>, std::monostate{});
     }
@@ -124,8 +119,7 @@ public:
         return std::get<1>(storage_);
     }
 
-    template <typename Fn>
-    [[nodiscard]] auto andThen(Fn&& fn) const& {
+    template <typename Fn> [[nodiscard]] auto andThen(Fn&& fn) const& {
         using NextResult = std::invoke_result_t<Fn>;
         if (isErr()) {
             return NextResult::err(std::get<1>(storage_));
@@ -133,7 +127,7 @@ public:
         return std::forward<Fn>(fn)();
     }
 
-private:
+  private:
     template <std::size_t I, typename Arg>
     explicit Result(std::in_place_index_t<I> idx, Arg&& arg)
         : storage_(idx, std::forward<Arg>(arg)) {}

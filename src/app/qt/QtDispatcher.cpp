@@ -3,7 +3,6 @@
 #ifdef AURORA_HAS_QT
 #include <QMetaObject>
 #include <QTimer>
-
 #include <utility>
 
 namespace aurora::app::qt {
@@ -16,13 +15,11 @@ void QtDispatcher::post(aurora::app::concurrency::Task task) {
         return;
     }
     QMetaObject::invokeMethod(
-        target_.data(),
-        [fn = std::move(task)]() mutable { fn(); },
-        Qt::QueuedConnection
-    );
+        target_.data(), [fn = std::move(task)]() mutable { fn(); }, Qt::QueuedConnection);
 }
 
-void QtDispatcher::postDelayed(std::chrono::milliseconds delay, aurora::app::concurrency::Task task) {
+void QtDispatcher::postDelayed(std::chrono::milliseconds delay,
+                               aurora::app::concurrency::Task task) {
     if (!task || target_.isNull()) {
         return;
     }
@@ -35,8 +32,7 @@ void QtDispatcher::postDelayed(std::chrono::milliseconds delay, aurora::app::con
             }
             QTimer::singleShot(ms, target.data(), [fn = std::move(fn)]() mutable { fn(); });
         },
-        Qt::QueuedConnection
-    );
+        Qt::QueuedConnection);
 }
 
 bool QtDispatcher::isCurrentThread() const noexcept {

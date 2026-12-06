@@ -20,13 +20,12 @@ struct RecentMediaEntry {
 };
 
 class IRecentMediaStore {
-public:
+  public:
     virtual ~IRecentMediaStore() = default;
 
     virtual domain::errors::Result<void> recordPlayed(const RecentMediaEntry& entry) = 0;
-    [[nodiscard]] virtual domain::errors::Result<std::vector<RecentMediaEntry>> listRecent(
-        std::size_t limit
-    ) const = 0;
+    [[nodiscard]] virtual domain::errors::Result<std::vector<RecentMediaEntry>>
+    listRecent(std::size_t limit) const = 0;
     virtual domain::errors::Result<void> remove(const std::string& mediaId) = 0;
     virtual domain::errors::Result<void> clear() = 0;
 };

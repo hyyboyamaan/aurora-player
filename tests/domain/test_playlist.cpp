@@ -4,7 +4,6 @@
 #include "aurora/domain/playlist/PlaylistSerializer.hpp"
 
 #include <catch2/catch_test_macros.hpp>
-
 #include <chrono>
 #include <string>
 
@@ -12,7 +11,8 @@ using namespace aurora::domain::media;
 using namespace aurora::domain::playlist;
 using namespace std::chrono_literals;
 
-TEST_CASE("Playlist round-trip preserves LocalPath, ContentUri, NetworkUrl, and Unicode", "[domain][playlist]") {
+TEST_CASE("Playlist round-trip preserves LocalPath, ContentUri, NetworkUrl, and Unicode",
+          "[domain][playlist]") {
     Playlist pl;
     pl.id = "pl-favorites";
     pl.name = "お気に入り / Favorites 🎬";
@@ -20,32 +20,19 @@ TEST_CASE("Playlist round-trip preserves LocalPath, ContentUri, NetworkUrl, and 
     pl.modifiedAtEpochMs = 1700000100000LL;
 
     pl.entries.push_back(PlaylistEntry{
-        MediaItem::create(
-            "e1",
-            MediaLocator::fromLocalPath("/home/user/音楽/track.flac").value(),
-            "Track 日本語",
-            185000ms
-        )
-            .value()
-    });
+        MediaItem::create("e1", MediaLocator::fromLocalPath("/home/user/音楽/track.flac").value(),
+                          "Track 日本語", 185000ms)
+            .value()});
     pl.entries.push_back(PlaylistEntry{
-        MediaItem::create(
-            "e2",
-            MediaLocator::fromContentUri("content://media/external/video/99").value(),
-            "Android Clip",
-            std::nullopt
-        )
-            .value()
-    });
+        MediaItem::create("e2",
+                          MediaLocator::fromContentUri("content://media/external/video/99").value(),
+                          "Android Clip", std::nullopt)
+            .value()});
     pl.entries.push_back(PlaylistEntry{
-        MediaItem::create(
-            "e3",
-            MediaLocator::fromNetworkUrl("https://example.com/live.m3u8").value(),
-            "Stream",
-            0ms
-        )
-            .value()
-    });
+        MediaItem::create("e3",
+                          MediaLocator::fromNetworkUrl("https://example.com/live.m3u8").value(),
+                          "Stream", 0ms)
+            .value()});
 
     const auto jsonRes = serializePlaylistToJson(pl);
     REQUIRE(jsonRes.isOk());
@@ -55,7 +42,8 @@ TEST_CASE("Playlist round-trip preserves LocalPath, ContentUri, NetworkUrl, and 
     REQUIRE(parsedRes.value() == pl);
 }
 
-TEST_CASE("Playlist tolerates unknown fields and rejects unknown future schemaVersion", "[domain][playlist]") {
+TEST_CASE("Playlist tolerates unknown fields and rejects unknown future schemaVersion",
+          "[domain][playlist]") {
     const std::string withExtraFields = R"({
         "schemaVersion": 1,
         "id": "pl-1",
@@ -86,10 +74,13 @@ TEST_CASE("Playlist tolerates unknown fields and rejects unknown future schemaVe
     REQUIRE(futureRes.isErr());
 }
 
-TEST_CASE("Playlist rejects malformed JSON, embedded NUL, path traversal, and oversize inputs", "[domain][playlist]") {
+TEST_CASE("Playlist rejects malformed JSON, embedded NUL, path traversal, and oversize inputs",
+          "[domain][playlist]") {
     REQUIRE(deserializePlaylistFromJson("{bad json").isErr());
     REQUIRE(deserializePlaylistFromJson("{\"schemaVersion\":1}").isErr());
-    REQUIRE(deserializePlaylistFromJson("{\"schemaVersion\":1,\"id\":\"a\\u0000b\",\"name\":\"n\",\"entries\":[]}").isErr());
+    REQUIRE(deserializePlaylistFromJson(
+                "{\"schemaVersion\":1,\"id\":\"a\\u0000b\",\"name\":\"n\",\"entries\":[]}")
+                .isErr());
 
     // Relative path traversal rejected
     const std::string traversal = R"({
@@ -112,12 +103,8 @@ TEST_CASE("Playlist rejects malformed JSON, embedded NUL, path traversal, and ov
     Playlist tooMany;
     tooMany.id = "pl-many";
     tooMany.name = "Many";
-    const auto sampleItem = MediaItem::create(
-                                "e",
-                                MediaLocator::fromLocalPath("/a/b.mp4").value(),
-                                "T"
-    )
-                                .value();
+    const auto sampleItem =
+        MediaItem::create("e", MediaLocator::fromLocalPath("/a/b.mp4").value(), "T").value();
     tooMany.entries.assign(PlaylistLimits::kMaxEntries + 1, PlaylistEntry{sampleItem});
     REQUIRE(Playlist::create(tooMany).isErr());
 }

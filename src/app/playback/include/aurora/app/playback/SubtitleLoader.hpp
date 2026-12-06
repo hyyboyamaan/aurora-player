@@ -36,20 +36,15 @@ struct SubtitleEncodingResult {
 /// Pure encoding & readability check over raw subtitle bytes.
 /// Detects UTF-8/UTF-16 LE/UTF-16 BE BOMs, binary garbage, and poor UTF-8 decodes
 /// (replacement-character / invalid-sequence ratio exceeding threshold).
-[[nodiscard]] SubtitleEncodingResult detectSubtitleEncoding(
-    std::string_view bytes,
-    std::string_view fallbackCodepage = {}
-);
+[[nodiscard]] SubtitleEncodingResult detectSubtitleEncoding(std::string_view bytes,
+                                                            std::string_view fallbackCodepage = {});
 
 /// Pure sibling-file auto-discovery policy (OFF by default).
 /// When autoDiscoveryEnabled is false, returns an empty list immediately.
 /// Otherwise selects same-directory files matching media stem + allowed subtitle extension,
 /// capped at maxCandidates.
 [[nodiscard]] std::vector<std::string> discoverSiblingSubtitles(
-    std::string_view mediaPath,
-    const std::vector<std::string>& directoryEntries,
-    bool autoDiscoveryEnabled,
-    std::size_t maxCandidates = kMaxSiblingSubtitleCandidates
-);
+    std::string_view mediaPath, const std::vector<std::string>& directoryEntries,
+    bool autoDiscoveryEnabled, std::size_t maxCandidates = kMaxSiblingSubtitleCandidates);
 
 } // namespace aurora::app::playback

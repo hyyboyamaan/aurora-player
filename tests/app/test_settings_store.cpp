@@ -4,7 +4,6 @@
 #include "fakes/InMemoryAppFakes.hpp"
 
 #include <catch2/catch_test_macros.hpp>
-
 #include <map>
 #include <mutex>
 #include <string>
@@ -21,7 +20,7 @@ using namespace aurora::tests::app;
 namespace {
 
 class InMemoryFileSystem final : public IFileSystem {
-public:
+  public:
     bool readOnly{false};
 
     bool exists(std::string_view path) const noexcept override {
@@ -101,26 +100,35 @@ public:
         files_.insert_or_assign(std::move(path), std::move(content));
     }
 
-private:
+  private:
     mutable std::mutex mutex_;
     std::map<std::string, std::string> files_;
 };
 
 class NamedPlatform final : public IPlatformInfo {
-public:
+  public:
     explicit NamedPlatform(std::string_view name) : name_(name) {}
-    std::string_view osName() const noexcept override { return name_; }
-    bool isMobile() const noexcept override { return name_ == "android"; }
-    bool supportsSystemMediaKeys() const noexcept override { return true; }
-    bool supportsHardwareDecode() const noexcept override { return true; }
+    std::string_view osName() const noexcept override {
+        return name_;
+    }
+    bool isMobile() const noexcept override {
+        return name_ == "android";
+    }
+    bool supportsSystemMediaKeys() const noexcept override {
+        return true;
+    }
+    bool supportsHardwareDecode() const noexcept override {
+        return true;
+    }
 
-private:
+  private:
     std::string_view name_;
 };
 
 } // namespace
 
-TEST_CASE("JsonSettingsStore persists across restart and stores no absolute user paths", "[app][settings_store]") {
+TEST_CASE("JsonSettingsStore persists across restart and stores no absolute user paths",
+          "[app][settings_store]") {
     InMemoryFileSystem fs;
     FakeAppClock clock;
     InMemoryLogger logger;
@@ -143,7 +151,8 @@ TEST_CASE("JsonSettingsStore persists across restart and stores no absolute user
     REQUIRE(std::get<std::string>(reloaded.get("ui.theme").value().value()) == "dark");
 }
 
-TEST_CASE("JsonSettingsStore recovers from truncated, garbage, and power-loss temp files", "[app][settings_store]") {
+TEST_CASE("JsonSettingsStore recovers from truncated, garbage, and power-loss temp files",
+          "[app][settings_store]") {
     InMemoryFileSystem fs;
     FakeAppClock clock;
     clock.setEpochMs(123456);
@@ -160,9 +169,8 @@ TEST_CASE("JsonSettingsStore recovers from truncated, garbage, and power-loss te
     // 2. Truncated primary file -> quarantined, .bak restored, warning surfaced
     fs.putRaw("/cfg/settings.json", "{\"schemaVersion\": 1, \"playback\": ");
     {
-        JsonSettingsStore recovered("/cfg", fs, clock, logger, [&](const SettingsWarningEvent& w) {
-            warnings.push_back(w);
-        });
+        JsonSettingsStore recovered("/cfg", fs, clock, logger,
+                                    [&](const SettingsWarningEvent& w) { warnings.push_back(w); });
         REQUIRE(fs.exists("/cfg/settings.corrupt.123456.json"));
         REQUIRE(std::get<double>(recovered.get("playback.defaultVolume").value().value()) == 0.5);
         REQUIRE(warnings.size() == 1);
@@ -174,9 +182,8 @@ TEST_CASE("JsonSettingsStore recovers from truncated, garbage, and power-loss te
     fs.putRaw("/cfg/settings.json", "\xff\xfeGARBAGE_BYTES");
     clock.setEpochMs(789000);
     {
-        JsonSettingsStore recovered("/cfg", fs, clock, logger, [&](const SettingsWarningEvent& w) {
-            warnings.push_back(w);
-        });
+        JsonSettingsStore recovered("/cfg", fs, clock, logger,
+                                    [&](const SettingsWarningEvent& w) { warnings.push_back(w); });
         REQUIRE(fs.exists("/cfg/settings.corrupt.789000.json"));
         REQUIRE(recovered.data() == Settings::defaults());
         REQUIRE(warnings.size() == 2);
@@ -192,7 +199,8 @@ TEST_CASE("JsonSettingsStore recovers from truncated, garbage, and power-loss te
     }
 }
 
-TEST_CASE("JsonSettingsStore handles read-only dir, concurrent writes, reset, and deleteAllAppData", "[app][settings_store]") {
+TEST_CASE("JsonSettingsStore handles read-only dir, concurrent writes, reset, and deleteAllAppData",
+          "[app][settings_store]") {
     InMemoryFileSystem fs;
     FakeAppClock clock;
     NullLogger logger;
@@ -229,10 +237,14 @@ TEST_CASE("JsonSettingsStore handles read-only dir, concurrent writes, reset, an
 
 TEST_CASE("resolveSettingsConfigDirectory resolves per-platform paths", "[app][settings_store]") {
     auto env = [](std::string_view key) -> std::string {
-        if (key == "APPDATA") return R"(C:\Users\Test\AppData\Roaming)";
-        if (key == "HOME") return "/home/test";
-        if (key == "XDG_CONFIG_HOME") return "/home/test/.xdg";
-        if (key == "AURORA_ANDROID_FILES_DIR") return "/data/user/0/org.example.aurora/files";
+        if (key == "APPDATA")
+            return R"(C:\Users\Test\AppData\Roaming)";
+        if (key == "HOME")
+            return "/home/test";
+        if (key == "XDG_CONFIG_HOME")
+            return "/home/test/.xdg";
+        if (key == "AURORA_ANDROID_FILES_DIR")
+            return "/data/user/0/org.example.aurora/files";
         return {};
     };
 

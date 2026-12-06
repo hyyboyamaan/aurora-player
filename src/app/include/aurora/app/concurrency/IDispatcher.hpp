@@ -12,7 +12,7 @@ namespace aurora::app::concurrency {
 using Task = std::function<void()>;
 
 class IDispatcher {
-public:
+  public:
     virtual ~IDispatcher() = default;
 
     virtual void post(Task task) = 0;
@@ -23,8 +23,9 @@ public:
 /// Serializes tasks in strict FIFO order onto a target IDispatcher, ensuring
 /// at most one task executes at a time without blocking callers.
 class SerialQueue : public std::enable_shared_from_this<SerialQueue> {
-public:
-    explicit SerialQueue(IDispatcher& dispatcher) noexcept : state_(std::make_shared<State>(dispatcher)) {}
+  public:
+    explicit SerialQueue(IDispatcher& dispatcher) noexcept
+        : state_(std::make_shared<State>(dispatcher)) {}
 
     void enqueue(Task task) {
         if (!task) {
@@ -44,7 +45,7 @@ public:
         }
     }
 
-private:
+  private:
     struct State {
         explicit State(IDispatcher& d) noexcept : dispatcher(d) {}
         IDispatcher& dispatcher;

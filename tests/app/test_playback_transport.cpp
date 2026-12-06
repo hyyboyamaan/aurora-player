@@ -5,7 +5,6 @@
 #include "support/MockEngine.hpp"
 
 #include <catch2/catch_test_macros.hpp>
-
 #include <filesystem>
 #include <string>
 #include <vector>
@@ -32,26 +31,43 @@ struct RecordingUiMirror final : public IPlaybackServiceObserver {
         stateHistory.push_back(state);
     }
     void onPlaybackPositionChanged(const PlaybackPosition&) override {}
-    void onPlaybackError(const Error& err) override { errors.push_back(err); }
+    void onPlaybackError(const Error& err) override {
+        errors.push_back(err);
+    }
 };
 
 class AlwaysExistsFs final : public IFileSystem {
-public:
-    bool exists(std::string_view) const noexcept override { return true; }
-    Result<void> ensureDirectory(std::string_view) override { return Result<void>::ok(); }
-    Result<std::string> readFile(std::string_view) const override { return Result<std::string>::ok({}); }
+  public:
+    bool exists(std::string_view) const noexcept override {
+        return true;
+    }
+    Result<void> ensureDirectory(std::string_view) override {
+        return Result<void>::ok();
+    }
+    Result<std::string> readFile(std::string_view) const override {
+        return Result<std::string>::ok({});
+    }
     Result<void> writeTempAndSync(std::string_view, std::string_view) override {
         return Result<void>::ok();
     }
-    Result<void> renameFile(std::string_view, std::string_view) override { return Result<void>::ok(); }
-    Result<void> copyFile(std::string_view, std::string_view) override { return Result<void>::ok(); }
-    Result<void> removeFile(std::string_view) override { return Result<void>::ok(); }
-    Result<void> removeDirectoryRecursive(std::string_view) override { return Result<void>::ok(); }
+    Result<void> renameFile(std::string_view, std::string_view) override {
+        return Result<void>::ok();
+    }
+    Result<void> copyFile(std::string_view, std::string_view) override {
+        return Result<void>::ok();
+    }
+    Result<void> removeFile(std::string_view) override {
+        return Result<void>::ok();
+    }
+    Result<void> removeDirectoryRecursive(std::string_view) override {
+        return Result<void>::ok();
+    }
 };
 
 } // namespace
 
-TEST_CASE("PlaybackService drives open, play, pause, toggle, and stop with UI state parity", "[app][playback_transport]") {
+TEST_CASE("PlaybackService drives open, play, pause, toggle, and stop with UI state parity",
+          "[app][playback_transport]") {
     ManualDispatcher dispatcher;
     MockEngine engine(nullptr, &dispatcher);
     AlwaysExistsFs fs;
@@ -96,7 +112,8 @@ TEST_CASE("PlaybackService drives open, play, pause, toggle, and stop with UI st
     REQUIRE(uiMirror.uiState == svc.state());
 }
 
-TEST_CASE("PlaybackService handles missing, corrupt, and truncated fixtures with typed errors", "[app][playback_transport]") {
+TEST_CASE("PlaybackService handles missing, corrupt, and truncated fixtures with typed errors",
+          "[app][playback_transport]") {
     ManualDispatcher dispatcher;
     MockEngine engine(nullptr, &dispatcher);
     StdFileSystem stdFs;
@@ -107,7 +124,8 @@ TEST_CASE("PlaybackService handles missing, corrupt, and truncated fixtures with
     svc.addObserver(&uiMirror);
 
     // 1. Missing file -> FileNotFound
-    const auto missingLoc = MediaLocator::fromLocalPath("build/fixtures/does_not_exist.mp4").value();
+    const auto missingLoc =
+        MediaLocator::fromLocalPath("build/fixtures/does_not_exist.mp4").value();
     Result<void> missingRes = Result<void>::ok();
     svc.open(PlaybackOpenRequest{missingLoc}, [&](Result<void> res) { missingRes = res; });
     dispatcher.pumpAll();
@@ -120,29 +138,28 @@ TEST_CASE("PlaybackService handles missing, corrupt, and truncated fixtures with
     const std::string corruptPath = "build/fixtures/zero_duration_corrupt.mp4";
     const std::string truncatedPath = "build/fixtures/truncated.mp4";
     if (stdFs.exists(corruptPath) && stdFs.exists(truncatedPath)) {
-        engine.injectLoadFailure(makeError(ErrorCode::PlaybackOpenFailed, "error.playback.open_failed"));
+        engine.injectLoadFailure(
+            makeError(ErrorCode::PlaybackOpenFailed, "error.playback.open_failed"));
         Result<void> corruptRes = Result<void>::ok();
-        svc.open(
-            PlaybackOpenRequest{MediaLocator::fromLocalPath(corruptPath).value()},
-            [&](Result<void> res) { corruptRes = res; }
-        );
+        svc.open(PlaybackOpenRequest{MediaLocator::fromLocalPath(corruptPath).value()},
+                 [&](Result<void> res) { corruptRes = res; });
         dispatcher.pumpAll();
         REQUIRE(corruptRes.isErr());
         REQUIRE(corruptRes.error().code == ErrorCode::PlaybackOpenFailed);
 
-        engine.injectLoadFailure(makeError(ErrorCode::PlaybackOpenFailed, "error.playback.open_failed"));
+        engine.injectLoadFailure(
+            makeError(ErrorCode::PlaybackOpenFailed, "error.playback.open_failed"));
         Result<void> truncRes = Result<void>::ok();
-        svc.open(
-            PlaybackOpenRequest{MediaLocator::fromLocalPath(truncatedPath).value()},
-            [&](Result<void> res) { truncRes = res; }
-        );
+        svc.open(PlaybackOpenRequest{MediaLocator::fromLocalPath(truncatedPath).value()},
+                 [&](Result<void> res) { truncRes = res; });
         dispatcher.pumpAll();
         REQUIRE(truncRes.isErr());
         REQUIRE(truncRes.error().code == ErrorCode::PlaybackOpenFailed);
     }
 }
 
-TEST_CASE("PlaybackService ignores stale events from superseded rapid reopens", "[app][playback_transport]") {
+TEST_CASE("PlaybackService ignores stale events from superseded rapid reopens",
+          "[app][playback_transport]") {
     ManualDispatcher dispatcher;
     MockEngine engine(nullptr, &dispatcher);
     AlwaysExistsFs fs;
@@ -168,9 +185,8 @@ TEST_CASE("PlaybackService ignores stale events from superseded rapid reopens", 
 
     // Inject stale Error event for genA -> must be ignored!
     svc.onEngineEventForGeneration(
-        genA,
-        aurora::playback::events::Error{PlaybackError{.error = makeError(ErrorCode::PlaybackOpenFailed, "stale")}}
-    );
+        genA, aurora::playback::events::Error{
+                  PlaybackError{.error = makeError(ErrorCode::PlaybackOpenFailed, "stale")}});
     dispatcher.pumpAll();
     REQUIRE(svc.state() == PlaybackState::Playing);
     REQUIRE(uiMirror.errors.empty());
@@ -179,27 +195,29 @@ TEST_CASE("PlaybackService ignores stale events from superseded rapid reopens", 
 namespace {
 
 class ReentrantStubEngine final : public aurora::playback::IPlaybackEngine {
-public:
+  public:
     aurora::domain::playback::PlaybackCapabilities capabilities() const noexcept override {
         return aurora::domain::playback::PlaybackCapabilities{
-            aurora::domain::playback::PlaybackCapability::Seek
-        };
+            aurora::domain::playback::PlaybackCapability::Seek};
     }
-    aurora::domain::errors::Result<void> load(
-        const MediaLocator&,
-        const aurora::playback::LoadOptions&
-    ) override {
+    aurora::domain::errors::Result<void> load(const MediaLocator&,
+                                              const aurora::playback::LoadOptions&) override {
         if (listener_ != nullptr) {
             // Deliberately violate Slice 023 async delivery rule: re-enter listener synchronously
-            listener_->onEngineEvent(
-                aurora::playback::events::StateChanged{PlaybackState::Idle, PlaybackState::Playing}
-            );
+            listener_->onEngineEvent(aurora::playback::events::StateChanged{
+                PlaybackState::Idle, PlaybackState::Playing});
         }
         return aurora::domain::errors::Result<void>::ok();
     }
-    aurora::domain::errors::Result<void> play() override { return aurora::domain::errors::Result<void>::ok(); }
-    aurora::domain::errors::Result<void> pause() override { return aurora::domain::errors::Result<void>::ok(); }
-    aurora::domain::errors::Result<void> stop() override { return aurora::domain::errors::Result<void>::ok(); }
+    aurora::domain::errors::Result<void> play() override {
+        return aurora::domain::errors::Result<void>::ok();
+    }
+    aurora::domain::errors::Result<void> pause() override {
+        return aurora::domain::errors::Result<void>::ok();
+    }
+    aurora::domain::errors::Result<void> stop() override {
+        return aurora::domain::errors::Result<void>::ok();
+    }
     aurora::domain::errors::Result<void> seek(const aurora::playback::SeekRequest&) override {
         return aurora::domain::errors::Result<void>::ok();
     }
@@ -212,10 +230,8 @@ public:
     aurora::domain::errors::Result<void> setSpeed(double) override {
         return aurora::domain::errors::Result<void>::ok();
     }
-    aurora::domain::errors::Result<void> selectTrack(
-        TrackKind,
-        std::optional<std::int64_t>
-    ) override {
+    aurora::domain::errors::Result<void> selectTrack(TrackKind,
+                                                     std::optional<std::int64_t>) override {
         return aurora::domain::errors::Result<void>::ok();
     }
     aurora::domain::errors::Result<void> setAudioDelay(std::chrono::milliseconds) override {
@@ -227,29 +243,26 @@ public:
     aurora::domain::errors::Result<void> addExternalSubtitle(const MediaLocator&) override {
         return aurora::domain::errors::Result<void>::ok();
     }
-    aurora::domain::errors::Result<void> setProperty(
-        std::string_view,
-        const aurora::playback::PropertyValue&
-    ) override {
+    aurora::domain::errors::Result<void>
+    setProperty(std::string_view, const aurora::playback::PropertyValue&) override {
         return aurora::domain::errors::Result<void>::ok();
     }
-    aurora::domain::errors::Result<aurora::playback::PropertyValue> getProperty(
-        std::string_view
-    ) const override {
+    aurora::domain::errors::Result<aurora::playback::PropertyValue>
+    getProperty(std::string_view) const override {
         return aurora::domain::errors::Result<aurora::playback::PropertyValue>::err(
-            makeError(ErrorCode::InternalNotImplemented, "error.not_implemented")
-        );
+            makeError(ErrorCode::InternalNotImplemented, "error.not_implemented"));
     }
-    aurora::playback::SubscriptionId subscribe(
-        aurora::playback::IEngineEventListener* listener
-    ) override {
+    aurora::playback::SubscriptionId
+    subscribe(aurora::playback::IEngineEventListener* listener) override {
         listener_ = listener;
         return 1;
     }
-    void unsubscribe(aurora::playback::SubscriptionId) override { listener_ = nullptr; }
+    void unsubscribe(aurora::playback::SubscriptionId) override {
+        listener_ = nullptr;
+    }
     void shutdown() noexcept override {}
 
-private:
+  private:
     aurora::playback::IEngineEventListener* listener_{nullptr};
 };
 

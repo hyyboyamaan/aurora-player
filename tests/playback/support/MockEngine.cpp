@@ -11,17 +11,25 @@ using namespace aurora::domain::media;
 using namespace aurora::domain::playback;
 using namespace aurora::playback;
 
-MockEngine::MockEngine(
-    FakeClock* clock,
-    aurora::app::concurrency::IDispatcher* dispatcher
-)
+MockEngine::MockEngine(FakeClock* clock, aurora::app::concurrency::IDispatcher* dispatcher)
     : clock_(clock != nullptr ? clock : &ownedClock_),
       dispatcher_(dispatcher != nullptr ? dispatcher : &ownedDispatcher_) {
     properties_.emplace("pause", false);
     properties_.emplace("volume", 100.0);
     tracks_ = {
-        TrackInfo{.id = 1, .kind = TrackKind::Video, .title = "Video 1", .codec = "h264", .isDefault = true, .isSelected = true},
-        TrackInfo{.id = 2, .kind = TrackKind::Audio, .language = "eng", .title = "Audio 1", .codec = "aac", .isDefault = true, .isSelected = true},
+        TrackInfo{.id = 1,
+                  .kind = TrackKind::Video,
+                  .title = "Video 1",
+                  .codec = "h264",
+                  .isDefault = true,
+                  .isSelected = true},
+        TrackInfo{.id = 2,
+                  .kind = TrackKind::Audio,
+                  .language = "eng",
+                  .title = "Audio 1",
+                  .codec = "aac",
+                  .isDefault = true,
+                  .isSelected = true},
     };
 }
 
@@ -50,11 +58,8 @@ void MockEngine::setCapabilities(PlaybackCapabilities caps) noexcept {
 }
 
 Result<void> MockEngine::postShutdownError() const {
-    return Result<void>::err(makeError(
-        ErrorCode::InternalInvalidState,
-        "error.engine.shut_down",
-        "MockEngine command called after shutdown"
-    ));
+    return Result<void>::err(makeError(ErrorCode::InternalInvalidState, "error.engine.shut_down",
+                                       "MockEngine command called after shutdown"));
 }
 
 Result<void> MockEngine::load(const MediaLocator& locator, const LoadOptions& options) {
@@ -68,11 +73,8 @@ Result<void> MockEngine::load(const MediaLocator& locator, const LoadOptions& op
         pendingLoadFailure_.reset();
         transitionTo(PlaybackState::Error);
         emit(events::Error{PlaybackError{.error = std::move(err), .locatorKind = locator.kind()}});
-        return Result<void>::err(makeError(
-            ErrorCode::PlaybackOpenFailed,
-            "error.playback.open_failed",
-            "injected load failure"
-        ));
+        return Result<void>::err(makeError(ErrorCode::PlaybackOpenFailed,
+                                           "error.playback.open_failed", "injected load failure"));
     }
 
     currentLocator_ = locator;
@@ -111,11 +113,9 @@ Result<void> MockEngine::play() {
     case PlaybackState::Idle:
     case PlaybackState::Ended:
     case PlaybackState::Error:
-        return Result<void>::err(makeError(
-            ErrorCode::InternalInvalidState,
-            "error.engine.invalid_state",
-            "play() invalid in current state"
-        ));
+        return Result<void>::err(makeError(ErrorCode::InternalInvalidState,
+                                           "error.engine.invalid_state",
+                                           "play() invalid in current state"));
     }
     return Result<void>::ok();
 }
@@ -138,11 +138,9 @@ Result<void> MockEngine::pause() {
     case PlaybackState::Idle:
     case PlaybackState::Ended:
     case PlaybackState::Error:
-        return Result<void>::err(makeError(
-            ErrorCode::InternalInvalidState,
-            "error.engine.invalid_state",
-            "pause() invalid in current state"
-        ));
+        return Result<void>::err(makeError(ErrorCode::InternalInvalidState,
+                                           "error.engine.invalid_state",
+                                           "pause() invalid in current state"));
     }
     return Result<void>::ok();
 }
@@ -167,22 +165,19 @@ Result<void> MockEngine::seek(const SeekRequest& request) {
         return postShutdownError();
     }
     if (!capabilities_.has(PlaybackCapability::Seek)) {
-        return Result<void>::err(makeError(
-            ErrorCode::PlaybackSeekFailed,
-            "error.playback.seek_unsupported",
-            "seek capability disabled"
-        ));
+        return Result<void>::err(makeError(ErrorCode::PlaybackSeekFailed,
+                                           "error.playback.seek_unsupported",
+                                           "seek capability disabled"));
     }
     if (state_ != PlaybackState::Playing && state_ != PlaybackState::Paused &&
         state_ != PlaybackState::Buffering && state_ != PlaybackState::Ended) {
-        return Result<void>::err(makeError(
-            ErrorCode::InternalInvalidState,
-            "error.engine.invalid_state",
-            "seek() invalid in current state"
-        ));
+        return Result<void>::err(makeError(ErrorCode::InternalInvalidState,
+                                           "error.engine.invalid_state",
+                                           "seek() invalid in current state"));
     }
 
-    auto target = (request.mode == SeekMode::Absolute) ? request.offset : (position_ + request.offset);
+    auto target =
+        (request.mode == SeekMode::Absolute) ? request.offset : (position_ + request.offset);
     if (target.count() < 0) {
         target = std::chrono::milliseconds{0};
     }
@@ -203,11 +198,9 @@ Result<void> MockEngine::setVolume(double volume01) {
         return postShutdownError();
     }
     if (!std::isfinite(volume01) || volume01 < 0.0) {
-        return Result<void>::err(makeError(
-            ErrorCode::ConfigurationInvalid,
-            "error.playback.invalid_volume",
-            "volume must be finite and >= 0"
-        ));
+        return Result<void>::err(makeError(ErrorCode::ConfigurationInvalid,
+                                           "error.playback.invalid_volume",
+                                           "volume must be finite and >= 0"));
     }
     volume_ = std::clamp(volume01, 0.0, 1.5);
     ++setVolumeCount_;
@@ -234,11 +227,9 @@ Result<void> MockEngine::setSpeed(double speed) {
         return postShutdownError();
     }
     if (!std::isfinite(speed) || speed <= 0.0 || speed > 8.0) {
-        return Result<void>::err(makeError(
-            ErrorCode::ConfigurationInvalid,
-            "error.playback.invalid_speed",
-            "speed must be in (0.0, 8.0]"
-        ));
+        return Result<void>::err(makeError(ErrorCode::ConfigurationInvalid,
+                                           "error.playback.invalid_speed",
+                                           "speed must be in (0.0, 8.0]"));
     }
     speed_ = speed;
     ++setSpeedCount_;
@@ -254,22 +245,18 @@ Result<void> MockEngine::selectTrack(TrackKind kind, std::optional<std::int64_t>
     }
     if (state_ != PlaybackState::Playing && state_ != PlaybackState::Paused &&
         state_ != PlaybackState::Buffering) {
-        return Result<void>::err(makeError(
-            ErrorCode::InternalInvalidState,
-            "error.engine.invalid_state",
-            "selectTrack() invalid in current state"
-        ));
+        return Result<void>::err(makeError(ErrorCode::InternalInvalidState,
+                                           "error.engine.invalid_state",
+                                           "selectTrack() invalid in current state"));
     }
     if (trackId.has_value()) {
         const bool found = std::any_of(tracks_.begin(), tracks_.end(), [&](const TrackInfo& t) {
             return t.kind == kind && t.id == *trackId;
         });
         if (!found) {
-            return Result<void>::err(makeError(
-                ErrorCode::PlaybackTrackNotFound,
-                "error.playback.track_not_found",
-                "requested track id not found"
-            ));
+            return Result<void>::err(makeError(ErrorCode::PlaybackTrackNotFound,
+                                               "error.playback.track_not_found",
+                                               "requested track id not found"));
         }
     }
     for (auto& t : tracks_) {
@@ -295,11 +282,9 @@ Result<void> MockEngine::addExternalSubtitle(const MediaLocator& locator) {
     }
     if (state_ != PlaybackState::Playing && state_ != PlaybackState::Paused &&
         state_ != PlaybackState::Buffering) {
-        return Result<void>::err(makeError(
-            ErrorCode::InternalInvalidState,
-            "error.engine.invalid_state",
-            "addExternalSubtitle() invalid in current state"
-        ));
+        return Result<void>::err(makeError(ErrorCode::InternalInvalidState,
+                                           "error.engine.invalid_state",
+                                           "addExternalSubtitle() invalid in current state"));
     }
     const std::int64_t newId = static_cast<std::int64_t>(tracks_.size()) + 1;
     tracks_.push_back(TrackInfo{
@@ -346,11 +331,9 @@ Result<PropertyValue> MockEngine::getProperty(std::string_view name) const {
     }
     const auto it = properties_.find(name);
     if (it == properties_.end()) {
-        return Result<PropertyValue>::err(makeError(
-            ErrorCode::ConfigurationInvalid,
-            "error.playback.unknown_property",
-            "unknown engine property"
-        ));
+        return Result<PropertyValue>::err(makeError(ErrorCode::ConfigurationInvalid,
+                                                    "error.playback.unknown_property",
+                                                    "unknown engine property"));
     }
     return Result<PropertyValue>::ok(it->second);
 }
@@ -361,11 +344,9 @@ Result<void> MockEngine::setProperty(std::string_view name, const PropertyValue&
         return postShutdownError();
     }
     if (name.empty()) {
-        return Result<void>::err(makeError(
-            ErrorCode::ConfigurationInvalid,
-            "error.playback.unknown_property",
-            "property name cannot be empty"
-        ));
+        return Result<void>::err(makeError(ErrorCode::ConfigurationInvalid,
+                                           "error.playback.unknown_property",
+                                           "property name cannot be empty"));
     }
     properties_.insert_or_assign(std::string(name), value);
     emit(events::PropertyChanged{std::string(name), value});
@@ -389,14 +370,9 @@ void MockEngine::unsubscribe(SubscriptionId id) {
     if (listenerState_) {
         std::lock_guard<std::mutex> llock(listenerState_->mutex);
         auto& ls = listenerState_->listeners;
-        ls.erase(
-            std::remove_if(
-                ls.begin(),
-                ls.end(),
-                [id](const auto& pair) { return pair.first == id; }
-            ),
-            ls.end()
-        );
+        ls.erase(std::remove_if(ls.begin(), ls.end(),
+                                [id](const auto& pair) { return pair.first == id; }),
+                 ls.end());
     }
 }
 
@@ -435,8 +411,7 @@ void MockEngine::advancePlayback(std::chrono::milliseconds elapsed) {
         clock_->advance(elapsed);
     }
     const auto scaled = std::chrono::milliseconds{
-        static_cast<std::int64_t>(static_cast<double>(elapsed.count()) * speed_)
-    };
+        static_cast<std::int64_t>(static_cast<double>(elapsed.count()) * speed_)};
     position_ += scaled;
     if (scriptedDuration_.has_value() && position_ >= *scriptedDuration_) {
         position_ = *scriptedDuration_;

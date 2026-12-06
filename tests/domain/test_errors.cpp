@@ -4,7 +4,6 @@
 #include "aurora/domain/errors/Result.hpp"
 
 #include <catch2/catch_test_macros.hpp>
-
 #include <string>
 
 using namespace aurora::domain::errors;
@@ -23,9 +22,9 @@ TEST_CASE("ErrorCode maps deterministically to all 7 ErrorCategories", "[domain]
 }
 
 TEST_CASE("Result supports ok, err, map, andThen, mapError, and valueOr", "[domain][errors]") {
-    const auto okVal = Result<int>::ok(21)
-                           .map([](int v) { return v * 2; })
-                           .andThen([](int v) { return Result<int>::ok(v + 1); });
+    const auto okVal = Result<int>::ok(21).map([](int v) { return v * 2; }).andThen([](int v) {
+        return Result<int>::ok(v + 1);
+    });
     REQUIRE(okVal.isOk());
     REQUIRE(okVal.value() == 43);
 
@@ -37,7 +36,8 @@ TEST_CASE("Result supports ok, err, map, andThen, mapError, and valueOr", "[doma
     REQUIRE(errVal.error().code == ErrorCode::FileNotFound);
 
     const auto mappedErr = errVal.mapError([](const Error& cause) {
-        return makeError(ErrorCode::PlaybackOpenFailed, "error.playback.open_failed", "open failed", false)
+        return makeError(ErrorCode::PlaybackOpenFailed, "error.playback.open_failed", "open failed",
+                         false)
             .withCause(cause);
     });
     REQUIRE(mappedErr.isErr());
@@ -52,17 +52,11 @@ TEST_CASE("Result supports ok, err, map, andThen, mapError, and valueOr", "[doma
 
 TEST_CASE("Error supports cause chaining and retryable semantics", "[domain][errors]") {
     const Error root = makeError(
-        ErrorCode::NetworkTimeout,
-        "error.network.timeout",
-        "timed out fetching https://user:secret@cdn.example.com/video.mp4?token=xyz",
-        true
-    );
-    const Error top = makeError(
-        ErrorCode::PlaybackOpenFailed,
-        "error.playback.open_failed",
-        "cannot open stream",
-        true
-    ).withCause(root);
+        ErrorCode::NetworkTimeout, "error.network.timeout",
+        "timed out fetching https://user:secret@cdn.example.com/video.mp4?token=xyz", true);
+    const Error top = makeError(ErrorCode::PlaybackOpenFailed, "error.playback.open_failed",
+                                "cannot open stream", true)
+                          .withCause(root);
 
     REQUIRE(top.retryable);
     REQUIRE(top.cause != nullptr);
@@ -74,19 +68,14 @@ TEST_CASE("Default Error::format never leaks raw paths or URLs", "[domain][error
     const std::string winPath = R"(C:\Users\alice\Videos\private_movie.mkv)";
     const std::string posixPath = "/home/alice/media/secret.mp4";
     const std::string uncPath = R"(\\fileserver\private\clip.mkv)";
-    const std::string secretUrl = "https://alice:hunter2@media.example.com/stream.m3u8?auth=secret123";
+    const std::string secretUrl =
+        "https://alice:hunter2@media.example.com/stream.m3u8?auth=secret123";
 
-    const Error err = makeError(
-        ErrorCode::FileReadFailed,
-        "error.file.read_failed",
-        "failed win=" + winPath + " posix=" + posixPath + " unc=" + uncPath,
-        false
-    ).withCause(makeError(
-        ErrorCode::NetworkHttpError,
-        "error.network.http_error",
-        "upstream url=" + secretUrl,
-        true
-    ));
+    const Error err =
+        makeError(ErrorCode::FileReadFailed, "error.file.read_failed",
+                  "failed win=" + winPath + " posix=" + posixPath + " unc=" + uncPath, false)
+            .withCause(makeError(ErrorCode::NetworkHttpError, "error.network.http_error",
+                                 "upstream url=" + secretUrl, true));
 
     const std::string safeFormatted = err.format();
     REQUIRE(safeFormatted.find("alice") == std::string::npos);

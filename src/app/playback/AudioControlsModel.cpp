@@ -7,12 +7,9 @@ namespace aurora::app::playback {
 using namespace aurora::domain::errors;
 using namespace aurora::domain::playback;
 
-AudioControlsModel::AudioControlsModel(
-    const IClock* clock,
-    std::int64_t debounceIntervalMs
-) noexcept
-    : clock_(clock),
-      debounceIntervalMs_(debounceIntervalMs < 0 ? 0 : debounceIntervalMs) {}
+AudioControlsModel::AudioControlsModel(const IClock* clock,
+                                       std::int64_t debounceIntervalMs) noexcept
+    : clock_(clock), debounceIntervalMs_(debounceIntervalMs < 0 ? 0 : debounceIntervalMs) {}
 
 void AudioControlsModel::syncFromService(const PlaybackService& service) noexcept {
     volume01_ = service.volume();
@@ -24,10 +21,10 @@ void AudioControlsModel::syncFromService(const PlaybackService& service) noexcep
 }
 
 Result<void> AudioControlsModel::onVolumeSliderMoved(double volume01, PlaybackService& service) {
-    const double maxCeil = softBoostEnabled_
-        ? PlaybackService::kMaxSoftBoostVolume01
-        : PlaybackService::kMaxStandardVolume01;
-    if (!std::isfinite(volume01) || volume01 < PlaybackService::kMinVolume01 || volume01 > maxCeil) {
+    const double maxCeil = softBoostEnabled_ ? PlaybackService::kMaxSoftBoostVolume01
+                                             : PlaybackService::kMaxStandardVolume01;
+    if (!std::isfinite(volume01) || volume01 < PlaybackService::kMinVolume01 ||
+        volume01 > maxCeil) {
         return service.setVolume(volume01);
     }
 
@@ -43,10 +40,10 @@ Result<void> AudioControlsModel::onVolumeSliderMoved(double volume01, PlaybackSe
 }
 
 Result<void> AudioControlsModel::commitVolumeSlider(double volume01, PlaybackService& service) {
-    const double maxCeil = softBoostEnabled_
-        ? PlaybackService::kMaxSoftBoostVolume01
-        : PlaybackService::kMaxStandardVolume01;
-    if (!std::isfinite(volume01) || volume01 < PlaybackService::kMinVolume01 || volume01 > maxCeil) {
+    const double maxCeil = softBoostEnabled_ ? PlaybackService::kMaxSoftBoostVolume01
+                                             : PlaybackService::kMaxStandardVolume01;
+    if (!std::isfinite(volume01) || volume01 < PlaybackService::kMinVolume01 ||
+        volume01 > maxCeil) {
         return service.setVolume(volume01);
     }
     volume01_ = volume01;
@@ -56,7 +53,8 @@ Result<void> AudioControlsModel::commitVolumeSlider(double volume01, PlaybackSer
 }
 
 Result<void> AudioControlsModel::onSpeedSliderMoved(double speed, PlaybackService& service) {
-    if (!std::isfinite(speed) || speed < PlaybackService::kMinSpeed || speed > PlaybackService::kMaxSpeed) {
+    if (!std::isfinite(speed) || speed < PlaybackService::kMinSpeed ||
+        speed > PlaybackService::kMaxSpeed) {
         return service.setSpeed(speed);
     }
 
@@ -72,7 +70,8 @@ Result<void> AudioControlsModel::onSpeedSliderMoved(double speed, PlaybackServic
 }
 
 Result<void> AudioControlsModel::commitSpeedSlider(double speed, PlaybackService& service) {
-    if (!std::isfinite(speed) || speed < PlaybackService::kMinSpeed || speed > PlaybackService::kMaxSpeed) {
+    if (!std::isfinite(speed) || speed < PlaybackService::kMinSpeed ||
+        speed > PlaybackService::kMaxSpeed) {
         return service.setSpeed(speed);
     }
     speed_ = speed;

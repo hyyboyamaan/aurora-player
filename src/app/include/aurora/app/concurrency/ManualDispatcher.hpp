@@ -15,7 +15,7 @@ namespace aurora::app::concurrency {
 /// Deterministic, manual-pump IDispatcher for unit and TSAN cross-thread tests.
 /// Uses a virtual clock for postDelayed() with zero real-time sleeps.
 class ManualDispatcher final : public IDispatcher {
-public:
+  public:
     ManualDispatcher() noexcept : owningThread_(std::this_thread::get_id()) {}
 
     void bindToCurrentThread() noexcept {
@@ -36,9 +36,11 @@ public:
     std::size_t advanceAndPump(std::chrono::milliseconds delta);
 
     [[nodiscard]] std::size_t pendingCount() const;
-    [[nodiscard]] std::chrono::milliseconds nowMs() const noexcept { return nowMs_; }
+    [[nodiscard]] std::chrono::milliseconds nowMs() const noexcept {
+        return nowMs_;
+    }
 
-private:
+  private:
     struct DelayedEntry {
         std::chrono::milliseconds dueMs;
         std::uint64_t seq;

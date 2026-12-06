@@ -31,22 +31,18 @@ void MpvVideoRenderer::onMpvUpdate(void* ctx) noexcept {
 
 domain::errors::Result<void> MpvVideoRenderer::initializeOpenGL(const OpenGLInitParams& params) {
     using domain::errors::ErrorCode;
-    using domain::errors::Result;
     using domain::errors::makeError;
+    using domain::errors::Result;
 
     if (handle_ == nullptr) {
-        return Result<void>::err(makeError(
-            ErrorCode::InternalInvalidState,
-            "error.render.engine_not_ready",
-            "cannot create mpv render context without initialized mpv_handle"
-        ));
+        return Result<void>::err(
+            makeError(ErrorCode::InternalInvalidState, "error.render.engine_not_ready",
+                      "cannot create mpv render context without initialized mpv_handle"));
     }
     if (params.getProcAddress == nullptr) {
-        return Result<void>::err(makeError(
-            ErrorCode::ConfigurationInvalid,
-            "error.render.missing_proc_address",
-            "OpenGL get_proc_address callback must not be null"
-        ));
+        return Result<void>::err(makeError(ErrorCode::ConfigurationInvalid,
+                                           "error.render.missing_proc_address",
+                                           "OpenGL get_proc_address callback must not be null"));
     }
 
     if (renderCtx_ != nullptr) {
@@ -90,15 +86,13 @@ bool MpvVideoRenderer::update() {
 
 domain::errors::Result<void> MpvVideoRenderer::renderOpenGL(const RenderTargetFbo& target) {
     using domain::errors::ErrorCode;
-    using domain::errors::Result;
     using domain::errors::makeError;
+    using domain::errors::Result;
 
     if (renderCtx_ == nullptr) {
-        return Result<void>::err(makeError(
-            ErrorCode::InternalInvalidState,
-            "error.render.context_not_initialized",
-            "mpv_render_context is not initialized"
-        ));
+        return Result<void>::err(makeError(ErrorCode::InternalInvalidState,
+                                           "error.render.context_not_initialized",
+                                           "mpv_render_context is not initialized"));
     }
     if (target.width <= 0 || target.height <= 0) {
         return Result<void>::ok();

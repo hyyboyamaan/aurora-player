@@ -1,4 +1,5 @@
 #include "aurora/domain/errors/Error.hpp"
+
 #include "aurora/domain/errors/Redaction.hpp"
 
 #include <sstream>
@@ -32,12 +33,8 @@ std::string Error::format(bool includeRawDiagnostics) const {
     return oss.str();
 }
 
-Error makeError(
-    ErrorCode code,
-    std::string userMessageKey,
-    std::string diagnosticDetail,
-    bool retryable
-) {
+Error makeError(ErrorCode code, std::string userMessageKey, std::string diagnosticDetail,
+                bool retryable) {
     return Error{
         .code = code,
         .userMessageKey = std::move(userMessageKey),

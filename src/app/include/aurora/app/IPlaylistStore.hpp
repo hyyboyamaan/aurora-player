@@ -17,13 +17,12 @@ struct PlaylistSummary {
 };
 
 class IPlaylistStore {
-public:
+  public:
     virtual ~IPlaylistStore() = default;
 
     virtual domain::errors::Result<void> save(const domain::playlist::Playlist& playlist) = 0;
-    [[nodiscard]] virtual domain::errors::Result<domain::playlist::Playlist> load(
-        const std::string& playlistId
-    ) const = 0;
+    [[nodiscard]] virtual domain::errors::Result<domain::playlist::Playlist>
+    load(const std::string& playlistId) const = 0;
     [[nodiscard]] virtual domain::errors::Result<std::vector<PlaylistSummary>> list() const = 0;
     virtual domain::errors::Result<void> remove(const std::string& playlistId) = 0;
 };

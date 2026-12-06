@@ -18,7 +18,6 @@
 #include <QQuickWindow>
 #include <QSGRendererInterface>
 #include <QTimer>
-
 #include <cmath>
 #include <cstdint>
 #include <filesystem>
@@ -42,26 +41,38 @@ using namespace aurora::ui::bridge;
 namespace {
 
 class LocalSmokeFs final : public IFileSystem {
-public:
+  public:
     bool exists(std::string_view path) const noexcept override {
         std::error_code ec;
         return std::filesystem::exists(std::filesystem::path(path), ec);
     }
-    Result<void> ensureDirectory(std::string_view) override { return Result<void>::ok(); }
+    Result<void> ensureDirectory(std::string_view) override {
+        return Result<void>::ok();
+    }
     Result<std::string> readFile(std::string_view path) const override {
         std::ifstream ifs(std::filesystem::path(path), std::ios::binary);
         if (!ifs.is_open()) {
-            return Result<std::string>::err(makeError(ErrorCode::FileNotFound, "error.file.not_found"));
+            return Result<std::string>::err(
+                makeError(ErrorCode::FileNotFound, "error.file.not_found"));
         }
         return Result<std::string>::ok(
-            std::string((std::istreambuf_iterator<char>(ifs)), std::istreambuf_iterator<char>())
-        );
+            std::string((std::istreambuf_iterator<char>(ifs)), std::istreambuf_iterator<char>()));
     }
-    Result<void> writeTempAndSync(std::string_view, std::string_view) override { return Result<void>::ok(); }
-    Result<void> renameFile(std::string_view, std::string_view) override { return Result<void>::ok(); }
-    Result<void> copyFile(std::string_view, std::string_view) override { return Result<void>::ok(); }
-    Result<void> removeFile(std::string_view) override { return Result<void>::ok(); }
-    Result<void> removeDirectoryRecursive(std::string_view) override { return Result<void>::ok(); }
+    Result<void> writeTempAndSync(std::string_view, std::string_view) override {
+        return Result<void>::ok();
+    }
+    Result<void> renameFile(std::string_view, std::string_view) override {
+        return Result<void>::ok();
+    }
+    Result<void> copyFile(std::string_view, std::string_view) override {
+        return Result<void>::ok();
+    }
+    Result<void> removeFile(std::string_view) override {
+        return Result<void>::ok();
+    }
+    Result<void> removeDirectoryRecursive(std::string_view) override {
+        return Result<void>::ok();
+    }
 };
 
 struct FrameStats {
@@ -73,7 +84,8 @@ struct FrameStats {
 FrameStats analyzeFrame(const QImage& img) {
     QImage rgba = img.convertToFormat(QImage::Format_RGBA8888);
     FrameStats stats;
-    stats.totalPixels = static_cast<std::uint64_t>(rgba.width()) * static_cast<std::uint64_t>(rgba.height());
+    stats.totalPixels =
+        static_cast<std::uint64_t>(rgba.width()) * static_cast<std::uint64_t>(rgba.height());
     for (int y = 0; y < rgba.height(); ++y) {
         const uchar* row = rgba.constScanLine(y);
         for (int x = 0; x < rgba.width(); ++x) {
@@ -151,40 +163,34 @@ int main(int argc, char* argv[]) {
         view.resize(320, 240);
         view.setTitle(QStringLiteral("Aurora Render Smoke"));
 
-        QObject::connect(
-            &view,
-            &QQuickWindow::sceneGraphError,
-            &app,
-            [&](QQuickWindow::SceneGraphError, const QString& message) {
-                glFailed = true;
-                glErrorMsg = message;
-                app.quit();
-            }
-        );
+        QObject::connect(&view, &QQuickWindow::sceneGraphError, &app,
+                         [&](QQuickWindow::SceneGraphError, const QString& message) {
+                             glFailed = true;
+                             glErrorMsg = message;
+                             app.quit();
+                         });
 
         qmlRegisterType<PlaybackViewModel>("Aurora.Ui", 1, 0, "PlaybackViewModel");
         qmlRegisterType<VideoSurface>("Aurora.Ui", 1, 0, "VideoSurface");
 
         view.rootContext()->setContextProperty(QStringLiteral("smokeViewModel"), &viewModel);
 
-        const QByteArray qmlSource(
-            "import QtQuick\n"
-            "import Aurora.Ui 1.0\n"
-            "Item {\n"
-            "    width: 320; height: 240\n"
-            "    VideoSurface {\n"
-            "        id: videoSurface\n"
-            "        objectName: \"videoSurface\"\n"
-            "        anchors.fill: parent\n"
-            "        viewModel: smokeViewModel\n"
-            "    }\n"
-            "}\n"
-        );
+        const QByteArray qmlSource("import QtQuick\n"
+                                   "import Aurora.Ui 1.0\n"
+                                   "Item {\n"
+                                   "    width: 320; height: 240\n"
+                                   "    VideoSurface {\n"
+                                   "        id: videoSurface\n"
+                                   "        objectName: \"videoSurface\"\n"
+                                   "        anchors.fill: parent\n"
+                                   "        viewModel: smokeViewModel\n"
+                                   "    }\n"
+                                   "}\n");
         QQmlComponent component(view.engine());
         component.setData(qmlSource, QUrl(QStringLiteral("qrc:/render_smoke.qml")));
         if (component.isError()) {
-            std::cerr << "FAIL: QML component error: "
-                      << component.errorString().toStdString() << "\n";
+            std::cerr << "FAIL: QML component error: " << component.errorString().toStdString()
+                      << "\n";
             engine.shutdown();
             return 1;
         }
@@ -223,8 +229,7 @@ int main(int argc, char* argv[]) {
                 mediaOpened = true;
                 service.open(
                     PlaybackOpenRequest{MediaLocator::fromLocalPath(fixturePath.string()).value()},
-                    [](Result<void>) {}
-                );
+                    [](Result<void>) {});
             }
             if (mediaOpened && surface->videoReady() && service.state() == PlaybackState::Playing &&
                 timer.elapsed() >= 2000) {
@@ -237,18 +242,18 @@ int main(int argc, char* argv[]) {
                         const QImage rgba = frame.convertToFormat(QImage::Format_RGBA8888);
                         const int w = rgba.width();
                         const int h = rgba.height();
-                        const auto p1 = rgba.pixelColor(w / 24, h / 18);     // testsrc2 red bar
-                        const auto p2 = rgba.pixelColor(w / 3, h / 18);      // testsrc2 cyan bar
+                        const auto p1 = rgba.pixelColor(w / 24, h / 18);      // testsrc2 red bar
+                        const auto p2 = rgba.pixelColor(w / 3, h / 18);       // testsrc2 cyan bar
                         const auto p3 = rgba.pixelColor((w * 3) / 5, h / 18); // testsrc2 blue bar
-                        const auto nearColor = [](const QColor& c, int er, int eg, int eb, int tol) {
+                        const auto nearColor = [](const QColor& c, int er, int eg, int eb,
+                                                  int tol) {
                             return std::abs(c.red() - er) <= tol &&
                                    std::abs(c.green() - eg) <= tol &&
                                    std::abs(c.blue() - eb) <= tol;
                         };
-                        colorCheckPassed =
-                            nearColor(p1, 255, 0, 0, 35) &&
-                            nearColor(p2, 0, 255, 212, 35) &&
-                            nearColor(p3, 0, 0, 255, 35);
+                        colorCheckPassed = nearColor(p1, 255, 0, 0, 35) &&
+                                           nearColor(p2, 0, 255, 212, 35) &&
+                                           nearColor(p3, 0, 0, 255, 35);
                         if (colorCheckPassed) {
                             frameVerified = true;
                             verifiedNonBlack = stats.nonBlackPixels;
@@ -289,16 +294,14 @@ int main(int argc, char* argv[]) {
                   << "videoReady=" << (lastVideoReady ? "true" : "false")
                   << " colorCheckPassed=" << (colorCheckPassed ? "true" : "false")
                   << " renderError='" << lastRenderError.toStdString() << "'"
-                  << " state=" << static_cast<int>(lastState)
-                  << " lastNonBlack=" << lastNonBlack << "/" << lastTotal
-                  << "\n";
+                  << " state=" << static_cast<int>(lastState) << " lastNonBlack=" << lastNonBlack
+                  << "/" << lastTotal << "\n";
         return 1;
     }
 
     std::cout << "PASS: ui.render_smoke rendered verified testsrc2 frame after "
-              << verifiedElapsedMs << "ms ("
-              << verifiedNonBlack << "/" << verifiedTotal
-              << " non-black pixels, 3-point RGB tolerance +-35 OK, info fnv1a=0x"
-              << std::hex << verifiedHash << std::dec << ")\n";
+              << verifiedElapsedMs << "ms (" << verifiedNonBlack << "/" << verifiedTotal
+              << " non-black pixels, 3-point RGB tolerance +-35 OK, info fnv1a=0x" << std::hex
+              << verifiedHash << std::dec << ")\n";
     return 0;
 }

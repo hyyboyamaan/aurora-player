@@ -3,7 +3,6 @@
 #include "aurora/domain/media/MediaMetadata.hpp"
 
 #include <catch2/catch_test_macros.hpp>
-
 #include <chrono>
 #include <string>
 #include <vector>
@@ -57,7 +56,8 @@ TEST_CASE("MediaItem enforces invariants and value equality", "[domain][media_it
     REQUIRE(itemA.value() == itemB.value());
 }
 
-TEST_CASE("MediaMetadata supports empty, Unicode UTF-8, and very long strings", "[domain][media_item]") {
+TEST_CASE("MediaMetadata supports empty, Unicode UTF-8, and very long strings",
+          "[domain][media_item]") {
     // Empty metadata is valid
     const auto empty = MediaMetadata::create(MediaMetadata{});
     REQUIRE(empty.isOk());

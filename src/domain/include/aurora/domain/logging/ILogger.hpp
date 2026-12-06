@@ -42,8 +42,7 @@ struct LogField {
     std::string value;
 };
 
-template <typename T>
-[[nodiscard]] LogField makeField(std::string key, const T& value) {
+template <typename T> [[nodiscard]] LogField makeField(std::string key, const T& value) {
     return LogField{
         .key = std::move(key),
         .value = toLogString(value),
@@ -58,7 +57,7 @@ struct LogRecord {
 };
 
 class ILogger {
-public:
+  public:
     virtual ~ILogger() = default;
 
     [[nodiscard]] virtual LogLevel minLevel() const noexcept = 0;
@@ -69,34 +68,35 @@ public:
                static_cast<std::uint8_t>(level) >= static_cast<std::uint8_t>(min);
     }
 
-    virtual void log(
-        LogLevel level,
-        std::string_view category,
-        std::string_view message,
-        std::vector<LogField> fields = {}
-    ) = 0;
+    virtual void log(LogLevel level, std::string_view category, std::string_view message,
+                     std::vector<LogField> fields = {}) = 0;
 };
 
 } // namespace aurora::domain::logging
 
-#define AURORA_LOG_AT(logger, level, category, message, ...)                                    \
-    do {                                                                                        \
-        if ((logger).isEnabled(level)) {                                                        \
-            (logger).log((level), (category), (message), {__VA_ARGS__});                        \
-        }                                                                                       \
+#define AURORA_LOG_AT(logger, level, category, message, ...)                                       \
+    do {                                                                                           \
+        if ((logger).isEnabled(level)) {                                                           \
+            (logger).log((level), (category), (message), {__VA_ARGS__});                           \
+        }                                                                                          \
     } while (false)
 
-#define AURORA_LOG_TRACE(logger, category, message, ...)                                        \
-    AURORA_LOG_AT((logger), ::aurora::domain::logging::LogLevel::Trace, (category), (message), __VA_ARGS__)
+#define AURORA_LOG_TRACE(logger, category, message, ...)                                           \
+    AURORA_LOG_AT((logger), ::aurora::domain::logging::LogLevel::Trace, (category), (message),     \
+                  __VA_ARGS__)
 
-#define AURORA_LOG_DEBUG(logger, category, message, ...)                                        \
-    AURORA_LOG_AT((logger), ::aurora::domain::logging::LogLevel::Debug, (category), (message), __VA_ARGS__)
+#define AURORA_LOG_DEBUG(logger, category, message, ...)                                           \
+    AURORA_LOG_AT((logger), ::aurora::domain::logging::LogLevel::Debug, (category), (message),     \
+                  __VA_ARGS__)
 
-#define AURORA_LOG_INFO(logger, category, message, ...)                                         \
-    AURORA_LOG_AT((logger), ::aurora::domain::logging::LogLevel::Info, (category), (message), __VA_ARGS__)
+#define AURORA_LOG_INFO(logger, category, message, ...)                                            \
+    AURORA_LOG_AT((logger), ::aurora::domain::logging::LogLevel::Info, (category), (message),      \
+                  __VA_ARGS__)
 
-#define AURORA_LOG_WARN(logger, category, message, ...)                                         \
-    AURORA_LOG_AT((logger), ::aurora::domain::logging::LogLevel::Warn, (category), (message), __VA_ARGS__)
+#define AURORA_LOG_WARN(logger, category, message, ...)                                            \
+    AURORA_LOG_AT((logger), ::aurora::domain::logging::LogLevel::Warn, (category), (message),      \
+                  __VA_ARGS__)
 
-#define AURORA_LOG_ERROR(logger, category, message, ...)                                        \
-    AURORA_LOG_AT((logger), ::aurora::domain::logging::LogLevel::Error, (category), (message), __VA_ARGS__)
+#define AURORA_LOG_ERROR(logger, category, message, ...)                                           \
+    AURORA_LOG_AT((logger), ::aurora::domain::logging::LogLevel::Error, (category), (message),     \
+                  __VA_ARGS__)

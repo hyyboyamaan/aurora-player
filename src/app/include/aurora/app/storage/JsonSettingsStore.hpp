@@ -20,30 +20,23 @@ struct SettingsWarningEvent {
 };
 
 /// Resolves the platform-appropriate configuration directory using IPlatformInfo.
-[[nodiscard]] std::string resolveSettingsConfigDirectory(
-    const IPlatformInfo& platformInfo,
-    std::function<std::string(std::string_view)> envLookup = {},
-    std::string_view appDirName = "AuroraPlayer"
-);
+[[nodiscard]] std::string
+resolveSettingsConfigDirectory(const IPlatformInfo& platformInfo,
+                               std::function<std::string(std::string_view)> envLookup = {},
+                               std::string_view appDirName = "AuroraPlayer");
 
 /// Crash-safe, atomic JSON settings store (write temp -> fsync -> rename) with .bak
 /// backup and timestamped corruption quarantine.
 class JsonSettingsStore final : public ISettingsStore {
-public:
+  public:
     using WarningCallback = std::function<void(const SettingsWarningEvent&)>;
     using DeleteDataHook = std::function<domain::errors::Result<void>()>;
 
-    JsonSettingsStore(
-        std::string configDir,
-        IFileSystem& fs,
-        IClock& clock,
-        domain::logging::ILogger& logger,
-        WarningCallback onWarning = {}
-    );
+    JsonSettingsStore(std::string configDir, IFileSystem& fs, IClock& clock,
+                      domain::logging::ILogger& logger, WarningCallback onWarning = {});
 
-    [[nodiscard]] domain::errors::Result<std::optional<SettingValue>> get(
-        std::string_view key
-    ) const override;
+    [[nodiscard]] domain::errors::Result<std::optional<SettingValue>>
+    get(std::string_view key) const override;
     domain::errors::Result<void> set(std::string_view key, const SettingValue& value) override;
     domain::errors::Result<void> remove(std::string_view key) override;
     [[nodiscard]] bool contains(std::string_view key) const override;
@@ -54,7 +47,7 @@ public:
     void registerDeleteDataHook(DeleteDataHook hook);
     domain::errors::Result<void> deleteAllAppData();
 
-private:
+  private:
     void loadOrRecover();
     domain::errors::Result<void> saveLocked();
     [[nodiscard]] std::string settingsPath() const;

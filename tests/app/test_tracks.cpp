@@ -5,7 +5,6 @@
 #include "support/MockEngine.hpp"
 
 #include <catch2/catch_test_macros.hpp>
-
 #include <optional>
 #include <string>
 #include <vector>
@@ -24,17 +23,31 @@ using namespace aurora::tests::playback;
 namespace {
 
 class AlwaysExistsFs final : public IFileSystem {
-public:
-    bool exists(std::string_view) const noexcept override { return true; }
-    Result<void> ensureDirectory(std::string_view) override { return Result<void>::ok(); }
-    Result<std::string> readFile(std::string_view) const override { return Result<std::string>::ok({}); }
+  public:
+    bool exists(std::string_view) const noexcept override {
+        return true;
+    }
+    Result<void> ensureDirectory(std::string_view) override {
+        return Result<void>::ok();
+    }
+    Result<std::string> readFile(std::string_view) const override {
+        return Result<std::string>::ok({});
+    }
     Result<void> writeTempAndSync(std::string_view, std::string_view) override {
         return Result<void>::ok();
     }
-    Result<void> renameFile(std::string_view, std::string_view) override { return Result<void>::ok(); }
-    Result<void> copyFile(std::string_view, std::string_view) override { return Result<void>::ok(); }
-    Result<void> removeFile(std::string_view) override { return Result<void>::ok(); }
-    Result<void> removeDirectoryRecursive(std::string_view) override { return Result<void>::ok(); }
+    Result<void> renameFile(std::string_view, std::string_view) override {
+        return Result<void>::ok();
+    }
+    Result<void> copyFile(std::string_view, std::string_view) override {
+        return Result<void>::ok();
+    }
+    Result<void> removeFile(std::string_view) override {
+        return Result<void>::ok();
+    }
+    Result<void> removeDirectoryRecursive(std::string_view) override {
+        return Result<void>::ok();
+    }
 };
 
 struct RecordingTrackObserver final : public IPlaybackServiceObserver {
@@ -51,11 +64,9 @@ struct RecordingTrackObserver final : public IPlaybackServiceObserver {
         lastTracks = tracks;
         ++trackNotifications;
     }
-    void onPlaybackSelectedTracksChanged(
-        std::optional<std::int64_t> audioId,
-        std::optional<std::int64_t> subId,
-        std::optional<std::int64_t> videoId
-    ) override {
+    void onPlaybackSelectedTracksChanged(std::optional<std::int64_t> audioId,
+                                         std::optional<std::int64_t> subId,
+                                         std::optional<std::int64_t> videoId) override {
         lastAudio = audioId;
         lastSub = subId;
         lastVideo = videoId;
@@ -64,7 +75,8 @@ struct RecordingTrackObserver final : public IPlaybackServiceObserver {
 
 } // namespace
 
-TEST_CASE("TrackInfo displayName sanitizes control characters and caps length safely", "[app][tracks]") {
+TEST_CASE("TrackInfo displayName sanitizes control characters and caps length safely",
+          "[app][tracks]") {
     TrackInfo ctrl{
         .id = 4,
         .kind = TrackKind::Audio,
@@ -96,8 +108,16 @@ TEST_CASE("PlaybackService validates selectTrack against current track list", "[
     NullLogger logger;
 
     engine.setScriptedTracks({
-        TrackInfo{.id = 1, .kind = TrackKind::Video, .title = "Video", .codec = "h264", .isDefault = true},
-        TrackInfo{.id = 2, .kind = TrackKind::Audio, .language = "eng", .title = "English", .isDefault = true},
+        TrackInfo{.id = 1,
+                  .kind = TrackKind::Video,
+                  .title = "Video",
+                  .codec = "h264",
+                  .isDefault = true},
+        TrackInfo{.id = 2,
+                  .kind = TrackKind::Audio,
+                  .language = "eng",
+                  .title = "English",
+                  .isDefault = true},
         TrackInfo{.id = 3, .kind = TrackKind::Audio, .language = "jpn", .title = "Japanese"},
         TrackInfo{.id = 4, .kind = TrackKind::Subtitle, .language = "eng", .title = "Subs"},
     });
@@ -131,7 +151,9 @@ TEST_CASE("PlaybackService validates selectTrack against current track list", "[
     REQUIRE(svc.selectedTrackId(TrackKind::Audio) == 3);
 }
 
-TEST_CASE("Default-selection policy applies user language, forced subtitle, container default, and fallback", "[app][tracks]") {
+TEST_CASE("Default-selection policy applies user language, forced subtitle, container default, and "
+          "fallback",
+          "[app][tracks]") {
     ManualDispatcher dispatcher;
     MockEngine engine(nullptr, &dispatcher);
     AlwaysExistsFs fs;
@@ -168,7 +190,7 @@ TEST_CASE("Default-selection policy applies user language, forced subtitle, cont
     svc.open(PlaybackOpenRequest{MediaLocator::fromLocalPath("/syn/tier2.mkv").value()}, {});
     engine.completeLoad();
     dispatcher.pumpAll();
-    REQUIRE(svc.selectedTrackId(TrackKind::Audio) == 11); // Tier 3 container default for audio
+    REQUIRE(svc.selectedTrackId(TrackKind::Audio) == 11);    // Tier 3 container default for audio
     REQUIRE(svc.selectedTrackId(TrackKind::Subtitle) == 21); // Tier 2 forced subtitle
     svc.stop({});
     dispatcher.pumpAll();
@@ -181,11 +203,12 @@ TEST_CASE("Default-selection policy applies user language, forced subtitle, cont
     svc.open(PlaybackOpenRequest{MediaLocator::fromLocalPath("/syn/tier4.mkv").value()}, {});
     engine.completeLoad();
     dispatcher.pumpAll();
-    REQUIRE(svc.selectedTrackId(TrackKind::Audio) == 10); // Tier 4 first audio track
+    REQUIRE(svc.selectedTrackId(TrackKind::Audio) == 10);                // Tier 4 first audio track
     REQUIRE_FALSE(svc.selectedTrackId(TrackKind::Subtitle).has_value()); // Tier 4 off
 }
 
-TEST_CASE("Mid-playback track list change keeps surviving selections and invalidates stale ones", "[app][tracks]") {
+TEST_CASE("Mid-playback track list change keeps surviving selections and invalidates stale ones",
+          "[app][tracks]") {
     ManualDispatcher dispatcher;
     MockEngine engine(nullptr, &dispatcher);
     AlwaysExistsFs fs;
@@ -218,8 +241,7 @@ TEST_CASE("Mid-playback track list change keeps surviving selections and invalid
         aurora::playback::events::TracksChanged{{
             TrackInfo{.id = 2, .kind = TrackKind::Audio, .language = "eng"},
             TrackInfo{.id = 5, .kind = TrackKind::Subtitle, .language = "fra"},
-        }}
-    );
+        }});
     dispatcher.pumpAll();
 
     REQUIRE(svc.selectedTrackId(TrackKind::Audio) == 2);
@@ -230,7 +252,8 @@ TEST_CASE("Mid-playback track list change keeps surviving selections and invalid
     REQUIRE(svc.selectTrack(TrackKind::Subtitle, 4).isErr());
 }
 
-TEST_CASE("Per-item track preference persists only when privacy.recordHistory is enabled", "[app][tracks]") {
+TEST_CASE("Per-item track preference persists only when privacy.recordHistory is enabled",
+          "[app][tracks]") {
     ManualDispatcher dispatcher;
     MockEngine engine(nullptr, &dispatcher);
     AlwaysExistsFs fs;
@@ -281,26 +304,43 @@ TEST_CASE("Per-item track preference persists only when privacy.recordHistory is
     }
 }
 
-TEST_CASE("Track list changing while selectTrack is in flight invalidates stale selection safely", "[app][tracks]") {
+TEST_CASE("Track list changing while selectTrack is in flight invalidates stale selection safely",
+          "[app][tracks]") {
     class TrackChangeDuringSelectEngine final : public aurora::playback::IPlaybackEngine {
-    public:
+      public:
         explicit TrackChangeDuringSelectEngine(aurora::app::concurrency::IDispatcher* dispatcher)
             : inner_(nullptr, dispatcher) {}
 
         PlaybackService* service{nullptr};
         bool dropTrackDuringSelect{false};
 
-        PlaybackCapabilities capabilities() const noexcept override { return inner_.capabilities(); }
+        PlaybackCapabilities capabilities() const noexcept override {
+            return inner_.capabilities();
+        }
         Result<void> load(const MediaLocator& l, const aurora::playback::LoadOptions& o) override {
             return inner_.load(l, o);
         }
-        Result<void> play() override { return inner_.play(); }
-        Result<void> pause() override { return inner_.pause(); }
-        Result<void> stop() override { return inner_.stop(); }
-        Result<void> seek(const aurora::playback::SeekRequest& r) override { return inner_.seek(r); }
-        Result<void> setVolume(double v) override { return inner_.setVolume(v); }
-        Result<void> setMute(bool m) override { return inner_.setMute(m); }
-        Result<void> setSpeed(double s) override { return inner_.setSpeed(s); }
+        Result<void> play() override {
+            return inner_.play();
+        }
+        Result<void> pause() override {
+            return inner_.pause();
+        }
+        Result<void> stop() override {
+            return inner_.stop();
+        }
+        Result<void> seek(const aurora::playback::SeekRequest& r) override {
+            return inner_.seek(r);
+        }
+        Result<void> setVolume(double v) override {
+            return inner_.setVolume(v);
+        }
+        Result<void> setMute(bool m) override {
+            return inner_.setMute(m);
+        }
+        Result<void> setSpeed(double s) override {
+            return inner_.setSpeed(s);
+        }
         Result<void> selectTrack(TrackKind k, std::optional<std::int64_t> id) override {
             const auto res = inner_.selectTrack(k, id);
             if (dropTrackDuringSelect && service != nullptr) {
@@ -309,31 +349,44 @@ TEST_CASE("Track list changing while selectTrack is in flight invalidates stale 
                     service->currentLoadGeneration(),
                     aurora::playback::events::TracksChanged{{
                         TrackInfo{.id = 2, .kind = TrackKind::Audio, .language = "eng"},
-                    }}
-                );
+                    }});
             }
             return res;
         }
         Result<void> addExternalSubtitle(const MediaLocator& l) override {
             return inner_.addExternalSubtitle(l);
         }
-        Result<void> setAudioDelay(std::chrono::milliseconds d) override { return inner_.setAudioDelay(d); }
-        Result<void> setSubtitleDelay(std::chrono::milliseconds d) override { return inner_.setSubtitleDelay(d); }
+        Result<void> setAudioDelay(std::chrono::milliseconds d) override {
+            return inner_.setAudioDelay(d);
+        }
+        Result<void> setSubtitleDelay(std::chrono::milliseconds d) override {
+            return inner_.setSubtitleDelay(d);
+        }
         Result<aurora::playback::PropertyValue> getProperty(std::string_view n) const override {
             return inner_.getProperty(n);
         }
-        Result<void> setProperty(std::string_view n, const aurora::playback::PropertyValue& v) override {
+        Result<void> setProperty(std::string_view n,
+                                 const aurora::playback::PropertyValue& v) override {
             return inner_.setProperty(n, v);
         }
-        aurora::playback::SubscriptionId subscribe(aurora::playback::IEngineEventListener* l) override {
+        aurora::playback::SubscriptionId
+        subscribe(aurora::playback::IEngineEventListener* l) override {
             return inner_.subscribe(l);
         }
-        void unsubscribe(aurora::playback::SubscriptionId id) override { inner_.unsubscribe(id); }
-        void shutdown() noexcept override { inner_.shutdown(); }
-        void setScriptedTracks(std::vector<TrackInfo> t) { inner_.setScriptedTracks(std::move(t)); }
-        void completeLoad() { inner_.completeLoad(); }
+        void unsubscribe(aurora::playback::SubscriptionId id) override {
+            inner_.unsubscribe(id);
+        }
+        void shutdown() noexcept override {
+            inner_.shutdown();
+        }
+        void setScriptedTracks(std::vector<TrackInfo> t) {
+            inner_.setScriptedTracks(std::move(t));
+        }
+        void completeLoad() {
+            inner_.completeLoad();
+        }
 
-    private:
+      private:
         MockEngine inner_;
     };
 

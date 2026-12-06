@@ -4,7 +4,6 @@
 #include "support/MockEngine.hpp"
 
 #include <catch2/catch_test_macros.hpp>
-
 #include <chrono>
 #include <set>
 #include <string>
@@ -25,43 +24,57 @@ using namespace std::chrono_literals;
 namespace {
 
 class SelectiveFs final : public IFileSystem {
-public:
+  public:
     std::set<std::string> missingPaths{};
 
     bool exists(std::string_view path) const noexcept override {
         return missingPaths.find(std::string(path)) == missingPaths.end();
     }
-    Result<void> ensureDirectory(std::string_view) override { return Result<void>::ok(); }
-    Result<std::string> readFile(std::string_view) const override { return Result<std::string>::ok({}); }
+    Result<void> ensureDirectory(std::string_view) override {
+        return Result<void>::ok();
+    }
+    Result<std::string> readFile(std::string_view) const override {
+        return Result<std::string>::ok({});
+    }
     Result<void> writeTempAndSync(std::string_view, std::string_view) override {
         return Result<void>::ok();
     }
-    Result<void> renameFile(std::string_view, std::string_view) override { return Result<void>::ok(); }
-    Result<void> copyFile(std::string_view, std::string_view) override { return Result<void>::ok(); }
-    Result<void> removeFile(std::string_view) override { return Result<void>::ok(); }
-    Result<void> removeDirectoryRecursive(std::string_view) override { return Result<void>::ok(); }
+    Result<void> renameFile(std::string_view, std::string_view) override {
+        return Result<void>::ok();
+    }
+    Result<void> copyFile(std::string_view, std::string_view) override {
+        return Result<void>::ok();
+    }
+    Result<void> removeFile(std::string_view) override {
+        return Result<void>::ok();
+    }
+    Result<void> removeDirectoryRecursive(std::string_view) override {
+        return Result<void>::ok();
+    }
 };
 
 struct RecordingQueueObs final : public IPlaybackServiceObserver {
     std::vector<Error> errors{};
     PlaybackState lastState{PlaybackState::Idle};
 
-    void onPlaybackStateChanged(PlaybackState st) override { lastState = st; }
+    void onPlaybackStateChanged(PlaybackState st) override {
+        lastState = st;
+    }
     void onPlaybackPositionChanged(const PlaybackPosition&) override {}
-    void onPlaybackError(const Error& err) override { errors.push_back(err); }
+    void onPlaybackError(const Error& err) override {
+        errors.push_back(err);
+    }
 };
 
 MediaItem makeItem(std::string id, std::string path) {
-    return MediaItem::create(
-        std::move(id),
-        MediaLocator::fromLocalPath(path).value(),
-        "Test Item"
-    ).value();
+    return MediaItem::create(std::move(id), MediaLocator::fromLocalPath(path).value(), "Test Item")
+        .value();
 }
 
 } // namespace
 
-TEST_CASE("Three-item queue plays through and obeys Repeat Off/One/All and non-EOF guards", "[app][queue_playback]") {
+TEST_CASE("Three-item queue plays through and obeys Repeat Off/One/All and non-EOF guards",
+          "[app][queue_playback]") {
     ManualDispatcher dispatcher;
     MockEngine engine(nullptr, &dispatcher);
     SelectiveFs fs;
@@ -127,7 +140,8 @@ TEST_CASE("Three-item queue plays through and obeys Repeat Off/One/All and non-E
     REQUIRE(svc.currentLoadGeneration() > genBeforeSeekRepeat);
 }
 
-TEST_CASE("Queue error policy skips single failed item and terminates all-error queue", "[app][queue_playback]") {
+TEST_CASE("Queue error policy skips single failed item and terminates all-error queue",
+          "[app][queue_playback]") {
     ManualDispatcher dispatcher;
     MockEngine engine(nullptr, &dispatcher);
     SelectiveFs fs;
@@ -166,7 +180,8 @@ TEST_CASE("Queue error policy skips single failed item and terminates all-error 
     REQUIRE(obs.errors.back().userMessageKey == "error.queue.all_items_failed");
 }
 
-TEST_CASE("Queue mutations during playback and stale EndOfFile are handled safely", "[app][queue_playback]") {
+TEST_CASE("Queue mutations during playback and stale EndOfFile are handled safely",
+          "[app][queue_playback]") {
     ManualDispatcher dispatcher;
     MockEngine engine(nullptr, &dispatcher);
     SelectiveFs fs;
@@ -188,7 +203,8 @@ TEST_CASE("Queue mutations during playback and stale EndOfFile are handled safel
     dispatcher.pumpAll();
     REQUIRE(svc.queue().currentIndex() == 2);
 
-    svc.onEngineEventForGeneration(gen1, aurora::playback::events::EndOfFile{aurora::playback::EndOfFileReason::Natural});
+    svc.onEngineEventForGeneration(
+        gen1, aurora::playback::events::EndOfFile{aurora::playback::EndOfFileReason::Natural});
     dispatcher.pumpAll();
     REQUIRE(svc.queue().currentIndex() == 2);
     REQUIRE(svc.state() == PlaybackState::Playing);

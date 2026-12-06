@@ -11,9 +11,8 @@ namespace aurora::domain::logging {
 
 /// Wrapper for sensitive values (paths, URLs, credentials, PII).
 /// Always formats as "<redacted>" unless explicitly unwrapped via unsafeUnwrap().
-template <typename T>
-class Sensitive {
-public:
+template <typename T> class Sensitive {
+  public:
     explicit Sensitive(T value) : value_(std::move(value)) {}
 
     [[nodiscard]] const T& unsafeUnwrap() const noexcept {
@@ -24,21 +23,17 @@ public:
         return os << "<redacted>";
     }
 
-private:
+  private:
     T value_;
 };
 
-template <typename T>
-struct IsSensitive : std::false_type {};
+template <typename T> struct IsSensitive : std::false_type {};
 
-template <typename T>
-struct IsSensitive<Sensitive<T>> : std::true_type {};
+template <typename T> struct IsSensitive<Sensitive<T>> : std::true_type {};
 
-template <typename T>
-inline constexpr bool kIsSensitive = IsSensitive<std::decay_t<T>>::value;
+template <typename T> inline constexpr bool kIsSensitive = IsSensitive<std::decay_t<T>>::value;
 
-template <typename T>
-[[nodiscard]] std::string toLogString(const T& value) {
+template <typename T> [[nodiscard]] std::string toLogString(const T& value) {
     using Decayed = std::decay_t<T>;
     if constexpr (kIsSensitive<Decayed>) {
         return "<redacted>";

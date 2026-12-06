@@ -16,8 +16,9 @@ enum class FileOpenMode : std::uint8_t {
 };
 
 class IFileOpener {
-public:
-    using OpenCallback = std::function<void(domain::errors::Result<std::vector<domain::media::MediaLocator>>)>;
+  public:
+    using OpenCallback =
+        std::function<void(domain::errors::Result<std::vector<domain::media::MediaLocator>>)>;
 
     virtual ~IFileOpener() = default;
 

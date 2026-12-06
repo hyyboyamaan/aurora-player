@@ -64,10 +64,8 @@ struct MpvMapperContext {
 
 /// Pure translation function from MpvEventSnapshot to closed domain EngineEvents.
 /// Malformed or unknown events are ignored safely with a debug log.
-[[nodiscard]] std::vector<EngineEvent> mapMpvEvent(
-    const MpvEventSnapshot& ev,
-    const MpvMapperContext& ctx,
-    domain::logging::ILogger& logger
-);
+[[nodiscard]] std::vector<EngineEvent> mapMpvEvent(const MpvEventSnapshot& ev,
+                                                   const MpvMapperContext& ctx,
+                                                   domain::logging::ILogger& logger);
 
 } // namespace aurora::playback::mpv

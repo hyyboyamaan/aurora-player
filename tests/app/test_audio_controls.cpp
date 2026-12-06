@@ -6,7 +6,6 @@
 #include "support/MockEngine.hpp"
 
 #include <catch2/catch_test_macros.hpp>
-
 #include <cmath>
 #include <limits>
 #include <memory>
@@ -25,22 +24,37 @@ using namespace aurora::tests::playback;
 namespace {
 
 class AlwaysExistsFs final : public IFileSystem {
-public:
-    bool exists(std::string_view) const noexcept override { return true; }
-    Result<void> ensureDirectory(std::string_view) override { return Result<void>::ok(); }
-    Result<std::string> readFile(std::string_view) const override { return Result<std::string>::ok({}); }
+  public:
+    bool exists(std::string_view) const noexcept override {
+        return true;
+    }
+    Result<void> ensureDirectory(std::string_view) override {
+        return Result<void>::ok();
+    }
+    Result<std::string> readFile(std::string_view) const override {
+        return Result<std::string>::ok({});
+    }
     Result<void> writeTempAndSync(std::string_view, std::string_view) override {
         return Result<void>::ok();
     }
-    Result<void> renameFile(std::string_view, std::string_view) override { return Result<void>::ok(); }
-    Result<void> copyFile(std::string_view, std::string_view) override { return Result<void>::ok(); }
-    Result<void> removeFile(std::string_view) override { return Result<void>::ok(); }
-    Result<void> removeDirectoryRecursive(std::string_view) override { return Result<void>::ok(); }
+    Result<void> renameFile(std::string_view, std::string_view) override {
+        return Result<void>::ok();
+    }
+    Result<void> copyFile(std::string_view, std::string_view) override {
+        return Result<void>::ok();
+    }
+    Result<void> removeFile(std::string_view) override {
+        return Result<void>::ok();
+    }
+    Result<void> removeDirectoryRecursive(std::string_view) override {
+        return Result<void>::ok();
+    }
 };
 
 } // namespace
 
-TEST_CASE("PlaybackService rejects NaN, Inf, and out-of-range volume and speed", "[app][audio_controls]") {
+TEST_CASE("PlaybackService rejects NaN, Inf, and out-of-range volume and speed",
+          "[app][audio_controls]") {
     ManualDispatcher dispatcher;
     MockEngine engine(nullptr, &dispatcher);
     AlwaysExistsFs fs;
@@ -84,7 +98,8 @@ TEST_CASE("PlaybackService rejects NaN, Inf, and out-of-range volume and speed",
     REQUIRE(svc.setSpeed(4.0).isOk());
 }
 
-TEST_CASE("Soft-boost is off by default and sets clipping warning when active", "[app][audio_controls]") {
+TEST_CASE("Soft-boost is off by default and sets clipping warning when active",
+          "[app][audio_controls]") {
     ManualDispatcher dispatcher;
     MockEngine engine(nullptr, &dispatcher);
     AlwaysExistsFs fs;
@@ -110,7 +125,8 @@ TEST_CASE("Soft-boost is off by default and sets clipping warning when active", 
     REQUIRE(std::abs(svc.volume() - 1.0) < 1e-9);
 }
 
-TEST_CASE("Mute restores exact prior volume and volume-while-muted does not unmute", "[app][audio_controls]") {
+TEST_CASE("Mute restores exact prior volume and volume-while-muted does not unmute",
+          "[app][audio_controls]") {
     ManualDispatcher dispatcher;
     MockEngine engine(nullptr, &dispatcher);
     AlwaysExistsFs fs;
@@ -168,7 +184,8 @@ TEST_CASE("Discrete speed presets step cleanly within [0.25, 4.0]", "[app][audio
     REQUIRE(std::abs(svc.speed() - 4.0) < 1e-9);
 }
 
-TEST_CASE("Audio settings persist throttled via ISettingsStore and restore on start", "[app][audio_controls]") {
+TEST_CASE("Audio settings persist throttled via ISettingsStore and restore on start",
+          "[app][audio_controls]") {
     ManualDispatcher dispatcher;
     MockEngine engine(nullptr, &dispatcher);
     AlwaysExistsFs fs;
@@ -195,9 +212,11 @@ TEST_CASE("Audio settings persist throttled via ISettingsStore and restore on st
         // Advancing past 250ms flushes final values on next change (or flushSettings)
         clock.advance(200);
         svc.flushSettings();
-        REQUIRE(std::abs(std::get<double>(store.get("playback.defaultVolume").value().value()) - 0.70) < 1e-9);
+        REQUIRE(std::abs(std::get<double>(store.get("playback.defaultVolume").value().value()) -
+                         0.70) < 1e-9);
         REQUIRE(std::get<bool>(store.get("playback.muted").value().value()) == true);
-        REQUIRE(std::abs(std::get<double>(store.get("playback.defaultSpeed").value().value()) - 1.5) < 1e-9);
+        REQUIRE(std::abs(std::get<double>(store.get("playback.defaultSpeed").value().value()) -
+                         1.5) < 1e-9);
     }
 
     // Load-on-start into a fresh PlaybackService + MockEngine
@@ -212,7 +231,8 @@ TEST_CASE("Audio settings persist throttled via ISettingsStore and restore on st
     REQUIRE(std::abs(engine2.currentSpeed() - 1.5) < 1e-9);
 }
 
-TEST_CASE("Round-trip UI -> service -> engine -> PropertyChanged -> UI has zero feedback loop", "[app][audio_controls]") {
+TEST_CASE("Round-trip UI -> service -> engine -> PropertyChanged -> UI has zero feedback loop",
+          "[app][audio_controls]") {
     ManualDispatcher dispatcher;
     MockEngine engine(nullptr, &dispatcher);
     AlwaysExistsFs fs;
@@ -252,7 +272,8 @@ TEST_CASE("Round-trip UI -> service -> engine -> PropertyChanged -> UI has zero 
     svc.removeObserver(&model);
 }
 
-TEST_CASE("Rapid slider moves debounce with test clock and final value always wins", "[app][audio_controls]") {
+TEST_CASE("Rapid slider moves debounce with test clock and final value always wins",
+          "[app][audio_controls]") {
     ManualDispatcher dispatcher;
     MockEngine engine(nullptr, &dispatcher);
     AlwaysExistsFs fs;
@@ -283,10 +304,12 @@ TEST_CASE("Rapid slider moves debounce with test clock and final value always wi
     svc.removeObserver(&model);
 }
 
-TEST_CASE("Pitch correction is capability-gated and disabled in UI model when unsupported", "[app][audio_controls]") {
+TEST_CASE("Pitch correction is capability-gated and disabled in UI model when unsupported",
+          "[app][audio_controls]") {
     ManualDispatcher dispatcher;
     MockEngine engine(nullptr, &dispatcher);
-    engine.setCapabilities(PlaybackCapabilities::allMvpDesktop().without(PlaybackCapability::PitchCorrection));
+    engine.setCapabilities(
+        PlaybackCapabilities::allMvpDesktop().without(PlaybackCapability::PitchCorrection));
     AlwaysExistsFs fs;
     NullLogger logger;
 
@@ -312,24 +335,35 @@ TEST_CASE("Pitch correction is capability-gated and disabled in UI model when un
     REQUIRE_FALSE(svc.pitchCorrectionEnabled());
 }
 
-TEST_CASE("Stop or reopen during in-flight volume/speed set does not deadlock or corrupt state", "[app][audio_controls]") {
+TEST_CASE("Stop or reopen during in-flight volume/speed set does not deadlock or corrupt state",
+          "[app][audio_controls]") {
     // Engine wrapper that triggers PlaybackService::stop() while setVolume() is in flight
     class ReentrantStopEngine final : public aurora::playback::IPlaybackEngine {
-    public:
+      public:
         explicit ReentrantStopEngine(aurora::app::concurrency::IDispatcher* dispatcher)
             : inner_(nullptr, dispatcher) {}
 
         PlaybackService* service{nullptr};
         bool triggerStopOnSetVolume{false};
 
-        PlaybackCapabilities capabilities() const noexcept override { return inner_.capabilities(); }
+        PlaybackCapabilities capabilities() const noexcept override {
+            return inner_.capabilities();
+        }
         Result<void> load(const MediaLocator& l, const aurora::playback::LoadOptions& o) override {
             return inner_.load(l, o);
         }
-        Result<void> play() override { return inner_.play(); }
-        Result<void> pause() override { return inner_.pause(); }
-        Result<void> stop() override { return inner_.stop(); }
-        Result<void> seek(const aurora::playback::SeekRequest& r) override { return inner_.seek(r); }
+        Result<void> play() override {
+            return inner_.play();
+        }
+        Result<void> pause() override {
+            return inner_.pause();
+        }
+        Result<void> stop() override {
+            return inner_.stop();
+        }
+        Result<void> seek(const aurora::playback::SeekRequest& r) override {
+            return inner_.seek(r);
+        }
         Result<void> setVolume(double v) override {
             const auto res = inner_.setVolume(v);
             if (triggerStopOnSetVolume && service != nullptr) {
@@ -338,30 +372,46 @@ TEST_CASE("Stop or reopen during in-flight volume/speed set does not deadlock or
             }
             return res;
         }
-        Result<void> setMute(bool m) override { return inner_.setMute(m); }
-        Result<void> setSpeed(double s) override { return inner_.setSpeed(s); }
+        Result<void> setMute(bool m) override {
+            return inner_.setMute(m);
+        }
+        Result<void> setSpeed(double s) override {
+            return inner_.setSpeed(s);
+        }
         Result<void> selectTrack(TrackKind k, std::optional<std::int64_t> id) override {
             return inner_.selectTrack(k, id);
         }
         Result<void> addExternalSubtitle(const MediaLocator& l) override {
             return inner_.addExternalSubtitle(l);
         }
-        Result<void> setAudioDelay(std::chrono::milliseconds d) override { return inner_.setAudioDelay(d); }
-        Result<void> setSubtitleDelay(std::chrono::milliseconds d) override { return inner_.setSubtitleDelay(d); }
+        Result<void> setAudioDelay(std::chrono::milliseconds d) override {
+            return inner_.setAudioDelay(d);
+        }
+        Result<void> setSubtitleDelay(std::chrono::milliseconds d) override {
+            return inner_.setSubtitleDelay(d);
+        }
         Result<aurora::playback::PropertyValue> getProperty(std::string_view n) const override {
             return inner_.getProperty(n);
         }
-        Result<void> setProperty(std::string_view n, const aurora::playback::PropertyValue& v) override {
+        Result<void> setProperty(std::string_view n,
+                                 const aurora::playback::PropertyValue& v) override {
             return inner_.setProperty(n, v);
         }
-        aurora::playback::SubscriptionId subscribe(aurora::playback::IEngineEventListener* l) override {
+        aurora::playback::SubscriptionId
+        subscribe(aurora::playback::IEngineEventListener* l) override {
             return inner_.subscribe(l);
         }
-        void unsubscribe(aurora::playback::SubscriptionId id) override { inner_.unsubscribe(id); }
-        void shutdown() noexcept override { inner_.shutdown(); }
-        void completeLoad() { inner_.completeLoad(); }
+        void unsubscribe(aurora::playback::SubscriptionId id) override {
+            inner_.unsubscribe(id);
+        }
+        void shutdown() noexcept override {
+            inner_.shutdown();
+        }
+        void completeLoad() {
+            inner_.completeLoad();
+        }
 
-    private:
+      private:
         MockEngine inner_;
     };
 

@@ -33,17 +33,23 @@ struct RawMpvEvent {
 /// Bounded, drop-oldest coalescing queue for high-frequency property-change events
 /// (e.g. time-pos), while never dropping critical state-changing events.
 class CoalescingEventQueue {
-public:
+  public:
     static constexpr std::size_t kMaxPropertyEvents = 16;
 
     void push(const RawMpvEvent& ev);
     [[nodiscard]] std::optional<RawMpvEvent> pop();
 
-    [[nodiscard]] std::size_t criticalSize() const noexcept { return critical_.size(); }
-    [[nodiscard]] std::size_t propertySize() const noexcept { return propertyQueue_.size(); }
-    [[nodiscard]] std::size_t droppedPropertyCount() const noexcept { return droppedProperty_; }
+    [[nodiscard]] std::size_t criticalSize() const noexcept {
+        return critical_.size();
+    }
+    [[nodiscard]] std::size_t propertySize() const noexcept {
+        return propertyQueue_.size();
+    }
+    [[nodiscard]] std::size_t droppedPropertyCount() const noexcept {
+        return droppedProperty_;
+    }
 
-private:
+  private:
     std::deque<RawMpvEvent> critical_{};
     std::deque<RawMpvEvent> propertyQueue_{};
     std::size_t droppedProperty_{0};
@@ -52,7 +58,7 @@ private:
 /// Dedicated event pump woken via mpv_set_wakeup_callback (signal-only).
 /// Bounds work per wakeup and guarantees stop()+join() before handle destruction.
 class MpvEventPump final {
-public:
+  public:
     static constexpr std::size_t kMaxEventsPerWakeup = 64;
 
     using PollFn = std::function<RawMpvEvent()>;
@@ -70,10 +76,12 @@ public:
     /// Stops the pump and joins the worker thread. Idempotent.
     void stop() noexcept;
 
-    [[nodiscard]] bool isRunning() const noexcept { return running_.load(); }
+    [[nodiscard]] bool isRunning() const noexcept {
+        return running_.load();
+    }
     [[nodiscard]] std::size_t droppedPropertyCount() const noexcept;
 
-private:
+  private:
     void runLoop();
 
     PollFn pollFn_;

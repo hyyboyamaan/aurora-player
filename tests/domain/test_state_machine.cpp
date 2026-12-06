@@ -1,8 +1,7 @@
 #include "aurora/domain/playback/PlaybackStateMachine.hpp"
 
-#include <catch2/catch_test_macros.hpp>
-
 #include <array>
+#include <catch2/catch_test_macros.hpp>
 #include <optional>
 #include <set>
 #include <utility>
@@ -10,7 +9,8 @@
 using namespace aurora::domain::errors;
 using namespace aurora::domain::playback;
 
-TEST_CASE("PlaybackStateMachine enumerates all 7x10 state-event pairs deterministically", "[domain][state_machine]") {
+TEST_CASE("PlaybackStateMachine enumerates all 7x10 state-event pairs deterministically",
+          "[domain][state_machine]") {
     using S = PlaybackState;
     using E = PlaybackEvent;
 
@@ -123,18 +123,25 @@ TEST_CASE("PlaybackStateMachine enumerates all 7x10 state-event pairs determinis
     REQUIRE(seen.size() == PlaybackStateMachine::kTableSize);
 }
 
-TEST_CASE("PlaybackStateMachine Error recovery and Ended replay-vs-next rules", "[domain][state_machine]") {
+TEST_CASE("PlaybackStateMachine Error recovery and Ended replay-vs-next rules",
+          "[domain][state_machine]") {
     // Only LoadRequested and Reset leave Error
-    REQUIRE(PlaybackStateMachine::transition(PlaybackState::Error, PlaybackEvent::LoadRequested).value().to ==
-            PlaybackState::Loading);
-    REQUIRE(PlaybackStateMachine::transition(PlaybackState::Error, PlaybackEvent::Reset).value().to ==
-            PlaybackState::Idle);
-    REQUIRE(PlaybackStateMachine::transition(PlaybackState::Error, PlaybackEvent::PlayRequested).isErr());
-    REQUIRE(PlaybackStateMachine::transition(PlaybackState::Error, PlaybackEvent::StopRequested).isErr());
+    REQUIRE(PlaybackStateMachine::transition(PlaybackState::Error, PlaybackEvent::LoadRequested)
+                .value()
+                .to == PlaybackState::Loading);
+    REQUIRE(
+        PlaybackStateMachine::transition(PlaybackState::Error, PlaybackEvent::Reset).value().to ==
+        PlaybackState::Idle);
+    REQUIRE(PlaybackStateMachine::transition(PlaybackState::Error, PlaybackEvent::PlayRequested)
+                .isErr());
+    REQUIRE(PlaybackStateMachine::transition(PlaybackState::Error, PlaybackEvent::StopRequested)
+                .isErr());
 
     // Ended: PlayRequested replays, LoadRequested loads next
-    REQUIRE(PlaybackStateMachine::transition(PlaybackState::Ended, PlaybackEvent::PlayRequested).value().to ==
-            PlaybackState::Playing);
-    REQUIRE(PlaybackStateMachine::transition(PlaybackState::Ended, PlaybackEvent::LoadRequested).value().to ==
-            PlaybackState::Loading);
+    REQUIRE(PlaybackStateMachine::transition(PlaybackState::Ended, PlaybackEvent::PlayRequested)
+                .value()
+                .to == PlaybackState::Playing);
+    REQUIRE(PlaybackStateMachine::transition(PlaybackState::Ended, PlaybackEvent::LoadRequested)
+                .value()
+                .to == PlaybackState::Loading);
 }

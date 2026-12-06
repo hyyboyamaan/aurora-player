@@ -2,7 +2,6 @@
 #include "aurora/domain/logging/LogSinks.hpp"
 
 #include <catch2/catch_test_macros.hpp>
-
 #include <map>
 #include <set>
 #include <string>
@@ -15,7 +14,7 @@ using namespace aurora::playback::mpv;
 namespace {
 
 class FakePropertyBackend final : public IMpvPropertyBackend {
-public:
+  public:
     std::set<std::string> unsupportedProps{};
     std::vector<std::uint64_t> activeObservations{};
     std::vector<std::uint64_t> unobservedIds{};
@@ -26,7 +25,8 @@ public:
         return unsupportedProps.find(std::string(name)) == unsupportedProps.end();
     }
 
-    bool observeProperty(std::uint64_t replyUserdata, std::string_view, MpvPropertyFormat) override {
+    bool observeProperty(std::uint64_t replyUserdata, std::string_view,
+                         MpvPropertyFormat) override {
         if (shutDown) {
             observedAfterShutdown = true;
             return false;
@@ -61,7 +61,8 @@ public:
 
 } // namespace
 
-TEST_CASE("MpvObservationSession probes properties, derives capabilities, and tears down cleanly", "[playback][mpv_props]") {
+TEST_CASE("MpvObservationSession probes properties, derives capabilities, and tears down cleanly",
+          "[playback][mpv_props]") {
     FakePropertyBackend backend;
     backend.unsupportedProps.insert("hwdec-current");
     backend.unsupportedProps.insert("audio-device");
@@ -94,7 +95,8 @@ TEST_CASE("MpvObservationSession probes properties, derives capabilities, and te
     REQUIRE_FALSE(backend.observedAfterShutdown);
 }
 
-TEST_CASE("parseTrackListNodes handles valid, malformed, missing-key, and oversized lists safely", "[playback][mpv_props]") {
+TEST_CASE("parseTrackListNodes handles valid, malformed, missing-key, and oversized lists safely",
+          "[playback][mpv_props]") {
     InMemoryLogger logger(LogLevel::Debug);
 
     std::vector<MpvNodeTrack> nodes;
@@ -112,7 +114,8 @@ TEST_CASE("parseTrackListNodes handles valid, malformed, missing-key, and oversi
     // Malformed: unknown type
     nodes.push_back(MpvNodeTrack{.id = 99, .type = "data"});
     // Valid subtitle with minimal keys
-    nodes.push_back(MpvNodeTrack{.id = 2, .type = "sub", .lang = "jpn", .isForced = true, .isExternal = true});
+    nodes.push_back(
+        MpvNodeTrack{.id = 2, .type = "sub", .lang = "jpn", .isForced = true, .isExternal = true});
 
     const auto parsed = parseTrackListNodes(nodes, logger);
     REQUIRE(parsed.size() == 2);
@@ -124,12 +127,14 @@ TEST_CASE("parseTrackListNodes handles valid, malformed, missing-key, and oversi
     REQUIRE(parsed[1].isExternal);
 
     // Oversized list capped at kMaxTrackListEntries
-    std::vector<MpvNodeTrack> huge(kMaxTrackListEntries + 50, MpvNodeTrack{.id = 1, .type = "audio"});
+    std::vector<MpvNodeTrack> huge(kMaxTrackListEntries + 50,
+                                   MpvNodeTrack{.id = 1, .type = "audio"});
     const auto capped = parseTrackListNodes(huge, logger);
     REQUIRE(capped.size() == kMaxTrackListEntries);
 }
 
-TEST_CASE("Track selection maps to mpv aid/sid/vid properties via fake property backend", "[playback][mpv_props][tracks]") {
+TEST_CASE("Track selection maps to mpv aid/sid/vid properties via fake property backend",
+          "[playback][mpv_props][tracks]") {
     FakePropertyBackend backend;
 
     REQUIRE(applyMpvTrackSelection(backend, TrackKind::Audio, 3));
@@ -148,24 +153,25 @@ TEST_CASE("Track selection maps to mpv aid/sid/vid properties via fake property 
     REQUIRE(backend.stringProps["aid"] == "no");
 }
 
-TEST_CASE("External subtitle maps to discrete mpv sub-add argv command", "[playback][mpv_props][ext_subs]") {
+TEST_CASE("External subtitle maps to discrete mpv sub-add argv command",
+          "[playback][mpv_props][ext_subs]") {
     FakePropertyBackend backend;
 
     REQUIRE(applyMpvSubAdd(backend, "/subs/movie with spaces; --flag.srt", true));
     REQUIRE(backend.commands.size() == 1);
     REQUIRE(backend.commands[0] == std::vector<std::string>{
-        "sub-add",
-        "/subs/movie with spaces; --flag.srt",
-        "select",
-    });
+                                       "sub-add",
+                                       "/subs/movie with spaces; --flag.srt",
+                                       "select",
+                                   });
 
     REQUIRE(applyMpvSubAdd(backend, "/subs/auto.ass", false));
     REQUIRE(backend.commands.size() == 2);
     REQUIRE(backend.commands[1] == std::vector<std::string>{
-        "sub-add",
-        "/subs/auto.ass",
-        "auto",
-    });
+                                       "sub-add",
+                                       "/subs/auto.ass",
+                                       "auto",
+                                   });
 
     REQUIRE_FALSE(applyMpvSubAdd(backend, "", true));
 }

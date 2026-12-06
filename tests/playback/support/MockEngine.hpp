@@ -1,15 +1,14 @@
 #pragma once
 
-#include "aurora/app/concurrency/ManualDispatcher.hpp"
-#include <memory>
-
 #include "TestClock.hpp"
+#include "aurora/app/concurrency/ManualDispatcher.hpp"
 #include "aurora/playback/IPlaybackEngine.hpp"
 
 #include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <map>
+#include <memory>
 #include <mutex>
 #include <optional>
 #include <string>
@@ -20,54 +19,45 @@ namespace aurora::tests::playback {
 /// Deterministic, scriptable IPlaybackEngine implementation for contract and
 /// fault-injection tests. Uses FakeClock with zero real-time sleeps.
 class MockEngine final : public aurora::playback::IPlaybackEngine {
-public:
-    explicit MockEngine(
-        FakeClock* clock = nullptr,
-        aurora::app::concurrency::IDispatcher* dispatcher = nullptr
-    );
+  public:
+    explicit MockEngine(FakeClock* clock = nullptr,
+                        aurora::app::concurrency::IDispatcher* dispatcher = nullptr);
     ~MockEngine() override;
     void pumpEvents();
 
-    [[nodiscard]] aurora::domain::playback::PlaybackCapabilities capabilities()
-        const noexcept override;
+    [[nodiscard]] aurora::domain::playback::PlaybackCapabilities
+    capabilities() const noexcept override;
     void setCapabilities(aurora::domain::playback::PlaybackCapabilities caps) noexcept;
 
-    aurora::domain::errors::Result<void> load(
-        const aurora::domain::media::MediaLocator& locator,
-        const aurora::playback::LoadOptions& options = {}
-    ) override;
+    aurora::domain::errors::Result<void>
+    load(const aurora::domain::media::MediaLocator& locator,
+         const aurora::playback::LoadOptions& options = {}) override;
 
     aurora::domain::errors::Result<void> play() override;
     aurora::domain::errors::Result<void> pause() override;
     aurora::domain::errors::Result<void> stop() override;
-    aurora::domain::errors::Result<void> seek(const aurora::playback::SeekRequest& request) override;
+    aurora::domain::errors::Result<void>
+    seek(const aurora::playback::SeekRequest& request) override;
 
     aurora::domain::errors::Result<void> setVolume(double volume01) override;
     aurora::domain::errors::Result<void> setMute(bool muted) override;
     aurora::domain::errors::Result<void> setSpeed(double speed) override;
 
-    aurora::domain::errors::Result<void> selectTrack(
-        aurora::domain::playback::TrackKind kind,
-        std::optional<std::int64_t> trackId
-    ) override;
-    aurora::domain::errors::Result<void> addExternalSubtitle(
-        const aurora::domain::media::MediaLocator& subtitleLocator
-    ) override;
+    aurora::domain::errors::Result<void> selectTrack(aurora::domain::playback::TrackKind kind,
+                                                     std::optional<std::int64_t> trackId) override;
+    aurora::domain::errors::Result<void>
+    addExternalSubtitle(const aurora::domain::media::MediaLocator& subtitleLocator) override;
 
     aurora::domain::errors::Result<void> setAudioDelay(std::chrono::milliseconds delay) override;
     aurora::domain::errors::Result<void> setSubtitleDelay(std::chrono::milliseconds delay) override;
 
-    [[nodiscard]] aurora::domain::errors::Result<aurora::playback::PropertyValue> getProperty(
-        std::string_view name
-    ) const override;
-    aurora::domain::errors::Result<void> setProperty(
-        std::string_view name,
-        const aurora::playback::PropertyValue& value
-    ) override;
+    [[nodiscard]] aurora::domain::errors::Result<aurora::playback::PropertyValue>
+    getProperty(std::string_view name) const override;
+    aurora::domain::errors::Result<void>
+    setProperty(std::string_view name, const aurora::playback::PropertyValue& value) override;
 
-    aurora::playback::SubscriptionId subscribe(
-        aurora::playback::IEngineEventListener* listener
-    ) override;
+    aurora::playback::SubscriptionId
+    subscribe(aurora::playback::IEngineEventListener* listener) override;
     void unsubscribe(aurora::playback::SubscriptionId id) override;
 
     void shutdown() noexcept override;
@@ -78,7 +68,8 @@ public:
     void completeLoad();
     void advancePlayback(std::chrono::milliseconds elapsed);
     void emitBuffering(bool buffering, std::optional<double> percentage = std::nullopt);
-    void emitEndOfFile(aurora::playback::EndOfFileReason reason = aurora::playback::EndOfFileReason::Natural);
+    void emitEndOfFile(
+        aurora::playback::EndOfFileReason reason = aurora::playback::EndOfFileReason::Natural);
 
     void injectLoadFailure(aurora::domain::errors::Error err);
     void injectMidPlayError(aurora::domain::errors::Error err);
@@ -103,7 +94,7 @@ public:
     [[nodiscard]] bool currentMuted() const noexcept;
     [[nodiscard]] double currentSpeed() const noexcept;
 
-private:
+  private:
     aurora::domain::errors::Result<void> postShutdownError() const;
     void transitionTo(aurora::domain::playback::PlaybackState next);
     void emit(const aurora::playback::EngineEvent& event);
@@ -115,8 +106,7 @@ private:
     aurora::app::concurrency::IDispatcher* dispatcher_{nullptr};
 
     aurora::domain::playback::PlaybackCapabilities capabilities_{
-        aurora::domain::playback::PlaybackCapabilities::allMvpDesktop()
-    };
+        aurora::domain::playback::PlaybackCapabilities::allMvpDesktop()};
     aurora::domain::playback::PlaybackState state_{aurora::domain::playback::PlaybackState::Idle};
     bool shutDown_{false};
     bool startPausedPending_{false};
@@ -147,7 +137,8 @@ private:
     struct ListenerState {
         std::mutex mutex{};
         bool alive{true};
-        std::vector<std::pair<aurora::playback::SubscriptionId, aurora::playback::IEngineEventListener*>>
+        std::vector<
+            std::pair<aurora::playback::SubscriptionId, aurora::playback::IEngineEventListener*>>
             listeners{};
     };
 

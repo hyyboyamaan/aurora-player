@@ -8,11 +8,9 @@ namespace aurora::ui::bridge {
 using namespace aurora::domain::errors;
 using namespace aurora::domain::playback;
 
-PlaybackViewModel::PlaybackViewModel(
-    aurora::app::IPlaybackService* service,
-    aurora::app::concurrency::IDispatcher* uiDispatcher,
-    QObject* parent
-)
+PlaybackViewModel::PlaybackViewModel(aurora::app::IPlaybackService* service,
+                                     aurora::app::concurrency::IDispatcher* uiDispatcher,
+                                     QObject* parent)
     : QObject(parent), service_(service), uiDispatcher_(uiDispatcher) {}
 
 void PlaybackViewModel::play() {
@@ -253,10 +251,8 @@ void PlaybackViewModel::applyPosition(const PlaybackPosition& pos) {
 void PlaybackViewModel::applyError(const Error& err) {
     AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::applyError");
     // Only user-safe translatable message keys cross the QML bridge (never raw paths).
-    const QString next = QString::fromUtf8(
-        err.userMessageKey.data(),
-        static_cast<qsizetype>(err.userMessageKey.size())
-    );
+    const QString next = QString::fromUtf8(err.userMessageKey.data(),
+                                           static_cast<qsizetype>(err.userMessageKey.size()));
     if (errorMessageKey_ != next) {
         errorMessageKey_ = next;
         emit errorMessageKeyChanged();

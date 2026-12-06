@@ -15,19 +15,26 @@ class VideoSurface : public QQuickFramebufferObject {
     Q_OBJECT
     QML_ELEMENT
 
-    Q_PROPERTY(aurora::ui::bridge::PlaybackViewModel* viewModel READ viewModel WRITE setViewModel NOTIFY viewModelChanged)
+    Q_PROPERTY(aurora::ui::bridge::PlaybackViewModel* viewModel READ viewModel WRITE setViewModel
+                   NOTIFY viewModelChanged)
     Q_PROPERTY(bool videoReady READ videoReady NOTIFY videoReadyChanged)
     Q_PROPERTY(QString renderError READ renderError NOTIFY renderErrorChanged)
 
-public:
+  public:
     explicit VideoSurface(QQuickItem* parent = nullptr);
     ~VideoSurface() override;
 
-    [[nodiscard]] PlaybackViewModel* viewModel() const noexcept { return viewModel_; }
+    [[nodiscard]] PlaybackViewModel* viewModel() const noexcept {
+        return viewModel_;
+    }
     void setViewModel(PlaybackViewModel* vm);
 
-    [[nodiscard]] bool videoReady() const noexcept { return videoReady_; }
-    [[nodiscard]] QString renderError() const noexcept { return renderError_; }
+    [[nodiscard]] bool videoReady() const noexcept {
+        return videoReady_;
+    }
+    [[nodiscard]] QString renderError() const noexcept {
+        return renderError_;
+    }
 
     [[nodiscard]] aurora::playback::IVideoRenderer* activeRenderer() const noexcept;
     void notifyRenderReady(bool ready);
@@ -35,16 +42,16 @@ public:
 
     Renderer* createRenderer() const override;
 
-signals:
+  signals:
     void viewModelChanged();
     void videoReadyChanged();
     void renderErrorChanged();
 
-private slots:
+  private slots:
     void onWindowChanged(QQuickWindow* window);
     void onSceneGraphInvalidated();
 
-private:
+  private:
     PlaybackViewModel* viewModel_{nullptr};
     QQuickWindow* connectedWindow_{nullptr};
     bool videoReady_{false};

@@ -1,8 +1,7 @@
 #include "MpvEventPump.hpp"
 
-#include <catch2/catch_test_macros.hpp>
-
 #include <atomic>
+#include <catch2/catch_test_macros.hpp>
 #include <condition_variable>
 #include <deque>
 #include <mutex>
@@ -11,7 +10,8 @@
 
 using namespace aurora::playback::mpv;
 
-TEST_CASE("CoalescingEventQueue bounds time-pos flood and never drops state-changing events", "[playback][mpv_events]") {
+TEST_CASE("CoalescingEventQueue bounds time-pos flood and never drops state-changing events",
+          "[playback][mpv_events]") {
     CoalescingEventQueue queue;
 
     for (std::uint64_t i = 0; i < 5000; ++i) {
@@ -48,13 +48,16 @@ TEST_CASE("CoalescingEventQueue bounds time-pos flood and never drops state-chan
     REQUIRE(lastPos == 4999.0);
 }
 
-TEST_CASE("MpvEventPump handles event flood, shutdown during pending events, and destroy while loading", "[playback][mpv_events]") {
+TEST_CASE(
+    "MpvEventPump handles event flood, shutdown during pending events, and destroy while loading",
+    "[playback][mpv_events]") {
     // 1. Event flood + Shutdown event stops pump cleanly
     {
         std::mutex qMutex;
         std::deque<RawMpvEvent> incoming;
         for (std::uint64_t i = 0; i < 200; ++i) {
-            incoming.push_back(RawMpvEvent{RawEventKind::PropertyTimePos, i, static_cast<double>(i)});
+            incoming.push_back(
+                RawMpvEvent{RawEventKind::PropertyTimePos, i, static_cast<double>(i)});
         }
         incoming.push_back(RawMpvEvent{RawEventKind::EndFile, 201, 0.0});
         incoming.push_back(RawMpvEvent{RawEventKind::Shutdown, 202, 0.0});
@@ -83,8 +86,7 @@ TEST_CASE("MpvEventPump handles event flood, shutdown during pending events, and
                     sawShutdown = true;
                     doneCv.notify_all();
                 }
-            }
-        );
+            });
 
         pump.notifyWakeup();
         {
@@ -108,8 +110,7 @@ TEST_CASE("MpvEventPump handles event flood, shutdown during pending events, and
                 }
                 return RawMpvEvent{RawEventKind::None, 0, 0.0};
             },
-            [](const RawMpvEvent&) {}
-        );
+            [](const RawMpvEvent&) {});
 
         std::thread foreignProducer([&]() {
             for (int i = 0; i < 10; ++i) {

@@ -14,11 +14,9 @@ namespace aurora::app::playback {
 /// Debounces rapid slider changes using an injected IClock, suppresses echo from
 /// service/engine updates, and disables pitch-correction toggling when unsupported.
 class AudioControlsModel final : public IPlaybackServiceObserver {
-public:
-    explicit AudioControlsModel(
-        const IClock* clock = nullptr,
-        std::int64_t debounceIntervalMs = 50
-    ) noexcept;
+  public:
+    explicit AudioControlsModel(const IClock* clock = nullptr,
+                                std::int64_t debounceIntervalMs = 50) noexcept;
 
     void syncFromService(const PlaybackService& service) noexcept;
 
@@ -39,22 +37,42 @@ public:
     void onPlaybackPitchCorrectionChanged(bool enabled) override;
 
     void onCapabilitiesChanged(domain::playback::PlaybackCapabilities caps) noexcept;
-    void setSoftBoostEnabled(bool enabled) noexcept { softBoostEnabled_ = enabled; }
+    void setSoftBoostEnabled(bool enabled) noexcept {
+        softBoostEnabled_ = enabled;
+    }
 
-    [[nodiscard]] double volume01() const noexcept { return volume01_; }
-    [[nodiscard]] double volumePercent() const noexcept { return volume01_ * 100.0; }
-    [[nodiscard]] bool muted() const noexcept { return muted_; }
-    [[nodiscard]] double speed() const noexcept { return speed_; }
-    [[nodiscard]] bool softBoostEnabled() const noexcept { return softBoostEnabled_; }
+    [[nodiscard]] double volume01() const noexcept {
+        return volume01_;
+    }
+    [[nodiscard]] double volumePercent() const noexcept {
+        return volume01_ * 100.0;
+    }
+    [[nodiscard]] bool muted() const noexcept {
+        return muted_;
+    }
+    [[nodiscard]] double speed() const noexcept {
+        return speed_;
+    }
+    [[nodiscard]] bool softBoostEnabled() const noexcept {
+        return softBoostEnabled_;
+    }
     [[nodiscard]] bool clippingWarning() const noexcept {
         return softBoostEnabled_ && volume01_ > 1.0;
     }
-    [[nodiscard]] bool pitchToggleEnabled() const noexcept { return pitchCorrectionSupported_; }
-    [[nodiscard]] bool pitchCorrectionEnabled() const noexcept { return pitchCorrectionEnabled_; }
-    [[nodiscard]] bool hasPendingVolume() const noexcept { return pendingVolume_.has_value(); }
-    [[nodiscard]] bool hasPendingSpeed() const noexcept { return pendingSpeed_.has_value(); }
+    [[nodiscard]] bool pitchToggleEnabled() const noexcept {
+        return pitchCorrectionSupported_;
+    }
+    [[nodiscard]] bool pitchCorrectionEnabled() const noexcept {
+        return pitchCorrectionEnabled_;
+    }
+    [[nodiscard]] bool hasPendingVolume() const noexcept {
+        return pendingVolume_.has_value();
+    }
+    [[nodiscard]] bool hasPendingSpeed() const noexcept {
+        return pendingSpeed_.has_value();
+    }
 
-private:
+  private:
     const IClock* clock_;
     std::int64_t debounceIntervalMs_;
     double volume01_{1.0};

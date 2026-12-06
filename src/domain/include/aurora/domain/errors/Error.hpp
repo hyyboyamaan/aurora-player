@@ -26,11 +26,7 @@ struct Error {
     [[nodiscard]] std::string format(bool includeRawDiagnostics = false) const;
 };
 
-[[nodiscard]] Error makeError(
-    ErrorCode code,
-    std::string userMessageKey,
-    std::string diagnosticDetail = {},
-    bool retryable = false
-);
+[[nodiscard]] Error makeError(ErrorCode code, std::string userMessageKey,
+                              std::string diagnosticDetail = {}, bool retryable = false);
 
 } // namespace aurora::domain::errors

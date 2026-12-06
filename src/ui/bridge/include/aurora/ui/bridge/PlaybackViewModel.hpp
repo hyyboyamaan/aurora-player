@@ -8,7 +8,6 @@
 #include <QObject>
 #include <QString>
 #include <QtQml/qqmlregistration.h>
-
 #include <cstdint>
 
 namespace aurora::ui::bridge {
@@ -27,8 +26,10 @@ class PlaybackViewModel : public QObject {
     Q_PROPERTY(bool muted READ muted NOTIFY mutedChanged)
     Q_PROPERTY(double speed READ speed NOTIFY speedChanged)
     Q_PROPERTY(bool clippingWarning READ clippingWarning NOTIFY volumeChanged)
-    Q_PROPERTY(bool pitchCorrectionSupported READ pitchCorrectionSupported NOTIFY capabilitiesChanged)
-    Q_PROPERTY(bool pitchCorrectionEnabled READ pitchCorrectionEnabled NOTIFY pitchCorrectionChanged)
+    Q_PROPERTY(
+        bool pitchCorrectionSupported READ pitchCorrectionSupported NOTIFY capabilitiesChanged)
+    Q_PROPERTY(
+        bool pitchCorrectionEnabled READ pitchCorrectionEnabled NOTIFY pitchCorrectionChanged)
     Q_PROPERTY(qint64 selectedAudioTrackId READ selectedAudioTrackId NOTIFY tracksChanged)
     Q_PROPERTY(qint64 selectedSubtitleTrackId READ selectedSubtitleTrackId NOTIFY tracksChanged)
     Q_PROPERTY(qint64 audioDelayMs READ audioDelayMs NOTIFY audioDelayMsChanged)
@@ -37,30 +38,62 @@ class PlaybackViewModel : public QObject {
     Q_PROPERTY(qint64 maxDelayMs READ maxDelayMs CONSTANT)
     Q_PROPERTY(QString errorMessageKey READ errorMessageKey NOTIFY errorMessageKeyChanged)
 
-public:
-    explicit PlaybackViewModel(
-        aurora::app::IPlaybackService* service = nullptr,
-        aurora::app::concurrency::IDispatcher* uiDispatcher = nullptr,
-        QObject* parent = nullptr
-    );
+  public:
+    explicit PlaybackViewModel(aurora::app::IPlaybackService* service = nullptr,
+                               aurora::app::concurrency::IDispatcher* uiDispatcher = nullptr,
+                               QObject* parent = nullptr);
 
-    [[nodiscard]] QString playbackState() const noexcept { return playbackState_; }
-    [[nodiscard]] qint64 positionMs() const noexcept { return positionMs_; }
-    [[nodiscard]] qint64 durationMs() const noexcept { return durationMs_; }
-    [[nodiscard]] bool durationKnown() const noexcept { return durationKnown_; }
-    [[nodiscard]] double volume() const noexcept { return volume_; }
-    [[nodiscard]] bool muted() const noexcept { return muted_; }
-    [[nodiscard]] double speed() const noexcept { return speed_; }
-    [[nodiscard]] bool clippingWarning() const noexcept { return volume_ > 1.0; }
-    [[nodiscard]] bool pitchCorrectionSupported() const noexcept { return pitchCorrectionSupported_; }
-    [[nodiscard]] bool pitchCorrectionEnabled() const noexcept { return pitchCorrectionEnabled_; }
-    [[nodiscard]] qint64 selectedAudioTrackId() const noexcept { return selectedAudioTrackId_; }
-    [[nodiscard]] qint64 selectedSubtitleTrackId() const noexcept { return selectedSubtitleTrackId_; }
-    [[nodiscard]] qint64 audioDelayMs() const noexcept { return audioDelayMs_; }
-    [[nodiscard]] qint64 subDelayMs() const noexcept { return subDelayMs_; }
-    [[nodiscard]] qint64 minDelayMs() const noexcept { return -60000; }
-    [[nodiscard]] qint64 maxDelayMs() const noexcept { return 60000; }
-    [[nodiscard]] QString errorMessageKey() const noexcept { return errorMessageKey_; }
+    [[nodiscard]] QString playbackState() const noexcept {
+        return playbackState_;
+    }
+    [[nodiscard]] qint64 positionMs() const noexcept {
+        return positionMs_;
+    }
+    [[nodiscard]] qint64 durationMs() const noexcept {
+        return durationMs_;
+    }
+    [[nodiscard]] bool durationKnown() const noexcept {
+        return durationKnown_;
+    }
+    [[nodiscard]] double volume() const noexcept {
+        return volume_;
+    }
+    [[nodiscard]] bool muted() const noexcept {
+        return muted_;
+    }
+    [[nodiscard]] double speed() const noexcept {
+        return speed_;
+    }
+    [[nodiscard]] bool clippingWarning() const noexcept {
+        return volume_ > 1.0;
+    }
+    [[nodiscard]] bool pitchCorrectionSupported() const noexcept {
+        return pitchCorrectionSupported_;
+    }
+    [[nodiscard]] bool pitchCorrectionEnabled() const noexcept {
+        return pitchCorrectionEnabled_;
+    }
+    [[nodiscard]] qint64 selectedAudioTrackId() const noexcept {
+        return selectedAudioTrackId_;
+    }
+    [[nodiscard]] qint64 selectedSubtitleTrackId() const noexcept {
+        return selectedSubtitleTrackId_;
+    }
+    [[nodiscard]] qint64 audioDelayMs() const noexcept {
+        return audioDelayMs_;
+    }
+    [[nodiscard]] qint64 subDelayMs() const noexcept {
+        return subDelayMs_;
+    }
+    [[nodiscard]] qint64 minDelayMs() const noexcept {
+        return -60000;
+    }
+    [[nodiscard]] qint64 maxDelayMs() const noexcept {
+        return 60000;
+    }
+    [[nodiscard]] QString errorMessageKey() const noexcept {
+        return errorMessageKey_;
+    }
 
     void setVideoRenderer(aurora::playback::IVideoRenderer* renderer) noexcept {
         if (videoRenderer_ != renderer) {
@@ -92,7 +125,7 @@ public:
     void postAudioDelayUpdate(qint64 delayMs);
     void postSubDelayUpdate(qint64 delayMs);
 
-signals:
+  signals:
     void playbackStateChanged();
     void positionMsChanged();
     void durationMsChanged();
@@ -107,7 +140,7 @@ signals:
     void errorMessageKeyChanged();
     void videoRendererChanged();
 
-private:
+  private:
     void applyState(aurora::domain::playback::PlaybackState state);
     void applyPosition(const aurora::domain::playback::PlaybackPosition& pos);
     void applyError(const aurora::domain::errors::Error& err);

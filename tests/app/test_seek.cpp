@@ -6,7 +6,6 @@
 #include "support/MockEngine.hpp"
 
 #include <catch2/catch_test_macros.hpp>
-
 #include <chrono>
 #include <cmath>
 #include <limits>
@@ -27,22 +26,37 @@ using namespace std::chrono_literals;
 namespace {
 
 class AlwaysExistsFs final : public IFileSystem {
-public:
-    bool exists(std::string_view) const noexcept override { return true; }
-    Result<void> ensureDirectory(std::string_view) override { return Result<void>::ok(); }
-    Result<std::string> readFile(std::string_view) const override { return Result<std::string>::ok({}); }
+  public:
+    bool exists(std::string_view) const noexcept override {
+        return true;
+    }
+    Result<void> ensureDirectory(std::string_view) override {
+        return Result<void>::ok();
+    }
+    Result<std::string> readFile(std::string_view) const override {
+        return Result<std::string>::ok({});
+    }
     Result<void> writeTempAndSync(std::string_view, std::string_view) override {
         return Result<void>::ok();
     }
-    Result<void> renameFile(std::string_view, std::string_view) override { return Result<void>::ok(); }
-    Result<void> copyFile(std::string_view, std::string_view) override { return Result<void>::ok(); }
-    Result<void> removeFile(std::string_view) override { return Result<void>::ok(); }
-    Result<void> removeDirectoryRecursive(std::string_view) override { return Result<void>::ok(); }
+    Result<void> renameFile(std::string_view, std::string_view) override {
+        return Result<void>::ok();
+    }
+    Result<void> copyFile(std::string_view, std::string_view) override {
+        return Result<void>::ok();
+    }
+    Result<void> removeFile(std::string_view) override {
+        return Result<void>::ok();
+    }
+    Result<void> removeDirectoryRecursive(std::string_view) override {
+        return Result<void>::ok();
+    }
 };
 
 } // namespace
 
-TEST_CASE("formatMediaTime handles hours rollover, negative values, and NaN/Inf safely", "[app][seek]") {
+TEST_CASE("formatMediaTime handles hours rollover, negative values, and NaN/Inf safely",
+          "[app][seek]") {
     REQUIRE(formatMediaTime(0ms) == "00:00");
     REQUIRE(formatMediaTime(59000ms) == "00:59");
     REQUIRE(formatMediaTime(60000ms) == "01:00");
@@ -57,7 +71,8 @@ TEST_CASE("formatMediaTime handles hours rollover, negative values, and NaN/Inf 
     REQUIRE(formatMediaTimeSeconds(65.0) == "01:05");
 }
 
-TEST_CASE("SeekBarModel suppresses engine updates while scrubbing and throttles seeks", "[app][seek]") {
+TEST_CASE("SeekBarModel suppresses engine updates while scrubbing and throttles seeks",
+          "[app][seek]") {
     FakeAppClock clock;
     SeekBarModel bar(&clock, 100);
     bar.setSeekable(true);
@@ -103,7 +118,9 @@ TEST_CASE("SeekBarModel suppresses engine updates while scrubbing and throttles 
     REQUIRE(finalSeek.offset == 80000ms);
 }
 
-TEST_CASE("PlaybackService::seek clamps known durations, queues during Loading, and supports live/Ended", "[app][seek]") {
+TEST_CASE(
+    "PlaybackService::seek clamps known durations, queues during Loading, and supports live/Ended",
+    "[app][seek]") {
     ManualDispatcher dispatcher;
     MockEngine engine(nullptr, &dispatcher);
     AlwaysExistsFs fs;
@@ -123,17 +140,20 @@ TEST_CASE("PlaybackService::seek clamps known durations, queues during Loading, 
         svc.open(PlaybackOpenRequest{MediaLocator::fromLocalPath(path).value()}, {});
         REQUIRE(svc.state() == PlaybackState::Loading);
 
-        svc.seek(PlaybackSeekTarget{false, true, 15000ms}, [&](Result<void> r) { REQUIRE(r.isOk()); });
+        svc.seek(PlaybackSeekTarget{false, true, 15000ms},
+                 [&](Result<void> r) { REQUIRE(r.isOk()); });
         engine.completeLoad();
         dispatcher.pumpAll();
         REQUIRE(svc.state() == PlaybackState::Playing);
         REQUIRE(svc.position().position == 15000ms);
 
         // Relative seek clamps to [0, duration]
-        svc.seek(PlaybackSeekTarget{true, false, 100000ms}, [&](Result<void> r) { REQUIRE(r.isOk()); });
+        svc.seek(PlaybackSeekTarget{true, false, 100000ms},
+                 [&](Result<void> r) { REQUIRE(r.isOk()); });
         REQUIRE(svc.position().position == 60000ms);
 
-        svc.seek(PlaybackSeekTarget{true, false, -90000ms}, [&](Result<void> r) { REQUIRE(r.isOk()); });
+        svc.seek(PlaybackSeekTarget{true, false, -90000ms},
+                 [&](Result<void> r) { REQUIRE(r.isOk()); });
         REQUIRE(svc.position().position == 0ms);
 
         svc.stop({});
@@ -199,15 +219,14 @@ TEST_CASE("PlaybackService clears queued and in-flight seeks on stop and reopen"
     REQUIRE(svc.position().position == 0ms);
 
     // 3. Stale in-flight seek event from genA after reopen is ignored
-    svc.onEngineEventForGeneration(
-        genA,
-        aurora::playback::events::PositionChanged{PlaybackPosition::create(25000ms, 60000ms)}
-    );
+    svc.onEngineEventForGeneration(genA, aurora::playback::events::PositionChanged{
+                                             PlaybackPosition::create(25000ms, 60000ms)});
     dispatcher.pumpAll();
     REQUIRE(svc.position().position == 0ms);
 }
 
-TEST_CASE("PlaybackService::seek leaves state unchanged in Ended when engine seek fails", "[app][seek]") {
+TEST_CASE("PlaybackService::seek leaves state unchanged in Ended when engine seek fails",
+          "[app][seek]") {
     struct FailingSeekEngine final : public aurora::playback::IPlaybackEngine {
         MockEngine inner;
         explicit FailingSeekEngine(aurora::app::concurrency::IDispatcher* d) : inner(nullptr, d) {}
@@ -218,39 +237,65 @@ TEST_CASE("PlaybackService::seek leaves state unchanged in Ended when engine see
         Result<void> load(const MediaLocator& l, const aurora::playback::LoadOptions& o) override {
             return inner.load(l, o);
         }
-        Result<void> play() override { return inner.play(); }
-        Result<void> pause() override { return inner.pause(); }
-        Result<void> stop() override { return inner.stop(); }
-        Result<void> seek(const aurora::playback::SeekRequest&) override {
-            return Result<void>::err(makeError(ErrorCode::PlaybackSeekFailed, "error.playback.seek_failed"));
+        Result<void> play() override {
+            return inner.play();
         }
-        Result<void> setVolume(double v) override { return inner.setVolume(v); }
-        Result<void> setMute(bool m) override { return inner.setMute(m); }
-        Result<void> setSpeed(double s) override { return inner.setSpeed(s); }
+        Result<void> pause() override {
+            return inner.pause();
+        }
+        Result<void> stop() override {
+            return inner.stop();
+        }
+        Result<void> seek(const aurora::playback::SeekRequest&) override {
+            return Result<void>::err(
+                makeError(ErrorCode::PlaybackSeekFailed, "error.playback.seek_failed"));
+        }
+        Result<void> setVolume(double v) override {
+            return inner.setVolume(v);
+        }
+        Result<void> setMute(bool m) override {
+            return inner.setMute(m);
+        }
+        Result<void> setSpeed(double s) override {
+            return inner.setSpeed(s);
+        }
         Result<void> selectTrack(TrackKind k, std::optional<std::int64_t> id) override {
             return inner.selectTrack(k, id);
         }
         Result<void> addExternalSubtitle(const MediaLocator& l) override {
             return inner.addExternalSubtitle(l);
         }
-        Result<void> setAudioDelay(std::chrono::milliseconds d) override { return inner.setAudioDelay(d); }
-        Result<void> setSubtitleDelay(std::chrono::milliseconds d) override { return inner.setSubtitleDelay(d); }
-        [[nodiscard]] Result<aurora::playback::PropertyValue> getProperty(std::string_view n) const override {
+        Result<void> setAudioDelay(std::chrono::milliseconds d) override {
+            return inner.setAudioDelay(d);
+        }
+        Result<void> setSubtitleDelay(std::chrono::milliseconds d) override {
+            return inner.setSubtitleDelay(d);
+        }
+        [[nodiscard]] Result<aurora::playback::PropertyValue>
+        getProperty(std::string_view n) const override {
             return inner.getProperty(n);
         }
-        Result<void> setProperty(std::string_view n, const aurora::playback::PropertyValue& v) override {
+        Result<void> setProperty(std::string_view n,
+                                 const aurora::playback::PropertyValue& v) override {
             return inner.setProperty(n, v);
         }
-        aurora::playback::SubscriptionId subscribe(aurora::playback::IEngineEventListener* l) override {
+        aurora::playback::SubscriptionId
+        subscribe(aurora::playback::IEngineEventListener* l) override {
             return inner.subscribe(l);
         }
-        void unsubscribe(aurora::playback::SubscriptionId id) override { inner.unsubscribe(id); }
-        void shutdown() noexcept override { inner.shutdown(); }
+        void unsubscribe(aurora::playback::SubscriptionId id) override {
+            inner.unsubscribe(id);
+        }
+        void shutdown() noexcept override {
+            inner.shutdown();
+        }
     };
 
     struct StateTracker final : public IPlaybackServiceObserver {
         std::vector<PlaybackState> states{};
-        void onPlaybackStateChanged(PlaybackState st) override { states.push_back(st); }
+        void onPlaybackStateChanged(PlaybackState st) override {
+            states.push_back(st);
+        }
         void onPlaybackPositionChanged(const PlaybackPosition&) override {}
         void onPlaybackError(const Error&) override {}
     };
@@ -274,7 +319,8 @@ TEST_CASE("PlaybackService::seek leaves state unchanged in Ended when engine see
     observer.states.clear();
 
     Result<void> seekRes = Result<void>::ok();
-    svc.seek(PlaybackSeekTarget{false, true, 5000ms}, [&](Result<void> r) { seekRes = std::move(r); });
+    svc.seek(PlaybackSeekTarget{false, true, 5000ms},
+             [&](Result<void> r) { seekRes = std::move(r); });
     REQUIRE(seekRes.isErr());
     REQUIRE(seekRes.error().code == ErrorCode::PlaybackSeekFailed);
     REQUIRE(svc.state() == PlaybackState::Ended);

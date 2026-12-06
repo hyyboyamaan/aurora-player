@@ -71,12 +71,13 @@ using JsonObject = std::map<std::string, JsonValue>;
 using JsonArray = std::vector<JsonValue>;
 
 struct JsonValue {
-    using Storage = std::variant<std::nullptr_t, bool, std::int64_t, double, std::string, JsonArray, JsonObject>;
+    using Storage = std::variant<std::nullptr_t, bool, std::int64_t, double, std::string, JsonArray,
+                                 JsonObject>;
     Storage data{nullptr};
 };
 
 class JsonParser {
-public:
+  public:
     explicit JsonParser(std::string_view input) : input_(input) {}
 
     errors::Result<JsonValue> parseRoot() {
@@ -95,13 +96,11 @@ public:
         return val;
     }
 
-private:
+  private:
     static errors::Result<JsonValue> err(std::string detail) {
-        return errors::Result<JsonValue>::err(errors::makeError(
-            errors::ErrorCode::PersistenceCorruptData,
-            "error.playlist.malformed_json",
-            std::move(detail)
-        ));
+        return errors::Result<JsonValue>::err(
+            errors::makeError(errors::ErrorCode::PersistenceCorruptData,
+                              "error.playlist.malformed_json", std::move(detail)));
     }
 
     void skipWs() noexcept {
@@ -167,7 +166,8 @@ private:
                 return errors::Result<std::string>::ok(std::move(out));
             }
             if (ch == '\0' || ch < 0x20U) {
-                return errors::Result<std::string>::err(err("unescaped control/NUL byte in string").error());
+                return errors::Result<std::string>::err(
+                    err("unescaped control/NUL byte in string").error());
             }
             if (ch == '\\') {
                 if (pos_ >= input_.size()) {
@@ -175,27 +175,46 @@ private:
                 }
                 const char esc = input_[pos_++];
                 switch (esc) {
-                case '"': out.push_back('"'); break;
-                case '\\': out.push_back('\\'); break;
-                case '/': out.push_back('/'); break;
-                case 'b': out.push_back('\b'); break;
-                case 'f': out.push_back('\f'); break;
-                case 'n': out.push_back('\n'); break;
-                case 'r': out.push_back('\r'); break;
-                case 't': out.push_back('\t'); break;
+                case '"':
+                    out.push_back('"');
+                    break;
+                case '\\':
+                    out.push_back('\\');
+                    break;
+                case '/':
+                    out.push_back('/');
+                    break;
+                case 'b':
+                    out.push_back('\b');
+                    break;
+                case 'f':
+                    out.push_back('\f');
+                    break;
+                case 'n':
+                    out.push_back('\n');
+                    break;
+                case 'r':
+                    out.push_back('\r');
+                    break;
+                case 't':
+                    out.push_back('\t');
+                    break;
                 case 'u': {
                     if (pos_ + 4 > input_.size()) {
-                        return errors::Result<std::string>::err(err("incomplete \\u escape").error());
+                        return errors::Result<std::string>::err(
+                            err("incomplete \\u escape").error());
                     }
                     std::uint32_t cp = 0;
                     const auto hex = input_.substr(pos_, 4);
                     const auto [ptr, ec] = std::from_chars(hex.data(), hex.data() + 4, cp, 16);
                     if (ec != std::errc{} || ptr != hex.data() + 4) {
-                        return errors::Result<std::string>::err(err("invalid \\u hex escape").error());
+                        return errors::Result<std::string>::err(
+                            err("invalid \\u hex escape").error());
                     }
                     pos_ += 4;
                     if (cp == 0) {
-                        return errors::Result<std::string>::err(err("embedded \\u0000 NUL forbidden").error());
+                        return errors::Result<std::string>::err(
+                            err("embedded \\u0000 NUL forbidden").error());
                     }
                     if (cp < 0x80U) {
                         out.push_back(static_cast<char>(cp));
@@ -216,7 +235,8 @@ private:
                 out.push_back(static_cast<char>(ch));
             }
             if (out.size() > PlaylistLimits::kMaxLocatorLength * 2) {
-                return errors::Result<std::string>::err(err("JSON string exceeds maximum length").error());
+                return errors::Result<std::string>::err(
+                    err("JSON string exceeds maximum length").error());
             }
         }
         return errors::Result<std::string>::err(err("unterminated JSON string").error());
@@ -413,20 +433,17 @@ errors::Result<Playlist> deserializePlaylistFromJson(std::string_view json) {
     const auto* rootObj = std::get_if<JsonObject>(&rootRes.value().data);
     if (rootObj == nullptr) {
         return errors::Result<Playlist>::err(errors::makeError(
-            errors::ErrorCode::PersistenceCorruptData,
-            "error.playlist.invalid_root",
-            "playlist root must be a JSON object"
-        ));
+            errors::ErrorCode::PersistenceCorruptData, "error.playlist.invalid_root",
+            "playlist root must be a JSON object"));
     }
 
     const auto* verVal = findKey(*rootObj, "schemaVersion");
     const auto* verInt = verVal ? std::get_if<std::int64_t>(&verVal->data) : nullptr;
-    if (verInt == nullptr || *verInt != static_cast<std::int64_t>(Playlist::kCurrentSchemaVersion)) {
+    if (verInt == nullptr ||
+        *verInt != static_cast<std::int64_t>(Playlist::kCurrentSchemaVersion)) {
         return errors::Result<Playlist>::err(errors::makeError(
-            errors::ErrorCode::ConfigurationInvalid,
-            "error.playlist.unsupported_schema",
-            "unsupported or missing playlist schemaVersion"
-        ));
+            errors::ErrorCode::ConfigurationInvalid, "error.playlist.unsupported_schema",
+            "unsupported or missing playlist schemaVersion"));
     }
 
     const auto* idVal = findKey(*rootObj, "id");
@@ -438,10 +455,8 @@ errors::Result<Playlist> deserializePlaylistFromJson(std::string_view json) {
 
     if (!idStr || !nameStr || !entriesArr) {
         return errors::Result<Playlist>::err(errors::makeError(
-            errors::ErrorCode::PersistenceCorruptData,
-            "error.playlist.missing_fields",
-            "playlist missing required id, name, or entries"
-        ));
+            errors::ErrorCode::PersistenceCorruptData, "error.playlist.missing_fields",
+            "playlist missing required id, name, or entries"));
     }
 
     Playlist playlist;
@@ -452,10 +467,8 @@ errors::Result<Playlist> deserializePlaylistFromJson(std::string_view json) {
         const auto* createdInt = std::get_if<std::int64_t>(&createdVal->data);
         if (!createdInt) {
             return errors::Result<Playlist>::err(errors::makeError(
-                errors::ErrorCode::PersistenceCorruptData,
-                "error.playlist.invalid_timestamp",
-                "createdAtEpochMs must be an integer"
-            ));
+                errors::ErrorCode::PersistenceCorruptData, "error.playlist.invalid_timestamp",
+                "createdAtEpochMs must be an integer"));
         }
         playlist.createdAtEpochMs = *createdInt;
     }
@@ -464,20 +477,16 @@ errors::Result<Playlist> deserializePlaylistFromJson(std::string_view json) {
         const auto* modInt = std::get_if<std::int64_t>(&modVal->data);
         if (!modInt) {
             return errors::Result<Playlist>::err(errors::makeError(
-                errors::ErrorCode::PersistenceCorruptData,
-                "error.playlist.invalid_timestamp",
-                "modifiedAtEpochMs must be an integer"
-            ));
+                errors::ErrorCode::PersistenceCorruptData, "error.playlist.invalid_timestamp",
+                "modifiedAtEpochMs must be an integer"));
         }
         playlist.modifiedAtEpochMs = *modInt;
     }
 
     if (entriesArr->size() > PlaylistLimits::kMaxEntries) {
         return errors::Result<Playlist>::err(errors::makeError(
-            errors::ErrorCode::ConfigurationInvalid,
-            "error.playlist.too_many_entries",
-            "playlist entry count exceeds maximum limit"
-        ));
+            errors::ErrorCode::ConfigurationInvalid, "error.playlist.too_many_entries",
+            "playlist entry count exceeds maximum limit"));
     }
 
     playlist.entries.reserve(entriesArr->size());
@@ -485,10 +494,8 @@ errors::Result<Playlist> deserializePlaylistFromJson(std::string_view json) {
         const auto* entryObj = std::get_if<JsonObject>(&elem.data);
         if (!entryObj) {
             return errors::Result<Playlist>::err(errors::makeError(
-                errors::ErrorCode::PersistenceCorruptData,
-                "error.playlist.invalid_entry",
-                "playlist entry must be an object"
-            ));
+                errors::ErrorCode::PersistenceCorruptData, "error.playlist.invalid_entry",
+                "playlist entry must be an object"));
         }
 
         const auto* eIdVal = findKey(*entryObj, "id");
@@ -502,10 +509,8 @@ errors::Result<Playlist> deserializePlaylistFromJson(std::string_view json) {
 
         if (!eId || !eKind || !eLoc || !eTitle) {
             return errors::Result<Playlist>::err(errors::makeError(
-                errors::ErrorCode::PersistenceCorruptData,
-                "error.playlist.invalid_entry",
-                "playlist entry missing required fields"
-            ));
+                errors::ErrorCode::PersistenceCorruptData, "error.playlist.invalid_entry",
+                "playlist entry missing required fields"));
         }
 
         std::optional<std::chrono::milliseconds> duration;
@@ -513,20 +518,15 @@ errors::Result<Playlist> deserializePlaylistFromJson(std::string_view json) {
             const auto* durInt = std::get_if<std::int64_t>(&durVal->data);
             if (!durInt) {
                 return errors::Result<Playlist>::err(errors::makeError(
-                    errors::ErrorCode::PersistenceCorruptData,
-                    "error.playlist.invalid_duration",
-                    "durationMs must be an integer"
-                ));
+                    errors::ErrorCode::PersistenceCorruptData, "error.playlist.invalid_duration",
+                    "durationMs must be an integer"));
             }
             duration = std::chrono::milliseconds{*durInt};
         }
 
-        errors::Result<media::MediaLocator> locRes =
-            errors::Result<media::MediaLocator>::err(errors::makeError(
-                errors::ErrorCode::ConfigurationInvalid,
-                "error.playlist.invalid_locator_kind",
-                "unknown locatorKind"
-            ));
+        errors::Result<media::MediaLocator> locRes = errors::Result<media::MediaLocator>::err(
+            errors::makeError(errors::ErrorCode::ConfigurationInvalid,
+                              "error.playlist.invalid_locator_kind", "unknown locatorKind"));
 
         if (*eKind == "local_path") {
             locRes = media::MediaLocator::fromLocalPath(*eLoc);

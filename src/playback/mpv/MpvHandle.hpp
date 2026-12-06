@@ -7,11 +7,13 @@ namespace aurora::playback::mpv {
 /// Move-only RAII wrapper for mpv_handle*.
 /// Always terminates and destroys the handle via mpv_terminate_destroy().
 class MpvHandle final {
-public:
+  public:
     MpvHandle() noexcept = default;
     explicit MpvHandle(mpv_handle* handle) noexcept : handle_(handle) {}
 
-    ~MpvHandle() { reset(); }
+    ~MpvHandle() {
+        reset();
+    }
 
     MpvHandle(const MpvHandle&) = delete;
     MpvHandle& operator=(const MpvHandle&) = delete;
@@ -26,8 +28,12 @@ public:
         return *this;
     }
 
-    [[nodiscard]] mpv_handle* get() const noexcept { return handle_; }
-    [[nodiscard]] explicit operator bool() const noexcept { return handle_ != nullptr; }
+    [[nodiscard]] mpv_handle* get() const noexcept {
+        return handle_;
+    }
+    [[nodiscard]] explicit operator bool() const noexcept {
+        return handle_ != nullptr;
+    }
 
     mpv_handle* release() noexcept {
         mpv_handle* tmp = handle_;
@@ -42,7 +48,7 @@ public:
         handle_ = next;
     }
 
-private:
+  private:
     mpv_handle* handle_{nullptr};
 };
 

@@ -7,7 +7,8 @@ using namespace aurora::domain::media;
 using namespace aurora::playback;
 using namespace aurora::playback::mpv;
 
-TEST_CASE("MpvEngine initializes and shuts down cleanly across 200 cycles", "[playback][mpv_lifecycle]") {
+TEST_CASE("MpvEngine initializes and shuts down cleanly across 200 cycles",
+          "[playback][mpv_lifecycle]") {
     for (int i = 0; i < 200; ++i) {
         MpvEngine engine(MpvEngineConfig{.vo = "null", .ao = "null", .allowNetwork = false});
         REQUIRE(engine.isInitialized());

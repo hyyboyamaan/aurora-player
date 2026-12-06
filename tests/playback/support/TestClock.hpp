@@ -5,13 +5,13 @@
 namespace aurora::tests::playback {
 
 class ITestClock {
-public:
+  public:
     virtual ~ITestClock() = default;
     [[nodiscard]] virtual std::chrono::milliseconds nowMs() const noexcept = 0;
 };
 
 class FakeClock final : public ITestClock {
-public:
+  public:
     explicit FakeClock(std::chrono::milliseconds initial = std::chrono::milliseconds{0}) noexcept
         : now_(initial) {}
 
@@ -29,7 +29,7 @@ public:
         now_ = tp;
     }
 
-private:
+  private:
     std::chrono::milliseconds now_;
 };
 

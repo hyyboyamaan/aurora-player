@@ -5,7 +5,6 @@
 #include "support/MockEngine.hpp"
 
 #include <catch2/catch_test_macros.hpp>
-
 #include <chrono>
 #include <cstdint>
 #include <limits>
@@ -26,17 +25,31 @@ using namespace std::chrono_literals;
 namespace {
 
 class AlwaysExistsFs final : public IFileSystem {
-public:
-    bool exists(std::string_view) const noexcept override { return true; }
-    Result<void> ensureDirectory(std::string_view) override { return Result<void>::ok(); }
-    Result<std::string> readFile(std::string_view) const override { return Result<std::string>::ok({}); }
+  public:
+    bool exists(std::string_view) const noexcept override {
+        return true;
+    }
+    Result<void> ensureDirectory(std::string_view) override {
+        return Result<void>::ok();
+    }
+    Result<std::string> readFile(std::string_view) const override {
+        return Result<std::string>::ok({});
+    }
     Result<void> writeTempAndSync(std::string_view, std::string_view) override {
         return Result<void>::ok();
     }
-    Result<void> renameFile(std::string_view, std::string_view) override { return Result<void>::ok(); }
-    Result<void> copyFile(std::string_view, std::string_view) override { return Result<void>::ok(); }
-    Result<void> removeFile(std::string_view) override { return Result<void>::ok(); }
-    Result<void> removeDirectoryRecursive(std::string_view) override { return Result<void>::ok(); }
+    Result<void> renameFile(std::string_view, std::string_view) override {
+        return Result<void>::ok();
+    }
+    Result<void> copyFile(std::string_view, std::string_view) override {
+        return Result<void>::ok();
+    }
+    Result<void> removeFile(std::string_view) override {
+        return Result<void>::ok();
+    }
+    Result<void> removeDirectoryRecursive(std::string_view) override {
+        return Result<void>::ok();
+    }
 };
 
 struct RecordingDelayObserver final : public IPlaybackServiceObserver {
@@ -56,7 +69,8 @@ struct RecordingDelayObserver final : public IPlaybackServiceObserver {
 
 } // namespace
 
-TEST_CASE("Audio and subtitle delays enforce +/-60s bounds and reject NaN/Inf/overflow", "[app][delays]") {
+TEST_CASE("Audio and subtitle delays enforce +/-60s bounds and reject NaN/Inf/overflow",
+          "[app][delays]") {
     ManualDispatcher dispatcher;
     MockEngine engine(nullptr, &dispatcher);
     AlwaysExistsFs fs;
@@ -103,7 +117,8 @@ TEST_CASE("Rapid repeated 50ms/100ms delay steps accumulate and reset cleanly", 
 
     for (int i = 0; i < 5; ++i) {
         REQUIRE(svc.adjustSubDelay(PlaybackService::kDelayStepSmall).isOk()); // +50ms * 5 = +250ms
-        REQUIRE(svc.adjustAudioDelay(-PlaybackService::kDelayStepLarge).isOk()); // -100ms * 5 = -500ms
+        REQUIRE(
+            svc.adjustAudioDelay(-PlaybackService::kDelayStepLarge).isOk()); // -100ms * 5 = -500ms
     }
     dispatcher.pumpAll();
     REQUIRE(svc.subDelay() == 250ms);
@@ -120,7 +135,9 @@ TEST_CASE("Rapid repeated 50ms/100ms delay steps accumulate and reset cleanly", 
     REQUIRE(obs.audioDelays.back() == 0);
 }
 
-TEST_CASE("Delays reapply after load and engine recreation, and reset on new file unless history enabled", "[app][delays]") {
+TEST_CASE(
+    "Delays reapply after load and engine recreation, and reset on new file unless history enabled",
+    "[app][delays]") {
     ManualDispatcher dispatcher;
     MockEngine engine(nullptr, &dispatcher);
     AlwaysExistsFs fs;
@@ -171,26 +188,44 @@ TEST_CASE("Delays reapply after load and engine recreation, and reset on new fil
     REQUIRE(svc.audioDelay() == 200ms);
 }
 
-TEST_CASE("Delay PropertyChanged echo suppression prevents feedback loop and handles in-flight stop race", "[app][delays]") {
+TEST_CASE(
+    "Delay PropertyChanged echo suppression prevents feedback loop and handles in-flight stop race",
+    "[app][delays]") {
     class StopDuringDelayEngine final : public aurora::playback::IPlaybackEngine {
-    public:
+      public:
         explicit StopDuringDelayEngine(aurora::app::concurrency::IDispatcher* dispatcher)
             : inner_(nullptr, dispatcher) {}
 
         PlaybackService* service{nullptr};
         bool stopOnDelay{false};
 
-        PlaybackCapabilities capabilities() const noexcept override { return inner_.capabilities(); }
+        PlaybackCapabilities capabilities() const noexcept override {
+            return inner_.capabilities();
+        }
         Result<void> load(const MediaLocator& l, const aurora::playback::LoadOptions& o) override {
             return inner_.load(l, o);
         }
-        Result<void> play() override { return inner_.play(); }
-        Result<void> pause() override { return inner_.pause(); }
-        Result<void> stop() override { return inner_.stop(); }
-        Result<void> seek(const aurora::playback::SeekRequest& r) override { return inner_.seek(r); }
-        Result<void> setVolume(double v) override { return inner_.setVolume(v); }
-        Result<void> setMute(bool m) override { return inner_.setMute(m); }
-        Result<void> setSpeed(double s) override { return inner_.setSpeed(s); }
+        Result<void> play() override {
+            return inner_.play();
+        }
+        Result<void> pause() override {
+            return inner_.pause();
+        }
+        Result<void> stop() override {
+            return inner_.stop();
+        }
+        Result<void> seek(const aurora::playback::SeekRequest& r) override {
+            return inner_.seek(r);
+        }
+        Result<void> setVolume(double v) override {
+            return inner_.setVolume(v);
+        }
+        Result<void> setMute(bool m) override {
+            return inner_.setMute(m);
+        }
+        Result<void> setSpeed(double s) override {
+            return inner_.setSpeed(s);
+        }
         Result<void> selectTrack(TrackKind k, std::optional<std::int64_t> id) override {
             return inner_.selectTrack(k, id);
         }
@@ -211,19 +246,31 @@ TEST_CASE("Delay PropertyChanged echo suppression prevents feedback loop and han
         Result<aurora::playback::PropertyValue> getProperty(std::string_view n) const override {
             return inner_.getProperty(n);
         }
-        Result<void> setProperty(std::string_view n, const aurora::playback::PropertyValue& v) override {
+        Result<void> setProperty(std::string_view n,
+                                 const aurora::playback::PropertyValue& v) override {
             return inner_.setProperty(n, v);
         }
-        aurora::playback::SubscriptionId subscribe(aurora::playback::IEngineEventListener* l) override {
+        aurora::playback::SubscriptionId
+        subscribe(aurora::playback::IEngineEventListener* l) override {
             return inner_.subscribe(l);
         }
-        void unsubscribe(aurora::playback::SubscriptionId id) override { inner_.unsubscribe(id); }
-        void shutdown() noexcept override { inner_.shutdown(); }
-        void completeLoad() { inner_.completeLoad(); }
-        std::size_t setAudioDelayCount() const noexcept { return inner_.setAudioDelayCount(); }
-        std::size_t setSubDelayCount() const noexcept { return inner_.setSubDelayCount(); }
+        void unsubscribe(aurora::playback::SubscriptionId id) override {
+            inner_.unsubscribe(id);
+        }
+        void shutdown() noexcept override {
+            inner_.shutdown();
+        }
+        void completeLoad() {
+            inner_.completeLoad();
+        }
+        std::size_t setAudioDelayCount() const noexcept {
+            return inner_.setAudioDelayCount();
+        }
+        std::size_t setSubDelayCount() const noexcept {
+            return inner_.setSubDelayCount();
+        }
 
-    private:
+      private:
         MockEngine inner_;
     };
 

@@ -64,15 +64,13 @@ struct TransitionRule {
 };
 
 class PlaybackStateMachine {
-public:
+  public:
     static constexpr std::size_t kStateCount = 7;
     static constexpr std::size_t kEventCount = 10;
     static constexpr std::size_t kTableSize = kStateCount * kEventCount;
 
-    [[nodiscard]] static errors::Result<Transition> transition(
-        PlaybackState current,
-        PlaybackEvent event
-    ) noexcept;
+    [[nodiscard]] static errors::Result<Transition> transition(PlaybackState current,
+                                                               PlaybackEvent event) noexcept;
 
     [[nodiscard]] static const std::array<TransitionRule, kTableSize>& table() noexcept;
 };

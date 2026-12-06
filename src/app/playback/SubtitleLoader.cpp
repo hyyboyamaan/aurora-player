@@ -50,10 +50,8 @@ bool isAllowedSubtitleExtension(std::string_view path) noexcept {
     return ext == "srt" || ext == "ass" || ext == "ssa" || ext == "vtt" || ext == "sub";
 }
 
-SubtitleEncodingResult detectSubtitleEncoding(
-    std::string_view bytes,
-    std::string_view fallbackCodepage
-) {
+SubtitleEncodingResult detectSubtitleEncoding(std::string_view bytes,
+                                              std::string_view fallbackCodepage) {
     SubtitleEncodingResult result{};
     if (bytes.empty()) {
         result.isEmpty = true;
@@ -61,14 +59,12 @@ SubtitleEncodingResult detectSubtitleEncoding(
     }
 
     // Check BOMs first
-    if (bytes.size() >= 3 &&
-        static_cast<unsigned char>(bytes[0]) == 0xEFU &&
+    if (bytes.size() >= 3 && static_cast<unsigned char>(bytes[0]) == 0xEFU &&
         static_cast<unsigned char>(bytes[1]) == 0xBBU &&
         static_cast<unsigned char>(bytes[2]) == 0xBFU) {
         result.encoding = SubtitleEncoding::Utf8Bom;
         bytes.remove_prefix(3);
-    } else if (bytes.size() >= 2 &&
-               static_cast<unsigned char>(bytes[0]) == 0xFFU &&
+    } else if (bytes.size() >= 2 && static_cast<unsigned char>(bytes[0]) == 0xFFU &&
                static_cast<unsigned char>(bytes[1]) == 0xFEU) {
         result.encoding = SubtitleEncoding::Utf16LeBom;
         bytes.remove_prefix(2);
@@ -77,8 +73,7 @@ SubtitleEncodingResult detectSubtitleEncoding(
             result.warningKey = "warning.subtitle.poor_decode";
         }
         return result;
-    } else if (bytes.size() >= 2 &&
-               static_cast<unsigned char>(bytes[0]) == 0xFEU &&
+    } else if (bytes.size() >= 2 && static_cast<unsigned char>(bytes[0]) == 0xFEU &&
                static_cast<unsigned char>(bytes[1]) == 0xFFU) {
         result.encoding = SubtitleEncoding::Utf16BeBom;
         bytes.remove_prefix(2);
@@ -152,9 +147,7 @@ SubtitleEncodingResult detectSubtitleEncoding(
             continue;
         }
         // Check for literal U+FFFD (EF BF BD)
-        if (seqLen == 3 &&
-            b0 == 0xEFU &&
-            static_cast<unsigned char>(bytes[i + 1]) == 0xBFU &&
+        if (seqLen == 3 && b0 == 0xEFU && static_cast<unsigned char>(bytes[i + 1]) == 0xBFU &&
             static_cast<unsigned char>(bytes[i + 2]) == 0xBDU) {
             ++badUnits;
         }
@@ -162,14 +155,13 @@ SubtitleEncodingResult detectSubtitleEncoding(
         i += seqLen;
     }
 
-    const double ratio = totalUnits > 0
-        ? static_cast<double>(badUnits) / static_cast<double>(totalUnits)
-        : 0.0;
+    const double ratio =
+        totalUnits > 0 ? static_cast<double>(badUnits) / static_cast<double>(totalUnits) : 0.0;
     result.replacementRatio = ratio;
 
-    const double controlRatio = bytes.size() > 0
-        ? static_cast<double>(controlBytes) / static_cast<double>(bytes.size())
-        : 0.0;
+    const double controlRatio =
+        bytes.size() > 0 ? static_cast<double>(controlBytes) / static_cast<double>(bytes.size())
+                         : 0.0;
 
     if (hasNul || controlRatio > 0.15) {
         result.isBinary = true;
@@ -188,12 +180,10 @@ SubtitleEncodingResult detectSubtitleEncoding(
     return result;
 }
 
-std::vector<std::string> discoverSiblingSubtitles(
-    std::string_view mediaPath,
-    const std::vector<std::string>& directoryEntries,
-    bool autoDiscoveryEnabled,
-    std::size_t maxCandidates
-) {
+std::vector<std::string> discoverSiblingSubtitles(std::string_view mediaPath,
+                                                  const std::vector<std::string>& directoryEntries,
+                                                  bool autoDiscoveryEnabled,
+                                                  std::size_t maxCandidates) {
     if (!autoDiscoveryEnabled || maxCandidates == 0) {
         return {};
     }

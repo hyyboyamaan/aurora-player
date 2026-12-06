@@ -22,7 +22,7 @@ void* qtGetProcAddress(void* /*ctx*/, const char* name) {
 }
 
 class VideoSurfaceRenderer final : public QQuickFramebufferObject::Renderer {
-public:
+  public:
     explicit VideoSurfaceRenderer(VideoSurface* surface) : surface_(surface) {}
 
     ~VideoSurfaceRenderer() override {
@@ -87,8 +87,7 @@ public:
                             weak->notifyRenderError(msg);
                         }
                     },
-                    Qt::QueuedConnection
-                );
+                    Qt::QueuedConnection);
                 return;
             }
 
@@ -105,8 +104,7 @@ public:
                         weak->notifyRenderError(QString{});
                     }
                 },
-                Qt::QueuedConnection
-            );
+                Qt::QueuedConnection);
         }
     }
 
@@ -137,7 +135,7 @@ public:
         QQuickOpenGLUtils::resetOpenGLState();
     }
 
-private:
+  private:
     QPointer<VideoSurface> surface_{};
     QQuickWindow* window_{nullptr};
     aurora::playback::IVideoRenderer* renderer_{nullptr};
@@ -197,13 +195,13 @@ void VideoSurface::onWindowChanged(QQuickWindow* window) {
         return;
     }
     if (connectedWindow_ != nullptr) {
-        disconnect(connectedWindow_, &QQuickWindow::sceneGraphInvalidated,
-                   this, &VideoSurface::onSceneGraphInvalidated);
+        disconnect(connectedWindow_, &QQuickWindow::sceneGraphInvalidated, this,
+                   &VideoSurface::onSceneGraphInvalidated);
     }
     connectedWindow_ = window;
     if (connectedWindow_ != nullptr) {
-        connect(connectedWindow_, &QQuickWindow::sceneGraphInvalidated,
-                this, &VideoSurface::onSceneGraphInvalidated, Qt::DirectConnection);
+        connect(connectedWindow_, &QQuickWindow::sceneGraphInvalidated, this,
+                &VideoSurface::onSceneGraphInvalidated, Qt::DirectConnection);
     }
 }
 

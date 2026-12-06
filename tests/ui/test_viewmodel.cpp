@@ -1,11 +1,13 @@
+// clang-format off
 #include "support/MockEngine.hpp"
+// clang-format on
+
+#include "aurora/app/concurrency/ManualDispatcher.hpp"
 #include "aurora/ui/bridge/AppViewModel.hpp"
 #include "aurora/ui/bridge/PlaybackViewModel.hpp"
-#include "aurora/app/concurrency/ManualDispatcher.hpp"
 
 #include <QSignalSpy>
 #include <QtTest/QtTest>
-
 #include <chrono>
 
 using namespace aurora::app::concurrency;
@@ -19,7 +21,7 @@ using namespace std::chrono_literals;
 namespace {
 
 class EngineToVmListener final : public IEngineEventListener {
-public:
+  public:
     explicit EngineToVmListener(PlaybackViewModel& vm) : vm_(vm) {}
 
     void onEngineEvent(const EngineEvent& event) override {
@@ -32,7 +34,7 @@ public:
         }
     }
 
-private:
+  private:
     PlaybackViewModel& vm_;
 };
 
@@ -41,7 +43,7 @@ private:
 class ViewModelBridgeTest final : public QObject {
     Q_OBJECT
 
-private slots:
+  private slots:
     void mockEngineEventsUpdateViewModelProperties() {
         ManualDispatcher dispatcher;
         MockEngine engine;

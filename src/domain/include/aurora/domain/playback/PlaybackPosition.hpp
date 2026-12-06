@@ -9,10 +9,9 @@ struct PlaybackPosition {
     std::chrono::milliseconds position{0};
     std::optional<std::chrono::milliseconds> duration{std::nullopt};
 
-    [[nodiscard]] static PlaybackPosition create(
-        std::chrono::milliseconds position,
-        std::optional<std::chrono::milliseconds> duration = std::nullopt
-    ) noexcept;
+    [[nodiscard]] static PlaybackPosition
+    create(std::chrono::milliseconds position,
+           std::optional<std::chrono::milliseconds> duration = std::nullopt) noexcept;
 
     [[nodiscard]] bool isKnownDuration() const noexcept;
     [[nodiscard]] bool isZeroLength() const noexcept;

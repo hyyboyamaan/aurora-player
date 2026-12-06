@@ -4,7 +4,6 @@
 #include "aurora/playback/mpv/MpvEngine.hpp"
 
 #include <catch2/catch_test_macros.hpp>
-
 #include <chrono>
 #include <filesystem>
 #include <fstream>
@@ -25,7 +24,7 @@ struct ScenarioTimingRecord {
 };
 
 class ScenarioTimingLog {
-public:
+  public:
     static ScenarioTimingLog& instance() {
         static ScenarioTimingLog log;
         return log;
@@ -42,7 +41,7 @@ public:
         return records_;
     }
 
-private:
+  private:
     ScenarioTimingLog() = default;
 
     static std::string escapeJson(std::string_view s) {
@@ -77,8 +76,7 @@ private:
             ofs << "    {\"name\": \"" << escapeJson(r.name) << "\""
                 << ", \"needsHw\": " << (r.needsHw ? "true" : "false")
                 << ", \"passed\": " << (r.passed ? "true" : "false")
-                << ", \"durationMs\": " << r.durationMs
-                << ", \"timeoutMs\": " << r.timeoutMs
+                << ", \"durationMs\": " << r.durationMs << ", \"timeoutMs\": " << r.timeoutMs
                 << "}";
             if (i + 1 < records_.size()) {
                 ofs << ",";
@@ -94,16 +92,13 @@ private:
 };
 
 class ScenarioContext {
-public:
+  public:
     explicit ScenarioContext(std::chrono::steady_clock::time_point deadline)
         : deadline_(deadline) {}
 
     template <typename Pred>
-    bool waitUntil(
-        aurora::playback::mpv::MpvEngine& engine,
-        aurora::app::concurrency::ManualDispatcher& dispatcher,
-        Pred&& pred
-    ) {
+    bool waitUntil(aurora::playback::mpv::MpvEngine& engine,
+                   aurora::app::concurrency::ManualDispatcher& dispatcher, Pred&& pred) {
         while (!pred()) {
             engine.pumpEvents();
             dispatcher.pumpAll();
@@ -122,7 +117,7 @@ public:
         return deadline_;
     }
 
-private:
+  private:
     std::chrono::steady_clock::time_point deadline_;
 };
 
@@ -141,8 +136,7 @@ inline void runPlaybackScenario(const PlaybackScenario& scenario) {
     try {
         scenario.body(ctx);
         const auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(
-            std::chrono::steady_clock::now() - start
-        );
+            std::chrono::steady_clock::now() - start);
         INFO("Scenario '" << scenario.name << "' exceeded hard timeout (" << elapsed.count()
                           << "ms > " << scenario.timeout.count() << "ms)");
         REQUIRE(elapsed <= scenario.timeout);
@@ -156,8 +150,7 @@ inline void runPlaybackScenario(const PlaybackScenario& scenario) {
         });
     } catch (...) {
         const auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(
-            std::chrono::steady_clock::now() - start
-        );
+            std::chrono::steady_clock::now() - start);
         ScenarioTimingLog::instance().record(ScenarioTimingRecord{
             .name = scenario.name,
             .needsHw = scenario.needsHw,

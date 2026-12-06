@@ -3,7 +3,6 @@
 #include "aurora/domain/errors/Redaction.hpp"
 
 #include <mpv/client.h>
-
 #include <string>
 
 namespace aurora::playback::mpv {
@@ -54,8 +53,9 @@ Error translateMpvError(int mpvErr, std::string_view operation) {
     }
 
     const char* rawMsg = mpv_error_string(mpvErr);
-    const std::string detail = std::string(operation) + ": " +
-                               redactSensitiveText(rawMsg != nullptr ? rawMsg : "unknown mpv error");
+    const std::string detail =
+        std::string(operation) + ": " +
+        redactSensitiveText(rawMsg != nullptr ? rawMsg : "unknown mpv error");
     return makeError(code, std::move(key), detail, retryable);
 }
 

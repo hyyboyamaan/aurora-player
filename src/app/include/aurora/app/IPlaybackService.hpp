@@ -33,7 +33,7 @@ struct PlaybackSeekTarget {
 };
 
 class IPlaybackService {
-public:
+  public:
     using CompletionCallback = std::function<void(domain::errors::Result<void>)>;
 
     virtual ~IPlaybackService() = default;
@@ -48,19 +48,12 @@ public:
     virtual domain::errors::Result<void> setMute(bool muted) = 0;
     virtual domain::errors::Result<void> setSpeed(double speed) = 0;
 
-    virtual domain::errors::Result<void> selectTrack(
-        domain::playback::TrackKind kind,
-        std::optional<std::int64_t> trackId
-    ) = 0;
-    virtual void addExternalSubtitle(
-        const domain::media::MediaLocator& subtitleLocator,
-        bool selectNow,
-        CompletionCallback onDone
-    ) = 0;
-    void addExternalSubtitle(
-        const domain::media::MediaLocator& subtitleLocator,
-        CompletionCallback onDone
-    ) {
+    virtual domain::errors::Result<void> selectTrack(domain::playback::TrackKind kind,
+                                                     std::optional<std::int64_t> trackId) = 0;
+    virtual void addExternalSubtitle(const domain::media::MediaLocator& subtitleLocator,
+                                     bool selectNow, CompletionCallback onDone) = 0;
+    void addExternalSubtitle(const domain::media::MediaLocator& subtitleLocator,
+                             CompletionCallback onDone) {
         addExternalSubtitle(subtitleLocator, true, std::move(onDone));
     }
     virtual domain::errors::Result<void> removeExternalSubtitle(std::int64_t trackId) = 0;

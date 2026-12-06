@@ -34,7 +34,7 @@ struct NetworkUrl {
 };
 
 class MediaLocator {
-public:
+  public:
     using Variant = std::variant<LocalPath, ContentUri, NetworkUrl>;
 
     [[nodiscard]] static errors::Result<MediaLocator> fromLocalPath(std::string path);
@@ -42,9 +42,15 @@ public:
     [[nodiscard]] static errors::Result<MediaLocator> fromNetworkUrl(std::string url);
 
     [[nodiscard]] LocatorKind kind() const noexcept;
-    [[nodiscard]] bool isLocalPath() const noexcept { return kind() == LocatorKind::LocalPath; }
-    [[nodiscard]] bool isContentUri() const noexcept { return kind() == LocatorKind::ContentUri; }
-    [[nodiscard]] bool isNetworkUrl() const noexcept { return kind() == LocatorKind::NetworkUrl; }
+    [[nodiscard]] bool isLocalPath() const noexcept {
+        return kind() == LocatorKind::LocalPath;
+    }
+    [[nodiscard]] bool isContentUri() const noexcept {
+        return kind() == LocatorKind::ContentUri;
+    }
+    [[nodiscard]] bool isNetworkUrl() const noexcept {
+        return kind() == LocatorKind::NetworkUrl;
+    }
 
     [[nodiscard]] const LocalPath* asLocalPath() const noexcept {
         return std::get_if<LocalPath>(&value_);
@@ -60,7 +66,7 @@ public:
 
     bool operator==(const MediaLocator&) const = default;
 
-private:
+  private:
     explicit MediaLocator(Variant value) : value_(std::move(value)) {}
     Variant value_;
 };

@@ -103,27 +103,21 @@ PlaybackStateMachine::table() noexcept {
     return kTransitionTable;
 }
 
-errors::Result<Transition> PlaybackStateMachine::transition(
-    PlaybackState current,
-    PlaybackEvent event
-) noexcept {
+errors::Result<Transition> PlaybackStateMachine::transition(PlaybackState current,
+                                                            PlaybackEvent event) noexcept {
     for (const auto& rule : kTransitionTable) {
         if (rule.from == current && rule.event == event) {
             if (rule.to.has_value()) {
                 return errors::Result<Transition>::ok(Transition{current, event, *rule.to});
             }
             return errors::Result<Transition>::err(errors::makeError(
-                errors::ErrorCode::InternalInvalidState,
-                "error.playback.invalid_transition",
-                "invalid playback state transition"
-            ));
+                errors::ErrorCode::InternalInvalidState, "error.playback.invalid_transition",
+                "invalid playback state transition"));
         }
     }
-    return errors::Result<Transition>::err(errors::makeError(
-        errors::ErrorCode::InternalInvalidState,
-        "error.playback.invalid_transition",
-        "unknown state/event pair"
-    ));
+    return errors::Result<Transition>::err(
+        errors::makeError(errors::ErrorCode::InternalInvalidState,
+                          "error.playback.invalid_transition", "unknown state/event pair"));
 }
 
 } // namespace aurora::domain::playback

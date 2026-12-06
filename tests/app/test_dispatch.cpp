@@ -2,9 +2,8 @@
 #include "aurora/app/concurrency/ManualDispatcher.hpp"
 #include "aurora/app/concurrency/ThreadAffinity.hpp"
 
-#include <catch2/catch_test_macros.hpp>
-
 #include <atomic>
+#include <catch2/catch_test_macros.hpp>
 #include <chrono>
 #include <string>
 #include <thread>
@@ -13,7 +12,8 @@
 using namespace aurora::app::concurrency;
 using namespace std::chrono_literals;
 
-TEST_CASE("ManualDispatcher orders immediate and delayed tasks deterministically", "[app][dispatch]") {
+TEST_CASE("ManualDispatcher orders immediate and delayed tasks deterministically",
+          "[app][dispatch]") {
     ManualDispatcher dispatcher;
     REQUIRE(dispatcher.isCurrentThread());
 
@@ -58,7 +58,8 @@ TEST_CASE("SerialQueue delivers cross-thread events in strict FIFO order", "[app
     }
 }
 
-TEST_CASE("ThreadAffinityChecker passes on owning thread and triggers on wrong thread", "[app][dispatch]") {
+TEST_CASE("ThreadAffinityChecker passes on owning thread and triggers on wrong thread",
+          "[app][dispatch]") {
     std::atomic<int> violations{0};
     std::string lastContext;
     ThreadAffinityChecker checker([&](std::string_view ctx) {
@@ -71,9 +72,7 @@ TEST_CASE("ThreadAffinityChecker passes on owning thread and triggers on wrong t
     REQUIRE(violations.load() == 0);
 
     bool workerOk = true;
-    std::thread worker([&]() {
-        workerOk = checker.check("worker.illegal_call");
-    });
+    std::thread worker([&]() { workerOk = checker.check("worker.illegal_call"); });
     worker.join();
 
     REQUIRE_FALSE(workerOk);

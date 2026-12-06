@@ -1,6 +1,5 @@
-#include <mpv/client.h>
-
 #include <iostream>
+#include <mpv/client.h>
 
 int main() {
     const unsigned long version = mpv_client_api_version();

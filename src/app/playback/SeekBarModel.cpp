@@ -16,8 +16,8 @@ std::string formatMediaTime(std::chrono::milliseconds ms) {
 
     std::ostringstream oss;
     if (hours > 0) {
-        oss << hours << ":" << std::setw(2) << std::setfill('0') << minutes << ":"
-            << std::setw(2) << std::setfill('0') << seconds;
+        oss << hours << ":" << std::setw(2) << std::setfill('0') << minutes << ":" << std::setw(2)
+            << std::setfill('0') << seconds;
     } else {
         oss << std::setw(2) << std::setfill('0') << minutes << ":" << std::setw(2)
             << std::setfill('0') << seconds;
@@ -30,17 +30,13 @@ std::string formatMediaTimeSeconds(double seconds) {
         return "00:00";
     }
     const double clamped = std::min(seconds, 3.6e9); // guard overflow (~1M hours)
-    return formatMediaTime(
-        std::chrono::milliseconds{static_cast<std::int64_t>(clamped * 1000.0)}
-    );
+    return formatMediaTime(std::chrono::milliseconds{static_cast<std::int64_t>(clamped * 1000.0)});
 }
 
 SeekBarModel::SeekBarModel(const IClock* clock, std::int64_t throttleIntervalMs) noexcept
     : clock_(clock), throttleIntervalMs_(std::max<std::int64_t>(0, throttleIntervalMs)) {}
 
-void SeekBarModel::onEnginePositionChanged(
-    const domain::playback::PlaybackPosition& pos
-) noexcept {
+void SeekBarModel::onEnginePositionChanged(const domain::playback::PlaybackPosition& pos) noexcept {
     if (dragging_) {
         // Suppress engine updates while user is dragging the scrubber
         position_.duration = pos.duration;

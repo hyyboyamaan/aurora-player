@@ -18,14 +18,13 @@
 namespace aurora::tests::app {
 
 class FakePlaybackService final : public aurora::app::IPlaybackService {
-public:
+  public:
     void open(const aurora::app::PlaybackOpenRequest& request, CompletionCallback onDone) override {
         state_ = request.startPaused ? aurora::domain::playback::PlaybackState::Paused
                                      : aurora::domain::playback::PlaybackState::Playing;
         position_ = aurora::domain::playback::PlaybackPosition::create(
             request.startPosition.value_or(std::chrono::milliseconds{0}),
-            std::chrono::milliseconds{60000}
-        );
+            std::chrono::milliseconds{60000});
         if (onDone) {
             onDone(aurora::domain::errors::Result<void>::ok());
         }
@@ -76,18 +75,13 @@ public:
         return aurora::domain::errors::Result<void>::ok();
     }
 
-    aurora::domain::errors::Result<void> selectTrack(
-        aurora::domain::playback::TrackKind,
-        std::optional<std::int64_t>
-    ) override {
+    aurora::domain::errors::Result<void> selectTrack(aurora::domain::playback::TrackKind,
+                                                     std::optional<std::int64_t>) override {
         return aurora::domain::errors::Result<void>::ok();
     }
 
-    void addExternalSubtitle(
-        const aurora::domain::media::MediaLocator&,
-        bool,
-        CompletionCallback onDone
-    ) override {
+    void addExternalSubtitle(const aurora::domain::media::MediaLocator&, bool,
+                             CompletionCallback onDone) override {
         if (onDone) {
             onDone(aurora::domain::errors::Result<void>::ok());
         }
@@ -97,7 +91,8 @@ public:
         return aurora::domain::errors::Result<void>::ok();
     }
 
-    aurora::domain::errors::Result<std::uint64_t> enqueue(aurora::domain::media::MediaItem item) override {
+    aurora::domain::errors::Result<std::uint64_t>
+    enqueue(aurora::domain::media::MediaItem item) override {
         return aurora::domain::errors::Result<std::uint64_t>::ok(queue_.add(std::move(item)));
     }
 
@@ -127,7 +122,8 @@ public:
         return position_;
     }
 
-    [[nodiscard]] aurora::domain::playback::PlaybackCapabilities capabilities() const noexcept override {
+    [[nodiscard]] aurora::domain::playback::PlaybackCapabilities
+    capabilities() const noexcept override {
         return aurora::domain::playback::PlaybackCapabilities::allMvpDesktop();
     }
 
@@ -135,7 +131,7 @@ public:
         return tracks_;
     }
 
-private:
+  private:
     aurora::domain::playback::PlaybackState state_{aurora::domain::playback::PlaybackState::Idle};
     aurora::domain::playback::PlaybackPosition position_{};
     aurora::domain::queue::PlaybackQueue queue_{};
@@ -146,36 +142,26 @@ private:
 };
 
 class FakeRecentMediaStore final : public aurora::app::IRecentMediaStore {
-public:
-    aurora::domain::errors::Result<void> recordPlayed(
-        const aurora::app::RecentMediaEntry& entry
-    ) override {
+  public:
+    aurora::domain::errors::Result<void>
+    recordPlayed(const aurora::app::RecentMediaEntry& entry) override {
         remove(entry.item.id());
         entries_.insert(entries_.begin(), entry);
         return aurora::domain::errors::Result<void>::ok();
     }
 
-    aurora::domain::errors::Result<std::vector<aurora::app::RecentMediaEntry>> listRecent(
-        std::size_t limit
-    ) const override {
+    aurora::domain::errors::Result<std::vector<aurora::app::RecentMediaEntry>>
+    listRecent(std::size_t limit) const override {
         const std::size_t count = std::min(limit, entries_.size());
         return aurora::domain::errors::Result<std::vector<aurora::app::RecentMediaEntry>>::ok(
             std::vector<aurora::app::RecentMediaEntry>(
-                entries_.begin(),
-                entries_.begin() + static_cast<std::ptrdiff_t>(count)
-            )
-        );
+                entries_.begin(), entries_.begin() + static_cast<std::ptrdiff_t>(count)));
     }
 
     aurora::domain::errors::Result<void> remove(const std::string& mediaId) override {
-        entries_.erase(
-            std::remove_if(
-                entries_.begin(),
-                entries_.end(),
-                [&mediaId](const auto& e) { return e.item.id() == mediaId; }
-            ),
-            entries_.end()
-        );
+        entries_.erase(std::remove_if(entries_.begin(), entries_.end(),
+                                      [&mediaId](const auto& e) { return e.item.id() == mediaId; }),
+                       entries_.end());
         return aurora::domain::errors::Result<void>::ok();
     }
 
@@ -184,30 +170,25 @@ public:
         return aurora::domain::errors::Result<void>::ok();
     }
 
-private:
+  private:
     std::vector<aurora::app::RecentMediaEntry> entries_;
 };
 
 class FakeSettingsStore final : public aurora::app::ISettingsStore {
-public:
-    aurora::domain::errors::Result<std::optional<aurora::app::SettingValue>> get(
-        std::string_view key
-    ) const override {
+  public:
+    aurora::domain::errors::Result<std::optional<aurora::app::SettingValue>>
+    get(std::string_view key) const override {
         const auto it = map_.find(key);
         if (it == map_.end()) {
             return aurora::domain::errors::Result<std::optional<aurora::app::SettingValue>>::ok(
-                std::nullopt
-            );
+                std::nullopt);
         }
         return aurora::domain::errors::Result<std::optional<aurora::app::SettingValue>>::ok(
-            it->second
-        );
+            it->second);
     }
 
-    aurora::domain::errors::Result<void> set(
-        std::string_view key,
-        const aurora::app::SettingValue& value
-    ) override {
+    aurora::domain::errors::Result<void> set(std::string_view key,
+                                             const aurora::app::SettingValue& value) override {
         map_.insert_or_assign(std::string(key), value);
         return aurora::domain::errors::Result<void>::ok();
     }
@@ -224,40 +205,37 @@ public:
         return map_.find(key) != map_.end();
     }
 
-private:
+  private:
     std::map<std::string, aurora::app::SettingValue, std::less<>> map_;
 };
 
 class FakePlaylistStore final : public aurora::app::IPlaylistStore {
-public:
-    aurora::domain::errors::Result<void> save(const aurora::domain::playlist::Playlist& playlist) override {
+  public:
+    aurora::domain::errors::Result<void>
+    save(const aurora::domain::playlist::Playlist& playlist) override {
         store_.insert_or_assign(playlist.id, playlist);
         return aurora::domain::errors::Result<void>::ok();
     }
 
-    aurora::domain::errors::Result<aurora::domain::playlist::Playlist> load(
-        const std::string& playlistId
-    ) const override {
+    aurora::domain::errors::Result<aurora::domain::playlist::Playlist>
+    load(const std::string& playlistId) const override {
         const auto it = store_.find(playlistId);
         if (it == store_.end()) {
             return aurora::domain::errors::Result<aurora::domain::playlist::Playlist>::err(
-                aurora::domain::errors::makeError(
-                    aurora::domain::errors::ErrorCode::FileNotFound,
-                    "error.playlist.not_found"
-                )
-            );
+                aurora::domain::errors::makeError(aurora::domain::errors::ErrorCode::FileNotFound,
+                                                  "error.playlist.not_found"));
         }
         return aurora::domain::errors::Result<aurora::domain::playlist::Playlist>::ok(it->second);
     }
 
-    aurora::domain::errors::Result<std::vector<aurora::app::PlaylistSummary>> list() const override {
+    aurora::domain::errors::Result<std::vector<aurora::app::PlaylistSummary>>
+    list() const override {
         std::vector<aurora::app::PlaylistSummary> out;
         for (const auto& [id, pl] : store_) {
             out.push_back(aurora::app::PlaylistSummary{id, pl.name, pl.modifiedAtEpochMs});
         }
         return aurora::domain::errors::Result<std::vector<aurora::app::PlaylistSummary>>::ok(
-            std::move(out)
-        );
+            std::move(out));
     }
 
     aurora::domain::errors::Result<void> remove(const std::string& playlistId) override {
@@ -265,13 +243,14 @@ public:
         return aurora::domain::errors::Result<void>::ok();
     }
 
-private:
+  private:
     std::map<std::string, aurora::domain::playlist::Playlist> store_;
 };
 
 class FakeFileOpener final : public aurora::app::IFileOpener {
-public:
-    void setNextResult(aurora::domain::errors::Result<std::vector<aurora::domain::media::MediaLocator>> res) {
+  public:
+    void setNextResult(
+        aurora::domain::errors::Result<std::vector<aurora::domain::media::MediaLocator>> res) {
         nextResult_ = std::move(res);
     }
 
@@ -281,44 +260,57 @@ public:
         }
     }
 
-private:
+  private:
     aurora::domain::errors::Result<std::vector<aurora::domain::media::MediaLocator>> nextResult_{
-        aurora::domain::errors::Result<std::vector<aurora::domain::media::MediaLocator>>::ok({})
-    };
+        aurora::domain::errors::Result<std::vector<aurora::domain::media::MediaLocator>>::ok({})};
 };
 
 class FakeAppClock final : public aurora::app::IClock {
-public:
-    std::int64_t nowEpochMs() const noexcept override { return epochMs_; }
-    std::int64_t steadyNowMs() const noexcept override { return steadyMs_; }
+  public:
+    std::int64_t nowEpochMs() const noexcept override {
+        return epochMs_;
+    }
+    std::int64_t steadyNowMs() const noexcept override {
+        return steadyMs_;
+    }
 
-    void setEpochMs(std::int64_t ms) noexcept { epochMs_ = ms; }
+    void setEpochMs(std::int64_t ms) noexcept {
+        epochMs_ = ms;
+    }
     void advance(std::int64_t deltaMs) noexcept {
         epochMs_ += deltaMs;
         steadyMs_ += deltaMs;
     }
 
-private:
+  private:
     std::int64_t epochMs_{1700000000000LL};
     std::int64_t steadyMs_{0};
 };
 
 class FakeIdGenerator final : public aurora::app::IIdGenerator {
-public:
+  public:
     std::string nextId() override {
         return "id-" + std::to_string(counter_++);
     }
 
-private:
+  private:
     std::uint64_t counter_{1};
 };
 
 class FakePlatformInfo final : public aurora::app::IPlatformInfo {
-public:
-    std::string_view osName() const noexcept override { return "test-os"; }
-    bool isMobile() const noexcept override { return false; }
-    bool supportsSystemMediaKeys() const noexcept override { return true; }
-    bool supportsHardwareDecode() const noexcept override { return true; }
+  public:
+    std::string_view osName() const noexcept override {
+        return "test-os";
+    }
+    bool isMobile() const noexcept override {
+        return false;
+    }
+    bool supportsSystemMediaKeys() const noexcept override {
+        return true;
+    }
+    bool supportsHardwareDecode() const noexcept override {
+        return true;
+    }
 };
 
 } // namespace aurora::tests::app

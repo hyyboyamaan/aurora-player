@@ -5,12 +5,8 @@
 
 namespace aurora::domain::logging {
 
-void InMemoryLogger::log(
-    LogLevel level,
-    std::string_view category,
-    std::string_view message,
-    std::vector<LogField> fields
-) {
+void InMemoryLogger::log(LogLevel level, std::string_view category, std::string_view message,
+                         std::vector<LogField> fields) {
     if (!isEnabled(level)) {
         return;
     }
@@ -33,12 +29,8 @@ void InMemoryLogger::clear() {
     records_.clear();
 }
 
-void ConsoleLogger::log(
-    LogLevel level,
-    std::string_view category,
-    std::string_view message,
-    std::vector<LogField> fields
-) {
+void ConsoleLogger::log(LogLevel level, std::string_view category, std::string_view message,
+                        std::vector<LogField> fields) {
     if (!isEnabled(level) || stream_ == nullptr) {
         return;
     }

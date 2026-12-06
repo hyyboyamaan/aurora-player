@@ -20,12 +20,13 @@ using JsonObj = std::map<std::string, JsonVal, std::less<>>;
 using JsonArr = std::vector<JsonVal>;
 
 struct JsonVal {
-    using Storage = std::variant<std::nullptr_t, bool, std::int64_t, double, std::string, JsonArr, JsonObj>;
+    using Storage =
+        std::variant<std::nullptr_t, bool, std::int64_t, double, std::string, JsonArr, JsonObj>;
     Storage data{nullptr};
 };
 
 class MiniJsonParser {
-public:
+  public:
     explicit MiniJsonParser(std::string_view input) noexcept : input_(input) {}
 
     std::optional<JsonVal> parse() noexcept {
@@ -48,7 +49,7 @@ public:
         }
     }
 
-private:
+  private:
     void skipWs() noexcept {
         while (pos_ < input_.size()) {
             const char c = input_[pos_];
@@ -120,15 +121,32 @@ private:
                 }
                 const char esc = input_[pos_++];
                 switch (esc) {
-                case '"': out.push_back('"'); break;
-                case '\\': out.push_back('\\'); break;
-                case '/': out.push_back('/'); break;
-                case 'b': out.push_back('\b'); break;
-                case 'f': out.push_back('\f'); break;
-                case 'n': out.push_back('\n'); break;
-                case 'r': out.push_back('\r'); break;
-                case 't': out.push_back('\t'); break;
-                default: return std::nullopt;
+                case '"':
+                    out.push_back('"');
+                    break;
+                case '\\':
+                    out.push_back('\\');
+                    break;
+                case '/':
+                    out.push_back('/');
+                    break;
+                case 'b':
+                    out.push_back('\b');
+                    break;
+                case 'f':
+                    out.push_back('\f');
+                    break;
+                case 'n':
+                    out.push_back('\n');
+                    break;
+                case 'r':
+                    out.push_back('\r');
+                    break;
+                case 't':
+                    out.push_back('\t');
+                    break;
+                default:
+                    return std::nullopt;
                 }
             } else {
                 out.push_back(static_cast<char>(ch));
@@ -265,15 +283,9 @@ std::optional<double> asFiniteDouble(const JsonVal* val) noexcept {
     return std::nullopt;
 }
 
-void validateAndAssignDouble(
-    const JsonObj& obj,
-    std::string_view key,
-    std::string_view fullPath,
-    double minVal,
-    double maxVal,
-    double& target,
-    std::vector<std::string>& fallbackFields
-) {
+void validateAndAssignDouble(const JsonObj& obj, std::string_view key, std::string_view fullPath,
+                             double minVal, double maxVal, double& target,
+                             std::vector<std::string>& fallbackFields) {
     const auto* val = findKey(obj, key);
     if (!val) {
         fallbackFields.emplace_back(fullPath);
@@ -292,15 +304,9 @@ void validateAndAssignDouble(
     target = *num;
 }
 
-void validateAndAssignInt(
-    const JsonObj& obj,
-    std::string_view key,
-    std::string_view fullPath,
-    std::int64_t minVal,
-    std::int64_t maxVal,
-    std::int64_t& target,
-    std::vector<std::string>& fallbackFields
-) {
+void validateAndAssignInt(const JsonObj& obj, std::string_view key, std::string_view fullPath,
+                          std::int64_t minVal, std::int64_t maxVal, std::int64_t& target,
+                          std::vector<std::string>& fallbackFields) {
     const auto* val = findKey(obj, key);
     const auto* num = val ? std::get_if<std::int64_t>(&val->data) : nullptr;
     if (!num) {
@@ -315,13 +321,8 @@ void validateAndAssignInt(
     target = *num;
 }
 
-void validateAndAssignBool(
-    const JsonObj& obj,
-    std::string_view key,
-    std::string_view fullPath,
-    bool& target,
-    std::vector<std::string>& fallbackFields
-) {
+void validateAndAssignBool(const JsonObj& obj, std::string_view key, std::string_view fullPath,
+                           bool& target, std::vector<std::string>& fallbackFields) {
     const auto* val = findKey(obj, key);
     const auto* b = val ? std::get_if<bool>(&val->data) : nullptr;
     if (!b) {
@@ -349,10 +350,8 @@ std::string jsonValToFlatString(const JsonVal& v) {
 
 } // namespace
 
-SettingsLoadResult Settings::fromJson(
-    std::string_view json,
-    const MigrationHook& migrationHook
-) noexcept {
+SettingsLoadResult Settings::fromJson(std::string_view json,
+                                      const MigrationHook& migrationHook) noexcept {
     SettingsLoadResult res;
     try {
         MiniJsonParser parser(json);
@@ -414,33 +413,16 @@ SettingsLoadResult Settings::fromJson(
                     res.unknownFields.push_back("playback." + k);
                 }
             }
-            validateAndAssignDouble(
-                pb,
-                "defaultVolume",
-                "playback.defaultVolume",
-                PlaybackSettings::kMinVolume,
-                PlaybackSettings::kMaxVolume,
-                res.settings.playback.defaultVolume,
-                res.fallbackFields
-            );
-            validateAndAssignDouble(
-                pb,
-                "defaultSpeed",
-                "playback.defaultSpeed",
-                PlaybackSettings::kMinSpeed,
-                PlaybackSettings::kMaxSpeed,
-                res.settings.playback.defaultSpeed,
-                res.fallbackFields
-            );
-            validateAndAssignInt(
-                pb,
-                "resumeThresholdMs",
-                "playback.resumeThresholdMs",
-                PlaybackSettings::kMinResumeThresholdMs,
-                PlaybackSettings::kMaxResumeThresholdMs,
-                res.settings.playback.resumeThresholdMs,
-                res.fallbackFields
-            );
+            validateAndAssignDouble(pb, "defaultVolume", "playback.defaultVolume",
+                                    PlaybackSettings::kMinVolume, PlaybackSettings::kMaxVolume,
+                                    res.settings.playback.defaultVolume, res.fallbackFields);
+            validateAndAssignDouble(pb, "defaultSpeed", "playback.defaultSpeed",
+                                    PlaybackSettings::kMinSpeed, PlaybackSettings::kMaxSpeed,
+                                    res.settings.playback.defaultSpeed, res.fallbackFields);
+            validateAndAssignInt(pb, "resumeThresholdMs", "playback.resumeThresholdMs",
+                                 PlaybackSettings::kMinResumeThresholdMs,
+                                 PlaybackSettings::kMaxResumeThresholdMs,
+                                 res.settings.playback.resumeThresholdMs, res.fallbackFields);
         } else {
             res.fallbackFields.emplace_back("playback");
         }
@@ -483,13 +465,8 @@ SettingsLoadResult Settings::fromJson(
                 res.fallbackFields.emplace_back("ui.language");
             }
 
-            validateAndAssignBool(
-                ui,
-                "reducedMotion",
-                "ui.reducedMotion",
-                res.settings.ui.reducedMotion,
-                res.fallbackFields
-            );
+            validateAndAssignBool(ui, "reducedMotion", "ui.reducedMotion",
+                                  res.settings.ui.reducedMotion, res.fallbackFields);
         } else {
             res.fallbackFields.emplace_back("ui");
         }
@@ -503,20 +480,11 @@ SettingsLoadResult Settings::fromJson(
                     res.unknownFields.push_back("privacy." + k);
                 }
             }
+            validateAndAssignBool(priv, "recordHistory", "privacy.recordHistory",
+                                  res.settings.privacy.recordHistory, res.fallbackFields);
             validateAndAssignBool(
-                priv,
-                "recordHistory",
-                "privacy.recordHistory",
-                res.settings.privacy.recordHistory,
-                res.fallbackFields
-            );
-            validateAndAssignBool(
-                priv,
-                "requireNetworkConfirmation",
-                "privacy.requireNetworkConfirmation",
-                res.settings.privacy.requireNetworkConfirmation,
-                res.fallbackFields
-            );
+                priv, "requireNetworkConfirmation", "privacy.requireNetworkConfirmation",
+                res.settings.privacy.requireNetworkConfirmation, res.fallbackFields);
         } else {
             res.fallbackFields.emplace_back("privacy");
         }
@@ -530,13 +498,8 @@ SettingsLoadResult Settings::fromJson(
                     res.unknownFields.push_back("library." + k);
                 }
             }
-            validateAndAssignBool(
-                lib,
-                "enabled",
-                "library.enabled",
-                res.settings.library.enabled,
-                res.fallbackFields
-            );
+            validateAndAssignBool(lib, "enabled", "library.enabled", res.settings.library.enabled,
+                                  res.fallbackFields);
         } else {
             res.fallbackFields.emplace_back("library");
         }

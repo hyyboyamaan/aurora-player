@@ -16,18 +16,20 @@ class AppViewModel : public QObject {
     Q_PROPERTY(QString currentRoute READ currentRoute NOTIFY currentRouteChanged)
     Q_PROPERTY(QString appVersion READ appVersion CONSTANT)
 
-public:
+  public:
     explicit AppViewModel(QObject* parent = nullptr);
 
-    [[nodiscard]] QString currentRoute() const noexcept { return currentRoute_; }
+    [[nodiscard]] QString currentRoute() const noexcept {
+        return currentRoute_;
+    }
     [[nodiscard]] QString appVersion() const;
 
     Q_INVOKABLE void navigateTo(const QString& route);
 
-signals:
+  signals:
     void currentRouteChanged();
 
-private:
+  private:
     aurora::app::concurrency::ThreadAffinityChecker uiAffinity_{};
     QString currentRoute_{QStringLiteral("player")};
 };

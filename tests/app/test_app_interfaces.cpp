@@ -1,7 +1,6 @@
 #include "fakes/InMemoryAppFakes.hpp"
 
 #include <catch2/catch_test_macros.hpp>
-
 #include <chrono>
 #include <string>
 #include <vector>
@@ -13,7 +12,8 @@ using namespace aurora::domain::playlist;
 using namespace aurora::tests::app;
 using namespace std::chrono_literals;
 
-TEST_CASE("FakePlaybackService and stores satisfy application interface contracts", "[app][app_interfaces]") {
+TEST_CASE("FakePlaybackService and stores satisfy application interface contracts",
+          "[app][app_interfaces]") {
     FakePlaybackService svc;
     bool called = false;
     const auto loc = MediaLocator::fromLocalPath("/media/test.mkv").value();

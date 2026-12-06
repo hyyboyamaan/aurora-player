@@ -23,7 +23,7 @@ struct RenderTargetFbo {
 /// All OpenGL / render calls must run on the UI/render thread with the GL context current.
 /// The render context must be released (releaseOpenGL) before engine shutdown destroys the core.
 class IVideoRenderer {
-public:
+  public:
     virtual ~IVideoRenderer() = default;
 
     virtual domain::errors::Result<void> initializeOpenGL(const OpenGLInitParams& params) = 0;

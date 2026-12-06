@@ -23,7 +23,7 @@
 namespace aurora::app::playback {
 
 class IPlaybackServiceObserver {
-public:
+  public:
     virtual ~IPlaybackServiceObserver() = default;
     virtual void onPlaybackStateChanged(domain::playback::PlaybackState state) = 0;
     virtual void onPlaybackPositionChanged(const domain::playback::PlaybackPosition& pos) = 0;
@@ -32,11 +32,11 @@ public:
     virtual void onPlaybackMuteChanged(bool /*muted*/) {}
     virtual void onPlaybackSpeedChanged(double /*speed*/) {}
     virtual void onPlaybackPitchCorrectionChanged(bool /*enabled*/) {}
-    virtual void onPlaybackTracksChanged(const std::vector<domain::playback::TrackInfo>& /*tracks*/) {}
-    virtual void onPlaybackSelectedTracksChanged(
-        std::optional<std::int64_t> /*audioTrackId*/,
-        std::optional<std::int64_t> /*subtitleTrackId*/,
-        std::optional<std::int64_t> /*videoTrackId*/
+    virtual void
+    onPlaybackTracksChanged(const std::vector<domain::playback::TrackInfo>& /*tracks*/) {}
+    virtual void onPlaybackSelectedTracksChanged(std::optional<std::int64_t> /*audioTrackId*/,
+                                                 std::optional<std::int64_t> /*subtitleTrackId*/,
+                                                 std::optional<std::int64_t> /*videoTrackId*/
     ) {}
     virtual void onPlaybackAudioDelayChanged(std::int64_t /*delayMs*/) {}
     virtual void onPlaybackSubDelayChanged(std::int64_t /*delayMs*/) {}
@@ -46,15 +46,16 @@ public:
 /// Guards against rapid-reopen races via a monotonic loadGenerationId.
 ///
 /// Mute & Volume-While-Muted Rule Table:
-/// | State          | Action         | muted_ | Stored volume_ | Engine behavior                        |
+/// | State          | Action         | muted_ | Stored volume_ | Engine behavior |
 /// |----------------|----------------|--------|----------------|----------------------------------------|
-/// | Unmuted (V)    | setMute(true)  | true   | V (preserved)  | mute=true (prior volume V preserved)   |
-/// | Muted (V)      | setMute(false) | false  | V (restored)   | setVolume(V) + mute=false              |
-/// | Muted (V)      | setVolume(V2)  | true   | V2             | setVolume(V2) without unmuting         |
-/// | Unmuted (V)    | setVolume(V2)  | false  | V2             | setVolume(V2)                          |
+/// | Unmuted (V)    | setMute(true)  | true   | V (preserved)  | mute=true (prior volume V
+/// preserved)   | | Muted (V)      | setMute(false) | false  | V (restored)   | setVolume(V) +
+/// mute=false              | | Muted (V)      | setVolume(V2)  | true   | V2             |
+/// setVolume(V2) without unmuting         | | Unmuted (V)    | setVolume(V2)  | false  | V2 |
+/// setVolume(V2)                          |
 class PlaybackService final : public IPlaybackService,
                               public aurora::playback::IEngineEventListener {
-public:
+  public:
     static constexpr double kMinVolume01 = 0.0;
     static constexpr double kMaxStandardVolume01 = 1.0;
     static constexpr double kMaxSoftBoostVolume01 = 1.5;
@@ -64,19 +65,13 @@ public:
     static constexpr std::chrono::milliseconds kMaxDelay{60000};
     static constexpr std::chrono::milliseconds kDelayStepSmall{50};
     static constexpr std::chrono::milliseconds kDelayStepLarge{100};
-    static constexpr std::array<double, 9> kSpeedPresets{
-        0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 3.0, 4.0
-    };
+    static constexpr std::array<double, 9> kSpeedPresets{0.25, 0.5, 0.75, 1.0, 1.25,
+                                                         1.5,  2.0, 3.0,  4.0};
 
-    PlaybackService(
-        aurora::playback::IPlaybackEngine& engine,
-        concurrency::IDispatcher& uiDispatcher,
-        storage::IFileSystem& fileSystem,
-        domain::logging::ILogger& logger,
-        ISettingsStore* settingsStore = nullptr,
-        const IClock* clock = nullptr,
-        std::int64_t settingsThrottleMs = 250
-    );
+    PlaybackService(aurora::playback::IPlaybackEngine& engine,
+                    concurrency::IDispatcher& uiDispatcher, storage::IFileSystem& fileSystem,
+                    domain::logging::ILogger& logger, ISettingsStore* settingsStore = nullptr,
+                    const IClock* clock = nullptr, std::int64_t settingsThrottleMs = 250);
     ~PlaybackService() override;
 
     PlaybackService(const PlaybackService&) = delete;
@@ -117,20 +112,15 @@ public:
     /// |  2   | (N/A)                              | Forced subtitle flag (isForced)       |
     /// |  3   | Container default (isDefault)      | Container default (isDefault)         |
     /// |  4   | First available audio track        | Off (std::nullopt)                    |
-    domain::errors::Result<void> selectTrack(
-        domain::playback::TrackKind kind,
-        std::optional<std::int64_t> trackId
-    ) override;
+    domain::errors::Result<void> selectTrack(domain::playback::TrackKind kind,
+                                             std::optional<std::int64_t> trackId) override;
     void setPreferredAudioLanguage(std::string language);
     void setPreferredSubtitleLanguage(std::string language);
     void setRecordHistoryEnabled(bool enabled);
     void setSubtitleFallbackCodepage(std::string codepage);
     void setSubtitleAutoDiscoveryEnabled(bool enabled);
-    void addExternalSubtitle(
-        const domain::media::MediaLocator& subtitleLocator,
-        bool selectNow,
-        CompletionCallback onDone
-    ) override;
+    void addExternalSubtitle(const domain::media::MediaLocator& subtitleLocator, bool selectNow,
+                             CompletionCallback onDone) override;
     domain::errors::Result<void> removeExternalSubtitle(std::int64_t trackId) override;
 
     domain::errors::Result<std::uint64_t> enqueue(domain::media::MediaItem item) override;
@@ -159,9 +149,8 @@ public:
     [[nodiscard]] bool clippingWarning() const noexcept;
     [[nodiscard]] bool isPitchCorrectionSupported() const noexcept;
     [[nodiscard]] bool pitchCorrectionEnabled() const noexcept;
-    [[nodiscard]] std::optional<std::int64_t> selectedTrackId(
-        domain::playback::TrackKind kind
-    ) const noexcept;
+    [[nodiscard]] std::optional<std::int64_t>
+    selectedTrackId(domain::playback::TrackKind kind) const noexcept;
     [[nodiscard]] std::string preferredAudioLanguage() const;
     [[nodiscard]] std::string preferredSubtitleLanguage() const;
     [[nodiscard]] bool recordHistoryEnabled() const noexcept;
@@ -175,12 +164,10 @@ public:
     [[nodiscard]] const domain::queue::PlaybackQueue& queue() const noexcept;
 
     void onEngineEvent(const aurora::playback::EngineEvent& event) override;
-    void onEngineEventForGeneration(
-        std::uint64_t generationId,
-        const aurora::playback::EngineEvent& event
-    );
+    void onEngineEventForGeneration(std::uint64_t generationId,
+                                    const aurora::playback::EngineEvent& event);
 
-private:
+  private:
     struct PendingTrackSelection {
         domain::playback::TrackKind kind;
         std::optional<std::int64_t> trackId;
@@ -191,36 +178,25 @@ private:
         std::optional<domain::media::MediaLocator> openLocator{};
     };
 
-    void openInternal(
-        const PlaybackOpenRequest& request,
-        bool fromQueue,
-        CompletionCallback onDone
-    );
+    void openInternal(const PlaybackOpenRequest& request, bool fromQueue,
+                      CompletionCallback onDone);
     void handleQueueOpenFailure(CompletionCallback onDone);
 
-    void handleEventLocked(
-        const aurora::playback::EngineEvent& event,
-        std::optional<aurora::playback::SeekRequest>& seekToDispatch,
-        std::vector<PendingTrackSelection>& trackSelectionsToDispatch,
-        bool& reapplyDelays,
-        PendingQueueAction& queueAction
-    );
-    [[nodiscard]] std::optional<std::int64_t> resolveDefaultTrackLocked(
-        domain::playback::TrackKind kind
-    ) const;
+    void handleEventLocked(const aurora::playback::EngineEvent& event,
+                           std::optional<aurora::playback::SeekRequest>& seekToDispatch,
+                           std::vector<PendingTrackSelection>& trackSelectionsToDispatch,
+                           bool& reapplyDelays, PendingQueueAction& queueAction);
+    [[nodiscard]] std::optional<std::int64_t>
+    resolveDefaultTrackLocked(domain::playback::TrackKind kind) const;
     void syncSelectedFlagsLocked();
-    void persistTrackPreferenceIfAllowed(
-        const std::string& itemKey,
-        domain::playback::TrackKind kind,
-        std::optional<std::int64_t> trackId
-    );
-    [[nodiscard]] std::optional<std::int64_t> loadPersistedTrackPreference(
-        const std::string& itemKey,
-        domain::playback::TrackKind kind
-    ) const;
-    [[nodiscard]] aurora::playback::SeekRequest buildClampedSeekLocked(
-        const PlaybackSeekTarget& target
-    ) const noexcept;
+    void persistTrackPreferenceIfAllowed(const std::string& itemKey,
+                                         domain::playback::TrackKind kind,
+                                         std::optional<std::int64_t> trackId);
+    [[nodiscard]] std::optional<std::int64_t>
+    loadPersistedTrackPreference(const std::string& itemKey,
+                                 domain::playback::TrackKind kind) const;
+    [[nodiscard]] aurora::playback::SeekRequest
+    buildClampedSeekLocked(const PlaybackSeekTarget& target) const noexcept;
     void notifyState(domain::playback::PlaybackState st);
     void notifyPosition(const domain::playback::PlaybackPosition& pos);
     void notifyError(const domain::errors::Error& err);
@@ -232,11 +208,10 @@ private:
     void notifySelectedTracks();
     void notifyAudioDelay(std::int64_t delayMs);
     void notifySubDelay(std::int64_t delayMs);
-    void persistDelayPreferenceIfAllowed(const std::string& itemKey, bool isAudio, std::chrono::milliseconds delay);
-    [[nodiscard]] std::optional<std::chrono::milliseconds> loadPersistedDelayPreference(
-        const std::string& itemKey,
-        bool isAudio
-    ) const;
+    void persistDelayPreferenceIfAllowed(const std::string& itemKey, bool isAudio,
+                                         std::chrono::milliseconds delay);
+    [[nodiscard]] std::optional<std::chrono::milliseconds>
+    loadPersistedDelayPreference(const std::string& itemKey, bool isAudio) const;
     void loadPersistedAudioSettings();
     void persistAudioSettingsIfDue(bool force);
 

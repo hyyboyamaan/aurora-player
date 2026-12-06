@@ -19,7 +19,7 @@ struct MpvEngineConfig {
 /// libmpv-backed IPlaybackEngine implementation.
 /// Uses PIMPL so <mpv/client.h> never leaks to callers including this header.
 class MpvEngine final : public IPlaybackEngine {
-public:
+  public:
     explicit MpvEngine(MpvEngineConfig config = {});
     ~MpvEngine() override;
 
@@ -30,10 +30,8 @@ public:
 
     [[nodiscard]] domain::playback::PlaybackCapabilities capabilities() const noexcept override;
 
-    domain::errors::Result<void> load(
-        const domain::media::MediaLocator& locator,
-        const LoadOptions& options = {}
-    ) override;
+    domain::errors::Result<void> load(const domain::media::MediaLocator& locator,
+                                      const LoadOptions& options = {}) override;
 
     domain::errors::Result<void> play() override;
     domain::errors::Result<void> pause() override;
@@ -44,24 +42,18 @@ public:
     domain::errors::Result<void> setMute(bool muted) override;
     domain::errors::Result<void> setSpeed(double speed) override;
 
-    domain::errors::Result<void> selectTrack(
-        domain::playback::TrackKind kind,
-        std::optional<std::int64_t> trackId
-    ) override;
-    domain::errors::Result<void> addExternalSubtitle(
-        const domain::media::MediaLocator& subtitleLocator
-    ) override;
+    domain::errors::Result<void> selectTrack(domain::playback::TrackKind kind,
+                                             std::optional<std::int64_t> trackId) override;
+    domain::errors::Result<void>
+    addExternalSubtitle(const domain::media::MediaLocator& subtitleLocator) override;
 
     domain::errors::Result<void> setAudioDelay(std::chrono::milliseconds delay) override;
     domain::errors::Result<void> setSubtitleDelay(std::chrono::milliseconds delay) override;
 
-    [[nodiscard]] domain::errors::Result<PropertyValue> getProperty(
-        std::string_view name
-    ) const override;
-    domain::errors::Result<void> setProperty(
-        std::string_view name,
-        const PropertyValue& value
-    ) override;
+    [[nodiscard]] domain::errors::Result<PropertyValue>
+    getProperty(std::string_view name) const override;
+    domain::errors::Result<void> setProperty(std::string_view name,
+                                             const PropertyValue& value) override;
 
     SubscriptionId subscribe(IEngineEventListener* listener) override;
     void unsubscribe(SubscriptionId id) override;
@@ -70,14 +62,13 @@ public:
     [[nodiscard]] IVideoRenderer* videoRenderer() noexcept override;
 
     void pumpEvents();
-    [[nodiscard]] bool waitForState(
-        domain::playback::PlaybackState target,
-        std::chrono::milliseconds timeout = std::chrono::milliseconds{5000}
-    );
+    [[nodiscard]] bool waitForState(domain::playback::PlaybackState target,
+                                    std::chrono::milliseconds timeout = std::chrono::milliseconds{
+                                        5000});
     [[nodiscard]] domain::playback::PlaybackState state() const noexcept;
     [[nodiscard]] bool isInitialized() const noexcept;
 
-private:
+  private:
     struct Impl;
     std::unique_ptr<Impl> impl_;
 };

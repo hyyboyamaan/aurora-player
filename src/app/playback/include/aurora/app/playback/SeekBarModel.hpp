@@ -23,15 +23,19 @@ namespace aurora::app::playback {
 /// never fights the user; intermediate seeks are throttled and a single final
 /// seek is issued on release.
 class SeekBarModel final {
-public:
-    explicit SeekBarModel(
-        const IClock* clock = nullptr,
-        std::int64_t throttleIntervalMs = 100
-    ) noexcept;
+  public:
+    explicit SeekBarModel(const IClock* clock = nullptr,
+                          std::int64_t throttleIntervalMs = 100) noexcept;
 
-    void setSeekable(bool seekable) noexcept { seekable_ = seekable; }
-    [[nodiscard]] bool isSeekable() const noexcept { return seekable_; }
-    [[nodiscard]] bool isDragging() const noexcept { return dragging_; }
+    void setSeekable(bool seekable) noexcept {
+        seekable_ = seekable;
+    }
+    [[nodiscard]] bool isSeekable() const noexcept {
+        return seekable_;
+    }
+    [[nodiscard]] bool isDragging() const noexcept {
+        return dragging_;
+    }
 
     void onEnginePositionChanged(const domain::playback::PlaybackPosition& pos) noexcept;
 
@@ -44,7 +48,7 @@ public:
     [[nodiscard]] std::string currentTimeText() const;
     [[nodiscard]] std::string totalTimeText() const;
 
-private:
+  private:
     [[nodiscard]] std::chrono::milliseconds ratioToPosition(double normalized01) const noexcept;
 
     const IClock* clock_;

@@ -29,11 +29,9 @@ std::string joinPath(std::string_view dir, std::string_view leaf) {
 
 } // namespace
 
-std::string resolveSettingsConfigDirectory(
-    const IPlatformInfo& platformInfo,
-    std::function<std::string(std::string_view)> envLookup,
-    std::string_view appDirName
-) {
+std::string resolveSettingsConfigDirectory(const IPlatformInfo& platformInfo,
+                                           std::function<std::string(std::string_view)> envLookup,
+                                           std::string_view appDirName) {
     if (!envLookup) {
         envLookup = defaultEnvLookup;
     }
@@ -72,17 +70,9 @@ std::string resolveSettingsConfigDirectory(
     return joinPath(".", appDirName);
 }
 
-JsonSettingsStore::JsonSettingsStore(
-    std::string configDir,
-    IFileSystem& fs,
-    IClock& clock,
-    ILogger& logger,
-    WarningCallback onWarning
-)
-    : configDir_(std::move(configDir)),
-      fs_(fs),
-      clock_(clock),
-      logger_(logger),
+JsonSettingsStore::JsonSettingsStore(std::string configDir, IFileSystem& fs, IClock& clock,
+                                     ILogger& logger, WarningCallback onWarning)
+    : configDir_(std::move(configDir)), fs_(fs), clock_(clock), logger_(logger),
       onWarning_(std::move(onWarning)) {
     loadOrRecover();
 }
@@ -130,20 +120,16 @@ void JsonSettingsStore::loadOrRecover() {
         } else {
             data_ = parsed.settings;
             if (!parsed.fallbackFields.empty()) {
-                AURORA_LOG_WARN(
-                    logger_,
-                    "app.settings",
-                    "settings fields fell back to defaults",
-                    makeField("fallback_count", parsed.fallbackFields.size())
-                );
+                AURORA_LOG_WARN(logger_, "app.settings", "settings fields fell back to defaults",
+                                makeField("fallback_count", parsed.fallbackFields.size()));
             }
             return;
         }
     }
 
     if (corrupted) {
-        const std::string quarantine =
-            joinPath(configDir_, "settings.corrupt." + std::to_string(clock_.nowEpochMs()) + ".json");
+        const std::string quarantine = joinPath(
+            configDir_, "settings.corrupt." + std::to_string(clock_.nowEpochMs()) + ".json");
         (void)fs_.renameFile(primary, quarantine);
 
         bool restoredBackup = false;
@@ -160,12 +146,8 @@ void JsonSettingsStore::loadOrRecover() {
 
         const std::string msgKey = restoredBackup ? "warning.settings.restored_backup"
                                                   : "warning.settings.restored_defaults";
-        AURORA_LOG_WARN(
-            logger_,
-            "app.settings",
-            "corrupt settings quarantined",
-            makeField("restored_backup", restoredBackup)
-        );
+        AURORA_LOG_WARN(logger_, "app.settings", "corrupt settings quarantined",
+                        makeField("restored_backup", restoredBackup));
         if (onWarning_) {
             onWarning_(SettingsWarningEvent{
                 .messageKey = msgKey,
@@ -208,12 +190,12 @@ Result<std::optional<SettingValue>> JsonSettingsStore::get(std::string_view key)
         return Result<std::optional<SettingValue>>::ok(SettingValue{data_.playback.defaultSpeed});
     }
     if (key == "playback.resumeThresholdMs") {
-        return Result<std::optional<SettingValue>>::ok(SettingValue{data_.playback.resumeThresholdMs});
+        return Result<std::optional<SettingValue>>::ok(
+            SettingValue{data_.playback.resumeThresholdMs});
     }
     if (key == "ui.theme") {
         return Result<std::optional<SettingValue>>::ok(
-            SettingValue{std::string(toString(data_.ui.theme))}
-        );
+            SettingValue{std::string(toString(data_.ui.theme))});
     }
     if (key == "ui.language") {
         return Result<std::optional<SettingValue>>::ok(SettingValue{data_.ui.language});
@@ -226,8 +208,7 @@ Result<std::optional<SettingValue>> JsonSettingsStore::get(std::string_view key)
     }
     if (key == "privacy.requireNetworkConfirmation") {
         return Result<std::optional<SettingValue>>::ok(
-            SettingValue{data_.privacy.requireNetworkConfirmation}
-        );
+            SettingValue{data_.privacy.requireNetworkConfirmation});
     }
     if (key == "library.enabled") {
         return Result<std::optional<SettingValue>>::ok(SettingValue{data_.library.enabled});
@@ -243,19 +224,22 @@ Result<void> JsonSettingsStore::set(std::string_view key, const SettingValue& va
         if (const auto* d = std::get_if<double>(&value)) {
             data_.playback.defaultVolume = *d;
         } else {
-            return Result<void>::err(makeError(ErrorCode::ConfigurationInvalid, "error.settings.type"));
+            return Result<void>::err(
+                makeError(ErrorCode::ConfigurationInvalid, "error.settings.type"));
         }
     } else if (key == "playback.defaultSpeed") {
         if (const auto* d = std::get_if<double>(&value)) {
             data_.playback.defaultSpeed = *d;
         } else {
-            return Result<void>::err(makeError(ErrorCode::ConfigurationInvalid, "error.settings.type"));
+            return Result<void>::err(
+                makeError(ErrorCode::ConfigurationInvalid, "error.settings.type"));
         }
     } else if (key == "playback.resumeThresholdMs") {
         if (const auto* i = std::get_if<std::int64_t>(&value)) {
             data_.playback.resumeThresholdMs = *i;
         } else {
-            return Result<void>::err(makeError(ErrorCode::ConfigurationInvalid, "error.settings.type"));
+            return Result<void>::err(
+                makeError(ErrorCode::ConfigurationInvalid, "error.settings.type"));
         }
     } else if (key == "ui.theme") {
         if (const auto* s = std::get_if<std::string>(&value)) {
@@ -266,43 +250,51 @@ Result<void> JsonSettingsStore::set(std::string_view key, const SettingValue& va
             } else if (*s == "dark") {
                 data_.ui.theme = ThemeMode::Dark;
             } else {
-                return Result<void>::err(makeError(ErrorCode::ConfigurationInvalid, "error.settings.value"));
+                return Result<void>::err(
+                    makeError(ErrorCode::ConfigurationInvalid, "error.settings.value"));
             }
         } else {
-            return Result<void>::err(makeError(ErrorCode::ConfigurationInvalid, "error.settings.type"));
+            return Result<void>::err(
+                makeError(ErrorCode::ConfigurationInvalid, "error.settings.type"));
         }
     } else if (key == "ui.language") {
         if (const auto* s = std::get_if<std::string>(&value); s && !s->empty()) {
             data_.ui.language = *s;
         } else {
-            return Result<void>::err(makeError(ErrorCode::ConfigurationInvalid, "error.settings.value"));
+            return Result<void>::err(
+                makeError(ErrorCode::ConfigurationInvalid, "error.settings.value"));
         }
     } else if (key == "ui.reducedMotion") {
         if (const auto* b = std::get_if<bool>(&value)) {
             data_.ui.reducedMotion = *b;
         } else {
-            return Result<void>::err(makeError(ErrorCode::ConfigurationInvalid, "error.settings.type"));
+            return Result<void>::err(
+                makeError(ErrorCode::ConfigurationInvalid, "error.settings.type"));
         }
     } else if (key == "privacy.recordHistory") {
         if (const auto* b = std::get_if<bool>(&value)) {
             data_.privacy.recordHistory = *b;
         } else {
-            return Result<void>::err(makeError(ErrorCode::ConfigurationInvalid, "error.settings.type"));
+            return Result<void>::err(
+                makeError(ErrorCode::ConfigurationInvalid, "error.settings.type"));
         }
     } else if (key == "privacy.requireNetworkConfirmation") {
         if (const auto* b = std::get_if<bool>(&value)) {
             data_.privacy.requireNetworkConfirmation = *b;
         } else {
-            return Result<void>::err(makeError(ErrorCode::ConfigurationInvalid, "error.settings.type"));
+            return Result<void>::err(
+                makeError(ErrorCode::ConfigurationInvalid, "error.settings.type"));
         }
     } else if (key == "library.enabled") {
         if (const auto* b = std::get_if<bool>(&value)) {
             data_.library.enabled = *b;
         } else {
-            return Result<void>::err(makeError(ErrorCode::ConfigurationInvalid, "error.settings.type"));
+            return Result<void>::err(
+                makeError(ErrorCode::ConfigurationInvalid, "error.settings.type"));
         }
     } else {
-        return Result<void>::err(makeError(ErrorCode::ConfigurationMissingKey, "error.settings.unknown_key"));
+        return Result<void>::err(
+            makeError(ErrorCode::ConfigurationMissingKey, "error.settings.unknown_key"));
     }
 
     // Re-validate through Settings::fromJson to enforce clamping/invariants uniformly

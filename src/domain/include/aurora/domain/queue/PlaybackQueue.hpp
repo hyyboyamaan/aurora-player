@@ -24,7 +24,7 @@ struct QueueEntry {
 };
 
 class IQueueObserver {
-public:
+  public:
     virtual ~IQueueObserver() = default;
     virtual void onQueueChanged() = 0;
     virtual void onCurrentIndexChanged(std::optional<std::size_t> newIndex) = 0;
@@ -35,19 +35,31 @@ public:
 /// Deterministic, engine-independent playback queue with repeat modes and
 /// seeded permutation-view shuffle that preserves played history.
 class PlaybackQueue {
-public:
+  public:
     PlaybackQueue() = default;
 
     void addObserver(IQueueObserver* observer);
     void removeObserver(IQueueObserver* observer);
 
-    [[nodiscard]] std::size_t size() const noexcept { return entries_.size(); }
-    [[nodiscard]] bool empty() const noexcept { return entries_.empty(); }
-    [[nodiscard]] const std::vector<QueueEntry>& entries() const noexcept { return entries_; }
-    [[nodiscard]] std::optional<std::size_t> currentIndex() const noexcept { return currentIndex_; }
+    [[nodiscard]] std::size_t size() const noexcept {
+        return entries_.size();
+    }
+    [[nodiscard]] bool empty() const noexcept {
+        return entries_.empty();
+    }
+    [[nodiscard]] const std::vector<QueueEntry>& entries() const noexcept {
+        return entries_;
+    }
+    [[nodiscard]] std::optional<std::size_t> currentIndex() const noexcept {
+        return currentIndex_;
+    }
     [[nodiscard]] const QueueEntry* currentEntry() const noexcept;
-    [[nodiscard]] RepeatMode repeatMode() const noexcept { return repeatMode_; }
-    [[nodiscard]] bool isShuffleEnabled() const noexcept { return shuffleEnabled_; }
+    [[nodiscard]] RepeatMode repeatMode() const noexcept {
+        return repeatMode_;
+    }
+    [[nodiscard]] bool isShuffleEnabled() const noexcept {
+        return shuffleEnabled_;
+    }
 
     /// Appends an item and returns its unique entryId.
     std::uint64_t add(media::MediaItem item);
@@ -80,7 +92,7 @@ public:
         return shuffleOrder_;
     }
 
-private:
+  private:
     void rebuildShuffleOrder(std::uint64_t seed);
     void notifyQueueChanged();
     void notifyCurrentIndexChanged();

@@ -4,10 +4,9 @@
 
 namespace aurora::domain::playback {
 
-PlaybackPosition PlaybackPosition::create(
-    std::chrono::milliseconds position,
-    std::optional<std::chrono::milliseconds> duration
-) noexcept {
+PlaybackPosition
+PlaybackPosition::create(std::chrono::milliseconds position,
+                         std::optional<std::chrono::milliseconds> duration) noexcept {
     const auto clampedPos = std::max(std::chrono::milliseconds{0}, position);
     std::optional<std::chrono::milliseconds> clampedDur = std::nullopt;
     if (duration.has_value()) {

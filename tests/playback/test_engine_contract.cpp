@@ -3,7 +3,6 @@
 #include "support/TestClock.hpp"
 
 #include <catch2/catch_test_macros.hpp>
-
 #include <chrono>
 #include <memory>
 
@@ -19,20 +18,18 @@ TEST_CASE("EngineContractTests pass for MockEngine", "[playback][engine_contract
     EngineContractConfig cfg{
         .createEngine = [&clock]() { return std::make_unique<MockEngine>(&clock); },
         .validLocator = MediaLocator::fromLocalPath("/synthetic/sample.mkv").value(),
-        .driveLoadToReady = [](IPlaybackEngine& engine) {
-            static_cast<MockEngine&>(engine).completeLoad();
-        },
-        .driveToEnded = [](IPlaybackEngine& engine) {
-            static_cast<MockEngine&>(engine).emitEndOfFile();
-        },
-        .drainEvents = [](IPlaybackEngine& engine) {
-            static_cast<MockEngine&>(engine).pumpEvents();
-        },
+        .driveLoadToReady =
+            [](IPlaybackEngine& engine) { static_cast<MockEngine&>(engine).completeLoad(); },
+        .driveToEnded =
+            [](IPlaybackEngine& engine) { static_cast<MockEngine&>(engine).emitEndOfFile(); },
+        .drainEvents =
+            [](IPlaybackEngine& engine) { static_cast<MockEngine&>(engine).pumpEvents(); },
     };
     runEngineContractSuite(cfg);
 }
 
-TEST_CASE("MockEngine deterministic timeline uses FakeClock without sleeps", "[playback][engine_contract]") {
+TEST_CASE("MockEngine deterministic timeline uses FakeClock without sleeps",
+          "[playback][engine_contract]") {
     FakeClock clock(1000ms);
     MockEngine engine(&clock);
     engine.setScriptedDuration(10000ms);
@@ -53,14 +50,16 @@ TEST_CASE("MockEngine deterministic timeline uses FakeClock without sleeps", "[p
     REQUIRE(clock.nowMs() == 12000ms);
     REQUIRE(engine.state() == PlaybackState::Ended);
 
-    const bool sawEof = std::any_of(listener.events.begin(), listener.events.end(), [](const EngineEvent& ev) {
-        return std::holds_alternative<events::EndOfFile>(ev);
-    });
+    const bool sawEof =
+        std::any_of(listener.events.begin(), listener.events.end(), [](const EngineEvent& ev) {
+            return std::holds_alternative<events::EndOfFile>(ev);
+        });
     REQUIRE(sawEof);
     engine.shutdown();
 }
 
-TEST_CASE("MockEngine fault-injection hooks behave deterministically", "[playback][engine_contract]") {
+TEST_CASE("MockEngine fault-injection hooks behave deterministically",
+          "[playback][engine_contract]") {
     FakeClock clock;
     MockEngine engine(&clock);
     RecordingEventListener listener;

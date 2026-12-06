@@ -34,18 +34,14 @@ std::uint64_t PlaybackQueue::add(media::MediaItem item) {
 
 errors::Result<std::uint64_t> PlaybackQueue::insert(std::size_t index, media::MediaItem item) {
     if (index > entries_.size()) {
-        return errors::Result<std::uint64_t>::err(errors::makeError(
-            errors::ErrorCode::ConfigurationInvalid,
-            "error.queue.invalid_index",
-            "queue insert index out of range"
-        ));
+        return errors::Result<std::uint64_t>::err(
+            errors::makeError(errors::ErrorCode::ConfigurationInvalid, "error.queue.invalid_index",
+                              "queue insert index out of range"));
     }
 
     const std::uint64_t id = nextEntryId_++;
-    entries_.insert(
-        entries_.begin() + static_cast<std::ptrdiff_t>(index),
-        QueueEntry{.entryId = id, .item = std::move(item)}
-    );
+    entries_.insert(entries_.begin() + static_cast<std::ptrdiff_t>(index),
+                    QueueEntry{.entryId = id, .item = std::move(item)});
 
     if (currentIndex_.has_value() && index <= *currentIndex_) {
         ++(*currentIndex_);
@@ -66,11 +62,9 @@ errors::Result<std::uint64_t> PlaybackQueue::insert(std::size_t index, media::Me
 
 errors::Result<void> PlaybackQueue::removeAt(std::size_t index) {
     if (index >= entries_.size()) {
-        return errors::Result<void>::err(errors::makeError(
-            errors::ErrorCode::ConfigurationInvalid,
-            "error.queue.invalid_index",
-            "queue removeAt index out of range"
-        ));
+        return errors::Result<void>::err(errors::makeError(errors::ErrorCode::ConfigurationInvalid,
+                                                           "error.queue.invalid_index",
+                                                           "queue removeAt index out of range"));
     }
 
     const std::optional<std::size_t> prevCurrent = currentIndex_;
@@ -95,7 +89,8 @@ errors::Result<void> PlaybackQueue::removeAt(std::size_t index) {
     if (shuffleEnabled_) {
         auto it = std::find(shuffleOrder_.begin(), shuffleOrder_.end(), index);
         if (it != shuffleOrder_.end()) {
-            const auto erasedPos = static_cast<std::size_t>(std::distance(shuffleOrder_.begin(), it));
+            const auto erasedPos =
+                static_cast<std::size_t>(std::distance(shuffleOrder_.begin(), it));
             shuffleOrder_.erase(it);
             if (erasedPos < shuffleCursor_ && shuffleCursor_ > 0) {
                 --shuffleCursor_;
@@ -123,11 +118,9 @@ errors::Result<void> PlaybackQueue::removeAt(std::size_t index) {
 
 errors::Result<void> PlaybackQueue::move(std::size_t fromIndex, std::size_t toIndex) {
     if (fromIndex >= entries_.size() || toIndex >= entries_.size()) {
-        return errors::Result<void>::err(errors::makeError(
-            errors::ErrorCode::ConfigurationInvalid,
-            "error.queue.invalid_index",
-            "queue move index out of range"
-        ));
+        return errors::Result<void>::err(errors::makeError(errors::ErrorCode::ConfigurationInvalid,
+                                                           "error.queue.invalid_index",
+                                                           "queue move index out of range"));
     }
     if (fromIndex == toIndex) {
         return errors::Result<void>::ok();
@@ -188,11 +181,9 @@ void PlaybackQueue::clear() {
 
 errors::Result<void> PlaybackQueue::setCurrentIndex(std::optional<std::size_t> index) {
     if (index.has_value() && *index >= entries_.size()) {
-        return errors::Result<void>::err(errors::makeError(
-            errors::ErrorCode::ConfigurationInvalid,
-            "error.queue.invalid_index",
-            "currentIndex out of range"
-        ));
+        return errors::Result<void>::err(errors::makeError(errors::ErrorCode::ConfigurationInvalid,
+                                                           "error.queue.invalid_index",
+                                                           "currentIndex out of range"));
     }
     if (currentIndex_ == index) {
         return errors::Result<void>::ok();

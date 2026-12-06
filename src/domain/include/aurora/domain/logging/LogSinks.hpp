@@ -10,21 +10,16 @@
 namespace aurora::domain::logging {
 
 class NullLogger final : public ILogger {
-public:
+  public:
     [[nodiscard]] LogLevel minLevel() const noexcept override {
         return LogLevel::Off;
     }
 
-    void log(
-        LogLevel,
-        std::string_view,
-        std::string_view,
-        std::vector<LogField> = {}
-    ) override {}
+    void log(LogLevel, std::string_view, std::string_view, std::vector<LogField> = {}) override {}
 };
 
 class InMemoryLogger final : public ILogger {
-public:
+  public:
     explicit InMemoryLogger(LogLevel minLevel = LogLevel::Trace) noexcept : minLevel_(minLevel) {}
 
     [[nodiscard]] LogLevel minLevel() const noexcept override {
@@ -35,42 +30,32 @@ public:
         minLevel_ = level;
     }
 
-    void log(
-        LogLevel level,
-        std::string_view category,
-        std::string_view message,
-        std::vector<LogField> fields = {}
-    ) override;
+    void log(LogLevel level, std::string_view category, std::string_view message,
+             std::vector<LogField> fields = {}) override;
 
     [[nodiscard]] std::vector<LogRecord> records() const;
     void clear();
 
-private:
+  private:
     LogLevel minLevel_;
     mutable std::mutex mutex_;
     std::vector<LogRecord> records_;
 };
 
 class ConsoleLogger final : public ILogger {
-public:
-    explicit ConsoleLogger(
-        LogLevel minLevel = LogLevel::Info,
-        std::ostream& stream = std::clog
-    ) noexcept
+  public:
+    explicit ConsoleLogger(LogLevel minLevel = LogLevel::Info,
+                           std::ostream& stream = std::clog) noexcept
         : minLevel_(minLevel), stream_(&stream) {}
 
     [[nodiscard]] LogLevel minLevel() const noexcept override {
         return minLevel_;
     }
 
-    void log(
-        LogLevel level,
-        std::string_view category,
-        std::string_view message,
-        std::vector<LogField> fields = {}
-    ) override;
+    void log(LogLevel level, std::string_view category, std::string_view message,
+             std::vector<LogField> fields = {}) override;
 
-private:
+  private:
     LogLevel minLevel_;
     std::ostream* stream_;
     mutable std::mutex mutex_;

@@ -1,8 +1,7 @@
 #include "aurora/domain/settings/Settings.hpp"
 
-#include <catch2/catch_test_macros.hpp>
-
 #include <algorithm>
+#include <catch2/catch_test_macros.hpp>
 #include <string>
 
 using namespace aurora::domain::settings;
@@ -15,7 +14,8 @@ bool containsField(const std::vector<std::string>& list, const std::string& fiel
 
 } // namespace
 
-TEST_CASE("Settings defaults enforce protective privacy and disabled library", "[domain][settings_model]") {
+TEST_CASE("Settings defaults enforce protective privacy and disabled library",
+          "[domain][settings_model]") {
     const auto d = Settings::defaults();
     REQUIRE(d.schemaVersion == Settings::kCurrentSchemaVersion);
     REQUIRE(d.playback.defaultVolume == 1.0);
@@ -35,7 +35,9 @@ TEST_CASE("Settings defaults enforce protective privacy and disabled library", "
     REQUIRE(roundTrip.settings == d);
 }
 
-TEST_CASE("Settings::fromJson falls back safely on invalid, missing, out-of-range, wrong-type, and unknown fields", "[domain][settings_model]") {
+TEST_CASE("Settings::fromJson falls back safely on invalid, missing, out-of-range, wrong-type, and "
+          "unknown fields",
+          "[domain][settings_model]") {
     // 1. Malformed JSON returns defaults without throwing
     const auto badJson = Settings::fromJson("{not valid json");
     REQUIRE(badJson.jsonMalformed);
@@ -87,19 +89,18 @@ TEST_CASE("Settings::fromJson falls back safely on invalid, missing, out-of-rang
     REQUIRE(containsField(res.unknownFields, "playback.extraPb"));
 }
 
-TEST_CASE("Settings::fromJson invokes migration hook for legacy v0 payloads", "[domain][settings_model]") {
+TEST_CASE("Settings::fromJson invokes migration hook for legacy v0 payloads",
+          "[domain][settings_model]") {
     const std::string legacyV0 = R"({
         "schemaVersion": 0,
         "legacyVolume": "0.65",
         "legacyTheme": "dark"
     })";
 
-    const auto res = Settings::fromJson(
-        legacyV0,
-        [](std::uint32_t fromVer,
-           const std::map<std::string, std::string, std::less<>>& flat,
-           Settings::Data& target,
-           std::vector<std::string>&) {
+    const auto res =
+        Settings::fromJson(legacyV0, [](std::uint32_t fromVer,
+                                        const std::map<std::string, std::string, std::less<>>& flat,
+                                        Settings::Data& target, std::vector<std::string>&) {
             if (fromVer != 0) {
                 return false;
             }
@@ -110,8 +111,7 @@ TEST_CASE("Settings::fromJson invokes migration hook for legacy v0 payloads", "[
                 target.ui.theme = ThemeMode::Dark;
             }
             return true;
-        }
-    );
+        });
 
     REQUIRE(res.migratedFromOldVersion);
     REQUIRE(res.settings.schemaVersion == Settings::kCurrentSchemaVersion);

@@ -61,18 +61,12 @@ struct BufferingChanged {
 
 } // namespace events
 
-using EngineEvent = std::variant<
-    events::StateChanged,
-    events::PositionChanged,
-    events::DurationChanged,
-    events::TracksChanged,
-    events::EndOfFile,
-    events::Error,
-    events::PropertyChanged,
-    events::BufferingChanged>;
+using EngineEvent = std::variant<events::StateChanged, events::PositionChanged,
+                                 events::DurationChanged, events::TracksChanged, events::EndOfFile,
+                                 events::Error, events::PropertyChanged, events::BufferingChanged>;
 
 class IEngineEventListener {
-public:
+  public:
     virtual ~IEngineEventListener() = default;
     virtual void onEngineEvent(const EngineEvent& event) = 0;
 };

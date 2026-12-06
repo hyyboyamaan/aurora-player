@@ -69,11 +69,8 @@ std::optional<std::chrono::milliseconds> secondsToMs(const PropertyValue& val) n
 
 } // namespace
 
-std::vector<EngineEvent> mapMpvEvent(
-    const MpvEventSnapshot& ev,
-    const MpvMapperContext& ctx,
-    ILogger& logger
-) {
+std::vector<EngineEvent> mapMpvEvent(const MpvEventSnapshot& ev, const MpvMapperContext& ctx,
+                                     ILogger& logger) {
     std::vector<EngineEvent> out;
 
     switch (ev.type) {
@@ -135,8 +132,7 @@ std::vector<EngineEvent> mapMpvEvent(
                 return out;
             }
             out.emplace_back(
-                events::PositionChanged{PlaybackPosition::create(*posMs, ctx.knownDuration)}
-            );
+                events::PositionChanged{PlaybackPosition::create(*posMs, ctx.knownDuration)});
             return out;
         }
         if (ev.propertyName == "duration") {
@@ -146,9 +142,8 @@ std::vector<EngineEvent> mapMpvEvent(
         if (ev.propertyName == "pause") {
             if (const auto* paused = std::get_if<bool>(&*ev.propertyValue)) {
                 const auto nextState = *paused ? PlaybackState::Paused : PlaybackState::Playing;
-                if (ctx.currentState != nextState &&
-                    (ctx.currentState == PlaybackState::Playing ||
-                     ctx.currentState == PlaybackState::Paused)) {
+                if (ctx.currentState != nextState && (ctx.currentState == PlaybackState::Playing ||
+                                                      ctx.currentState == PlaybackState::Paused)) {
                     out.emplace_back(events::StateChanged{ctx.currentState, nextState});
                 }
                 return out;
@@ -160,9 +155,11 @@ std::vector<EngineEvent> mapMpvEvent(
             if (const auto* buffering = std::get_if<bool>(&*ev.propertyValue)) {
                 out.emplace_back(events::BufferingChanged{*buffering, std::nullopt});
                 if (*buffering && ctx.currentState == PlaybackState::Playing) {
-                    out.emplace_back(events::StateChanged{ctx.currentState, PlaybackState::Buffering});
+                    out.emplace_back(
+                        events::StateChanged{ctx.currentState, PlaybackState::Buffering});
                 } else if (!*buffering && ctx.currentState == PlaybackState::Buffering) {
-                    out.emplace_back(events::StateChanged{ctx.currentState, PlaybackState::Playing});
+                    out.emplace_back(
+                        events::StateChanged{ctx.currentState, PlaybackState::Playing});
                 }
                 return out;
             }
@@ -173,13 +170,8 @@ std::vector<EngineEvent> mapMpvEvent(
         return out;
 
     case MpvRawEventType::LogMessage:
-        AURORA_LOG_DEBUG(
-            logger,
-            "mpv.core",
-            "mpv log",
-            makeField("prefix", ev.logPrefix),
-            makeField("text", redactSensitiveText(ev.logText))
-        );
+        AURORA_LOG_DEBUG(logger, "mpv.core", "mpv log", makeField("prefix", ev.logPrefix),
+                         makeField("text", redactSensitiveText(ev.logText)));
         return out;
 
     case MpvRawEventType::ClientMessage:
@@ -187,7 +179,8 @@ std::vector<EngineEvent> mapMpvEvent(
             AURORA_LOG_DEBUG(logger, "mpv.mapper", "ignoring empty client-message");
             return out;
         }
-        out.emplace_back(events::PropertyChanged{"client-message", PropertyValue{ev.clientArgs.front()}});
+        out.emplace_back(
+            events::PropertyChanged{"client-message", PropertyValue{ev.clientArgs.front()}});
         return out;
 
     case MpvRawEventType::Unknown:

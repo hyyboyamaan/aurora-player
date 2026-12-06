@@ -15,7 +15,7 @@ namespace aurora::playback::mpv {
 /// Lifecycle rule: created AFTER mpv_initialize() succeeds and MUST be released
 /// via releaseOpenGL() (calling mpv_render_context_free) BEFORE mpv_terminate_destroy().
 class MpvVideoRenderer final : public IVideoRenderer {
-public:
+  public:
     explicit MpvVideoRenderer(mpv_handle* handle) noexcept;
     ~MpvVideoRenderer() override;
 
@@ -32,7 +32,7 @@ public:
 
     void detachHandle() noexcept;
 
-private:
+  private:
     static void onMpvUpdate(void* ctx) noexcept;
 
     mpv_handle* handle_{nullptr};

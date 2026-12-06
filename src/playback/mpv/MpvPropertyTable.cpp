@@ -8,10 +8,7 @@ namespace aurora::playback::mpv {
 using namespace aurora::domain::logging;
 using namespace aurora::domain::playback;
 
-PlaybackCapabilities MpvObservationSession::begin(
-    IMpvPropertyBackend& backend,
-    ILogger& logger
-) {
+PlaybackCapabilities MpvObservationSession::begin(IMpvPropertyBackend& backend, ILogger& logger) {
     if (shutDown_ || active_) {
         return PlaybackCapabilities::none();
     }
@@ -27,12 +24,9 @@ PlaybackCapabilities MpvObservationSession::begin(
     for (const auto& spec : kObservedProperties) {
         const bool supported = backend.probeProperty(spec.name, spec.format);
         if (!supported) {
-            AURORA_LOG_WARN(
-                logger,
-                "mpv.props",
-                "observed property unsupported; disabling capability",
-                makeField("property", spec.name)
-            );
+            AURORA_LOG_WARN(logger, "mpv.props",
+                            "observed property unsupported; disabling capability",
+                            makeField("property", spec.name));
             if (spec.capability == PlaybackCapability::Seek) {
                 seekOk = false;
             }
@@ -69,27 +63,22 @@ void MpvObservationSession::end(IMpvPropertyBackend& backend) noexcept {
     active_ = false;
 }
 
-std::vector<TrackInfo> parseTrackListNodes(
-    const std::vector<MpvNodeTrack>& nodes,
-    ILogger& logger
-) {
+std::vector<TrackInfo> parseTrackListNodes(const std::vector<MpvNodeTrack>& nodes,
+                                           ILogger& logger) {
     std::vector<TrackInfo> tracks;
     const std::size_t count = std::min(nodes.size(), kMaxTrackListEntries);
     if (nodes.size() > kMaxTrackListEntries) {
-        AURORA_LOG_WARN(
-            logger,
-            "mpv.props",
-            "track-list exceeded maximum cap; truncating",
-            makeField("raw_count", nodes.size()),
-            makeField("cap", kMaxTrackListEntries)
-        );
+        AURORA_LOG_WARN(logger, "mpv.props", "track-list exceeded maximum cap; truncating",
+                        makeField("raw_count", nodes.size()),
+                        makeField("cap", kMaxTrackListEntries));
     }
 
     tracks.reserve(count);
     for (std::size_t i = 0; i < count; ++i) {
         const auto& node = nodes[i];
         if (!node.id.has_value() || !node.type.has_value()) {
-            AURORA_LOG_DEBUG(logger, "mpv.props", "skipping malformed track node missing id or type");
+            AURORA_LOG_DEBUG(logger, "mpv.props",
+                             "skipping malformed track node missing id or type");
             continue;
         }
 
@@ -101,12 +90,8 @@ std::vector<TrackInfo> parseTrackListNodes(
         } else if (*node.type == "sub") {
             kind = TrackKind::Subtitle;
         } else {
-            AURORA_LOG_DEBUG(
-                logger,
-                "mpv.props",
-                "skipping track node with unknown type",
-                makeField("type", *node.type)
-            );
+            AURORA_LOG_DEBUG(logger, "mpv.props", "skipping track node with unknown type",
+                             makeField("type", *node.type));
             continue;
         }
 
@@ -126,10 +111,9 @@ std::vector<TrackInfo> parseTrackListNodes(
     return tracks;
 }
 
-MpvTrackPropertyAssignment mapTrackSelectionToMpvProperty(
-    domain::playback::TrackKind kind,
-    std::optional<std::int64_t> trackId
-) noexcept {
+MpvTrackPropertyAssignment
+mapTrackSelectionToMpvProperty(domain::playback::TrackKind kind,
+                               std::optional<std::int64_t> trackId) noexcept {
     std::string_view prop = "aid";
     switch (kind) {
     case domain::playback::TrackKind::Video:
@@ -149,11 +133,8 @@ MpvTrackPropertyAssignment mapTrackSelectionToMpvProperty(
     return MpvTrackPropertyAssignment{prop, std::string("no")};
 }
 
-bool applyMpvTrackSelection(
-    IMpvPropertyBackend& backend,
-    domain::playback::TrackKind kind,
-    std::optional<std::int64_t> trackId
-) {
+bool applyMpvTrackSelection(IMpvPropertyBackend& backend, domain::playback::TrackKind kind,
+                            std::optional<std::int64_t> trackId) {
     const auto mapped = mapTrackSelectionToMpvProperty(kind, trackId);
     if (const auto* idVal = std::get_if<std::int64_t>(&mapped.value)) {
         return backend.setPropertyInt64(mapped.propertyName, *idVal);

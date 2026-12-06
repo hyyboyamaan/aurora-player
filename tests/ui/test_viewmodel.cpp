@@ -1,7 +1,7 @@
+#include "support/MockEngine.hpp"
 #include "aurora/ui/bridge/AppViewModel.hpp"
 #include "aurora/ui/bridge/PlaybackViewModel.hpp"
 #include "aurora/app/concurrency/ManualDispatcher.hpp"
-#include "support/MockEngine.hpp"
 
 #include <QSignalSpy>
 #include <QtTest/QtTest>
@@ -28,7 +28,7 @@ public:
         } else if (const auto* pc = std::get_if<events::PositionChanged>(&event)) {
             vm_.postPositionUpdate(pc->position);
         } else if (const auto* err = std::get_if<events::Error>(&event)) {
-            vm_.postErrorUpdate(err->error);
+            vm_.postErrorUpdate(err->error.error);
         }
     }
 
@@ -56,12 +56,14 @@ private slots:
 
         QVERIFY(engine.load(MediaLocator::fromLocalPath("/synthetic/clip.mkv").value()).isOk());
         engine.completeLoad();
+        engine.pumpEvents();
         dispatcher.pumpAll();
 
         QCOMPARE(vm.playbackState(), QStringLiteral("Playing"));
         QVERIFY(stateSpy.count() >= 2);
 
         engine.advancePlayback(2500ms);
+        engine.pumpEvents();
         dispatcher.pumpAll();
 
         QCOMPARE(vm.positionMs(), 2500);

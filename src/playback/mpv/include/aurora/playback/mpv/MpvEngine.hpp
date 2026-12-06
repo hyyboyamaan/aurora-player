@@ -2,6 +2,8 @@
 
 #include "aurora/playback/IPlaybackEngine.hpp"
 
+#include <chrono>
+#include <functional>
 #include <memory>
 #include <string>
 
@@ -11,6 +13,7 @@ struct MpvEngineConfig {
     std::string vo{"null"};
     std::string ao{"null"};
     bool allowNetwork{false};
+    std::function<void(std::function<void()>)> dispatchFn{};
 };
 
 /// libmpv-backed IPlaybackEngine implementation.
@@ -65,6 +68,12 @@ public:
 
     void shutdown() noexcept override;
 
+    void pumpEvents();
+    [[nodiscard]] bool waitForState(
+        domain::playback::PlaybackState target,
+        std::chrono::milliseconds timeout = std::chrono::milliseconds{5000}
+    );
+    [[nodiscard]] domain::playback::PlaybackState state() const noexcept;
     [[nodiscard]] bool isInitialized() const noexcept;
 
 private:

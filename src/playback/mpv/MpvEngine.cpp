@@ -10,6 +10,8 @@
 
 #include <algorithm>
 #include <cmath>
+#include <condition_variable>
+#include <deque>
 #include <mutex>
 #include <string>
 #include <utility>
@@ -150,16 +152,120 @@ struct MpvEngine::Impl {
                 if (ev->event_id == MPV_EVENT_SHUTDOWN) {
                     return RawMpvEvent{RawEventKind::Shutdown, 0, 0.0};
                 }
-                if (ev->event_id == MPV_EVENT_END_FILE) {
-                    return RawMpvEvent{RawEventKind::EndFile, 0, 0.0};
+
+                RawMpvEvent raw{RawEventKind::OtherState, 0, 0.0, MpvEventSnapshot{}};
+                MpvEventSnapshot& snap = *raw.snapshot;
+
+                switch (ev->event_id) {
+                case MPV_EVENT_START_FILE:
+                    snap.type = MpvRawEventType::StartFile;
+                    break;
+                case MPV_EVENT_FILE_LOADED:
+                    snap.type = MpvRawEventType::FileLoaded;
+                    break;
+                case MPV_EVENT_PLAYBACK_RESTART:
+                    snap.type = MpvRawEventType::PlaybackRestart;
+                    break;
+                case MPV_EVENT_END_FILE: {
+                    raw.kind = RawEventKind::EndFile;
+                    snap.type = MpvRawEventType::EndFile;
+                    const auto* ef = static_cast<const mpv_event_end_file*>(ev->data);
+                    if (ef != nullptr) {
+                        snap.mpvErrorCode = ef->error;
+                        switch (ef->reason) {
+                        case MPV_END_FILE_REASON_EOF:
+                            snap.endFileReason = MpvEndFileReason::Eof;
+                            break;
+                        case MPV_END_FILE_REASON_STOP:
+                            snap.endFileReason = MpvEndFileReason::Stop;
+                            break;
+                        case MPV_END_FILE_REASON_QUIT:
+                            snap.endFileReason = MpvEndFileReason::Quit;
+                            break;
+                        case MPV_END_FILE_REASON_ERROR:
+                            snap.endFileReason = MpvEndFileReason::Error;
+                            snap.endFileErrorKind = MpvEndFileErrorKind::Generic;
+                            break;
+                        case MPV_END_FILE_REASON_REDIRECT:
+                            snap.endFileReason = MpvEndFileReason::Redirect;
+                            break;
+                        default:
+                            snap.endFileReason = MpvEndFileReason::Unknown;
+                            break;
+                        }
+                    }
+                    break;
                 }
-                if (ev->event_id == MPV_EVENT_PROPERTY_CHANGE) {
-                    return RawMpvEvent{RawEventKind::PropertyTimePos, 0, 0.0};
+                case MPV_EVENT_PROPERTY_CHANGE: {
+                    snap.type = MpvRawEventType::PropertyChange;
+                    const auto* prop = static_cast<const mpv_event_property*>(ev->data);
+                    if (prop != nullptr && prop->name != nullptr) {
+                        snap.propertyName = prop->name;
+                        if (snap.propertyName == "time-pos") {
+                            raw.kind = RawEventKind::PropertyTimePos;
+                        }
+                        if (prop->data != nullptr) {
+                            if (prop->format == MPV_FORMAT_DOUBLE) {
+                                const double d = *static_cast<const double*>(prop->data);
+                                raw.timePosSec = d;
+                                snap.propertyValue = PropertyValue{d};
+                            } else if (prop->format == MPV_FORMAT_FLAG) {
+                                const int f = *static_cast<const int*>(prop->data);
+                                snap.propertyValue = PropertyValue{f != 0};
+                            } else if (prop->format == MPV_FORMAT_INT64) {
+                                const auto v = *static_cast<const std::int64_t*>(prop->data);
+                                snap.propertyValue = PropertyValue{v};
+                            } else if (prop->format == MPV_FORMAT_STRING) {
+                                const char* s = *static_cast<const char* const*>(prop->data);
+                                if (s != nullptr) {
+                                    snap.propertyValue = PropertyValue{std::string(s)};
+                                }
+                            }
+                        }
+                    }
+                    break;
                 }
-                return RawMpvEvent{RawEventKind::OtherState, 0, 0.0};
+                default:
+                    snap.type = MpvRawEventType::Unknown;
+                    break;
+                }
+                return raw;
             },
-            [](const RawMpvEvent&) {
-                // Event-to-domain mapping is implemented in Slice 033.
+            [this](const RawMpvEvent& raw) {
+                if (!raw.snapshot.has_value()) {
+                    return;
+                }
+                std::vector<std::function<void()>> externalTasks;
+                {
+                    std::lock_guard<std::mutex> lock(mutex);
+                    if (shutDown) {
+                        return;
+                    }
+                    const MpvMapperContext ctx{
+                        .currentState = state,
+                        .knownDuration = knownDuration,
+                    };
+                    auto domainEvents = mapMpvEvent(*raw.snapshot, ctx, propLogger);
+                    for (auto& ev : domainEvents) {
+                        if (auto* sc = std::get_if<events::StateChanged>(&ev)) {
+                            if (sc->current == PlaybackState::Playing && startPausedPending) {
+                                sc->current = PlaybackState::Paused;
+                            }
+                            state = sc->current;
+                        } else if (const auto* dc = std::get_if<events::DurationChanged>(&ev)) {
+                            knownDuration = dc->duration;
+                        } else if (std::holds_alternative<events::EndOfFile>(ev)) {
+                            state = PlaybackState::Ended;
+                        } else if (std::holds_alternative<events::Error>(ev)) {
+                            state = PlaybackState::Error;
+                        }
+                        emitLocked(ev, externalTasks);
+                    }
+                }
+                stateCv.notify_all();
+                for (auto& task : externalTasks) {
+                    config.dispatchFn(std::move(task));
+                }
             }
         );
         mpv_set_wakeup_callback(
@@ -193,25 +299,55 @@ struct MpvEngine::Impl {
         return Result<void>::ok();
     }
 
-    void transitionTo(PlaybackState next) {
+    void transitionToLocked(PlaybackState next, std::vector<std::function<void()>>& externalTasks) {
         if (state == next) {
             return;
         }
         const auto prev = state;
         state = next;
-        emit(events::StateChanged{prev, next});
+        emitLocked(events::StateChanged{prev, next}, externalTasks);
+        stateCv.notify_all();
     }
 
-    void emit(const EngineEvent& event) {
-        for (const auto& [_, listener] : listeners) {
-            if (listener != nullptr) {
+    void emitLocked(const EngineEvent& event, std::vector<std::function<void()>>& externalTasks) {
+        if (!listenerState) {
+            return;
+        }
+        auto st = listenerState;
+        auto task = [st = std::move(st), event]() {
+            std::vector<IEngineEventListener*> targets;
+            {
+                std::lock_guard<std::mutex> llock(st->mutex);
+                if (!st->alive || st->listeners.empty()) {
+                    return;
+                }
+                targets.reserve(st->listeners.size());
+                for (const auto& entry : st->listeners) {
+                    if (entry.second != nullptr) {
+                        targets.push_back(entry.second);
+                    }
+                }
+            }
+            for (auto* listener : targets) {
                 listener->onEngineEvent(event);
             }
+        };
+        if (config.dispatchFn) {
+            externalTasks.push_back(std::move(task));
+        } else {
+            pendingDeliveries.push_back(std::move(task));
         }
     }
 
+    struct ListenerState {
+        std::mutex mutex{};
+        bool alive{true};
+        std::vector<std::pair<SubscriptionId, IEngineEventListener*>> listeners{};
+    };
+
     MpvEngineConfig config;
     mutable std::mutex mutex{};
+    std::condition_variable stateCv{};
     MpvHandle handle{};
     domain::logging::NullLogger propLogger{};
     std::unique_ptr<LibMpvPropertyBackend> propBackend{};
@@ -220,10 +356,13 @@ struct MpvEngine::Impl {
     std::unique_ptr<MpvEventPump> eventPump{};
     bool initialized{false};
     bool shutDown{false};
+    bool startPausedPending{false};
     std::optional<Error> initError{};
     PlaybackState state{PlaybackState::Idle};
+    std::optional<std::chrono::milliseconds> knownDuration{};
     SubscriptionId nextSubId{1};
-    std::vector<std::pair<SubscriptionId, IEngineEventListener*>> listeners{};
+    std::shared_ptr<ListenerState> listenerState{std::make_shared<ListenerState>()};
+    std::deque<std::function<void()>> pendingDeliveries{};
 };
 
 MpvEngine::MpvEngine(MpvEngineConfig config) : impl_(std::make_unique<Impl>(std::move(config))) {}
@@ -243,116 +382,160 @@ bool MpvEngine::isInitialized() const noexcept {
 }
 
 Result<void> MpvEngine::load(const MediaLocator& locator, const LoadOptions& options) {
-    std::lock_guard<std::mutex> lock(impl_->mutex);
-    if (auto ready = impl_->checkReadyLocked(); ready.isErr()) {
-        return ready;
-    }
-    if (locator.isNetworkUrl() && !impl_->config.allowNetwork) {
-        return Result<void>::err(makeError(
-            ErrorCode::NetworkUnreachable,
-            "error.network.disabled",
-            "network playback disabled by default"
-        ));
-    }
+    std::vector<std::function<void()>> externalTasks;
+    {
+        std::lock_guard<std::mutex> lock(impl_->mutex);
+        if (auto ready = impl_->checkReadyLocked(); ready.isErr()) {
+            return ready;
+        }
+        if (locator.isNetworkUrl() && !impl_->config.allowNetwork) {
+            return Result<void>::err(makeError(
+                ErrorCode::NetworkUnreachable,
+                "error.network.disabled",
+                "network playback disabled by default"
+            ));
+        }
 
-    const int pauseFlag = options.startPaused ? 1 : 0;
-    (void)mpv_set_property(impl_->handle.get(), "pause", MPV_FORMAT_FLAG, const_cast<int*>(&pauseFlag));
+        impl_->startPausedPending = options.startPaused;
+        impl_->knownDuration.reset();
+        const int pauseFlag = options.startPaused ? 1 : 0;
+        (void)mpv_set_property(impl_->handle.get(), "pause", MPV_FORMAT_FLAG, const_cast<int*>(&pauseFlag));
 
-    const std::string target(locator.rawString());
-    const char* cmd[] = {"loadfile", target.c_str(), "replace", nullptr};
-    const int rc = mpv_command(impl_->handle.get(), cmd);
-    if (rc < 0) {
-        impl_->transitionTo(PlaybackState::Error);
-        return Result<void>::err(translateMpvError(rc, "loadfile"));
+        const std::string target(locator.rawString());
+        const char* cmd[] = {"loadfile", target.c_str(), "replace", nullptr};
+        const int rc = mpv_command(impl_->handle.get(), cmd);
+        if (rc < 0) {
+            impl_->transitionToLocked(PlaybackState::Error, externalTasks);
+            for (auto& t : externalTasks) {
+                impl_->config.dispatchFn(std::move(t));
+            }
+            return Result<void>::err(translateMpvError(rc, "loadfile"));
+        }
+
+        impl_->transitionToLocked(PlaybackState::Loading, externalTasks);
     }
-
-    impl_->transitionTo(PlaybackState::Loading);
-    impl_->transitionTo(options.startPaused ? PlaybackState::Paused : PlaybackState::Playing);
+    for (auto& t : externalTasks) {
+        impl_->config.dispatchFn(std::move(t));
+    }
     return Result<void>::ok();
 }
 
 Result<void> MpvEngine::play() {
-    std::lock_guard<std::mutex> lock(impl_->mutex);
-    if (auto ready = impl_->checkReadyLocked(); ready.isErr()) {
-        return ready;
+    std::vector<std::function<void()>> externalTasks;
+    {
+        std::lock_guard<std::mutex> lock(impl_->mutex);
+        if (auto ready = impl_->checkReadyLocked(); ready.isErr()) {
+            return ready;
+        }
+        if (impl_->state == PlaybackState::Idle || impl_->state == PlaybackState::Ended ||
+            impl_->state == PlaybackState::Error) {
+            return Result<void>::err(makeError(
+                ErrorCode::InternalInvalidState,
+                "error.engine.invalid_state",
+                "play() invalid in current state"
+            ));
+        }
+        impl_->startPausedPending = false;
+        int flag = 0;
+        const int rc = mpv_set_property(impl_->handle.get(), "pause", MPV_FORMAT_FLAG, &flag);
+        if (rc < 0) {
+            return Result<void>::err(translateMpvError(rc, "set pause=no"));
+        }
+        impl_->transitionToLocked(PlaybackState::Playing, externalTasks);
     }
-    if (impl_->state == PlaybackState::Idle || impl_->state == PlaybackState::Ended ||
-        impl_->state == PlaybackState::Error) {
-        return Result<void>::err(makeError(
-            ErrorCode::InternalInvalidState,
-            "error.engine.invalid_state",
-            "play() invalid in current state"
-        ));
+    for (auto& t : externalTasks) {
+        impl_->config.dispatchFn(std::move(t));
     }
-    int flag = 0;
-    const int rc = mpv_set_property(impl_->handle.get(), "pause", MPV_FORMAT_FLAG, &flag);
-    if (rc < 0) {
-        return Result<void>::err(translateMpvError(rc, "set pause=no"));
-    }
-    impl_->transitionTo(PlaybackState::Playing);
     return Result<void>::ok();
 }
 
 Result<void> MpvEngine::pause() {
-    std::lock_guard<std::mutex> lock(impl_->mutex);
-    if (auto ready = impl_->checkReadyLocked(); ready.isErr()) {
-        return ready;
+    std::vector<std::function<void()>> externalTasks;
+    {
+        std::lock_guard<std::mutex> lock(impl_->mutex);
+        if (auto ready = impl_->checkReadyLocked(); ready.isErr()) {
+            return ready;
+        }
+        if (impl_->state == PlaybackState::Idle || impl_->state == PlaybackState::Ended ||
+            impl_->state == PlaybackState::Error) {
+            return Result<void>::err(makeError(
+                ErrorCode::InternalInvalidState,
+                "error.engine.invalid_state",
+                "pause() invalid in current state"
+            ));
+        }
+        impl_->startPausedPending = true;
+        int flag = 1;
+        const int rc = mpv_set_property(impl_->handle.get(), "pause", MPV_FORMAT_FLAG, &flag);
+        if (rc < 0) {
+            return Result<void>::err(translateMpvError(rc, "set pause=yes"));
+        }
+        impl_->transitionToLocked(PlaybackState::Paused, externalTasks);
     }
-    if (impl_->state == PlaybackState::Idle || impl_->state == PlaybackState::Ended ||
-        impl_->state == PlaybackState::Error) {
-        return Result<void>::err(makeError(
-            ErrorCode::InternalInvalidState,
-            "error.engine.invalid_state",
-            "pause() invalid in current state"
-        ));
+    for (auto& t : externalTasks) {
+        impl_->config.dispatchFn(std::move(t));
     }
-    int flag = 1;
-    const int rc = mpv_set_property(impl_->handle.get(), "pause", MPV_FORMAT_FLAG, &flag);
-    if (rc < 0) {
-        return Result<void>::err(translateMpvError(rc, "set pause=yes"));
-    }
-    impl_->transitionTo(PlaybackState::Paused);
     return Result<void>::ok();
 }
 
 Result<void> MpvEngine::stop() {
-    std::lock_guard<std::mutex> lock(impl_->mutex);
-    if (auto ready = impl_->checkReadyLocked(); ready.isErr()) {
-        return ready;
+    std::vector<std::function<void()>> externalTasks;
+    {
+        std::lock_guard<std::mutex> lock(impl_->mutex);
+        if (auto ready = impl_->checkReadyLocked(); ready.isErr()) {
+            return ready;
+        }
+        if (impl_->state == PlaybackState::Idle) {
+            return Result<void>::ok();
+        }
+        const char* cmd[] = {"stop", nullptr};
+        const int rc = mpv_command(impl_->handle.get(), cmd);
+        if (rc < 0) {
+            return Result<void>::err(translateMpvError(rc, "stop"));
+        }
+        impl_->transitionToLocked(PlaybackState::Idle, externalTasks);
     }
-    if (impl_->state == PlaybackState::Idle) {
-        return Result<void>::ok();
+    for (auto& t : externalTasks) {
+        impl_->config.dispatchFn(std::move(t));
     }
-    const char* cmd[] = {"stop", nullptr};
-    const int rc = mpv_command(impl_->handle.get(), cmd);
-    if (rc < 0) {
-        return Result<void>::err(translateMpvError(rc, "stop"));
-    }
-    impl_->transitionTo(PlaybackState::Idle);
     return Result<void>::ok();
 }
 
 Result<void> MpvEngine::seek(const SeekRequest& request) {
-    std::lock_guard<std::mutex> lock(impl_->mutex);
-    if (auto ready = impl_->checkReadyLocked(); ready.isErr()) {
-        return ready;
+    std::vector<std::function<void()>> externalTasks;
+    {
+        std::lock_guard<std::mutex> lock(impl_->mutex);
+        if (auto ready = impl_->checkReadyLocked(); ready.isErr()) {
+            return ready;
+        }
+        if (impl_->state != PlaybackState::Playing && impl_->state != PlaybackState::Paused &&
+            impl_->state != PlaybackState::Buffering && impl_->state != PlaybackState::Ended) {
+            return Result<void>::err(makeError(
+                ErrorCode::InternalInvalidState,
+                "error.engine.invalid_state",
+                "seek() invalid in current state"
+            ));
+        }
+        const bool wasEnded = (impl_->state == PlaybackState::Ended);
+        if (wasEnded) {
+            int flag = 0;
+            (void)mpv_set_property(impl_->handle.get(), "pause", MPV_FORMAT_FLAG, &flag);
+        }
+        const double sec = static_cast<double>(request.offset.count()) / 1000.0;
+        const std::string secStr = std::to_string(sec);
+        std::string flags = (request.mode == SeekMode::Absolute) ? "absolute" : "relative";
+        flags += (request.precision == SeekPrecision::Exact) ? "+exact" : "+keyframes";
+        const char* cmd[] = {"seek", secStr.c_str(), flags.c_str(), nullptr};
+        const int rc = mpv_command(impl_->handle.get(), cmd);
+        if (rc < 0) {
+            return Result<void>::err(translateMpvError(rc, "seek"));
+        }
+        if (wasEnded) {
+            impl_->transitionToLocked(PlaybackState::Playing, externalTasks);
+        }
     }
-    if (impl_->state != PlaybackState::Playing && impl_->state != PlaybackState::Paused &&
-        impl_->state != PlaybackState::Buffering) {
-        return Result<void>::err(makeError(
-            ErrorCode::InternalInvalidState,
-            "error.engine.invalid_state",
-            "seek() invalid in current state"
-        ));
-    }
-    const double sec = static_cast<double>(request.offset.count()) / 1000.0;
-    const std::string secStr = std::to_string(sec);
-    std::string flags = (request.mode == SeekMode::Absolute) ? "absolute" : "relative";
-    flags += (request.precision == SeekPrecision::Exact) ? "+exact" : "+keyframes";
-    const char* cmd[] = {"seek", secStr.c_str(), flags.c_str(), nullptr};
-    const int rc = mpv_command(impl_->handle.get(), cmd);
-    if (rc < 0) {
-        return Result<void>::err(translateMpvError(rc, "seek"));
+    for (auto& t : externalTasks) {
+        impl_->config.dispatchFn(std::move(t));
     }
     return Result<void>::ok();
 }
@@ -527,20 +710,58 @@ SubscriptionId MpvEngine::subscribe(IEngineEventListener* listener) {
         return 0;
     }
     const SubscriptionId id = impl_->nextSubId++;
-    impl_->listeners.emplace_back(id, listener);
+    if (impl_->listenerState) {
+        std::lock_guard<std::mutex> llock(impl_->listenerState->mutex);
+        impl_->listenerState->listeners.emplace_back(id, listener);
+    }
     return id;
 }
 
 void MpvEngine::unsubscribe(SubscriptionId id) {
+    if (impl_->listenerState) {
+        std::lock_guard<std::mutex> llock(impl_->listenerState->mutex);
+        auto& ls = impl_->listenerState->listeners;
+        ls.erase(
+            std::remove_if(
+                ls.begin(),
+                ls.end(),
+                [id](const auto& pair) { return pair.first == id; }
+            ),
+            ls.end()
+        );
+    }
+}
+
+void MpvEngine::pumpEvents() {
+    std::deque<std::function<void()>> tasks;
+    {
+        std::lock_guard<std::mutex> lock(impl_->mutex);
+        tasks.swap(impl_->pendingDeliveries);
+    }
+    for (auto& task : tasks) {
+        if (task) {
+            task();
+        }
+    }
+}
+
+bool MpvEngine::waitForState(PlaybackState target, std::chrono::milliseconds timeout) {
+    {
+        std::unique_lock<std::mutex> lock(impl_->mutex);
+        const bool reached = impl_->stateCv.wait_for(lock, timeout, [&]() {
+            return impl_->shutDown || impl_->state == target || impl_->state == PlaybackState::Error;
+        });
+        if (!reached) {
+            return false;
+        }
+    }
+    pumpEvents();
+    return state() == target;
+}
+
+PlaybackState MpvEngine::state() const noexcept {
     std::lock_guard<std::mutex> lock(impl_->mutex);
-    impl_->listeners.erase(
-        std::remove_if(
-            impl_->listeners.begin(),
-            impl_->listeners.end(),
-            [id](const auto& pair) { return pair.first == id; }
-        ),
-        impl_->listeners.end()
-    );
+    return impl_->state;
 }
 
 void MpvEngine::shutdown() noexcept {
@@ -553,7 +774,12 @@ void MpvEngine::shutdown() noexcept {
         impl_->shutDown = true;
         impl_->initialized = false;
         impl_->state = PlaybackState::Idle;
-        impl_->listeners.clear();
+        impl_->pendingDeliveries.clear();
+        if (impl_->listenerState) {
+            std::lock_guard<std::mutex> llock(impl_->listenerState->mutex);
+            impl_->listenerState->alive = false;
+            impl_->listenerState->listeners.clear();
+        }
         if (impl_->handle && impl_->propBackend) {
             impl_->observationSession.end(*impl_->propBackend);
         }
@@ -562,6 +788,7 @@ void MpvEngine::shutdown() noexcept {
         }
         pumpToStop = std::move(impl_->eventPump);
     }
+    impl_->stateCv.notify_all();
     // Stop and join pump BEFORE destroying mpv_handle* to prevent handle-destruction races.
     if (pumpToStop) {
         pumpToStop->stop();

@@ -1,5 +1,7 @@
 #pragma once
 
+#include "MpvEventMapper.hpp"
+
 #include <atomic>
 #include <condition_variable>
 #include <cstddef>
@@ -25,6 +27,7 @@ struct RawMpvEvent {
     RawEventKind kind{RawEventKind::None};
     std::uint64_t seq{0};
     double timePosSec{0.0};
+    std::optional<MpvEventSnapshot> snapshot{};
 };
 
 /// Bounded, drop-oldest coalescing queue for high-frequency property-change events

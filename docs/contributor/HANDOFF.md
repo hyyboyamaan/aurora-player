@@ -32,6 +32,12 @@
     - Auto-advance only on `EndOfFileReason::Natural` (never on user `stop`, `EndOfFileReason::Stopped`, or error); `RepeatMode::Off` / `One` (in-place seek when `Seek` capable, reload fallback otherwise) / `All`.
     - Error policy skips failed items with notification and terminates all-error queues after one full pass (`error.queue.all_items_failed`).
     - Added `PlaybackCapability::Gapless` (false by default) and design note in `docs/architecture/GAPLESS.md`.
+  - **044** (`test(playback): add real MpvEngine + PlaybackService integration suite`):
+    - Exercised `PlaybackService` + `MpvEngine` (`vo=null`, `ao=null`, `config=no`, `load-scripts=no`) against real `ffmpeg`-generated fixtures in `tests/playback/test_mpv_integration.cpp` (`playback.mpv_integration`, 8 test cases / 107 assertions): open/transport/real `EndOfFileReason::Natural`, corrupt/truncated recovery, MP4/MKV/FLAC/MP3/OPUS seeks, volume/mute/speed, multi-track MKV `aid`/`sid`/`vid` switching, external SRT/ASS loading & removal, pre-load & live audio/sub delays, and multi-file queue auto-advance/repeat/error-skip.
+    - **Findings**:
+      1. *Small bug (fixed)*: `PlaybackService::selectTrack` searched `tracks_` by `t.id == *trackId` without matching `t.kind == kind`, which failed on real `libmpv` per-kind IDs (`vid=1`, `aid=1`, `sid=1`). Fixed to match `(id, kind)` first before reporting `track_wrong_kind`.
+      2. *Larger finding (not changed silently)*: Direct `seek()` from `PlaybackState::Ended` fails on real `libmpv` because `MpvEngine` runs with `idle=yes` (not `keep-open=yes`), so `mpv` unloads the file when `MPV_EVENT_END_FILE` fires. Needs a design choice between reload-and-seek on `Ended` vs `keep-open=yes` + `eof-reached` observation.
+    - **Deferred to Slice 096**: `chapter-list` node parsing in `MpvEngine`.
 
 ## 2. Deferred to Slice 044
 
@@ -94,7 +100,7 @@ pwsh -File tools/scripts/check_boundaries.ps1
   - **OpenGL offscreen**: `QT_QPA_PLATFORM=windows` creates a real `QOpenGLContext` (`Intel(R) Iris(R) Xe Graphics`, OpenGL `4.6.0 - Build 31.0.101.4032`), whereas `QT_QPA_PLATFORM=offscreen` fails (`opengl32sw.dll` is not present). Unattended render smoke tests can run under `QT_QPA_PLATFORM=windows`.
 - **MpvEngine `IPlaybackEngine` Method Status**:
   - **Real `libmpv`**: `load`, `play`, `pause`, `stop`, `seek` (incl. `Ended`), `setVolume`, `setMute`, `setSpeed`, `selectTrack`, `addExternalSubtitle`, `setAudioDelay`, `setSubtitleDelay`, `getProperty` (typed via `MPV_FORMAT_NODE`: `bool`/`int64_t`/`double`/`std::string`), `setProperty`, `subscribe`/`unsubscribe`, `shutdown`, `observationSession`, and `eventPump` (`MpvEventMapper` + live `track-list` node parsing + `pumpEvents()`).
-  - **Partial / Gap**: `chapter-list` node parsing in `PollFn` is not yet wired.
+  - **Partial / Deferred to Slice 096**: `chapter-list` node parsing in `PollFn` is not yet wired (deferred to Slice 096).
 
 ## 6. Next Slice / What Is Left
 

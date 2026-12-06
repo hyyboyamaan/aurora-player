@@ -14,6 +14,7 @@
 #include <cmath>
 #include <condition_variable>
 #include <deque>
+#include <iostream>
 #include <mutex>
 #include <string>
 #include <utility>
@@ -905,7 +906,16 @@ void MpvEngine::shutdown() noexcept {
     }
     std::lock_guard<std::mutex> lock(impl_->mutex);
     // Lifecycle order: mpv_render_context_free() MUST have completed before mpv_terminate_destroy().
-    assert(!impl_->videoRenderer || !impl_->videoRenderer->isInitialized());
+    if (impl_->videoRenderer && impl_->videoRenderer->isInitialized()) {
+        std::cerr << "ERROR [mpv.lifecycle]: MpvEngine::shutdown() called while render context "
+                     "is still initialized; releasing render context before mpv_terminate_destroy().\n";
+        impl_->propLogger.log(
+            domain::logging::LogLevel::Error,
+            "mpv.lifecycle",
+            "MpvEngine::shutdown() called while render context is still initialized"
+        );
+        assert(false && "mpv_render_context must be freed before mpv_terminate_destroy()");
+    }
     if (impl_->videoRenderer) {
         impl_->videoRenderer->setUpdateCallback({});
         impl_->videoRenderer->releaseOpenGL();

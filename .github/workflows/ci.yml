@@ -112,15 +112,7 @@ jobs:
           set -euo pipefail
           mkdir -p ci-logs
           cmake --preset ci-linux -DAURORA_AUTO_ENABLE_BACKENDS=ON 2>&1 | tee ci-logs/configure.log
-          grep -q "ui=ON" ci-logs/configure.log
-          grep -q "mpv=ON" ci-logs/configure.log
-          QT_VER="$(grep '^Qt6_VERSION:STRING=' build/ci-linux/CMakeCache.txt | cut -d= -f2)"
-          MPV_PC="$(pkg-config --modversion mpv)"
-          PLACEBO_PC="$(pkg-config --modversion libplacebo)"
-          echo "Detected Qt6_VERSION=${QT_VER}, libmpv pkg-config=${MPV_PC}, libplacebo=${PLACEBO_PC}" | tee -a ci-logs/configure.log
-          test "${QT_VER}" = "6.12.1"
-          test "${MPV_PC}" = "2.6.0"
-          test "${PLACEBO_PC}" = "7.387.0"
+          bash tools/scripts/verify-linux-configure.sh ci-logs/configure.log "${{ runner.temp }}/aurora-deps/qt/6.12.1/gcc_64/bin" 2>&1 | tee -a ci-logs/configure.log
 
       - name: Build via ci-linux preset
         run: |
@@ -214,15 +206,7 @@ jobs:
           set -euo pipefail
           mkdir -p ci-logs
           cmake --preset asan 2>&1 | tee ci-logs/configure-asan.log
-          grep -q "ui=ON" ci-logs/configure-asan.log
-          grep -q "mpv=ON" ci-logs/configure-asan.log
-          QT_VER="$(grep '^Qt6_VERSION:STRING=' build/asan/CMakeCache.txt | cut -d= -f2)"
-          MPV_PC="$(pkg-config --modversion mpv)"
-          PLACEBO_PC="$(pkg-config --modversion libplacebo)"
-          echo "Detected Qt6_VERSION=${QT_VER}, libmpv pkg-config=${MPV_PC}, libplacebo=${PLACEBO_PC}" | tee -a ci-logs/configure-asan.log
-          test "${QT_VER}" = "6.12.1"
-          test "${MPV_PC}" = "2.6.0"
-          test "${PLACEBO_PC}" = "7.387.0"
+          bash tools/scripts/verify-linux-configure.sh ci-logs/configure-asan.log "${{ runner.temp }}/aurora-deps/qt/6.12.1/gcc_64/bin" 2>&1 | tee -a ci-logs/configure-asan.log
 
       - name: Build via asan preset
         run: |
@@ -307,15 +291,7 @@ jobs:
           set -euo pipefail
           mkdir -p ci-logs
           cmake --preset tsan 2>&1 | tee ci-logs/configure-tsan.log
-          grep -q "ui=ON" ci-logs/configure-tsan.log
-          grep -q "mpv=ON" ci-logs/configure-tsan.log
-          QT_VER="$(grep '^Qt6_VERSION:STRING=' build/tsan/CMakeCache.txt | cut -d= -f2)"
-          MPV_PC="$(pkg-config --modversion mpv)"
-          PLACEBO_PC="$(pkg-config --modversion libplacebo)"
-          echo "Detected Qt6_VERSION=${QT_VER}, libmpv pkg-config=${MPV_PC}, libplacebo=${PLACEBO_PC}" | tee -a ci-logs/configure-tsan.log
-          test "${QT_VER}" = "6.12.1"
-          test "${MPV_PC}" = "2.6.0"
-          test "${PLACEBO_PC}" = "7.387.0"
+          bash tools/scripts/verify-linux-configure.sh ci-logs/configure-tsan.log "${{ runner.temp }}/aurora-deps/qt/6.12.1/gcc_64/bin" 2>&1 | tee -a ci-logs/configure-tsan.log
 
       - name: Build via tsan preset
         run: |

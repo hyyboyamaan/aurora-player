@@ -1,6 +1,7 @@
 #pragma once
 
 #include "aurora/app/concurrency/ManualDispatcher.hpp"
+#include <memory>
 
 #include "TestClock.hpp"
 #include "aurora/playback/IPlaybackEngine.hpp"
@@ -24,6 +25,7 @@ public:
         FakeClock* clock = nullptr,
         aurora::app::concurrency::IDispatcher* dispatcher = nullptr
     );
+    ~MockEngine() override;
     void pumpEvents();
 
     [[nodiscard]] aurora::domain::playback::PlaybackCapabilities capabilities()
@@ -86,6 +88,12 @@ public:
 
     [[nodiscard]] aurora::domain::playback::PlaybackState state() const noexcept;
     [[nodiscard]] bool isShutDown() const noexcept;
+    [[nodiscard]] std::size_t setVolumeCount() const noexcept;
+    [[nodiscard]] std::size_t setMuteCount() const noexcept;
+    [[nodiscard]] std::size_t setSpeedCount() const noexcept;
+    [[nodiscard]] double currentVolume() const noexcept;
+    [[nodiscard]] bool currentMuted() const noexcept;
+    [[nodiscard]] double currentSpeed() const noexcept;
 
 private:
     aurora::domain::errors::Result<void> postShutdownError() const;
@@ -113,6 +121,9 @@ private:
     double volume_{1.0};
     bool muted_{false};
     double speed_{1.0};
+    std::size_t setVolumeCount_{0};
+    std::size_t setMuteCount_{0};
+    std::size_t setSpeedCount_{0};
     std::chrono::milliseconds audioDelay_{0};
     std::chrono::milliseconds subtitleDelay_{0};
     std::map<std::string, aurora::playback::PropertyValue, std::less<>> properties_{};
@@ -120,9 +131,15 @@ private:
     std::optional<aurora::domain::errors::Error> pendingLoadFailure_{};
     std::chrono::milliseconds simulatedShutdownDuration_{0};
 
+    struct ListenerState {
+        std::mutex mutex{};
+        bool alive{true};
+        std::vector<std::pair<aurora::playback::SubscriptionId, aurora::playback::IEngineEventListener*>>
+            listeners{};
+    };
+
     aurora::playback::SubscriptionId nextSubId_{1};
-    std::vector<std::pair<aurora::playback::SubscriptionId, aurora::playback::IEngineEventListener*>>
-        listeners_{};
+    std::shared_ptr<ListenerState> listenerState_{std::make_shared<ListenerState>()};
 };
 
 } // namespace aurora::tests::playback

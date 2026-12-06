@@ -136,6 +136,51 @@ void PlaybackViewModel::postErrorUpdate(const Error& err) {
     dispatchToUi([this, err]() { applyError(err); });
 }
 
+void PlaybackViewModel::postVolumeUpdate(double volume01) {
+    dispatchToUi([this, volume01]() {
+        AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::postVolumeUpdate");
+        if (volume_ != volume01) {
+            volume_ = volume01;
+            emit volumeChanged();
+        }
+    });
+}
+
+void PlaybackViewModel::postMuteUpdate(bool m) {
+    dispatchToUi([this, m]() {
+        AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::postMuteUpdate");
+        if (muted_ != m) {
+            muted_ = m;
+            emit mutedChanged();
+        }
+    });
+}
+
+void PlaybackViewModel::postSpeedUpdate(double s) {
+    dispatchToUi([this, s]() {
+        AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::postSpeedUpdate");
+        if (speed_ != s) {
+            speed_ = s;
+            emit speedChanged();
+        }
+    });
+}
+
+void PlaybackViewModel::postCapabilitiesUpdate(PlaybackCapabilities caps) {
+    dispatchToUi([this, caps]() {
+        AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::postCapabilitiesUpdate");
+        const bool nextSupported = caps.has(PlaybackCapability::PitchCorrection);
+        if (pitchCorrectionSupported_ != nextSupported) {
+            pitchCorrectionSupported_ = nextSupported;
+            if (!pitchCorrectionSupported_ && pitchCorrectionEnabled_) {
+                pitchCorrectionEnabled_ = false;
+                emit pitchCorrectionChanged();
+            }
+            emit capabilitiesChanged();
+        }
+    });
+}
+
 void PlaybackViewModel::applyState(PlaybackState state) {
     AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::applyState");
     const auto sv = toString(state);

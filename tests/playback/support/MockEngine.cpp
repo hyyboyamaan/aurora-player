@@ -25,6 +25,14 @@ MockEngine::MockEngine(
     };
 }
 
+MockEngine::~MockEngine() {
+    if (listenerState_) {
+        std::lock_guard<std::mutex> lock(listenerState_->mutex);
+        listenerState_->alive = false;
+        listenerState_->listeners.clear();
+    }
+}
+
 void MockEngine::pumpEvents() {
     if (dispatcher_ == &ownedDispatcher_) {
         ownedDispatcher_.pumpAll();
@@ -202,6 +210,9 @@ Result<void> MockEngine::setVolume(double volume01) {
         ));
     }
     volume_ = std::clamp(volume01, 0.0, 1.5);
+    ++setVolumeCount_;
+    properties_["volume"] = volume_;
+    emit(events::PropertyChanged{"volume", volume_});
     return Result<void>::ok();
 }
 
@@ -211,6 +222,9 @@ Result<void> MockEngine::setMute(bool muted) {
         return postShutdownError();
     }
     muted_ = muted;
+    ++setMuteCount_;
+    properties_["mute"] = muted_;
+    emit(events::PropertyChanged{"mute", muted_});
     return Result<void>::ok();
 }
 
@@ -227,6 +241,9 @@ Result<void> MockEngine::setSpeed(double speed) {
         ));
     }
     speed_ = speed;
+    ++setSpeedCount_;
+    properties_["speed"] = speed_;
+    emit(events::PropertyChanged{"speed", speed_});
     return Result<void>::ok();
 }
 
@@ -346,20 +363,26 @@ SubscriptionId MockEngine::subscribe(IEngineEventListener* listener) {
         return 0;
     }
     const SubscriptionId id = nextSubId_++;
-    listeners_.emplace_back(id, listener);
+    if (listenerState_) {
+        std::lock_guard<std::mutex> llock(listenerState_->mutex);
+        listenerState_->listeners.emplace_back(id, listener);
+    }
     return id;
 }
 
 void MockEngine::unsubscribe(SubscriptionId id) {
-    std::lock_guard<std::mutex> lock(mutex_);
-    listeners_.erase(
-        std::remove_if(
-            listeners_.begin(),
-            listeners_.end(),
-            [id](const auto& pair) { return pair.first == id; }
-        ),
-        listeners_.end()
-    );
+    if (listenerState_) {
+        std::lock_guard<std::mutex> llock(listenerState_->mutex);
+        auto& ls = listenerState_->listeners;
+        ls.erase(
+            std::remove_if(
+                ls.begin(),
+                ls.end(),
+                [id](const auto& pair) { return pair.first == id; }
+            ),
+            ls.end()
+        );
+    }
 }
 
 void MockEngine::shutdown() noexcept {
@@ -372,7 +395,10 @@ void MockEngine::shutdown() noexcept {
     }
     shutDown_ = true;
     state_ = PlaybackState::Idle;
-    listeners_.clear();
+    if (listenerState_) {
+        std::lock_guard<std::mutex> llock(listenerState_->mutex);
+        listenerState_->listeners.clear();
+    }
 }
 
 void MockEngine::setScriptedDuration(std::optional<std::chrono::milliseconds> duration) noexcept {
@@ -474,6 +500,36 @@ bool MockEngine::isShutDown() const noexcept {
     return shutDown_;
 }
 
+std::size_t MockEngine::setVolumeCount() const noexcept {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return setVolumeCount_;
+}
+
+std::size_t MockEngine::setMuteCount() const noexcept {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return setMuteCount_;
+}
+
+std::size_t MockEngine::setSpeedCount() const noexcept {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return setSpeedCount_;
+}
+
+double MockEngine::currentVolume() const noexcept {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return volume_;
+}
+
+bool MockEngine::currentMuted() const noexcept {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return muted_;
+}
+
+double MockEngine::currentSpeed() const noexcept {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return speed_;
+}
+
 void MockEngine::transitionTo(PlaybackState next) {
     if (state_ == next) {
         return;
@@ -484,17 +540,24 @@ void MockEngine::transitionTo(PlaybackState next) {
 }
 
 void MockEngine::emit(const EngineEvent& event) {
-    std::vector<IEngineEventListener*> targets;
-    targets.reserve(listeners_.size());
-    for (const auto& entry : listeners_) {
-        if (entry.second != nullptr) {
-            targets.push_back(entry.second);
-        }
-    }
-    if (targets.empty() || dispatcher_ == nullptr) {
+    if (!listenerState_ || dispatcher_ == nullptr) {
         return;
     }
-    dispatcher_->post([targets = std::move(targets), event]() {
+    auto state = listenerState_;
+    dispatcher_->post([state = std::move(state), event]() {
+        std::vector<IEngineEventListener*> targets;
+        {
+            std::lock_guard<std::mutex> llock(state->mutex);
+            if (!state->alive || state->listeners.empty()) {
+                return;
+            }
+            targets.reserve(state->listeners.size());
+            for (const auto& entry : state->listeners) {
+                if (entry.second != nullptr) {
+                    targets.push_back(entry.second);
+                }
+            }
+        }
         for (auto* listener : targets) {
             listener->onEngineEvent(event);
         }

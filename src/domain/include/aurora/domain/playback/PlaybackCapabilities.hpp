@@ -17,6 +17,7 @@ enum class PlaybackCapability : std::uint32_t {
     ExternalSubtitles = 1U << 8U,
     AudioTrackSelect = 1U << 9U,
     SubtitleTrackSelect = 1U << 10U,
+    PitchCorrection = 1U << 11U,
 };
 
 [[nodiscard]] constexpr PlaybackCapability operator|(
@@ -56,7 +57,7 @@ public:
                 PlaybackCapability::AudioDeviceSelect | PlaybackCapability::SubtitleDelay |
                 PlaybackCapability::Equalizer | PlaybackCapability::VideoAdjust |
                 PlaybackCapability::ExternalSubtitles | PlaybackCapability::AudioTrackSelect |
-                PlaybackCapability::SubtitleTrackSelect
+                PlaybackCapability::SubtitleTrackSelect | PlaybackCapability::PitchCorrection
             )
         };
     }

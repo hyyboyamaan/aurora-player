@@ -11,6 +11,10 @@
     - `SeekBarModel` with zero-safe normalized position, scrub suppression & throttling, and `formatMediaTime` / `formatMediaTimeSeconds` with hours rollover and negative/NaN/Inf guards.
     - Stop/reopen during queued and in-flight seek covered in `tests/app/test_seek.cpp`.
     - `docs/architecture/THREADING.md` updated (`562415d`) to match plain `std::mutex` + async `IDispatcher::post(...)` delivery + re-entrant delivery rejection.
+  - **037** (`feat(app): add volume, mute, and speed controls`):
+    - `PlaybackService` volume (`0.0..1.0`, optional soft-boost `0.0..1.5` off by default with `clippingWarning()`), mute/unmute exact restoration, volume-while-muted rule, speed (`0.25..4.0` + `kSpeedPresets` + `stepSpeed`), strict NaN/Inf/out-of-range rejection (`ErrorCode::ConfigurationInvalid`), capability-gated `PitchCorrection`, and throttled `ISettingsStore` persistence (**global** across sessions via `playback.defaultVolume`, `playback.muted`, `playback.defaultSpeed`, `playback.softBoostEnabled`, `playback.pitchCorrectionEnabled`).
+    - `AudioControlsModel` with `IClock` slider debouncing, echo suppression (`PropertyChanged` -> `PlaybackService` -> `IPlaybackServiceObserver` -> UI with zero feedback loop), and capability-disabled pitch toggle.
+    - `PlaybackViewModel` updated with `clippingWarning`, `pitchCorrectionSupported`, `pitchCorrectionEnabled`, and marshaled update hooks.
 
 ## 2. Deferred to Slice 044
 
@@ -22,6 +26,8 @@
 - **Other skipped real-fixture checks**:
   - `test_playback_transport.cpp`: real-`MpvEngine` open/decode checks on valid, corrupt (`zero_duration_corrupt.mp4`), and truncated (`truncated.mp4`) media fixtures (currently exercised against `MockEngine`, with the `build/fixtures/` block skipped when `build/fixtures/` is absent from the test CWD).
   - `test_seek.cpp`: real-demuxer keyframe vs exact seek accuracy and duration probing (currently exercised against `MockEngine` + `FakeAppClock`).
+- **Real-mpv audio controls (Slice 037)**:
+  - `MpvEngine` round-trip verification for `volume`, `mute`, `speed`, and `audio-pitch-correction` properties against real `libmpv` (currently exercised against `MockEngine` + `ManualDispatcher` + `FakeAppClock`).
 
 ## 3. Concurrency & Contract Hygiene
 
@@ -55,5 +61,5 @@ pwsh -File tools/scripts/check_boundaries.ps1
 
 ## 6. Next Slice / What Is Left
 
-- **Next**: **Slice 037** (Volume, mute, playback speed, and audio/subtitle delay) — not started.
+- **Next**: **Slice 038** (Audio/subtitle track selection & external subtitles) — not started.
 - **Later**: **Slice 042** prerequisite (add ASan preset + Linux ASan/TSan CI job in `.github/workflows/ci.yml`), and **Slice 044** (real-media `libmpv` + `ffmpeg` fixture seeks/open checks listed in Section 2).

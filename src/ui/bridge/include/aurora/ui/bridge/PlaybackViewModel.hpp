@@ -25,6 +25,9 @@ class PlaybackViewModel : public QObject {
     Q_PROPERTY(double volume READ volume NOTIFY volumeChanged)
     Q_PROPERTY(bool muted READ muted NOTIFY mutedChanged)
     Q_PROPERTY(double speed READ speed NOTIFY speedChanged)
+    Q_PROPERTY(bool clippingWarning READ clippingWarning NOTIFY volumeChanged)
+    Q_PROPERTY(bool pitchCorrectionSupported READ pitchCorrectionSupported NOTIFY capabilitiesChanged)
+    Q_PROPERTY(bool pitchCorrectionEnabled READ pitchCorrectionEnabled NOTIFY pitchCorrectionChanged)
     Q_PROPERTY(QString errorMessageKey READ errorMessageKey NOTIFY errorMessageKeyChanged)
 
 public:
@@ -41,6 +44,9 @@ public:
     [[nodiscard]] double volume() const noexcept { return volume_; }
     [[nodiscard]] bool muted() const noexcept { return muted_; }
     [[nodiscard]] double speed() const noexcept { return speed_; }
+    [[nodiscard]] bool clippingWarning() const noexcept { return volume_ > 1.0; }
+    [[nodiscard]] bool pitchCorrectionSupported() const noexcept { return pitchCorrectionSupported_; }
+    [[nodiscard]] bool pitchCorrectionEnabled() const noexcept { return pitchCorrectionEnabled_; }
     [[nodiscard]] QString errorMessageKey() const noexcept { return errorMessageKey_; }
 
     Q_INVOKABLE void play();
@@ -55,6 +61,10 @@ public:
     void postStateUpdate(aurora::domain::playback::PlaybackState state);
     void postPositionUpdate(const aurora::domain::playback::PlaybackPosition& pos);
     void postErrorUpdate(const aurora::domain::errors::Error& err);
+    void postVolumeUpdate(double volume01);
+    void postMuteUpdate(bool muted);
+    void postSpeedUpdate(double speed);
+    void postCapabilitiesUpdate(aurora::domain::playback::PlaybackCapabilities caps);
 
 signals:
     void playbackStateChanged();
@@ -63,6 +73,8 @@ signals:
     void volumeChanged();
     void mutedChanged();
     void speedChanged();
+    void capabilitiesChanged();
+    void pitchCorrectionChanged();
     void errorMessageKeyChanged();
 
 private:
@@ -82,6 +94,8 @@ private:
     double volume_{1.0};
     bool muted_{false};
     double speed_{1.0};
+    bool pitchCorrectionSupported_{true};
+    bool pitchCorrectionEnabled_{true};
     QString errorMessageKey_{};
 };
 

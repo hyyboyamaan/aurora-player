@@ -1,6 +1,7 @@
 #include "aurora/app/playback/PlaybackService.hpp"
 
 #include <algorithm>
+#include <cmath>
 #include <utility>
 
 namespace aurora::app::playback {
@@ -40,16 +41,24 @@ PlaybackService::PlaybackService(
     aurora::playback::IPlaybackEngine& engine,
     concurrency::IDispatcher& uiDispatcher,
     storage::IFileSystem& fileSystem,
-    ILogger& logger
+    ILogger& logger,
+    ISettingsStore* settingsStore,
+    const IClock* clock,
+    std::int64_t settingsThrottleMs
 )
     : engine_(engine),
       uiDispatcher_(uiDispatcher),
       fileSystem_(fileSystem),
-      logger_(logger) {
+      logger_(logger),
+      settingsStore_(settingsStore),
+      clock_(clock),
+      settingsThrottleMs_(settingsThrottleMs < 0 ? 0 : settingsThrottleMs) {
     subId_ = engine_.subscribe(this);
+    loadPersistedAudioSettings();
 }
 
 PlaybackService::~PlaybackService() {
+    flushSettings();
     if (subId_ != 0) {
         engine_.unsubscribe(subId_);
         subId_ = 0;
@@ -391,16 +400,231 @@ void PlaybackService::seek(const PlaybackSeekTarget& target, CompletionCallback 
     }
 }
 
-Result<void> PlaybackService::setVolume(double) {
-    return Result<void>::err(makeError(ErrorCode::InternalNotImplemented, "error.not_implemented"));
+Result<void> PlaybackService::setVolume(double volume01) {
+    if (!std::isfinite(volume01)) {
+        return Result<void>::err(makeError(
+            ErrorCode::ConfigurationInvalid,
+            "error.playback.invalid_volume",
+            "volume must be finite"
+        ));
+    }
+
+    double prevVolume = 1.0;
+    bool allowBoost = false;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        allowBoost = softBoostEnabled_;
+        const double maxCeil = allowBoost ? kMaxSoftBoostVolume01 : kMaxStandardVolume01;
+        if (volume01 < kMinVolume01 || volume01 > maxCeil) {
+            return Result<void>::err(makeError(
+                ErrorCode::ConfigurationInvalid,
+                "error.playback.invalid_volume",
+                "volume out of allowed range"
+            ));
+        }
+        prevVolume = volume_;
+        volume_ = volume01;
+        settingsDirty_ = true;
+    }
+
+    Result<void> res = Result<void>::ok();
+    {
+        EngineCallScope scope(mutex_, inEngineCall_, engineCallThread_);
+        res = engine_.setVolume(volume01);
+    }
+    if (res.isErr()) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        volume_ = prevVolume;
+        return res;
+    }
+
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        notifyVolume(volume_);
+    }
+    persistAudioSettingsIfDue(false);
+    return Result<void>::ok();
 }
 
-Result<void> PlaybackService::setMute(bool) {
-    return Result<void>::err(makeError(ErrorCode::InternalNotImplemented, "error.not_implemented"));
+Result<void> PlaybackService::setVolumePercent(double percent) {
+    if (!std::isfinite(percent)) {
+        return Result<void>::err(makeError(
+            ErrorCode::ConfigurationInvalid,
+            "error.playback.invalid_volume",
+            "volume percent must be finite"
+        ));
+    }
+    double maxPercent = 100.0;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        maxPercent = softBoostEnabled_ ? 150.0 : 100.0;
+    }
+    if (percent < 0.0 || percent > maxPercent) {
+        return Result<void>::err(makeError(
+            ErrorCode::ConfigurationInvalid,
+            "error.playback.invalid_volume",
+            "volume percent out of allowed range"
+        ));
+    }
+    return setVolume(percent / 100.0);
 }
 
-Result<void> PlaybackService::setSpeed(double) {
-    return Result<void>::err(makeError(ErrorCode::InternalNotImplemented, "error.not_implemented"));
+Result<void> PlaybackService::setMute(bool muted) {
+    bool prevMuted = false;
+    double storedVolume = 1.0;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        prevMuted = muted_;
+        muted_ = muted;
+        storedVolume = volume_;
+        settingsDirty_ = true;
+    }
+
+    Result<void> res = Result<void>::ok();
+    {
+        EngineCallScope scope(mutex_, inEngineCall_, engineCallThread_);
+        if (!muted) {
+            res = engine_.setVolume(storedVolume);
+            if (res.isOk()) {
+                res = engine_.setMute(false);
+            }
+        } else {
+            res = engine_.setMute(true);
+        }
+    }
+    if (res.isErr()) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        muted_ = prevMuted;
+        return res;
+    }
+
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        notifyMute(muted_);
+    }
+    persistAudioSettingsIfDue(false);
+    return Result<void>::ok();
+}
+
+Result<void> PlaybackService::setSpeed(double speed) {
+    if (!std::isfinite(speed) || speed < kMinSpeed || speed > kMaxSpeed) {
+        return Result<void>::err(makeError(
+            ErrorCode::ConfigurationInvalid,
+            "error.playback.invalid_speed",
+            "speed must be finite and in [0.25, 4.0]"
+        ));
+    }
+
+    double prevSpeed = 1.0;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        prevSpeed = speed_;
+        speed_ = speed;
+        settingsDirty_ = true;
+    }
+
+    Result<void> res = Result<void>::ok();
+    {
+        EngineCallScope scope(mutex_, inEngineCall_, engineCallThread_);
+        res = engine_.setSpeed(speed);
+    }
+    if (res.isErr()) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        speed_ = prevSpeed;
+        return res;
+    }
+
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        notifySpeed(speed_);
+    }
+    persistAudioSettingsIfDue(false);
+    return Result<void>::ok();
+}
+
+Result<void> PlaybackService::stepSpeed(int delta) {
+    double current = 1.0;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        current = speed_;
+    }
+    std::size_t nearestIdx = 0;
+    double bestDiff = std::abs(kSpeedPresets[0] - current);
+    for (std::size_t i = 1; i < kSpeedPresets.size(); ++i) {
+        const double diff = std::abs(kSpeedPresets[i] - current);
+        if (diff < bestDiff) {
+            bestDiff = diff;
+            nearestIdx = i;
+        }
+    }
+    const auto signedIdx = static_cast<std::ptrdiff_t>(nearestIdx) + static_cast<std::ptrdiff_t>(delta);
+    const auto clampedIdx = static_cast<std::size_t>(
+        std::clamp<std::ptrdiff_t>(signedIdx, 0, static_cast<std::ptrdiff_t>(kSpeedPresets.size() - 1))
+    );
+    return setSpeed(kSpeedPresets[clampedIdx]);
+}
+
+Result<void> PlaybackService::setSoftBoostEnabled(bool enabled) {
+    bool needsVolumeReset = false;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        softBoostEnabled_ = enabled;
+        settingsDirty_ = true;
+        if (!enabled && volume_ > kMaxStandardVolume01) {
+            needsVolumeReset = true;
+        }
+    }
+    if (needsVolumeReset) {
+        const auto res = setVolume(kMaxStandardVolume01);
+        if (res.isErr()) {
+            return res;
+        }
+    }
+    persistAudioSettingsIfDue(false);
+    return Result<void>::ok();
+}
+
+Result<void> PlaybackService::setPitchCorrectionEnabled(bool enabled) {
+    if (!isPitchCorrectionSupported()) {
+        return Result<void>::err(makeError(
+            ErrorCode::InternalInvalidState,
+            "error.playback.pitch_unsupported",
+            "pitch correction is not supported by the active playback engine"
+        ));
+    }
+
+    bool prev = true;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        prev = pitchCorrectionEnabled_;
+        pitchCorrectionEnabled_ = enabled;
+        settingsDirty_ = true;
+    }
+
+    Result<void> res = Result<void>::ok();
+    {
+        EngineCallScope scope(mutex_, inEngineCall_, engineCallThread_);
+        res = engine_.setProperty(
+            "audio-pitch-correction",
+            aurora::playback::PropertyValue{enabled}
+        );
+    }
+    if (res.isErr()) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        pitchCorrectionEnabled_ = prev;
+        return res;
+    }
+
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        notifyPitchCorrection(pitchCorrectionEnabled_);
+    }
+    persistAudioSettingsIfDue(false);
+    return Result<void>::ok();
+}
+
+void PlaybackService::flushSettings() {
+    persistAudioSettingsIfDue(true);
 }
 
 Result<void> PlaybackService::selectTrack(TrackKind, std::optional<std::int64_t>) {
@@ -551,6 +775,44 @@ void PlaybackService::handleEventLocked(
         notifyPosition(position_);
     } else if (const auto* tc = std::get_if<aurora::playback::events::TracksChanged>(&event)) {
         tracks_ = tc->tracks;
+    } else if (const auto* propChanged = std::get_if<aurora::playback::events::PropertyChanged>(&event)) {
+        if (propChanged->name == "volume") {
+            if (const auto* val = std::get_if<double>(&propChanged->value)) {
+                if (std::isfinite(*val) && *val >= kMinVolume01 && *val <= kMaxSoftBoostVolume01) {
+                    if (std::abs(*val - volume_) >= 1e-9) {
+                        volume_ = *val;
+                        settingsDirty_ = true;
+                        notifyVolume(volume_);
+                    }
+                }
+            }
+        } else if (propChanged->name == "mute") {
+            if (const auto* val = std::get_if<bool>(&propChanged->value)) {
+                if (*val != muted_) {
+                    muted_ = *val;
+                    settingsDirty_ = true;
+                    notifyMute(muted_);
+                }
+            }
+        } else if (propChanged->name == "speed") {
+            if (const auto* val = std::get_if<double>(&propChanged->value)) {
+                if (std::isfinite(*val) && *val >= kMinSpeed && *val <= kMaxSpeed) {
+                    if (std::abs(*val - speed_) >= 1e-9) {
+                        speed_ = *val;
+                        settingsDirty_ = true;
+                        notifySpeed(speed_);
+                    }
+                }
+            }
+        } else if (propChanged->name == "audio-pitch-correction") {
+            if (const auto* val = std::get_if<bool>(&propChanged->value)) {
+                if (*val != pitchCorrectionEnabled_) {
+                    pitchCorrectionEnabled_ = *val;
+                    settingsDirty_ = true;
+                    notifyPitchCorrection(pitchCorrectionEnabled_);
+                }
+            }
+        }
     } else if (const auto* err = std::get_if<aurora::playback::events::Error>(&event)) {
         state_ = PlaybackState::Error;
         notifyState(state_);
@@ -595,6 +857,198 @@ void PlaybackService::notifyError(const Error& err) {
             }
         }
     });
+}
+
+void PlaybackService::notifyVolume(double volume01) {
+    const auto obsCopy = observers_;
+    uiDispatcher_.post([obsCopy, volume01]() {
+        for (auto* obs : obsCopy) {
+            if (obs != nullptr) {
+                obs->onPlaybackVolumeChanged(volume01);
+            }
+        }
+    });
+}
+
+void PlaybackService::notifyMute(bool muted) {
+    const auto obsCopy = observers_;
+    uiDispatcher_.post([obsCopy, muted]() {
+        for (auto* obs : obsCopy) {
+            if (obs != nullptr) {
+                obs->onPlaybackMuteChanged(muted);
+            }
+        }
+    });
+}
+
+void PlaybackService::notifySpeed(double speed) {
+    const auto obsCopy = observers_;
+    uiDispatcher_.post([obsCopy, speed]() {
+        for (auto* obs : obsCopy) {
+            if (obs != nullptr) {
+                obs->onPlaybackSpeedChanged(speed);
+            }
+        }
+    });
+}
+
+void PlaybackService::notifyPitchCorrection(bool enabled) {
+    const auto obsCopy = observers_;
+    uiDispatcher_.post([obsCopy, enabled]() {
+        for (auto* obs : obsCopy) {
+            if (obs != nullptr) {
+                obs->onPlaybackPitchCorrectionChanged(enabled);
+            }
+        }
+    });
+}
+
+double PlaybackService::volume() const noexcept {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return volume_;
+}
+
+double PlaybackService::volumePercent() const noexcept {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return volume_ * 100.0;
+}
+
+bool PlaybackService::isMuted() const noexcept {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return muted_;
+}
+
+double PlaybackService::speed() const noexcept {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return speed_;
+}
+
+bool PlaybackService::softBoostEnabled() const noexcept {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return softBoostEnabled_;
+}
+
+bool PlaybackService::clippingWarning() const noexcept {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return softBoostEnabled_ && volume_ > kMaxStandardVolume01;
+}
+
+bool PlaybackService::isPitchCorrectionSupported() const noexcept {
+    return engine_.capabilities().has(PlaybackCapability::PitchCorrection);
+}
+
+bool PlaybackService::pitchCorrectionEnabled() const noexcept {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return pitchCorrectionEnabled_;
+}
+
+void PlaybackService::loadPersistedAudioSettings() {
+    if (settingsStore_ == nullptr) {
+        return;
+    }
+
+    bool softBoost = false;
+    if (const auto r = settingsStore_->get("playback.softBoostEnabled");
+        r.isOk() && r.value().has_value()) {
+        if (const auto* b = std::get_if<bool>(&*r.value())) {
+            softBoost = *b;
+        }
+    }
+
+    double vol = 1.0;
+    const double maxCeil = softBoost ? kMaxSoftBoostVolume01 : kMaxStandardVolume01;
+    if (const auto r = settingsStore_->get("playback.defaultVolume");
+        r.isOk() && r.value().has_value()) {
+        if (const auto* d = std::get_if<double>(&*r.value())) {
+            if (std::isfinite(*d) && *d >= kMinVolume01 && *d <= maxCeil) {
+                vol = *d;
+            }
+        }
+    }
+
+    bool muted = false;
+    if (const auto r = settingsStore_->get("playback.muted");
+        r.isOk() && r.value().has_value()) {
+        if (const auto* b = std::get_if<bool>(&*r.value())) {
+            muted = *b;
+        }
+    }
+
+    double spd = 1.0;
+    if (const auto r = settingsStore_->get("playback.defaultSpeed");
+        r.isOk() && r.value().has_value()) {
+        if (const auto* d = std::get_if<double>(&*r.value())) {
+            if (std::isfinite(*d) && *d >= kMinSpeed && *d <= kMaxSpeed) {
+                spd = *d;
+            }
+        }
+    }
+
+    bool pitch = isPitchCorrectionSupported();
+    if (const auto r = settingsStore_->get("playback.pitchCorrectionEnabled");
+        r.isOk() && r.value().has_value()) {
+        if (const auto* b = std::get_if<bool>(&*r.value())) {
+            pitch = isPitchCorrectionSupported() ? *b : false;
+        }
+    }
+
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        softBoostEnabled_ = softBoost;
+        volume_ = vol;
+        muted_ = muted;
+        speed_ = spd;
+        pitchCorrectionEnabled_ = pitch;
+        settingsDirty_ = false;
+    }
+
+    {
+        EngineCallScope scope(mutex_, inEngineCall_, engineCallThread_);
+        (void)engine_.setVolume(vol);
+        (void)engine_.setMute(muted);
+        (void)engine_.setSpeed(spd);
+        if (isPitchCorrectionSupported()) {
+            (void)engine_.setProperty(
+                "audio-pitch-correction",
+                aurora::playback::PropertyValue{pitch}
+            );
+        }
+    }
+}
+
+void PlaybackService::persistAudioSettingsIfDue(bool force) {
+    if (settingsStore_ == nullptr) {
+        return;
+    }
+
+    double vol = 1.0;
+    bool muted = false;
+    double spd = 1.0;
+    bool softBoost = false;
+    bool pitch = true;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!settingsDirty_) {
+            return;
+        }
+        const std::int64_t nowMs = clock_ != nullptr ? clock_->steadyNowMs() : 0;
+        if (!force && clock_ != nullptr && (nowMs - lastSettingsSaveMs_) < settingsThrottleMs_) {
+            return;
+        }
+        vol = volume_;
+        muted = muted_;
+        spd = speed_;
+        softBoost = softBoostEnabled_;
+        pitch = pitchCorrectionEnabled_;
+        settingsDirty_ = false;
+        lastSettingsSaveMs_ = nowMs;
+    }
+
+    (void)settingsStore_->set("playback.defaultVolume", SettingValue{vol});
+    (void)settingsStore_->set("playback.muted", SettingValue{muted});
+    (void)settingsStore_->set("playback.defaultSpeed", SettingValue{spd});
+    (void)settingsStore_->set("playback.softBoostEnabled", SettingValue{softBoost});
+    (void)settingsStore_->set("playback.pitchCorrectionEnabled", SettingValue{pitch});
 }
 
 } // namespace aurora::app::playback

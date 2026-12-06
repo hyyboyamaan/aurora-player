@@ -120,6 +120,10 @@ std::vector<EngineEvent> mapMpvEvent(
         return out;
 
     case MpvRawEventType::PropertyChange:
+        if (ev.propertyName == "track-list" && ev.tracks.has_value()) {
+            out.emplace_back(events::TracksChanged{*ev.tracks});
+            return out;
+        }
         if (ev.propertyName.empty() || !ev.propertyValue.has_value()) {
             AURORA_LOG_DEBUG(logger, "mpv.mapper", "ignoring malformed property-change event");
             return out;

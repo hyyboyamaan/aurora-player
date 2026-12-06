@@ -94,6 +94,67 @@ private:
     mpv_handle* handle_;
 };
 
+std::optional<PropertyValue> mpvNodeToPropertyValue(const mpv_node& node) {
+    switch (node.format) {
+    case MPV_FORMAT_FLAG:
+        return PropertyValue{node.u.flag != 0};
+    case MPV_FORMAT_INT64:
+        return PropertyValue{static_cast<std::int64_t>(node.u.int64)};
+    case MPV_FORMAT_DOUBLE:
+        return PropertyValue{node.u.double_};
+    case MPV_FORMAT_STRING:
+        return PropertyValue{std::string(node.u.string != nullptr ? node.u.string : "")};
+    default:
+        return std::nullopt;
+    }
+}
+
+std::vector<MpvNodeTrack> extractTrackListNodes(const mpv_node* root) {
+    std::vector<MpvNodeTrack> out;
+    if (root == nullptr || root->format != MPV_FORMAT_NODE_ARRAY || root->u.list == nullptr) {
+        return out;
+    }
+    const mpv_node_list* arr = root->u.list;
+    const std::size_t count = static_cast<std::size_t>(std::max(0, arr->num));
+    out.reserve(std::min(count, kMaxTrackListEntries));
+    for (std::size_t i = 0; i < count && out.size() < kMaxTrackListEntries; ++i) {
+        const mpv_node& item = arr->values[i];
+        if (item.format != MPV_FORMAT_NODE_MAP || item.u.list == nullptr) {
+            continue;
+        }
+        const mpv_node_list* map = item.u.list;
+        MpvNodeTrack track{};
+        for (int k = 0; k < map->num; ++k) {
+            if (map->keys == nullptr || map->keys[k] == nullptr) {
+                continue;
+            }
+            const std::string_view key(map->keys[k]);
+            const mpv_node& val = map->values[k];
+            if (key == "id" && val.format == MPV_FORMAT_INT64) {
+                track.id = static_cast<std::int64_t>(val.u.int64);
+            } else if (key == "type" && val.format == MPV_FORMAT_STRING && val.u.string != nullptr) {
+                track.type = std::string(val.u.string);
+            } else if (key == "lang" && val.format == MPV_FORMAT_STRING && val.u.string != nullptr) {
+                track.lang = std::string(val.u.string);
+            } else if (key == "title" && val.format == MPV_FORMAT_STRING && val.u.string != nullptr) {
+                track.title = std::string(val.u.string);
+            } else if (key == "codec" && val.format == MPV_FORMAT_STRING && val.u.string != nullptr) {
+                track.codec = std::string(val.u.string);
+            } else if (key == "default" && val.format == MPV_FORMAT_FLAG) {
+                track.isDefault = (val.u.flag != 0);
+            } else if (key == "forced" && val.format == MPV_FORMAT_FLAG) {
+                track.isForced = (val.u.flag != 0);
+            } else if (key == "external" && val.format == MPV_FORMAT_FLAG) {
+                track.isExternal = (val.u.flag != 0);
+            } else if (key == "selected" && val.format == MPV_FORMAT_FLAG) {
+                track.isSelected = (val.u.flag != 0);
+            }
+        }
+        out.push_back(std::move(track));
+    }
+    return out;
+}
+
 } // namespace
 
 struct MpvEngine::Impl {
@@ -220,6 +281,13 @@ struct MpvEngine::Impl {
                                 if (s != nullptr) {
                                     snap.propertyValue = PropertyValue{std::string(s)};
                                 }
+                            } else if (prop->format == MPV_FORMAT_NODE &&
+                                       snap.propertyName == "track-list") {
+                                domain::logging::NullLogger nodeLogger;
+                                const auto rawNodes = extractTrackListNodes(
+                                    static_cast<const mpv_node*>(prop->data)
+                                );
+                                snap.tracks = parseTrackListNodes(rawNodes, nodeLogger);
                             }
                         }
                     }
@@ -667,10 +735,20 @@ Result<PropertyValue> MpvEngine::getProperty(std::string_view name) const {
         return Result<PropertyValue>::err(ready.error());
     }
     const std::string propName(name);
-    char* rawStr = nullptr;
-    const int rc = mpv_get_property(impl_->handle.get(), propName.c_str(), MPV_FORMAT_STRING, &rawStr);
+    mpv_node node{};
+    const int rc = mpv_get_property(impl_->handle.get(), propName.c_str(), MPV_FORMAT_NODE, &node);
     if (rc < 0) {
         return Result<PropertyValue>::err(translateMpvError(rc, "getProperty"));
+    }
+    auto converted = mpvNodeToPropertyValue(node);
+    mpv_free_node_contents(&node);
+    if (converted.has_value()) {
+        return Result<PropertyValue>::ok(std::move(*converted));
+    }
+    char* rawStr = nullptr;
+    const int strRc = mpv_get_property(impl_->handle.get(), propName.c_str(), MPV_FORMAT_STRING, &rawStr);
+    if (strRc < 0) {
+        return Result<PropertyValue>::err(translateMpvError(strRc, "getProperty"));
     }
     std::string out = rawStr != nullptr ? std::string(rawStr) : std::string{};
     if (rawStr != nullptr) {

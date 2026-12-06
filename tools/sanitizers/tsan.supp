@@ -6,3 +6,7 @@
 #   2. An explicit expiry date (e.g., # Expires: YYYY-MM-DD)
 #   3. A brief justification
 # Entries without an issue link and expiry date, or past expiry, must be removed.
+
+# Issue: https://github.com/hyyboyamaan/aurora-player/issues/1 (Qt 6.12.1 internal QQmlThread race in libQt6Core.so during ui.shell_smoke)
+# Expires: 2027-06-01
+race:QQmlThread

@@ -127,6 +127,15 @@ jobs:
           mapfile -t QML_FILES < <(find src ui -type f -name '*.qml')
           "${QMLLINT}" -I build/ci-linux/apps/desktop "${QML_FILES[@]}" 2>&1 | tee ci-logs/qmllint.log
 
+      - name: Verify libmpv runtime linkage (ldd + mpv_link_test)
+        env:
+          LD_LIBRARY_PATH: ${{ runner.temp }}/aurora-deps/qt/6.12.1/gcc_64/lib:${{ runner.temp }}/aurora-deps/mpv/lib
+        run: |
+          set -euo pipefail
+          ldd build/ci-linux/src/playback/mpv/mpv_link_test | tee ci-logs/ldd.log
+          ldd "${{ runner.temp }}/aurora-deps/mpv/lib/libmpv.so" | tee -a ci-logs/ldd.log
+          ./build/ci-linux/src/playback/mpv/mpv_link_test | tee -a ci-logs/ldd.log
+
       - name: Run CTest with XML output
         env:
           LD_LIBRARY_PATH: ${{ runner.temp }}/aurora-deps/qt/6.12.1/gcc_64/lib:${{ runner.temp }}/aurora-deps/mpv/lib
@@ -213,6 +222,15 @@ jobs:
           set -euo pipefail
           cmake --build --preset asan 2>&1 | tee ci-logs/build-asan.log
 
+      - name: Verify libmpv runtime linkage (ldd + mpv_link_test)
+        env:
+          LD_LIBRARY_PATH: ${{ runner.temp }}/aurora-deps/qt/6.12.1/gcc_64/lib:${{ runner.temp }}/aurora-deps/mpv/lib
+        run: |
+          set -euo pipefail
+          ldd build/asan/src/playback/mpv/mpv_link_test | tee ci-logs/ldd-asan.log
+          ldd "${{ runner.temp }}/aurora-deps/mpv/lib/libmpv.so" | tee -a ci-logs/ldd-asan.log
+          ./build/asan/src/playback/mpv/mpv_link_test | tee -a ci-logs/ldd-asan.log
+
       - name: Run CTest under ASan + UBSan
         env:
           QT_QPA_PLATFORM: offscreen
@@ -298,11 +316,20 @@ jobs:
           set -euo pipefail
           cmake --build --preset tsan 2>&1 | tee ci-logs/build-tsan.log
 
+      - name: Verify libmpv runtime linkage (ldd + mpv_link_test)
+        env:
+          LD_LIBRARY_PATH: ${{ runner.temp }}/aurora-deps/qt/6.12.1/gcc_64/lib:${{ runner.temp }}/aurora-deps/mpv/lib
+        run: |
+          set -euo pipefail
+          ldd build/tsan/src/playback/mpv/mpv_link_test | tee ci-logs/ldd-tsan.log
+          ldd "${{ runner.temp }}/aurora-deps/mpv/lib/libmpv.so" | tee -a ci-logs/ldd-tsan.log
+          ./build/tsan/src/playback/mpv/mpv_link_test | tee -a ci-logs/ldd-tsan.log
+
       - name: Run CTest under TSan
         env:
           QT_QPA_PLATFORM: offscreen
           LD_LIBRARY_PATH: ${{ runner.temp }}/aurora-deps/qt/6.12.1/gcc_64/lib:${{ runner.temp }}/aurora-deps/mpv/lib
-          TSAN_OPTIONS: "halt_on_error=1:suppressions=${{ github.workspace }}/tools/sanitizers/tsan.supp"
+          TSAN_OPTIONS: "halt_on_error=1:print_suppressions=1:suppressions=${{ github.workspace }}/tools/sanitizers/tsan.supp"
         run: |
           set -euo pipefail
           ctest --preset tsan -LE needs-hw --output-on-failure --output-junit ci-logs/ctest-tsan.xml 2>&1 | tee ci-logs/ctest-tsan.log

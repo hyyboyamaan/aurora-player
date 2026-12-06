@@ -33,32 +33,24 @@
     - Error policy skips failed items with notification and terminates all-error queues after one full pass (`error.queue.all_items_failed`).
     - Added `PlaybackCapability::Gapless` (false by default) and design note in `docs/architecture/GAPLESS.md`.
   - **044** (`test(playback): add real MpvEngine + PlaybackService integration suite`):
-    - Exercised `PlaybackService` + `MpvEngine` (`vo=null`, `ao=null`, `config=no`, `load-scripts=no`) against real `ffmpeg`-generated fixtures in `tests/playback/test_mpv_integration.cpp` (`playback.mpv_integration`, 8 test cases / 107 assertions): open/transport/real `EndOfFileReason::Natural`, corrupt/truncated recovery, MP4/MKV/FLAC/MP3/OPUS seeks, volume/mute/speed, multi-track MKV `aid`/`sid`/`vid` switching, external SRT/ASS loading & removal, pre-load & live audio/sub delays, and multi-file queue auto-advance/repeat/error-skip.
+    - Exercised `PlaybackService` + `MpvEngine` (`vo=null`, `ao=null`, `config=no`, `load-scripts=no`) against real `ffmpeg`-generated fixtures in `tests/playback/test_mpv_integration.cpp` via the `PlaybackScenario` DSL (`tests/playback/support/PlaybackScenario.hpp`: hard per-scenario timeout, `needs-hw` flag, timing JSON output at `build/dev-debug/playback_scenario_timings.json`; `playback.mpv_integration`, 8 test cases / 123 assertions).
     - **Findings**:
-      1. *Small bug (fixed)*: `PlaybackService::selectTrack` searched `tracks_` by `t.id == *trackId` without matching `t.kind == kind`, which failed on real `libmpv` per-kind IDs (`vid=1`, `aid=1`, `sid=1`). Fixed to match `(id, kind)` first before reporting `track_wrong_kind`.
-      2. *Larger finding (not changed silently)*: Direct `seek()` from `PlaybackState::Ended` fails on real `libmpv` because `MpvEngine` runs with `idle=yes` (not `keep-open=yes`), so `mpv` unloads the file when `MPV_EVENT_END_FILE` fires. Needs a design choice between reload-and-seek on `Ended` vs `keep-open=yes` + `eof-reached` observation.
+      1. *Small bug (fixed in `f509534`)*: `PlaybackService::selectTrack` searched `tracks_` by `t.id == *trackId` without matching `t.kind == kind`, failing on real `libmpv` per-kind IDs (`vid=1`, `aid=1`, `sid=1`). Fixed to match `(id, kind)` first before reporting `track_wrong_kind`.
+      2. *Seek-from-`Ended` (resolved in `MpvEngine` & `PlaybackService::seek`)*: `MpvEngine::seek` now remembers `lastLocator` and, when in `Ended`, reloads via mpv 0.42 `loadfile <url> replace -1 start=<sec>` while keeping `idle=yes` and `MPV_EVENT_END_FILE` unchanged. `PlaybackService::seek` now transitions `Ended -> Playing` only after `engine_.seek()` succeeds (tested with a failing-seek engine in `tests/app/test_seek.cpp`). `driveToEnded` enabled in `tests/playback/test_mpv_contract.cpp` (`75 assertions in 4 test cases`, section 2b passes).
+    - **Flakiness Policy**: Zero arbitrary `sleep()` delays (event-driven predicates + hard per-scenario `PlaybackScenario::timeout`); no retry-until-pass masking in CI; deterministic synthetic `ffmpeg` fixtures + isolated `MpvEngine` (`config=no`, `load-scripts=no`, `vo=null`, `ao=null`, `allowNetwork=false`); hardware-dependent scenarios must carry `needsHw = true` / `[needs-hw]`.
     - **Deferred to Slice 096**: `chapter-list` node parsing in `MpvEngine`.
 
-## 2. Deferred to Slice 044
+## 2. Slice 044 Resolution of Deferred Items
 
-- **Real-media seeks** (Slice 036 instruction 6) against `libmpv` + `ffmpeg`-generated media:
-  - MP4 container seek (exact and keyframe)
-  - MKV container seek (exact and keyframe)
-  - Audio-only seek (e.g., FLAC/AAC/MP3)
-  - Live / unknown-duration stub seek
-- **Other skipped real-fixture checks**:
-  - `test_playback_transport.cpp`: real-`MpvEngine` open/decode checks on valid, corrupt (`zero_duration_corrupt.mp4`), and truncated (`truncated.mp4`) media fixtures (currently exercised against `MockEngine`, with the `build/fixtures/` block skipped when `build/fixtures/` is absent from the test CWD).
-  - `test_seek.cpp`: real-demuxer keyframe vs exact seek accuracy and duration probing (currently exercised against `MockEngine` + `FakeAppClock`).
-- **Real-mpv audio controls (Slice 037)**:
-  - `MpvEngine` round-trip verification for `volume`, `mute`, `speed`, and `audio-pitch-correction` properties against real `libmpv` (currently exercised against `MockEngine` + `ManualDispatcher` + `FakeAppClock`).
-- **Real multi-track MKV checks (Slice 038)**:
-  - Multi-track MKV audio/subtitle enumeration and live `aid`/`sid`/`vid` switching against real `libmpv` (currently exercised against `MockEngine` and `FakePropertyBackend`).
-- **Real external subtitle checks (Slice 039)**:
-  - Loading and rendering real SRT and ASS external subtitle files via `libmpv` `sub-add` (currently exercised against `MockEngine`, in-memory byte buffers, `FakePropertyBackend`, and an in-memory filesystem).
-- **Real-playback delay checks (Slice 040)**:
-  - Verifying `audio-delay` and `sub-delay` synchronization against real `libmpv` playback (currently exercised against `MockEngine` and `ManualDispatcher`).
-- **Real-media queue checks (Slice 041)**:
-  - Playing through a real multi-file queue and repeat modes against real `libmpv` + `ffmpeg` media fixtures (currently exercised via `MockEngine` scripted timelines).
+All items previously deferred to Slice 044 are now resolved or closed:
+- **MP4/MKV/audio-only seeks & `Ended -> Playing` resume** → Converted to scenario `real_media_seeks_mp4_mkv_audio_ended` (`h264_aac.mp4`, `hevc.mkv`, `audio.flac`, `audio.mp3`, `audio.opus`, `av1.mkv`) + `playback.mpv_contract` section 2b.
+- **Live / unknown-duration stub seek** → **Closed**: `MpvEngine` runs offline (`allowNetwork=false`) on finite synthetic `ffmpeg` fixtures; pass-through unknown-duration clamping remains verified in `tests/app/test_seek.cpp` via `MockEngine`.
+- **Open/decode valid, corrupt (`zero_duration_corrupt.mp4`), truncated (`truncated.mp4`), & natural `EndOfFile`** → Converted to scenarios `open_transport_and_real_eof` and `corrupt_and_truncated_recovery`.
+- **Real-mpv audio controls (`volume`, `mute`, `speed`, pitch)** → Converted to scenario `volume_mute_speed_pitch_roundtrip`.
+- **Real multi-track MKV (`aid`/`sid`/`vid`)** → Converted to scenario `multitrack_mkv_live_aid_sid_vid` (`multi_track.mkv`).
+- **Real external subtitle checks (SRT, ASS via `sub-add`)** → Converted to scenario `external_subtitle_srt_ass_load_remove` (`sample_utf8.srt`, `sample_styled.ass`).
+- **Real-playback delay checks (`audio-delay`, `sub-delay`)** → Converted to scenario `audio_sub_delay_preload_and_live`.
+- **Real-media queue checks (auto-advance, `RepeatMode`, error-skip)** → Converted to scenario `queue_auto_advance_repeat_error_guard`.
 
 ## 3. Concurrency & Contract Hygiene
 

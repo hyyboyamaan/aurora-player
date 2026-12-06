@@ -14,6 +14,7 @@ GIT_TAG_RE = re.compile(r"\bGIT_TAG\s+([^\s\)]+)", re.IGNORECASE)
 FETCH_URL_RE = re.compile(r"FetchContent_Declare\s*\((.*?)\)", re.DOTALL | re.IGNORECASE)
 CARGO_DEP_RE = re.compile(r'^\s*([A-Za-z0-9_-]+)\s*=\s*"([^"]+)"', re.MULTILINE)
 GHA_USES_RE = re.compile(r"^\s*(?:-\s*)?uses:\s*([^\s#]+)", re.MULTILINE)
+SHELL_COMMIT_RE = re.compile(r'^\s*([A-Z0-9_]+_COMMIT)\s*=\s*"([^"]+)"', re.MULTILINE)
 
 
 def check_cmake_text(content: str, label: str) -> list[str]:
@@ -77,6 +78,19 @@ def check_workflow_text(content: str, label: str) -> list[str]:
     return errors
 
 
+def check_shell_commits_text(content: str, label: str) -> list[str]:
+    errors: list[str] = []
+    for match in SHELL_COMMIT_RE.finditer(content):
+        var_name, commit = match.group(1), match.group(2)
+        if commit.startswith("$("):
+            continue
+        if not re.fullmatch(r"[0-9a-fA-F]{40}", commit):
+            errors.append(
+                f"{label}: {var_name}='{commit}' must be an exact 40-char hex commit SHA (got {len(commit)} chars)"
+            )
+    return errors
+
+
 def scan_repo(repo_root: Path) -> list[str]:
     errors: list[str] = []
     cmake_files = [repo_root / "CMakeLists.txt"] + sorted((repo_root / "cmake").glob("*.cmake"))
@@ -98,6 +112,10 @@ def scan_repo(repo_root: Path) -> list[str]:
         for wf in sorted(list(workflows_dir.glob("*.yml")) + list(workflows_dir.glob("*.yaml"))):
             errors.extend(check_workflow_text(wf.read_text(encoding="utf-8"), str(wf.relative_to(repo_root))))
 
+    build_deps_sh = repo_root / "tools" / "scripts" / "build-linux-deps.sh"
+    if build_deps_sh.is_file():
+        errors.extend(check_shell_commits_text(build_deps_sh.read_text(encoding="utf-8"), "tools/scripts/build-linux-deps.sh"))
+
     return errors
 
 
@@ -111,6 +129,8 @@ def run_self_test() -> int:
     assert check_cargo_text('serde = "^1.0"', "bad.toml") != []
     assert check_workflow_text("uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683", "ok.yml") == []
     assert check_workflow_text("uses: actions/checkout@v4", "bad.yml") != []
+    assert check_shell_commits_text('MPV_COMMIT="' + "a" * 40 + '"', "ok.sh") == []
+    assert check_shell_commits_text('MPV_COMMIT="' + "a" * 39 + '"', "bad.sh") != []
     print("check-pins self-test: PASS")
     return 0
 

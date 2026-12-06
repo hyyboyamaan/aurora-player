@@ -34,7 +34,7 @@ All third-party dependencies for **Aurora Player** *(provisional codename)* must
 | **MSVC** | Visual Studio 2022 (`19.34+`) | `unverified` | Windows CI target |
 | **Python** | `3.14.7` (MSYS2 UCRT64) | `tested` | Used for `tools/scripts/check-pins.py` |
 | **Qt 6** | `6.12.1` (`aqtinstall==3.3.0`) | `tested` | Windows MSYS2 UCRT64 `6.12.1-2`; Linux CI `ubuntu-24.04` via `aqtinstall==3.3.0` (`linux_gcc_64`) |
-| **libmpv** | `0.42.0` (`v0.42.0`) | `tested` | Windows MSYS2 UCRT64 `0.42.0-2` (API `2.6`); Linux CI built from tag `v0.42.0` (`b0841e8c4d156b185e3f13c7ac597b3611f5774`) |
+| **libmpv** | `0.42.0` (`v0.42.0`) | `tested` | Windows MSYS2 UCRT64 `0.42.0-2` (API `2.6`); Linux CI built from tag `v0.42.0` (`b0841e8c4d156b8403dc1876c4cbd9011eb583f3`) |
 | **libplacebo** | `7.387.0` (`v7.387.0`) | `ci-pinned` | Satisfies `mpv v0.42.0` `meson.build` floor (`>=7.387.0`); Linux CI built from tag `v7.387.0` (`275f7dea27924cdd34ab2e6c20e448b6bc4fab65`) |
 | **Android NDK** | `r26+` *(target)* | `unverified` | Stubbed for Slice 077 |
 | **Xcode** | `15+` *(target)* | `unverified` | macOS CI target (Slice 073) |

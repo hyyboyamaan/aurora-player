@@ -27,6 +27,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends clang-format-23
           sudo ln -sf /usr/bin/clang-format-23 /usr/bin/clang-format
+          clang-format --version
 
       - name: Verify GitHub Action pins
         run: python3 tools/scripts/verify-action-pins.py
@@ -62,11 +63,14 @@ jobs:
   build-and-test:
     name: Build, CTest & Lint (Linux)
     runs-on: ubuntu-24.04
+    env:
+      AURORA_DEPS_PREFIX: ${{ runner.temp }}/aurora-deps
+      QT_QPA_PLATFORM: offscreen
     steps:
       - name: Checkout repository
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
-      - name: Install pinned build & lint toolchain
+      - name: Install pinned build, media, and lint toolchain
         run: |
           set -euo pipefail
           sudo apt-get update
@@ -75,7 +79,37 @@ jobs:
             ninja-build \
             g++ \
             clang-tidy \
-            python3
+            meson \
+            pkg-config \
+            git \
+            python3 \
+            python3-venv \
+            python3-jinja2 \
+            libvulkan-dev \
+            glslang-dev \
+            libavcodec-dev \
+            libavfilter-dev \
+            libavformat-dev \
+            libavutil-dev \
+            libswscale-dev \
+            libswresample-dev \
+            libass-dev \
+            libgl1-mesa-dev \
+            libegl1-mesa-dev \
+            libxkbcommon-dev \
+            libdbus-1-dev \
+            libfontconfig1-dev \
+            libfreetype-dev \
+            ffmpeg
+
+      - name: Cache Qt 6.12.1 + libplacebo v7.387.0 + libmpv v0.42.0
+        uses: actions/cache@0c907a75c2c80ebcb7f088228285e798b750cf8f # v4.2.1
+        with:
+          path: ${{ runner.temp }}/aurora-deps
+          key: ${{ runner.os }}-aurora-deps-qt6.12.1-mpv0.42.0-placebo7.387.0-${{ hashFiles('tools/scripts/build-linux-deps.sh') }}
+
+      - name: Build or restore Qt 6.12.1, libplacebo v7.387.0, and libmpv v0.42.0
+        run: bash tools/scripts/build-linux-deps.sh "${AURORA_DEPS_PREFIX}"
 
       - name: Cache dependency downloads (pin-hash keyed)
         uses: actions/cache@0c907a75c2c80ebcb7f088228285e798b750cf8f # v4.2.1
@@ -83,11 +117,23 @@ jobs:
           path: build/ci-linux/_deps
           key: ${{ runner.os }}-deps-${{ hashFiles('CMakeLists.txt', 'vcpkg.json') }}
 
-      - name: Configure via ci-linux preset
+      - name: Configure via ci-linux preset (require ui=ON, mpv=ON, and pinned versions)
+        env:
+          CMAKE_PREFIX_PATH: ${{ runner.temp }}/aurora-deps/qt/6.12.1/gcc_64:${{ runner.temp }}/aurora-deps/mpv
+          PKG_CONFIG_PATH: ${{ runner.temp }}/aurora-deps/mpv/lib/pkgconfig
         run: |
           set -euo pipefail
           mkdir -p ci-logs
-          cmake --preset ci-linux 2>&1 | tee ci-logs/configure.log
+          cmake --preset ci-linux -DAURORA_AUTO_ENABLE_BACKENDS=ON 2>&1 | tee ci-logs/configure.log
+          grep -q "ui=ON" ci-logs/configure.log
+          grep -q "mpv=ON" ci-logs/configure.log
+          QT_VER="$(grep '^Qt6_VERSION:STRING=' build/ci-linux/CMakeCache.txt | cut -d= -f2)"
+          MPV_PC="$(pkg-config --modversion mpv)"
+          PLACEBO_PC="$(pkg-config --modversion libplacebo)"
+          echo "Detected Qt6_VERSION=${QT_VER}, libmpv pkg-config=${MPV_PC}, libplacebo=${PLACEBO_PC}" | tee -a ci-logs/configure.log
+          test "${QT_VER}" = "6.12.1"
+          test "${MPV_PC}" = "2.6.0"
+          test "${PLACEBO_PC}" = "7.387.0"
 
       - name: Build via ci-linux preset
         run: |
@@ -95,9 +141,11 @@ jobs:
           cmake --build --preset ci-linux 2>&1 | tee ci-logs/build.log
 
       - name: Run CTest with XML output
+        env:
+          LD_LIBRARY_PATH: ${{ runner.temp }}/aurora-deps/qt/6.12.1/gcc_64/lib:${{ runner.temp }}/aurora-deps/mpv/lib
         run: |
           set -euo pipefail
-          ctest --preset ci-linux --output-on-failure --output-junit ci-logs/ctest-results.xml 2>&1 | tee ci-logs/ctest.log
+          ctest --preset ci-linux -LE needs-hw --output-on-failure --output-junit ci-logs/ctest-results.xml 2>&1 | tee ci-logs/ctest.log
 
       - name: Run static analysis (clang-tidy)
         run: |
@@ -115,11 +163,13 @@ jobs:
   asan:
     name: ASan + UBSan (Linux)
     runs-on: ubuntu-24.04
+    env:
+      AURORA_DEPS_PREFIX: ${{ runner.temp }}/aurora-deps
     steps:
       - name: Checkout repository
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
-      - name: Install Qt 6, libmpv, ffmpeg, and build toolchain
+      - name: Install build and media dependencies
         run: |
           set -euo pipefail
           sudo apt-get update
@@ -127,22 +177,55 @@ jobs:
             cmake \
             ninja-build \
             g++ \
+            meson \
             pkg-config \
-            qt6-base-dev \
-            qt6-declarative-dev \
-            qt6-shadertools-dev \
-            qt6-svg-dev \
-            libmpv-dev \
-            ffmpeg \
-            python3
+            git \
+            python3 \
+            python3-venv \
+            python3-jinja2 \
+            libvulkan-dev \
+            glslang-dev \
+            libavcodec-dev \
+            libavfilter-dev \
+            libavformat-dev \
+            libavutil-dev \
+            libswscale-dev \
+            libswresample-dev \
+            libass-dev \
+            libgl1-mesa-dev \
+            libegl1-mesa-dev \
+            libxkbcommon-dev \
+            libdbus-1-dev \
+            libfontconfig1-dev \
+            libfreetype-dev \
+            ffmpeg
 
-      - name: Configure via asan preset (require ui=ON and mpv=ON)
+      - name: Cache Qt 6.12.1 + libplacebo v7.387.0 + libmpv v0.42.0
+        uses: actions/cache@0c907a75c2c80ebcb7f088228285e798b750cf8f # v4.2.1
+        with:
+          path: ${{ runner.temp }}/aurora-deps
+          key: ${{ runner.os }}-aurora-deps-qt6.12.1-mpv0.42.0-placebo7.387.0-${{ hashFiles('tools/scripts/build-linux-deps.sh') }}
+
+      - name: Build or restore Qt 6.12.1, libplacebo v7.387.0, and libmpv v0.42.0
+        run: bash tools/scripts/build-linux-deps.sh "${AURORA_DEPS_PREFIX}"
+
+      - name: Configure via asan preset (require ui=ON, mpv=ON, and pinned versions)
+        env:
+          CMAKE_PREFIX_PATH: ${{ runner.temp }}/aurora-deps/qt/6.12.1/gcc_64:${{ runner.temp }}/aurora-deps/mpv
+          PKG_CONFIG_PATH: ${{ runner.temp }}/aurora-deps/mpv/lib/pkgconfig
         run: |
           set -euo pipefail
           mkdir -p ci-logs
           cmake --preset asan 2>&1 | tee ci-logs/configure-asan.log
           grep -q "ui=ON" ci-logs/configure-asan.log
           grep -q "mpv=ON" ci-logs/configure-asan.log
+          QT_VER="$(grep '^Qt6_VERSION:STRING=' build/asan/CMakeCache.txt | cut -d= -f2)"
+          MPV_PC="$(pkg-config --modversion mpv)"
+          PLACEBO_PC="$(pkg-config --modversion libplacebo)"
+          echo "Detected Qt6_VERSION=${QT_VER}, libmpv pkg-config=${MPV_PC}, libplacebo=${PLACEBO_PC}" | tee -a ci-logs/configure-asan.log
+          test "${QT_VER}" = "6.12.1"
+          test "${MPV_PC}" = "2.6.0"
+          test "${PLACEBO_PC}" = "7.387.0"
 
       - name: Build via asan preset
         run: |
@@ -152,6 +235,7 @@ jobs:
       - name: Run CTest under ASan + UBSan
         env:
           QT_QPA_PLATFORM: offscreen
+          LD_LIBRARY_PATH: ${{ runner.temp }}/aurora-deps/qt/6.12.1/gcc_64/lib:${{ runner.temp }}/aurora-deps/mpv/lib
           ASAN_OPTIONS: "detect_leaks=1:abort_on_error=1"
           UBSAN_OPTIONS: "print_stacktrace=1:halt_on_error=1"
           LSAN_OPTIONS: "suppressions=${{ github.workspace }}/tools/sanitizers/lsan.supp"
@@ -170,11 +254,13 @@ jobs:
   tsan:
     name: TSan (Linux)
     runs-on: ubuntu-24.04
+    env:
+      AURORA_DEPS_PREFIX: ${{ runner.temp }}/aurora-deps
     steps:
       - name: Checkout repository
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
-      - name: Install Qt 6, libmpv, ffmpeg, and build toolchain
+      - name: Install build and media dependencies
         run: |
           set -euo pipefail
           sudo apt-get update
@@ -182,22 +268,55 @@ jobs:
             cmake \
             ninja-build \
             g++ \
+            meson \
             pkg-config \
-            qt6-base-dev \
-            qt6-declarative-dev \
-            qt6-shadertools-dev \
-            qt6-svg-dev \
-            libmpv-dev \
-            ffmpeg \
-            python3
+            git \
+            python3 \
+            python3-venv \
+            python3-jinja2 \
+            libvulkan-dev \
+            glslang-dev \
+            libavcodec-dev \
+            libavfilter-dev \
+            libavformat-dev \
+            libavutil-dev \
+            libswscale-dev \
+            libswresample-dev \
+            libass-dev \
+            libgl1-mesa-dev \
+            libegl1-mesa-dev \
+            libxkbcommon-dev \
+            libdbus-1-dev \
+            libfontconfig1-dev \
+            libfreetype-dev \
+            ffmpeg
 
-      - name: Configure via tsan preset (require ui=ON and mpv=ON)
+      - name: Cache Qt 6.12.1 + libplacebo v7.387.0 + libmpv v0.42.0
+        uses: actions/cache@0c907a75c2c80ebcb7f088228285e798b750cf8f # v4.2.1
+        with:
+          path: ${{ runner.temp }}/aurora-deps
+          key: ${{ runner.os }}-aurora-deps-qt6.12.1-mpv0.42.0-placebo7.387.0-${{ hashFiles('tools/scripts/build-linux-deps.sh') }}
+
+      - name: Build or restore Qt 6.12.1, libplacebo v7.387.0, and libmpv v0.42.0
+        run: bash tools/scripts/build-linux-deps.sh "${AURORA_DEPS_PREFIX}"
+
+      - name: Configure via tsan preset (require ui=ON, mpv=ON, and pinned versions)
+        env:
+          CMAKE_PREFIX_PATH: ${{ runner.temp }}/aurora-deps/qt/6.12.1/gcc_64:${{ runner.temp }}/aurora-deps/mpv
+          PKG_CONFIG_PATH: ${{ runner.temp }}/aurora-deps/mpv/lib/pkgconfig
         run: |
           set -euo pipefail
           mkdir -p ci-logs
           cmake --preset tsan 2>&1 | tee ci-logs/configure-tsan.log
           grep -q "ui=ON" ci-logs/configure-tsan.log
           grep -q "mpv=ON" ci-logs/configure-tsan.log
+          QT_VER="$(grep '^Qt6_VERSION:STRING=' build/tsan/CMakeCache.txt | cut -d= -f2)"
+          MPV_PC="$(pkg-config --modversion mpv)"
+          PLACEBO_PC="$(pkg-config --modversion libplacebo)"
+          echo "Detected Qt6_VERSION=${QT_VER}, libmpv pkg-config=${MPV_PC}, libplacebo=${PLACEBO_PC}" | tee -a ci-logs/configure-tsan.log
+          test "${QT_VER}" = "6.12.1"
+          test "${MPV_PC}" = "2.6.0"
+          test "${PLACEBO_PC}" = "7.387.0"
 
       - name: Build via tsan preset
         run: |
@@ -207,6 +326,7 @@ jobs:
       - name: Run CTest under TSan
         env:
           QT_QPA_PLATFORM: offscreen
+          LD_LIBRARY_PATH: ${{ runner.temp }}/aurora-deps/qt/6.12.1/gcc_64/lib:${{ runner.temp }}/aurora-deps/mpv/lib
           TSAN_OPTIONS: "halt_on_error=1:suppressions=${{ github.workspace }}/tools/sanitizers/tsan.supp"
         run: |
           set -euo pipefail

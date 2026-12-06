@@ -62,6 +62,7 @@ if(AURORA_BUILD_TESTS)
     target_compile_definitions(aurora_mpv_integration_tests
         PRIVATE
             AURORA_FIXTURES_DIR="${CMAKE_BINARY_DIR}/fixtures"
+            AURORA_SCENARIO_TIMINGS_PATH="${CMAKE_BINARY_DIR}/playback_scenario_timings.json"
     )
     target_link_libraries(aurora_mpv_integration_tests
         PRIVATE

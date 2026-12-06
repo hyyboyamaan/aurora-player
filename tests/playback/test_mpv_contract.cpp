@@ -29,6 +29,10 @@ TEST_CASE("EngineContractTests pass for MpvEngine with synthetic fixture", "[pla
             auto& mpv = static_cast<MpvEngine&>(engine);
             REQUIRE(mpv.waitForState(aurora::domain::playback::PlaybackState::Playing));
         },
+        .driveToEnded = [](IPlaybackEngine& engine) {
+            auto& mpv = static_cast<MpvEngine&>(engine);
+            REQUIRE(mpv.waitForState(aurora::domain::playback::PlaybackState::Ended, std::chrono::seconds(6)));
+        },
         .drainEvents = [](IPlaybackEngine& engine) {
             static_cast<MpvEngine&>(engine).pumpEvents();
         },

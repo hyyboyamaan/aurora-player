@@ -3,6 +3,7 @@
 #include "aurora/app/storage/IFileSystem.hpp"
 #include "aurora/domain/logging/LogSinks.hpp"
 #include "aurora/playback/mpv/MpvEngine.hpp"
+#include "support/PlaybackScenario.hpp"
 
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
@@ -86,15 +87,17 @@ struct IntegrationHarness {
     NullLogger logger{};
     PlaybackService service;
     RecordingServiceObserver observer{};
+    aurora::tests::playback::ScenarioContext* scenarioCtx{nullptr};
 
-    IntegrationHarness()
+    explicit IntegrationHarness(aurora::tests::playback::ScenarioContext* ctx = nullptr)
         : engine(MpvEngineConfig{
               .vo = "null",
               .ao = "null",
               .allowNetwork = false,
               .dispatchFn = [this](std::function<void()> fn) { dispatcher.post(std::move(fn)); },
           }),
-          service(engine, dispatcher, fs, logger) {
+          service(engine, dispatcher, fs, logger),
+          scenarioCtx(ctx) {
         service.addObserver(&observer);
     }
 
@@ -105,7 +108,10 @@ struct IntegrationHarness {
 
     template <typename Pred>
     bool waitUntil(Pred&& pred, std::chrono::milliseconds timeout = std::chrono::seconds(8)) {
-        const auto deadline = std::chrono::steady_clock::now() + timeout;
+        auto deadline = std::chrono::steady_clock::now() + timeout;
+        if (scenarioCtx != nullptr && scenarioCtx->deadline() < deadline) {
+            deadline = scenarioCtx->deadline();
+        }
         while (!pred()) {
             engine.pumpEvents();
             dispatcher.pumpAll();
@@ -144,7 +150,12 @@ TEST_CASE("Slice 044: PlaybackService + MpvEngine open, transport, and real EndO
         SKIP("Required fixtures h264_aac.mp4 / av1.mkv not present");
     }
 
-    IntegrationHarness h;
+    aurora::tests::playback::runPlaybackScenario({
+        .name = "open_transport_and_real_eof",
+        .timeout = 12s,
+        .needsHw = false,
+        .body = [](aurora::tests::playback::ScenarioContext& ctx) {
+    IntegrationHarness h(&ctx);
     REQUIRE(h.engine.isInitialized());
 
     std::optional<Result<void>> openRes;
@@ -189,6 +200,8 @@ TEST_CASE("Slice 044: PlaybackService + MpvEngine open, transport, and real EndO
     );
     REQUIRE(h.waitUntil([&]() { return eofOpenDone && h.service.state() == PlaybackState::Playing; }));
     REQUIRE(h.waitUntil([&]() { return h.service.state() == PlaybackState::Ended; }, 10s));
+        }
+    });
 }
 
 TEST_CASE("Slice 044: PlaybackService + MpvEngine fails cleanly on corrupt/truncated media and recovers", "[playback][mpv_integration]") {
@@ -196,7 +209,12 @@ TEST_CASE("Slice 044: PlaybackService + MpvEngine fails cleanly on corrupt/trunc
         SKIP("Required corrupt/valid fixtures not present");
     }
 
-    IntegrationHarness h;
+    aurora::tests::playback::runPlaybackScenario({
+        .name = "corrupt_and_truncated_recovery",
+        .timeout = 12s,
+        .needsHw = false,
+        .body = [](aurora::tests::playback::ScenarioContext& ctx) {
+    IntegrationHarness h(&ctx);
 
     for (const auto* badFile : {"zero_duration_corrupt.mp4", "truncated.mp4"}) {
         bool finished = false;
@@ -224,6 +242,8 @@ TEST_CASE("Slice 044: PlaybackService + MpvEngine fails cleanly on corrupt/trunc
         }
     );
     REQUIRE(h.waitUntil([&]() { return recovered && h.service.state() == PlaybackState::Playing; }));
+        }
+    });
 }
 
 TEST_CASE("Slice 044: PlaybackService + MpvEngine real-media seeks (MP4, MKV, audio-only, Ended->Playing)", "[playback][mpv_integration]") {
@@ -233,7 +253,12 @@ TEST_CASE("Slice 044: PlaybackService + MpvEngine real-media seeks (MP4, MKV, au
         SKIP("Required seek media fixtures not present");
     }
 
-    IntegrationHarness h;
+    aurora::tests::playback::runPlaybackScenario({
+        .name = "real_media_seeks_mp4_mkv_audio_ended",
+        .timeout = 20s,
+        .needsHw = false,
+        .body = [](aurora::tests::playback::ScenarioContext& ctx) {
+    IntegrationHarness h(&ctx);
 
     const auto openAndSeek = [&](std::string_view file, bool exact, std::int64_t targetMs) {
         bool opened = false;
@@ -269,8 +294,7 @@ TEST_CASE("Slice 044: PlaybackService + MpvEngine real-media seeks (MP4, MKV, au
     openAndSeek("audio.mp3", true, 1000);
     openAndSeek("audio.opus", true, 1000);
 
-    // Ended -> reopen -> Playing recovery (Note: direct seek() from Ended on MpvEngine
-    // fails because libmpv unloads the file on MPV_EVENT_END_FILE; tracked as Finding 1)
+    // Ended -> seek -> Playing resume on real MpvEngine (reloads with start= offset)
     bool eofOpened = false;
     h.service.open(
         PlaybackOpenRequest{MediaLocator::fromLocalPath(fixturePath("av1.mkv").string()).value()},
@@ -281,15 +305,17 @@ TEST_CASE("Slice 044: PlaybackService + MpvEngine real-media seeks (MP4, MKV, au
     );
     REQUIRE(h.waitUntil([&]() { return eofOpened && h.service.state() == PlaybackState::Ended; }, 10s));
 
-    bool reopened = false;
-    h.service.open(
-        PlaybackOpenRequest{MediaLocator::fromLocalPath(fixturePath("h264_aac.mp4").string()).value()},
+    bool seekFromEndedDone = false;
+    h.service.seek(
+        PlaybackSeekTarget{.relative = false, .exact = true, .offset = 200ms},
         [&](Result<void> r) {
             REQUIRE(r.isOk());
-            reopened = true;
+            seekFromEndedDone = true;
         }
     );
-    REQUIRE(h.waitUntil([&]() { return reopened && h.service.state() == PlaybackState::Playing; }));
+    REQUIRE(h.waitUntil([&]() { return seekFromEndedDone && h.service.state() == PlaybackState::Playing; }));
+        }
+    });
 }
 
 TEST_CASE("Slice 044: PlaybackService + MpvEngine volume, mute, speed, and pitch correction", "[playback][mpv_integration]") {
@@ -297,7 +323,12 @@ TEST_CASE("Slice 044: PlaybackService + MpvEngine volume, mute, speed, and pitch
         SKIP("h264_aac.mp4 not present");
     }
 
-    IntegrationHarness h;
+    aurora::tests::playback::runPlaybackScenario({
+        .name = "volume_mute_speed_pitch_roundtrip",
+        .timeout = 12s,
+        .needsHw = false,
+        .body = [](aurora::tests::playback::ScenarioContext& ctx) {
+    IntegrationHarness h(&ctx);
     bool opened = false;
     h.service.open(
         PlaybackOpenRequest{MediaLocator::fromLocalPath(fixturePath("h264_aac.mp4").string()).value()},
@@ -341,6 +372,8 @@ TEST_CASE("Slice 044: PlaybackService + MpvEngine volume, mute, speed, and pitch
     auto speedProp = h.engine.getProperty("speed");
     REQUIRE(speedProp.isOk());
     REQUIRE(std::get<double>(speedProp.value()) == Catch::Approx(1.5).margin(0.01));
+        }
+    });
 }
 
 TEST_CASE("Slice 044: PlaybackService + MpvEngine multi-track MKV enumeration and live aid/sid/vid switching", "[playback][mpv_integration]") {
@@ -348,7 +381,12 @@ TEST_CASE("Slice 044: PlaybackService + MpvEngine multi-track MKV enumeration an
         SKIP("multi_track.mkv not present");
     }
 
-    IntegrationHarness h;
+    aurora::tests::playback::runPlaybackScenario({
+        .name = "multitrack_mkv_live_aid_sid_vid",
+        .timeout = 12s,
+        .needsHw = false,
+        .body = [](aurora::tests::playback::ScenarioContext& ctx) {
+    IntegrationHarness h(&ctx);
     bool opened = false;
     h.service.open(
         PlaybackOpenRequest{MediaLocator::fromLocalPath(fixturePath("multi_track.mkv").string()).value()},
@@ -394,6 +432,8 @@ TEST_CASE("Slice 044: PlaybackService + MpvEngine multi-track MKV enumeration an
 
     REQUIRE(h.service.selectTrack(TrackKind::Video, std::nullopt).isOk());
     REQUIRE(h.service.selectTrack(TrackKind::Video, videoTracks[0].id).isOk());
+        }
+    });
 }
 
 TEST_CASE("Slice 044: PlaybackService + MpvEngine external subtitle loading (SRT, ASS) and removal", "[playback][mpv_integration]") {
@@ -401,7 +441,12 @@ TEST_CASE("Slice 044: PlaybackService + MpvEngine external subtitle loading (SRT
         SKIP("Required subtitle fixtures not present");
     }
 
-    IntegrationHarness h;
+    aurora::tests::playback::runPlaybackScenario({
+        .name = "external_subtitle_srt_ass_load_remove",
+        .timeout = 12s,
+        .needsHw = false,
+        .body = [](aurora::tests::playback::ScenarioContext& ctx) {
+    IntegrationHarness h(&ctx);
     bool opened = false;
     h.service.open(
         PlaybackOpenRequest{MediaLocator::fromLocalPath(fixturePath("h264_aac.mp4").string()).value()},
@@ -450,6 +495,8 @@ TEST_CASE("Slice 044: PlaybackService + MpvEngine external subtitle loading (SRT
     }
     REQUIRE(extSubId.has_value());
     REQUIRE(h.service.removeExternalSubtitle(*extSubId).isOk());
+        }
+    });
 }
 
 TEST_CASE("Slice 044: PlaybackService + MpvEngine audio/subtitle delays and pre-load reapplication", "[playback][mpv_integration]") {
@@ -457,7 +504,12 @@ TEST_CASE("Slice 044: PlaybackService + MpvEngine audio/subtitle delays and pre-
         SKIP("h264_aac.mp4 not present");
     }
 
-    IntegrationHarness h;
+    aurora::tests::playback::runPlaybackScenario({
+        .name = "audio_sub_delay_preload_and_live",
+        .timeout = 12s,
+        .needsHw = false,
+        .body = [](aurora::tests::playback::ScenarioContext& ctx) {
+    IntegrationHarness h(&ctx);
     REQUIRE(h.service.setAudioDelay(150ms).isOk());
     REQUIRE(h.service.setSubDelay(-250ms).isOk());
 
@@ -491,6 +543,8 @@ TEST_CASE("Slice 044: PlaybackService + MpvEngine audio/subtitle delays and pre-
 
     REQUIRE(h.service.resetAudioDelay().isOk());
     REQUIRE(h.service.resetSubDelay().isOk());
+        }
+    });
 }
 
 TEST_CASE("Slice 044: PlaybackService + MpvEngine real-media queue auto-advance, repeat, and error-skip guard", "[playback][mpv_integration]") {
@@ -499,8 +553,13 @@ TEST_CASE("Slice 044: PlaybackService + MpvEngine real-media queue auto-advance,
         SKIP("Required queue fixtures not present");
     }
 
+    aurora::tests::playback::runPlaybackScenario({
+        .name = "queue_auto_advance_repeat_error_guard",
+        .timeout = 20s,
+        .needsHw = false,
+        .body = [](aurora::tests::playback::ScenarioContext& ctx) {
     {
-        IntegrationHarness h;
+        IntegrationHarness h(&ctx);
         REQUIRE(h.service.enqueue(makeFixtureItem("1", "av1.mkv")).isOk());
         REQUIRE(h.service.enqueue(makeFixtureItem("2", "audio.mp3")).isOk());
         h.service.setRepeatMode(RepeatMode::Off);
@@ -525,7 +584,7 @@ TEST_CASE("Slice 044: PlaybackService + MpvEngine real-media queue auto-advance,
 
     // All-error queue guard
     {
-        IntegrationHarness h;
+        IntegrationHarness h(&ctx);
         REQUIRE(h.service.enqueue(makeFixtureItem("bad1", "zero_duration_corrupt.mp4")).isOk());
         REQUIRE(h.service.enqueue(makeFixtureItem("bad2", "truncated.mp4")).isOk());
         h.service.openCurrentQueueItem({});
@@ -539,4 +598,6 @@ TEST_CASE("Slice 044: PlaybackService + MpvEngine real-media queue auto-advance,
             return false;
         }, 10s));
     }
+        }
+    });
 }

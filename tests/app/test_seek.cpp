@@ -206,3 +206,77 @@ TEST_CASE("PlaybackService clears queued and in-flight seeks on stop and reopen"
     dispatcher.pumpAll();
     REQUIRE(svc.position().position == 0ms);
 }
+
+TEST_CASE("PlaybackService::seek leaves state unchanged in Ended when engine seek fails", "[app][seek]") {
+    struct FailingSeekEngine final : public aurora::playback::IPlaybackEngine {
+        MockEngine inner;
+        explicit FailingSeekEngine(aurora::app::concurrency::IDispatcher* d) : inner(nullptr, d) {}
+
+        [[nodiscard]] PlaybackCapabilities capabilities() const noexcept override {
+            return inner.capabilities();
+        }
+        Result<void> load(const MediaLocator& l, const aurora::playback::LoadOptions& o) override {
+            return inner.load(l, o);
+        }
+        Result<void> play() override { return inner.play(); }
+        Result<void> pause() override { return inner.pause(); }
+        Result<void> stop() override { return inner.stop(); }
+        Result<void> seek(const aurora::playback::SeekRequest&) override {
+            return Result<void>::err(makeError(ErrorCode::PlaybackSeekFailed, "error.playback.seek_failed"));
+        }
+        Result<void> setVolume(double v) override { return inner.setVolume(v); }
+        Result<void> setMute(bool m) override { return inner.setMute(m); }
+        Result<void> setSpeed(double s) override { return inner.setSpeed(s); }
+        Result<void> selectTrack(TrackKind k, std::optional<std::int64_t> id) override {
+            return inner.selectTrack(k, id);
+        }
+        Result<void> addExternalSubtitle(const MediaLocator& l) override {
+            return inner.addExternalSubtitle(l);
+        }
+        Result<void> setAudioDelay(std::chrono::milliseconds d) override { return inner.setAudioDelay(d); }
+        Result<void> setSubtitleDelay(std::chrono::milliseconds d) override { return inner.setSubtitleDelay(d); }
+        [[nodiscard]] Result<aurora::playback::PropertyValue> getProperty(std::string_view n) const override {
+            return inner.getProperty(n);
+        }
+        Result<void> setProperty(std::string_view n, const aurora::playback::PropertyValue& v) override {
+            return inner.setProperty(n, v);
+        }
+        aurora::playback::SubscriptionId subscribe(aurora::playback::IEngineEventListener* l) override {
+            return inner.subscribe(l);
+        }
+        void unsubscribe(aurora::playback::SubscriptionId id) override { inner.unsubscribe(id); }
+        void shutdown() noexcept override { inner.shutdown(); }
+    };
+
+    struct StateTracker final : public IPlaybackServiceObserver {
+        std::vector<PlaybackState> states{};
+        void onPlaybackStateChanged(PlaybackState st) override { states.push_back(st); }
+        void onPlaybackPositionChanged(const PlaybackPosition&) override {}
+        void onPlaybackError(const Error&) override {}
+    };
+
+    ManualDispatcher dispatcher;
+    FailingSeekEngine engine(&dispatcher);
+    AlwaysExistsFs fs;
+    NullLogger logger;
+    PlaybackService svc(engine, dispatcher, fs, logger);
+    StateTracker observer;
+    svc.addObserver(&observer);
+
+    svc.open(PlaybackOpenRequest{MediaLocator::fromLocalPath("/syn/end.mp4").value()}, {});
+    engine.inner.completeLoad();
+    dispatcher.pumpAll();
+    REQUIRE(svc.state() == PlaybackState::Playing);
+
+    engine.inner.emitEndOfFile(aurora::playback::EndOfFileReason::Natural);
+    dispatcher.pumpAll();
+    REQUIRE(svc.state() == PlaybackState::Ended);
+    observer.states.clear();
+
+    Result<void> seekRes = Result<void>::ok();
+    svc.seek(PlaybackSeekTarget{false, true, 5000ms}, [&](Result<void> r) { seekRes = std::move(r); });
+    REQUIRE(seekRes.isErr());
+    REQUIRE(seekRes.error().code == ErrorCode::PlaybackSeekFailed);
+    REQUIRE(svc.state() == PlaybackState::Ended);
+    REQUIRE(observer.states.empty());
+}

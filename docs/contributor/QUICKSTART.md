@@ -30,6 +30,19 @@ Run the full local test suite (in an interactive Windows desktop session for Ope
 ctest --preset dev-debug --output-on-failure
 ```
 
+### Pre-Push Checklist (Windows)
+
+Before pushing QML/C++/CI changes, run:
+
+```powershell
+$env:PATH = "C:\msys64\ucrt64\bin;$env:PATH"
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/scripts/check_boundaries.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/scripts/lint.ps1 -QmlOnly -BuildDir build/dev-debug
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/scripts/format-check.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/scripts/e2e-smoke.ps1
+ctest --preset dev-debug --output-on-failure
+```
+
 ## Linux (Ubuntu 24.04)
 
 > **Support note**: **CI-tested for build and headless tests only** (`QT_QPA_PLATFORM=offscreen`, `needs-hw` windowed/OpenGL tests excluded). Interactive desktop playback on Linux has not been verified locally.

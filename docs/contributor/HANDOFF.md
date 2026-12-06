@@ -105,3 +105,24 @@ pwsh -File tools/scripts/check_boundaries.ps1
 
 - **Next**: **Slice 045** (or next Phase 2/3 slice) — `ui.render_smoke` and `ui.render_stress` remain **BLOCKED** on headless Linux CI (`ubuntu-24.04` `QT_QPA_PLATFORM=offscreen` has no interactive GPU/display session) and are verified on Windows (`QT_QPA_PLATFORM=windows`).
 - **Later**: **Slice 042** prerequisite (add ASan preset + Linux ASan/TSan CI job in `.github/workflows/ci.yml`), and **Slice 044** (real-media `libmpv` + `ffmpeg` fixture seeks/open checks listed in Section 2).
+
+## 7. Phase 2 Gate & First Playable Vertical Slice (Slice 045)
+
+- **Slice 045 (`feat(ui): first playable vertical slice`)**:
+  - Wired `MpvEngine` (`vo="libmpv"`) + `PlaybackService` + `PlaybackObserverBridge` + `PlaybackViewModel` into `apps/desktop/main.cpp` (preserving `AURORA_SMOKE_TEST_EXIT` for headless `ui.shell_smoke` and destroying QML/`VideoSurface` before `MpvEngine::shutdown()`).
+  - Built minimal `src/ui/qml/PlayerScreen.qml` (Open File `FileDialog`, `VideoSurface`, Play/Pause, seek `Slider` with elapsed/total labels, Mute, volume `Slider`, inline error banner) and `Main.qml` (`pragma ComponentBehavior: Bound`).
+  - Extended `tools/scripts/check_boundaries.py` with `[qml-boundary-forbidden]` for `.qml` files under `src/`, and updated `tools/scripts/lint.ps1` / `lint.sh` to run `qmllint -I <build>/apps/desktop`.
+  - Added `tools/scripts/e2e-smoke.ps1` (`ui.e2e_smoke`, labeled `needs-hw;interactive-session-only`) and `docs/contributor/QUICKSTART.md`.
+- **Command to see the player play a video (Windows / MSYS2 UCRT64)**:
+  ```powershell
+  $env:PATH = "C:\msys64\ucrt64\bin;$env:PATH"
+  $env:QT_QPA_PLATFORM = "windows"
+  .\build\dev-debug\aurora_desktop.exe .\build\dev-debug\fixtures\chapters.mkv
+  ```
+- **Flaky `ui.render_smoke` Root Cause**:
+  - `tests/ui/test_render_smoke.cpp` plays the 4-second `chapters.mkv` (`testsrc2`) fixture, starts `QElapsedTimer` before `view.show()` / `service.open()`, and only samples `view.grabWindow()` while `service.state() == PlaybackState::Playing && timer.elapsed() >= 2000`.
+  - Under CTest load (e.g. immediately after `fixtures.generate`), startup latency or frame timing can let `chapters.mkv` reach `PlaybackState::Ended` (`state=5`) before a matching RGB sample succeeds, causing `colorCheckPassed=false state=5` until the 5-second timeout expires.
+- **Phase 2 Gate Status**:
+  - **Windows (MSYS2 UCRT64, `QT_QPA_PLATFORM=windows`, OpenGL 4.6)**: `38/38` CTest suites (`ui.render_smoke`, `ui.render_lifecycle`, `ui.render_stress`, `ui.e2e_smoke`), `tools/scripts/e2e-smoke.ps1`, `qmllint -I build/dev-debug/apps/desktop` (0 warnings), `check_boundaries.ps1`.
+  - **Linux (`ubuntu-24.04` CI, `QT_QPA_PLATFORM=offscreen`, `-LE needs-hw`)**: CI-tested for build and headless tests only (`ui.render_smoke`, `ui.render_stress`, `ui.e2e_smoke` excluded via `needs-hw`).
+  - **macOS**: untested.

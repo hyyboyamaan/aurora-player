@@ -36,3 +36,4 @@ All third-party dependencies for **Aurora Player** *(provisional codename)* must
 | **Qt 6** | `6.5+` *(target)* | `unverified` | Not yet integrated (deferred to UI slices) |
 | **Android NDK** | `r26+` *(target)* | `unverified` | Stubbed for Slice 077 |
 | **Xcode** | `15+` *(target)* | `unverified` | macOS CI target (Slice 073) |
+| **clang-format** | `23.1.6` (`clang-format-23`) | `tested` | Local MSYS2 UCRT64 (`mingw-w64-ucrt-x86_64-clang-tools-extra 23.1.6-3`); CI `ubuntu-24.04` via `apt.llvm.org/noble/dists/llvm-toolchain-noble-23` |

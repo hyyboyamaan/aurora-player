@@ -22,6 +22,7 @@
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
         "AURORA_BUILD_TESTS": "ON",
+        "AURORA_AUTO_ENABLE_BACKENDS": "ON",
         "AURORA_WARNINGS_AS_ERRORS": "OFF"
       }
     },

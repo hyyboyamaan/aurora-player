@@ -19,6 +19,8 @@ set(AURORA_APP_ID "org.example.aurora" CACHE STRING "Reverse-domain application 
 set(AURORA_DISPLAY_NAME "Aurora Player (Provisional)" CACHE STRING "Application display name (provisional)")
 
 option(AURORA_BUILD_UI "Build Qt 6 / QML UI" OFF)
+option(AURORA_BUILD_MPV "Build libmpv playback adapter" OFF)
+option(AURORA_AUTO_ENABLE_BACKENDS "Auto-enable UI and libmpv when found" OFF)
 option(AURORA_BUILD_TESTS "Build unit tests" ON)
 option(AURORA_ENABLE_ANDROID "Enable Android build configuration" OFF)
 option(AURORA_ENABLE_RUST "Enable optional isolated Rust services" OFF)
@@ -101,16 +103,22 @@ target_link_libraries(aurora_player
 )
 aurora_set_compiler_warnings(aurora_player)
 
-if(AURORA_BUILD_UI)
-    find_package(Qt6 6.5 REQUIRED COMPONENTS Core Gui Qml Quick QuickControls2)
-    qt_standard_project_setup()
-    add_subdirectory(apps/desktop)
+if(AURORA_AUTO_ENABLE_BACKENDS)
+    if(NOT AURORA_BUILD_UI)
+        find_package(Qt6 6.5 QUIET COMPONENTS Core Gui Qml Quick QuickControls2)
+        if(Qt6_FOUND)
+            set(AURORA_BUILD_UI ON)
+        endif()
+    endif()
+    if(NOT AURORA_BUILD_MPV)
+        find_package(AuroraMpv QUIET)
+        if(AuroraMpv_FOUND)
+            set(AURORA_BUILD_MPV ON)
+        endif()
+    endif()
 endif()
 
-if(AURORA_BUILD_MPV)
-    find_package(AuroraMpv REQUIRED)
-    add_subdirectory(src/playback/mpv)
-endif()
+message(STATUS "Aurora suites enabled: core=ON tests=${AURORA_BUILD_TESTS} ui=${AURORA_BUILD_UI} mpv=${AURORA_BUILD_MPV}")
 
 if(AURORA_BUILD_TESTS)
     enable_testing()
@@ -124,6 +132,20 @@ if(AURORA_BUILD_TESTS)
         )
         FetchContent_MakeAvailable(Catch2)
     endif()
+endif()
+
+if(AURORA_BUILD_UI)
+    find_package(Qt6 6.5 REQUIRED COMPONENTS Core Gui Qml Quick QuickControls2)
+    qt_standard_project_setup()
+    add_subdirectory(apps/desktop)
+endif()
+
+if(AURORA_BUILD_MPV)
+    find_package(AuroraMpv REQUIRED)
+    add_subdirectory(src/playback/mpv)
+endif()
+
+if(AURORA_BUILD_TESTS)
 
     add_executable(aurora_core_tests
         src/playback/mpv/MpvEventMapper.cpp

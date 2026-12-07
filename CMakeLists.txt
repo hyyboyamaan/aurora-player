@@ -228,6 +228,14 @@ if(AURORA_BUILD_TESTS)
             NAME policy.check_pins
             COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/scripts/check-pins.py"
         )
+        add_test(
+            NAME policy.check_contrast
+            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/scripts/check-contrast.py"
+        )
+        add_test(
+            NAME policy.lint_qml_tokens
+            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/scripts/lint-qml-tokens.py"
+        )
         add_custom_target(fixtures
             COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/fixtures/generate.py"
                     --out "${CMAKE_BINARY_DIR}/fixtures"

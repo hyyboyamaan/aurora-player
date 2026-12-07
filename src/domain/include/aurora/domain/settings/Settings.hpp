@@ -13,6 +13,7 @@ enum class ThemeMode : std::uint8_t {
     System = 0,
     Light = 1,
     Dark = 2,
+    HighContrast = 3,
 };
 
 [[nodiscard]] constexpr std::string_view toString(ThemeMode mode) noexcept {
@@ -23,6 +24,8 @@ enum class ThemeMode : std::uint8_t {
         return "light";
     case ThemeMode::Dark:
         return "dark";
+    case ThemeMode::HighContrast:
+        return "highContrast";
     }
     return "system";
 }

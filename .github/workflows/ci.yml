@@ -44,6 +44,12 @@ jobs:
       - name: Check architectural boundaries (libmpv isolation)
         run: python3 tools/scripts/check_boundaries.py
 
+      - name: Check WCAG design token contrast
+        run: python3 tools/scripts/check-contrast.py
+
+      - name: Check QML design token usage
+        run: python3 tools/scripts/lint-qml-tokens.py
+
   build-and-test:
     name: Build, CTest & Lint (Linux)
     runs-on: ubuntu-24.04

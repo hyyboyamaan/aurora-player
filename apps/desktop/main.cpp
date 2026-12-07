@@ -3,6 +3,7 @@
 #include "aurora/app/playback/PlaybackService.hpp"
 #include "aurora/domain/BuildInfo.hpp"
 #include "aurora/ui/bridge/PlaybackViewModel.hpp"
+#include "aurora/ui/bridge/Theme.hpp"
 #include "aurora/ui/bridge/VideoSurface.hpp"
 
 #ifdef AURORA_HAS_MPV
@@ -212,6 +213,25 @@ int main(int argc, char* argv[]) {
 
         engine.rootObjects().first()->setProperty("playbackViewModel",
                                                   QVariant::fromValue(viewModel.get()));
+
+        if (auto* theme = engine.singletonInstance<aurora::ui::bridge::Theme*>(
+                QStringLiteral("Aurora.Ui"), QStringLiteral("Theme"))) {
+            QString themeMode = QStringLiteral("system");
+            if (auto res = composition->settingsStore().get("ui.theme");
+                res.isOk() && res.value().has_value()) {
+                if (const auto* s = std::get_if<std::string>(&*res.value())) {
+                    themeMode = QString::fromUtf8(s->data(), static_cast<qsizetype>(s->size()));
+                }
+            }
+            bool reducedMotion = false;
+            if (auto res = composition->settingsStore().get("ui.reducedMotion");
+                res.isOk() && res.value().has_value()) {
+                if (const auto* b = std::get_if<bool>(&*res.value())) {
+                    reducedMotion = *b;
+                }
+            }
+            theme->applyUiSettings(themeMode, reducedMotion);
+        }
 
         auto* videoSurface =
             engine.rootObjects().first()->findChild<aurora::ui::bridge::VideoSurface*>(

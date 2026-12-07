@@ -6,7 +6,9 @@ import Aurora.Ui 1.0
 
 Item {
     id: root
-    property PlaybackViewModel viewModel: PlaybackViewModel {}
+
+    property PlaybackViewModel viewModel: PlaybackViewModel {
+    }
 
     function formatTime(ms) {
         var totalSec = Math.max(0, Math.floor(ms / 1000))
@@ -23,127 +25,144 @@ Item {
 
     FileDialog {
         id: fileDialog
+
         title: qsTr("Open Media File")
+
         onAccepted: root.viewModel.openLocalFile(fileDialog.selectedFile.toString())
     }
-
     Rectangle {
         anchors.fill: root
-        color: "#0B0E14"
+        color: Theme.surface
     }
-
     ColumnLayout {
         anchors.fill: root
         spacing: 0
 
         Rectangle {
             id: errorBanner
-            objectName: "errorBanner"
+
             Layout.fillWidth: true
-            Layout.preferredHeight: visible ? 36 : 0
+            Layout.preferredHeight: visible ? Theme.minTargetSize : 0
+            color: Theme.danger
+            objectName: "errorBanner"
             visible: root.viewModel.errorMessageKey !== "" || videoSurface.renderError !== ""
-            color: "#7F1D1D"
 
             Label {
                 anchors.centerIn: errorBanner
-                color: "#FEE2E2"
+                color: Theme.onDanger
+                font.family: Theme.fontFamily
+                font.pixelSize: Theme.fontSizeSm
                 text: root.viewModel.errorMessageKey !== ""
                       ? qsTr("Playback error: %1").arg(root.viewModel.errorMessageKey)
                       : qsTr("Render error: %1").arg(videoSurface.renderError)
             }
         }
-
         Item {
             id: stage
-            Layout.fillWidth: true
+
             Layout.fillHeight: true
+            Layout.fillWidth: true
 
             VideoSurface {
                 id: videoSurface
-                objectName: "videoSurface"
+
                 anchors.fill: stage
+                objectName: "videoSurface"
                 viewModel: root.viewModel
             }
-
             Label {
                 id: stateLabel
-                objectName: "playerStateLabel"
+
                 anchors.centerIn: stage
-                visible: root.viewModel.playbackState === "Idle"
-                color: "#CBD5E1"
+                color: Theme.onSurface
+                font.family: Theme.fontFamily
+                font.pixelSize: Theme.fontSizeMd
+                objectName: "playerStateLabel"
                 text: qsTr("Open a local media file to play (%1)").arg(root.viewModel.playbackState)
+                visible: root.viewModel.playbackState === "Idle"
             }
         }
-
         Rectangle {
             id: controlBar
+
             Layout.fillWidth: true
-            Layout.preferredHeight: 64
-            color: "#111827"
+            Layout.preferredHeight: Theme.minTargetSize + Theme.spacingLg
+            color: Theme.surfaceVariant
 
             RowLayout {
                 anchors.fill: controlBar
-                anchors.leftMargin: 12
-                anchors.rightMargin: 12
-                spacing: 8
+                anchors.leftMargin: Theme.spacingMd
+                anchors.rightMargin: Theme.spacingMd
+                spacing: Theme.spacingSm
 
                 Button {
                     id: openFileButton
+
+                    implicitHeight: Theme.minTargetSize
                     objectName: "openFileButton"
                     text: qsTr("Open File")
+
                     onClicked: fileDialog.open()
                 }
-
                 Button {
                     id: playPauseButton
+
+                    enabled: root.viewModel.playbackState !== "Idle"
+                    implicitHeight: Theme.minTargetSize
                     objectName: "playPauseButton"
                     text: root.viewModel.playbackState === "Playing" ? qsTr("Pause") : qsTr("Play")
-                    enabled: root.viewModel.playbackState !== "Idle"
+
                     onClicked: root.viewModel.togglePlayPause()
                 }
-
                 Label {
                     id: elapsedLabel
-                    color: "#E2E8F0"
+
+                    color: Theme.onSurface
+                    font.family: Theme.fontFamily
+                    font.pixelSize: Theme.fontSizeSm
                     text: root.formatTime(root.viewModel.positionMs)
                 }
-
                 Slider {
                     id: seekSlider
-                    objectName: "seekSlider"
+
                     Layout.fillWidth: true
-                    from: 0
-                    to: root.viewModel.durationKnown && root.viewModel.durationMs > 0
-                        ? root.viewModel.durationMs
-                        : 1
                     enabled: root.viewModel.durationKnown && root.viewModel.durationMs > 0
+                    from: 0
+                    implicitHeight: Theme.minTargetSize
+                    objectName: "seekSlider"
+                    to: root.viewModel.durationKnown && root.viewModel.durationMs > 0 ? root.viewModel.durationMs : 1
                     value: pressed ? value : root.viewModel.positionMs
+
                     onMoved: root.viewModel.seekAbsoluteMs(Math.round(seekSlider.value))
                 }
-
                 Label {
                     id: durationLabel
-                    color: "#E2E8F0"
-                    text: root.viewModel.durationKnown
-                          ? root.formatTime(root.viewModel.durationMs)
-                          : "--:--"
-                }
 
+                    color: Theme.onSurface
+                    font.family: Theme.fontFamily
+                    font.pixelSize: Theme.fontSizeSm
+                    text: root.viewModel.durationKnown ? root.formatTime(root.viewModel.durationMs) : "--:--"
+                }
                 Button {
                     id: muteButton
+
+                    implicitHeight: Theme.minTargetSize
                     objectName: "muteButton"
                     text: root.viewModel.muted ? qsTr("Unmute") : qsTr("Mute")
+
                     onClicked: root.viewModel.setMuted(!root.viewModel.muted)
                 }
-
                 Slider {
                     id: volumeSlider
-                    objectName: "volumeSlider"
+
                     Layout.preferredWidth: 110
                     from: 0.0
-                    to: 1.5
+                    implicitHeight: Theme.minTargetSize
+                    objectName: "volumeSlider"
                     stepSize: 0.05
+                    to: 1.5
                     value: root.viewModel.volume
+
                     onMoved: root.viewModel.setVolume(volumeSlider.value)
                 }
             }

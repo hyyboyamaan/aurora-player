@@ -118,3 +118,29 @@ TEST_CASE("Settings::fromJson invokes migration hook for legacy v0 payloads",
     REQUIRE(res.settings.playback.defaultVolume == 0.65);
     REQUIRE(res.settings.ui.theme == ThemeMode::Dark);
 }
+
+TEST_CASE("Settings::fromJson validates HighContrast theme and migrates hyphenated legacy value",
+          "[domain][settings_model]") {
+    auto d = Settings::defaults();
+    d.ui.theme = ThemeMode::HighContrast;
+    d.ui.reducedMotion = true;
+
+    const auto roundTrip = Settings::fromJson(Settings::toJson(d));
+    REQUIRE_FALSE(roundTrip.jsonMalformed);
+    REQUIRE(roundTrip.fallbackFields.empty());
+    REQUIRE(roundTrip.settings.ui.theme == ThemeMode::HighContrast);
+    REQUIRE(roundTrip.settings.ui.reducedMotion);
+
+    const std::string hyphenated = R"({
+        "schemaVersion": 1,
+        "playback": { "defaultVolume": 1.0, "defaultSpeed": 1.0, "resumeThresholdMs": 5000 },
+        "ui": { "theme": "high-contrast", "language": "system", "reducedMotion": true },
+        "privacy": { "recordHistory": false, "requireNetworkConfirmation": true },
+        "library": { "enabled": false }
+    })";
+    const auto migrated = Settings::fromJson(hyphenated);
+    REQUIRE_FALSE(migrated.jsonMalformed);
+    REQUIRE(migrated.fallbackFields.empty());
+    REQUIRE(migrated.settings.ui.theme == ThemeMode::HighContrast);
+    REQUIRE(migrated.settings.ui.reducedMotion);
+}

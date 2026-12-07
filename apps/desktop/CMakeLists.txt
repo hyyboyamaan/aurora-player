@@ -1,3 +1,24 @@
+find_package(Python3 COMPONENTS Interpreter REQUIRED)
+
+set(AURORA_TOKENS_JSON "${CMAKE_SOURCE_DIR}/src/ui/qml/theme/tokens.json")
+set(AURORA_TOKENS_GEN_SCRIPT "${CMAKE_SOURCE_DIR}/tools/scripts/generate-tokens.py")
+set(AURORA_TOKENS_GEN_DIR "${CMAKE_CURRENT_BINARY_DIR}/generated")
+set(AURORA_TOKENS_GEN_HPP "${AURORA_TOKENS_GEN_DIR}/aurora/ui/bridge/DesignTokensData.hpp")
+
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+    "${AURORA_TOKENS_JSON}"
+    "${AURORA_TOKENS_GEN_SCRIPT}"
+)
+execute_process(
+    COMMAND "${Python3_EXECUTABLE}" "${AURORA_TOKENS_GEN_SCRIPT}"
+            --input "${AURORA_TOKENS_JSON}"
+            --output "${AURORA_TOKENS_GEN_HPP}"
+    RESULT_VARIABLE _aurora_tokens_rc
+)
+if(NOT _aurora_tokens_rc EQUAL 0)
+    message(FATAL_ERROR "Failed to generate DesignTokensData.hpp from tokens.json")
+endif()
+
 qt_add_executable(aurora_desktop
     main.cpp
 )
@@ -28,6 +49,8 @@ qt_add_qml_module(aurora_desktop
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/AppViewModel.cpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/PlaybackViewModel.hpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/PlaybackViewModel.cpp
+        ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/Theme.hpp
+        ${CMAKE_SOURCE_DIR}/src/ui/bridge/Theme.cpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/VideoSurface.hpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/VideoSurface.cpp
     QML_FILES
@@ -41,6 +64,7 @@ target_include_directories(aurora_desktop
     PRIVATE
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/include
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge
+        ${AURORA_TOKENS_GEN_DIR}
 )
 
 target_link_libraries(aurora_desktop
@@ -97,6 +121,29 @@ if(AURORA_BUILD_TESTS)
         )
         aurora_set_compiler_warnings(aurora_viewmodel_tests)
         add_test(NAME ui.viewmodel COMMAND aurora_viewmodel_tests)
+
+        qt_add_executable(aurora_theme_tests
+            ${CMAKE_SOURCE_DIR}/tests/ui/test_theme.cpp
+            ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/Theme.hpp
+            ${CMAKE_SOURCE_DIR}/src/ui/bridge/Theme.cpp
+        )
+        target_include_directories(aurora_theme_tests
+            PRIVATE
+                ${CMAKE_SOURCE_DIR}/src/ui/bridge/include
+                ${AURORA_TOKENS_GEN_DIR}
+        )
+        target_link_libraries(aurora_theme_tests
+            PRIVATE
+                Qt6::Core
+                Qt6::Gui
+                Qt6::Qml
+                Qt6::Test
+        )
+        aurora_set_compiler_warnings(aurora_theme_tests)
+        add_test(NAME ui.theme COMMAND aurora_theme_tests)
+        set_tests_properties(ui.theme PROPERTIES
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+        )
     endif()
 
     if(AURORA_BUILD_MPV)

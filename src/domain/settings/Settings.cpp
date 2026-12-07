@@ -446,6 +446,8 @@ SettingsLoadResult Settings::fromJson(std::string_view json,
                         res.settings.ui.theme = ThemeMode::Light;
                     } else if (*s == "dark") {
                         res.settings.ui.theme = ThemeMode::Dark;
+                    } else if (*s == "highContrast" || *s == "high-contrast") {
+                        res.settings.ui.theme = ThemeMode::HighContrast;
                     } else {
                         res.fallbackFields.emplace_back("ui.theme");
                     }

@@ -97,6 +97,30 @@ class ThemeTest final : public QObject {
         theme->setReducedMotionSetting(true);
         QCOMPARE(obj->property("fast").toInt(), 0);
     }
+
+    void accentAndDensityOverridesUpdateLive() {
+        Theme theme;
+        QSignalSpy themeSpy(&theme, &Theme::themeChanged);
+        QSignalSpy densitySpy(&theme, &Theme::densityChanged);
+
+        theme.setThemeMode(QStringLiteral("dark"));
+        QCOMPARE(theme.density(), 1.0);
+        const int basePad = theme.spacingMd();
+        const int baseTarget = theme.minTargetSize();
+
+        QVERIFY(
+            theme.applyThemeOverrideJson(QStringLiteral(R"({"accent":"#10B981","density":1.25})")));
+        QCOMPARE(theme.accent(), QColor(QStringLiteral("#10B981")));
+        QCOMPARE(theme.density(), 1.25);
+        QVERIFY(theme.spacingMd() > basePad);
+        QVERIFY(theme.minTargetSize() > baseTarget);
+        QVERIFY(themeSpy.count() >= 2);
+        QVERIFY(densitySpy.count() >= 1);
+
+        QVERIFY(!theme.applyThemeOverrideJson(QStringLiteral(R"({"density":99.0})")));
+        theme.clearThemeOverrides();
+        QCOMPARE(theme.density(), 1.0);
+    }
 };
 
 QTEST_MAIN(ThemeTest)

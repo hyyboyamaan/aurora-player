@@ -4,7 +4,13 @@
 
 #include <QAccessibilityHints>
 #include <QGuiApplication>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QStyleHints>
+#include <QtGlobal>
+#include <algorithm>
+#include <array>
+#include <cmath>
 
 namespace aurora::ui::bridge {
 
@@ -27,12 +33,14 @@ Theme::Theme(QObject* parent) : QObject(parent) {
         connect(hints, &QStyleHints::colorSchemeChanged, this, [this]() {
             if (themeMode_ == QLatin1String("system")) {
                 emit themeChanged();
+                emit densityChanged();
             }
         });
         if (const auto* a11y = hints->accessibility()) {
             connect(a11y, &QAccessibilityHints::contrastPreferenceChanged, this, [this]() {
                 if (themeMode_ == QLatin1String("system")) {
                     emit themeChanged();
+                    emit densityChanged();
                 }
             });
             connect(a11y, &QAccessibilityHints::motionPreferenceChanged, this,
@@ -53,6 +61,7 @@ void Theme::setThemeMode(const QString& mode) {
     if (themeMode_ != normalized) {
         themeMode_ = normalized;
         emit themeChanged();
+        emit densityChanged();
     }
 }
 
@@ -93,83 +102,206 @@ bool Theme::motionReduced() const noexcept {
     return false;
 }
 
+double Theme::density() const noexcept {
+    if (densityOverride_.has_value()) {
+        return *densityOverride_;
+    }
+    return static_cast<const tokens::PaletteTokens*>(activePalettePtr())->density;
+}
+
+void Theme::setDensityOverride(double multiplier) {
+    if (!std::isfinite(multiplier)) {
+        return;
+    }
+    const double clamped = std::clamp(multiplier, tokens::kDensityMin, tokens::kDensityMax);
+    if (!densityOverride_.has_value() || *densityOverride_ != clamped) {
+        densityOverride_ = clamped;
+        emit densityChanged();
+    }
+}
+
+void Theme::resetDensityOverride() {
+    if (densityOverride_.has_value()) {
+        densityOverride_.reset();
+        emit densityChanged();
+    }
+}
+
+QColor Theme::accentOverride() const noexcept {
+    return colorOverrides_.value(QStringLiteral("accent"), QColor());
+}
+
+void Theme::setAccentOverride(const QColor& color) {
+    if (!color.isValid()) {
+        resetAccentOverride();
+        return;
+    }
+    const QString key = QStringLiteral("accent");
+    if (colorOverrides_.value(key) != color) {
+        colorOverrides_.insert(key, color);
+        emit themeChanged();
+    }
+}
+
+void Theme::resetAccentOverride() {
+    if (colorOverrides_.remove(QStringLiteral("accent")) > 0) {
+        emit themeChanged();
+    }
+}
+
 void Theme::applyUiSettings(const QString& themeMode, bool reducedMotion) {
     setThemeMode(themeMode);
     setReducedMotionSetting(reducedMotion);
+}
+
+bool Theme::applyThemeOverrideJson(const QString& jsonText) {
+    QJsonParseError err{};
+    const QJsonDocument doc = QJsonDocument::fromJson(jsonText.toUtf8(), &err);
+    if (err.error != QJsonParseError::NoError || !doc.isObject()) {
+        return false;
+    }
+
+    const QJsonObject obj = doc.object();
+    static constexpr std::array<const char*, 10> kColorRoles{
+        "surface", "surfaceVariant", "onSurface",    "accent",    "onAccent",
+        "danger",  "onDanger",       "overlayScrim", "focusRing", "disabled",
+    };
+
+    bool colorsUpdated = false;
+    for (const char* role : kColorRoles) {
+        const QString key = QString::fromLatin1(role);
+        if (!obj.contains(key)) {
+            continue;
+        }
+        const QJsonValue v = obj.value(key);
+        if (!v.isString()) {
+            return false;
+        }
+        const QColor parsed(v.toString());
+        if (!parsed.isValid()) {
+            return false;
+        }
+        colorOverrides_.insert(key, parsed);
+        colorsUpdated = true;
+    }
+
+    if (obj.contains(QStringLiteral("density"))) {
+        const QJsonValue dv = obj.value(QStringLiteral("density"));
+        if (!dv.isDouble()) {
+            return false;
+        }
+        const double d = dv.toDouble();
+        if (!std::isfinite(d) || d < tokens::kDensityMin || d > tokens::kDensityMax) {
+            return false;
+        }
+        setDensityOverride(d);
+    }
+
+    if (colorsUpdated) {
+        emit themeChanged();
+    }
+    return true;
+}
+
+void Theme::clearThemeOverrides() {
+    const bool hadColors = !colorOverrides_.isEmpty();
+    const bool hadDensity = densityOverride_.has_value();
+    colorOverrides_.clear();
+    densityOverride_.reset();
+    if (hadColors) {
+        emit themeChanged();
+    }
+    if (hadDensity) {
+        emit densityChanged();
+    }
 }
 
 const void* Theme::activePalettePtr() const noexcept {
     return &resolvePalette(effectiveTheme());
 }
 
+QColor Theme::resolveColorRole(const char* roleName, const char* fallbackHex) const noexcept {
+    const QString key = QString::fromLatin1(roleName);
+    if (const auto it = colorOverrides_.constFind(key); it != colorOverrides_.constEnd()) {
+        return *it;
+    }
+    return QColor(QLatin1String(fallbackHex));
+}
+
+int Theme::scaleByDensity(int baseValue) const noexcept {
+    return std::max(1, static_cast<int>(qRound(static_cast<double>(baseValue) * density())));
+}
+
 QColor Theme::surface() const noexcept {
-    return QColor(
-        QLatin1String(static_cast<const tokens::PaletteTokens*>(activePalettePtr())->surface));
+    return resolveColorRole("surface",
+                            static_cast<const tokens::PaletteTokens*>(activePalettePtr())->surface);
 }
 QColor Theme::surfaceVariant() const noexcept {
-    return QColor(QLatin1String(
-        static_cast<const tokens::PaletteTokens*>(activePalettePtr())->surfaceVariant));
+    return resolveColorRole(
+        "surfaceVariant",
+        static_cast<const tokens::PaletteTokens*>(activePalettePtr())->surfaceVariant);
 }
 QColor Theme::onSurface() const noexcept {
-    return QColor(
-        QLatin1String(static_cast<const tokens::PaletteTokens*>(activePalettePtr())->onSurface));
+    return resolveColorRole(
+        "onSurface", static_cast<const tokens::PaletteTokens*>(activePalettePtr())->onSurface);
 }
 QColor Theme::accent() const noexcept {
-    return QColor(
-        QLatin1String(static_cast<const tokens::PaletteTokens*>(activePalettePtr())->accent));
+    return resolveColorRole("accent",
+                            static_cast<const tokens::PaletteTokens*>(activePalettePtr())->accent);
 }
 QColor Theme::onAccent() const noexcept {
-    return QColor(
-        QLatin1String(static_cast<const tokens::PaletteTokens*>(activePalettePtr())->onAccent));
+    return resolveColorRole(
+        "onAccent", static_cast<const tokens::PaletteTokens*>(activePalettePtr())->onAccent);
 }
 QColor Theme::danger() const noexcept {
-    return QColor(
-        QLatin1String(static_cast<const tokens::PaletteTokens*>(activePalettePtr())->danger));
+    return resolveColorRole("danger",
+                            static_cast<const tokens::PaletteTokens*>(activePalettePtr())->danger);
 }
 QColor Theme::onDanger() const noexcept {
-    return QColor(
-        QLatin1String(static_cast<const tokens::PaletteTokens*>(activePalettePtr())->onDanger));
+    return resolveColorRole(
+        "onDanger", static_cast<const tokens::PaletteTokens*>(activePalettePtr())->onDanger);
 }
 QColor Theme::overlayScrim() const noexcept {
-    return QColor(
-        QLatin1String(static_cast<const tokens::PaletteTokens*>(activePalettePtr())->overlayScrim));
+    return resolveColorRole(
+        "overlayScrim",
+        static_cast<const tokens::PaletteTokens*>(activePalettePtr())->overlayScrim);
 }
 QColor Theme::focusRing() const noexcept {
-    return QColor(
-        QLatin1String(static_cast<const tokens::PaletteTokens*>(activePalettePtr())->focusRing));
+    return resolveColorRole(
+        "focusRing", static_cast<const tokens::PaletteTokens*>(activePalettePtr())->focusRing);
 }
 QColor Theme::disabled() const noexcept {
-    return QColor(
-        QLatin1String(static_cast<const tokens::PaletteTokens*>(activePalettePtr())->disabled));
+    return resolveColorRole(
+        "disabled", static_cast<const tokens::PaletteTokens*>(activePalettePtr())->disabled);
 }
 
 int Theme::spacingXs() const noexcept {
-    return tokens::kSpacingXs;
+    return scaleByDensity(tokens::kSpacingXs);
 }
 int Theme::spacingSm() const noexcept {
-    return tokens::kSpacingSm;
+    return scaleByDensity(tokens::kSpacingSm);
 }
 int Theme::spacingMd() const noexcept {
-    return tokens::kSpacingMd;
+    return scaleByDensity(tokens::kSpacingMd);
 }
 int Theme::spacingLg() const noexcept {
-    return tokens::kSpacingLg;
+    return scaleByDensity(tokens::kSpacingLg);
 }
 int Theme::spacingXl() const noexcept {
-    return tokens::kSpacingXl;
+    return scaleByDensity(tokens::kSpacingXl);
 }
 
 int Theme::radiusNone() const noexcept {
     return tokens::kRadiusNone;
 }
 int Theme::radiusSm() const noexcept {
-    return tokens::kRadiusSm;
+    return scaleByDensity(tokens::kRadiusSm);
 }
 int Theme::radiusMd() const noexcept {
-    return tokens::kRadiusMd;
+    return scaleByDensity(tokens::kRadiusMd);
 }
 int Theme::radiusLg() const noexcept {
-    return tokens::kRadiusLg;
+    return scaleByDensity(tokens::kRadiusLg);
 }
 int Theme::radiusPill() const noexcept {
     return tokens::kRadiusPill;
@@ -217,13 +349,13 @@ int Theme::fontWeightBold() const noexcept {
 }
 
 int Theme::iconSizeSm() const noexcept {
-    return tokens::kIconSizeSm;
+    return scaleByDensity(tokens::kIconSizeSm);
 }
 int Theme::iconSizeMd() const noexcept {
-    return tokens::kIconSizeMd;
+    return scaleByDensity(tokens::kIconSizeMd);
 }
 int Theme::iconSizeLg() const noexcept {
-    return tokens::kIconSizeLg;
+    return scaleByDensity(tokens::kIconSizeLg);
 }
 
 int Theme::motionFastMs() const noexcept {
@@ -246,7 +378,7 @@ QString Theme::motionEasingAccelerate() const noexcept {
 }
 
 int Theme::minTargetSize() const noexcept {
-    return tokens::kMinInteractiveTarget;
+    return scaleByDensity(tokens::kMinInteractiveTarget);
 }
 
 } // namespace aurora::ui::bridge

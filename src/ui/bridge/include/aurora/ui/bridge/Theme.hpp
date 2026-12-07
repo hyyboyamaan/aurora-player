@@ -1,14 +1,17 @@
 #pragma once
 
 #include <QColor>
+#include <QHash>
 #include <QObject>
 #include <QString>
 #include <QtQml/qqmlregistration.h>
+#include <optional>
 
 namespace aurora::ui::bridge {
 
 /// QML singleton exposing design tokens generated from src/ui/qml/theme/tokens.json.
-/// Follows Qt 6.12 QStyleHints (colorScheme, accessibility contrast/motion) when in "system" mode.
+/// Follows Qt 6.12 QStyleHints (colorScheme, accessibility contrast/motion) when in "system" mode,
+/// and supports data-only token overrides (accent, color roles, UI density).
 class Theme : public QObject {
     Q_OBJECT
     QML_ELEMENT
@@ -19,8 +22,12 @@ class Theme : public QObject {
     Q_PROPERTY(bool reducedMotionSetting READ reducedMotionSetting WRITE setReducedMotionSetting
                    NOTIFY motionChanged)
     Q_PROPERTY(bool motionReduced READ motionReduced NOTIFY motionChanged)
+    Q_PROPERTY(double density READ density WRITE setDensityOverride RESET resetDensityOverride
+                   NOTIFY densityChanged)
+    Q_PROPERTY(QColor accentOverride READ accentOverride WRITE setAccentOverride RESET
+                   resetAccentOverride NOTIFY themeChanged)
 
-    // Color roles
+    // Color roles (all overridable by theme or data-only user theme overrides)
     Q_PROPERTY(QColor surface READ surface NOTIFY themeChanged)
     Q_PROPERTY(QColor surfaceVariant READ surfaceVariant NOTIFY themeChanged)
     Q_PROPERTY(QColor onSurface READ onSurface NOTIFY themeChanged)
@@ -32,18 +39,18 @@ class Theme : public QObject {
     Q_PROPERTY(QColor focusRing READ focusRing NOTIFY themeChanged)
     Q_PROPERTY(QColor disabled READ disabled NOTIFY themeChanged)
 
-    // Spacing scale
-    Q_PROPERTY(int spacingXs READ spacingXs CONSTANT)
-    Q_PROPERTY(int spacingSm READ spacingSm CONSTANT)
-    Q_PROPERTY(int spacingMd READ spacingMd CONSTANT)
-    Q_PROPERTY(int spacingLg READ spacingLg CONSTANT)
-    Q_PROPERTY(int spacingXl READ spacingXl CONSTANT)
+    // Spacing scale (multiplied by active theme/override density)
+    Q_PROPERTY(int spacingXs READ spacingXs NOTIFY densityChanged)
+    Q_PROPERTY(int spacingSm READ spacingSm NOTIFY densityChanged)
+    Q_PROPERTY(int spacingMd READ spacingMd NOTIFY densityChanged)
+    Q_PROPERTY(int spacingLg READ spacingLg NOTIFY densityChanged)
+    Q_PROPERTY(int spacingXl READ spacingXl NOTIFY densityChanged)
 
     // Radii
     Q_PROPERTY(int radiusNone READ radiusNone CONSTANT)
-    Q_PROPERTY(int radiusSm READ radiusSm CONSTANT)
-    Q_PROPERTY(int radiusMd READ radiusMd CONSTANT)
-    Q_PROPERTY(int radiusLg READ radiusLg CONSTANT)
+    Q_PROPERTY(int radiusSm READ radiusSm NOTIFY densityChanged)
+    Q_PROPERTY(int radiusMd READ radiusMd NOTIFY densityChanged)
+    Q_PROPERTY(int radiusLg READ radiusLg NOTIFY densityChanged)
     Q_PROPERTY(int radiusPill READ radiusPill CONSTANT)
 
     // Elevation
@@ -63,10 +70,10 @@ class Theme : public QObject {
     Q_PROPERTY(int fontWeightMedium READ fontWeightMedium CONSTANT)
     Q_PROPERTY(int fontWeightBold READ fontWeightBold CONSTANT)
 
-    // Icon sizes
-    Q_PROPERTY(int iconSizeSm READ iconSizeSm CONSTANT)
-    Q_PROPERTY(int iconSizeMd READ iconSizeMd CONSTANT)
-    Q_PROPERTY(int iconSizeLg READ iconSizeLg CONSTANT)
+    // Icon sizes (multiplied by active theme/override density)
+    Q_PROPERTY(int iconSizeSm READ iconSizeSm NOTIFY densityChanged)
+    Q_PROPERTY(int iconSizeMd READ iconSizeMd NOTIFY densityChanged)
+    Q_PROPERTY(int iconSizeLg READ iconSizeLg NOTIFY densityChanged)
 
     // Motion durations & easings
     Q_PROPERTY(int motionFastMs READ motionFastMs NOTIFY motionChanged)
@@ -76,8 +83,8 @@ class Theme : public QObject {
     Q_PROPERTY(QString motionEasingDecelerate READ motionEasingDecelerate CONSTANT)
     Q_PROPERTY(QString motionEasingAccelerate READ motionEasingAccelerate CONSTANT)
 
-    // Minimum interactive target size
-    Q_PROPERTY(int minTargetSize READ minTargetSize CONSTANT)
+    // Minimum interactive target size (multiplied by active theme/override density)
+    Q_PROPERTY(int minTargetSize READ minTargetSize NOTIFY densityChanged)
 
   public:
     explicit Theme(QObject* parent = nullptr);
@@ -94,6 +101,14 @@ class Theme : public QObject {
     }
     void setReducedMotionSetting(bool reduced);
     [[nodiscard]] bool motionReduced() const noexcept;
+
+    [[nodiscard]] double density() const noexcept;
+    void setDensityOverride(double multiplier);
+    void resetDensityOverride();
+
+    [[nodiscard]] QColor accentOverride() const noexcept;
+    void setAccentOverride(const QColor& color);
+    void resetAccentOverride();
 
     [[nodiscard]] QColor surface() const noexcept;
     [[nodiscard]] QColor surfaceVariant() const noexcept;
@@ -147,16 +162,23 @@ class Theme : public QObject {
     [[nodiscard]] int minTargetSize() const noexcept;
 
     Q_INVOKABLE void applyUiSettings(const QString& themeMode, bool reducedMotion);
+    Q_INVOKABLE bool applyThemeOverrideJson(const QString& jsonText);
+    Q_INVOKABLE void clearThemeOverrides();
 
   signals:
     void themeChanged();
     void motionChanged();
+    void densityChanged();
 
   private:
     const void* activePalettePtr() const noexcept;
+    QColor resolveColorRole(const char* roleName, const char* fallbackHex) const noexcept;
+    int scaleByDensity(int baseValue) const noexcept;
 
     QString themeMode_{QStringLiteral("system")};
     bool reducedMotionSetting_{false};
+    std::optional<double> densityOverride_{};
+    QHash<QString, QColor> colorOverrides_{};
 };
 
 } // namespace aurora::ui::bridge

@@ -14,7 +14,8 @@ No hex color values or scale literals are duplicated in QML.
 
 ## 2. Token Categories
 
-- **Color roles**: `surface`, `surfaceVariant`, `onSurface`, `accent`, `onAccent`, `danger`, `onDanger`, `overlayScrim`, `focusRing`, `disabled`.
+- **Color roles**: `surface`, `surfaceVariant`, `onSurface`, `accent`, `onAccent`, `danger`, `onDanger`, `overlayScrim`, `focusRing`, `disabled` (all overridable per theme or via `Theme.accentOverride` / `Theme.applyThemeOverrideJson(...)`).
+- **Density**: `density` (`NOTIFY densityChanged`; `1.0` in `light`/`dark`, `1.15` in `highContrast`, overridable in `[0.75, 1.5]`) scales `spacing*`, `radiusSm`..`radiusLg`, `iconSize*`, and `minTargetSize`.
 - **Spacing**: `spacingXs`, `spacingSm`, `spacingMd`, `spacingLg`, `spacingXl`.
 - **Radii**: `radiusNone`, `radiusSm`, `radiusMd`, `radiusLg`, `radiusPill`.
 - **Elevation**: `elevationNone`, `elevationSm`, `elevationMd`, `elevationLg`.

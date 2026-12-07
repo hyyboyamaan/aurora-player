@@ -119,9 +119,9 @@ pwsh -File tools/scripts/check_boundaries.ps1
   $env:QT_QPA_PLATFORM = "windows"
   .\build\dev-debug\aurora_desktop.exe .\build\dev-debug\fixtures\chapters.mkv
   ```
-- **Flaky `ui.render_smoke` Root Cause**:
-  - `tests/ui/test_render_smoke.cpp` plays the 4-second `chapters.mkv` (`testsrc2`) fixture, starts `QElapsedTimer` before `view.show()` / `service.open()`, and only samples `view.grabWindow()` while `service.state() == PlaybackState::Playing && timer.elapsed() >= 2000`.
-  - Under CTest load (e.g. immediately after `fixtures.generate`), startup latency or frame timing can let `chapters.mkv` reach `PlaybackState::Ended` (`state=5`) before a matching RGB sample succeeds, causing `colorCheckPassed=false state=5` until the 5-second timeout expires.
+- **Flaky `ui.render_smoke` Root Cause & Fix**:
+  - *Root cause*: `tests/ui/test_render_smoke.cpp` previously waited on a wall-clock `timer.elapsed() >= 2000` before calling `view.grabWindow()`. Because `ffmpeg`'s `testsrc2` (`chapters.mkv`) animates/scrolls its top color strip over time, fast startup pushed playback past the cyan phase at `(w/3, h/18)` into green `(37, 235, 0)`, so `colorCheckPassed` stayed `false` until `PlaybackState::Ended` (`state=5`) at the 5s timeout.
+  - *Fix*: Replaced the 2000ms wall-clock wait with event-driven `surface->renderedFrameCount() >= 3` (verified 20/20 consecutive passes with identical `fnv1a=0xae5eb338632c57eb`).
 - **Phase 2 Gate Status**:
   - **Windows (MSYS2 UCRT64, `QT_QPA_PLATFORM=windows`, OpenGL 4.6)**: `38/38` CTest suites (`ui.render_smoke`, `ui.render_lifecycle`, `ui.render_stress`, `ui.e2e_smoke`), `tools/scripts/e2e-smoke.ps1`, `qmllint -I build/dev-debug/apps/desktop` (0 warnings), `check_boundaries.ps1`.
   - **Linux (`ubuntu-24.04` CI, `QT_QPA_PLATFORM=offscreen`, `-LE needs-hw`)**: CI-tested for build and headless tests only (`ui.render_smoke`, `ui.render_stress`, `ui.e2e_smoke` excluded via `needs-hw`).

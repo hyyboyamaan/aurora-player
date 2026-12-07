@@ -6,13 +6,15 @@
 |---|---|
 | **Codename** | Aurora Player (provisional — trademark review required before public launch) |
 | **Promise** | Fast, polished, privacy-respecting playback. No ads, no tracking, no subscription, no lock-in. |
-| **Status** | Engineering blueprint. Not a claim that the application exists. |
-| **Structure** | 15 parts → 14 build phases → **162 slices** (expanded from 120 for tighter control) |
+| **Status** | Slices 001–045 complete (Phase 2 done; tag milestone/first-playable). Phase 3 not started. |
+| **Structure** | 179 slices (162 core + 17 addendum) in 14 build phases + Part 6 |
 
 ---
 
 ## How to use this file
 
+0. Paste **Part 3A** once together with Part 3 (standing rules). It applies to every slice.
+X. Addendum slices 163–179 live in Part 6. Do not run them at the end: each one states "Insert after: NNN". Run it right after that slice.
 1. Paste **Part 3 (Master Instructions)** into the agent **once** as project-level instructions. Also commit it as `AGENTS.md` during Slice 007.
 2. Paste **one slice block at a time** (the fenced block under each `### Slice NNN` heading). Never paste two slices in one task.
 3. After each slice, review the agent's evidence report (Part 4 protocol), commit, then move on.
@@ -21,23 +23,24 @@
 
 ### Phase index
 
-| Phase | Name | Slices | Gate (must pass before next phase) |
-|---|---|---|---|
-| 0 | Framing & repository bootstrap | 001–012 | CI green on one host; docs + AGENTS.md merged |
-| 1 | Domain contracts & application skeleton | 013–028 | All domain unit tests pass; Qt shell launches |
-| 2 | Playback backend & first playable build | 029–045 | Fixture plays from clean checkout on desktop |
-| 3 | Core user experience (desktop) | 046–061 | Usable player; accessibility baseline audited |
-| 4 | Android (validate early) | 062–072 | Playback survives lifecycle + rotation on device |
-| 5 | Desktop platform integration | 073–083 | Installable, associable builds on Win/macOS/Linux |
-| 6 | Media catalog & library | 084–095 | Large-catalog scan + browse stays responsive |
-| 7 | Playback power features | 096–108 | Unsupported features degrade honestly |
-| 8 | Network, subtitles, advanced I/O | 109–117 | Threat models exist before any network feature ships |
-| 9 | Plugin system (defer until core stable) | 118–123 | Plugins off by default; sandbox proven |
-| 10 | Optional Rust services | 124–128 | Only if justified by profiling/safety evidence |
-| 11 | Security, reliability, performance | 129–142 | Sanitizers/fuzz/benchmarks green; budgets documented |
-| 12 | Localization, docs, polish | 143–149 | Docs match UI; a11y round 2 passed |
-| 13 | Release engineering | 150–157 | RC gate passes; MVP released |
-| 14 | Post-MVP validation & roadmap | 158–162 | Evidence-based roadmap published |
+| Phase | Name | Slices | Gate (must pass before next phase) | Status |
+|---|---|---|---|---|
+| 0 | Framing & repository bootstrap | 001–012 | CI green on one host; docs + AGENTS.md merged | Done |
+| 1 | Domain contracts & application skeleton | 013–028 | All domain unit tests pass; Qt shell launches | Done |
+| 2 | Playback backend & first playable build | 029–045 | Fixture plays from clean checkout on desktop | Done |
+| 3 | Core user experience (desktop) | 046–061 | Usable player; accessibility baseline audited | Not started |
+| 4 | Android (validate early) | 062–072 | Playback survives lifecycle + rotation on device | Not started |
+| 5 | Desktop platform integration | 073–083 | Installable, associable builds on Win/macOS/Linux | Not started |
+| 6 | Media catalog & library | 084–095 | Large-catalog scan + browse stays responsive | Not started |
+| 7 | Playback power features | 096–108 | Unsupported features degrade honestly | Not started |
+| 8 | Network, subtitles, advanced I/O | 109–117 | Threat models exist before any network feature ships | Not started |
+| 9 | Plugin system (defer until core stable) | 118–123 | Plugins off by default; sandbox proven | Not started |
+| 10 | Optional Rust services | 124–128 | Only if justified by profiling/safety evidence | Not started |
+| 11 | Security, reliability, performance | 129–142 | Sanitizers/fuzz/benchmarks green; budgets documented | Not started |
+| 12 | Localization, docs, polish | 143–149 | Docs match UI; a11y round 2 passed | Not started |
+| 13 | Release engineering | 150–157 | RC gate passes; MVP released | Not started |
+| 14 | Post-MVP validation & roadmap | 158–162 | Evidence-based roadmap published | Not started |
+| Addendum (Part 6) | — | 163–179 | Run at Insert-after positions | Not started |
 
 ---
 
@@ -206,6 +209,26 @@ Commit only when the slice says so, using the slice's conventional-commit messag
 
 NEVER: invent library APIs (check upstream headers/docs and pinned versions), log raw user paths/URLs/credentials, add telemetry, commit signing keys or media samples, or execute shell commands built from user input.
 ````
+
+---
+
+# Part 3A — Standing rules and environment (paste ONCE with Part 3)
+
+Environment facts (verified in Phases 0-2; do not re-probe unless a slice says so):
+- Windows host C:\Users\Administrator\Desktop\Gem Media player; MSYS2 UCRT64 (GCC 16.2.0, CMake 4.5.1, Ninja 1.13.2, Catch2 3.x); Qt 6.12.1; mpv 0.42.0-2 (client API 2.6); ffmpeg 9.1-2; clang-format 23.1.6.
+- OpenGL 4.6 works only with QT_QPA_PLATFORM=windows in an interactive session; offscreen has no OpenGL. MinGW cannot run sanitizers. WSL and Docker are not installed. The GitHub repo is private: the agent cannot read CI logs; the user confirms CI.
+- GitHub Actions on ubuntu-24.04 (GCC 13.3): Qt 6.12.1 via aqtinstall 3.3.0; libplacebo v7.387.0 and mpv v0.42.0 built from pinned source (no Lua, so no ytdl option). Jobs: Policy/Pins/Format; Build/CTest/Lint; ASan+UBSan; TSan; Required CI Gate.
+
+Rules:
+1. 60-second timeout on every command; long builds run in the background and are polled.
+2. Mock-first tests unless the slice needs real media/Qt; real-media and windowed checks go through the headless harness or are labeled needs-hw;interactive-session-only.
+3. Report CTest counts before and after and confirm each new test is in the build.
+4. Before pushing run ALL local checks: full ctest, boundary check, QML lint (tools/scripts/lint.ps1 -QmlOnly), format check, actionlint, check-pins, verify-action-pins.
+5. After pushing, wait for the user to confirm the GitHub run is green before the next slice; never mark a CI item MET without the log.
+6. Never use version numbers, hashes, or API names from memory; show the command output that proves them.
+7. Do not weaken tests, warnings, lint rules, or sanitizer suppressions.
+8. Report each acceptance item as MET / NOT MET / BLOCKED with evidence and show git status after pushing.
+9. The repo's real directory layout is authoritative over the blueprint's paths.
 
 ---
 
@@ -1131,19 +1154,26 @@ COMMIT: feat(ui): first playable vertical slice
 ### Slice 046 — Design system tokens
 
 ````text
-EXECUTE SLICE 046 — Design tokens & themes   [Phase 3 | Needs: 045]
-GOAL: Every visual value comes from tokens; light/dark/high-contrast themes work.
+EXECUTE SLICE 046 — Design tokens & themes   [Phase 3 | Needs: 045, orientation bug fixed, CI green]
+KNOWN ENVIRONMENT (do not re-probe): Windows host, Qt 6.12.1 (MSYS2 UCRT64); GitHub Actions Ubuntu 24.04 headless (QT_QPA_PLATFORM=offscreen, qmllint from pinned Qt 6.12.1 with -I build/<preset>/apps/desktop, .qmllint.ini MaxWarnings=0). Existing directory layout (QML lives in src/ui/qml; put theme files in a `theme/` subfolder there). Do not use Qt API names from memory: verify in the installed Qt 6.12 docs/headers how to detect the system color scheme and whether any supported API reports a reduced-motion preference. If no supported reduced-motion API exists, implement the app setting only and document system detection as unsupported/untested. 60-second timeout per command. State CTest counts before and after and confirm each new test is in the build.
+GOAL: Every visual value in the UI comes from tokens; Light, Dark and High-Contrast themes work and are contrast-checked.
 INSTRUCTIONS:
-1. Create ui/qml/themes/ with a singleton `Theme` exposing tokens: color roles (surface, onSurface, accent, danger, overlay scrim), spacing scale, radii, elevation, typography scale, icon sizes, motion durations/easings, minimum touch/click target sizes.
-2. Implement Light, Dark, and High-Contrast palettes; verify WCAG contrast ratios (>= 4.5:1 text, 3:1 UI) with a script that reads the palette and fails the build on violations.
-3. Honor system theme preference with a user override stored in settings; theme changes apply live without restart.
-4. Provide a `motion.reduced` token that zeroes or shortens durations when reduced motion is on (system or setting).
-5. Add a token-usage lint: grep/qmllint rule flagging hard-coded colors, font sizes, and magic spacing numbers in ui/qml/components and screens.
-6. Document tokens in docs/architecture/DESIGN_TOKENS.md.
-NOT IN SCOPE: building full components (Slice 047), final visual identity.
+1. Single source of truth: keep the palette and scale values in ONE data file consumed both by the QML `Theme` singleton and by the contrast checker, so the check tests the real values and no hex values are duplicated in QML. Choose and justify the mechanism (for example a C++ QObject that parses the file and exposes tokens, or a CMake-generated singleton). It must register correctly in the Aurora.Ui module, work under qmllint exactly as CI runs it, and work offscreen.
+2. Define tokens: color roles (surface, surfaceVariant, onSurface, accent, onAccent, danger, overlayScrim, focusRing, disabled), spacing scale, radii, elevation, typography scale (sizes, weights, one font-family fallback list; do not bundle font files), icon sizes, motion durations and easings, and a minimum interactive target size. Make accent color and UI density (a spacing/size multiplier) first-class tokens that a theme can override, not constants; later slices will add user theme files that only override token values (data only, no QML).
+3. Provide three palettes (Light, Dark, High-Contrast) and a contrast checker (tools/scripts/check-contrast.py, Python standard library only so it runs on Windows MSYS2 and Linux CI). It computes WCAG ratios for a declared list of text/background and UI-component pairs and fails for less than 4.5:1 text or less than 3:1 UI components. Wire it into CTest and into the CI policy job. Show it FAILING on a deliberately bad palette entry and passing after you revert.
+4. Theme selection: System / Light / Dark / High contrast. System follows the OS (use the verified Qt 6.12 API). The user's choice is stored through ISettingsStore in the settings model's UI category (add the field with validation, a default, and a migration test), and a change applies live without restart. Test the settings validation mock-first (no real window), and test the QML property switching with a headless offscreen test.
+5. Motion: add a reduced-motion setting and a `motion.reduced` token that zeroes or shortens durations. Use system detection only if the verification described in the KNOWN ENVIRONMENT note found a supported API; otherwise label it unsupported.
+6. Token-usage lint (tools/scripts/lint-qml-tokens.py, standard library only, runs in the CI policy job): flag hard-coded colors (#hex and named colors), literal pixel font sizes, and literal spacing/radius numbers in src/ui/qml outside the theme folder, with a short documented allow-list. Prove it catches a planted violation. Convert the existing QML (Main.qml, PlayerScreen.qml, LibraryScreen.qml, SettingsScreen.qml) to tokens so the lint passes.
+7. Keep qmllint at 0 warnings exactly as CI runs it (pragma ComponentBehavior: Bound where needed), run the local pre-push checklist, make sure the player still starts and plays (tools/scripts/e2e-smoke.ps1), and document the tokens and how to add one in docs/architecture/DESIGN_TOKENS.md.
+NOT IN SCOPE: component library (Slice 047), layouts (Slice 048), icons or fonts, final visual identity, animations beyond the tokens.
 ACCEPTANCE:
-- [ ] Components consume tokens only; contrast script passes for all three themes.
-VERIFY: `python tools/scripts/check-contrast.py`; `tools/scripts/lint-qml-tokens.sh`
+- [ ] One source of truth for token values; no duplicated color values in QML.
+- [ ] Contrast check passes for all three themes in CI; it fails on a planted bad value.
+- [ ] Theme choice persists via settings with validation and a migration test, and applies live.
+- [ ] Reduced-motion token works from the app setting; system detection is verified or labeled unsupported.
+- [ ] Token lint passes on all QML and catches a planted violation.
+- [ ] qmllint reports 0 warnings (CI invocation); e2e-smoke and full ctest pass; push done and CI green (I will confirm).
+VERIFY: `python tools/scripts/check-contrast.py`; `python tools/scripts/lint-qml-tokens.py`; `tools/scripts/lint.ps1 -QmlOnly -BuildDir build/dev-debug`; `ctest --preset dev-debug --output-on-failure`
 COMMIT: feat(ui): add design tokens and themes
 ````
 
@@ -1151,6 +1181,7 @@ COMMIT: feat(ui): add design tokens and themes
 
 ````text
 EXECUTE SLICE 047 — QML component library primitives   [Phase 3 | Needs: 046]
+SETUP NOTE (UI): QML lives in src/ui/qml (existing layout). qmllint must report 0 warnings exactly as CI runs it (-I build/<preset>/apps/desktop, .qmllint.ini, pragma ComponentBehavior: Bound where needed): run tools/scripts/lint.ps1 -QmlOnly before pushing. QML never references engine/mpv symbols (boundary check). After Slice 046 use theme tokens only (token lint). Headless UI tests use QT_QPA_PLATFORM=offscreen and also run on Linux CI; anything needing a real window/GL is labeled needs-hw;interactive-session-only and visibly excluded from CI. Standing rules (Part 3A) apply.
 GOAL: A small, accessible, token-driven component set.
 INSTRUCTIONS:
 1. Build primitives: IconButton, Button, Slider (with seek and volume variants), Toggle, Menu/MenuItem, Tooltip, Banner, Toast, Dialog, ListRow.
@@ -1170,6 +1201,7 @@ COMMIT: feat(ui): add accessible component primitives
 
 ````text
 EXECUTE SLICE 048 — Player screen layout   [Phase 3 | Needs: 047]
+SETUP NOTE (UI): QML lives in src/ui/qml (existing layout). qmllint must report 0 warnings exactly as CI runs it (-I build/<preset>/apps/desktop, .qmllint.ini, pragma ComponentBehavior: Bound where needed): run tools/scripts/lint.ps1 -QmlOnly before pushing. QML never references engine/mpv symbols (boundary check). After Slice 046 use theme tokens only (token lint). Headless UI tests use QT_QPA_PLATFORM=offscreen and also run on Linux CI; anything needing a real window/GL is labeled needs-hw;interactive-session-only and visibly excluded from CI. Standing rules (Part 3A) apply.
 GOAL: A responsive player screen at all supported window sizes.
 INSTRUCTIONS:
 1. Compose video surface, control bar, title/status strip, and side-panel slot using anchors/layouts driven by tokens.
@@ -1189,9 +1221,10 @@ COMMIT: feat(ui): add responsive player layout
 
 ````text
 EXECUTE SLICE 049 — Transport & scrubber   [Phase 3 | Needs: 048, 036]
+SETUP NOTE (UI): QML lives in src/ui/qml (existing layout). qmllint must report 0 warnings exactly as CI runs it (-I build/<preset>/apps/desktop, .qmllint.ini, pragma ComponentBehavior: Bound where needed): run tools/scripts/lint.ps1 -QmlOnly before pushing. QML never references engine/mpv symbols (boundary check). After Slice 046 use theme tokens only (token lint). Headless UI tests use QT_QPA_PLATFORM=offscreen and also run on Linux CI; anything needing a real window/GL is labeled needs-hw;interactive-session-only and visibly excluded from CI. Standing rules (Part 3A) apply.
 GOAL: Polished, precise transport controls.
 INSTRUCTIONS:
-1. Implement play/pause (state-aware icon), previous/next, seek-back/forward step buttons, speed menu, and volume with mute toggle.
+1. Implement play/pause (state-aware icon), previous/next, seek-back/forward step buttons, speed menu, and volume with mute toggle. Add a custom speed entry (validated 0.25–4.0, same bounds as the service), configurable skip-forward/back intervals (setting, default 10 s, validated range), and an exact-vs-fast (keyframe) seek toggle exposed through the existing seek request.
 2. Build the scrubber: buffered-range indicator, hover time preview tooltip, chapter tick marks (when available), keyboard step seeking, and drag with throttled seeks per Slice 036.
 3. Show remaining/elapsed toggle, clamp and format long durations, and display "Live" for unknown-duration media.
 4. Disable controls per `PlaybackCapabilities` (e.g., speed disabled when unsupported) with an explanatory tooltip.
@@ -1208,6 +1241,7 @@ COMMIT: feat(ui): add transport controls and scrubber
 
 ````text
 EXECUTE SLICE 050 — Open file dialog   [Phase 3 | Needs: 045]
+SETUP NOTE (UI): QML lives in src/ui/qml (existing layout). qmllint must report 0 warnings exactly as CI runs it (-I build/<preset>/apps/desktop, .qmllint.ini, pragma ComponentBehavior: Bound where needed): run tools/scripts/lint.ps1 -QmlOnly before pushing. QML never references engine/mpv symbols (boundary check). After Slice 046 use theme tokens only (token lint). Headless UI tests use QT_QPA_PLATFORM=offscreen and also run on Linux CI; anything needing a real window/GL is labeled needs-hw;interactive-session-only and visibly excluded from CI. Standing rules (Part 3A) apply.
 GOAL: Native-feeling open flow with helpful feedback.
 INSTRUCTIONS:
 1. Implement `IFileOpener` for desktop using the Qt/native file dialog with filters (Video, Audio, Playlists, Subtitles, All files); expose the filter list from one source of truth.
@@ -1227,6 +1261,7 @@ COMMIT: feat(ui): add file and folder open flow
 
 ````text
 EXECUTE SLICE 051 — Drag & drop   [Phase 3 | Needs: 050]
+SETUP NOTE (UI): QML lives in src/ui/qml (existing layout). qmllint must report 0 warnings exactly as CI runs it (-I build/<preset>/apps/desktop, .qmllint.ini, pragma ComponentBehavior: Bound where needed): run tools/scripts/lint.ps1 -QmlOnly before pushing. QML never references engine/mpv symbols (boundary check). After Slice 046 use theme tokens only (token lint). Headless UI tests use QT_QPA_PLATFORM=offscreen and also run on Linux CI; anything needing a real window/GL is labeled needs-hw;interactive-session-only and visibly excluded from CI. Standing rules (Part 3A) apply.
 GOAL: Drop files/folders to play or enqueue, safely.
 INSTRUCTIONS:
 1. Accept file URLs, folders, and subtitle files dropped on the window; show a clear drop-target affordance.
@@ -1246,6 +1281,7 @@ COMMIT: feat(ui): add drag-and-drop opening
 
 ````text
 EXECUTE SLICE 052 — Shortcuts   [Phase 3 | Needs: 049]
+SETUP NOTE (UI): QML lives in src/ui/qml (existing layout). qmllint must report 0 warnings exactly as CI runs it (-I build/<preset>/apps/desktop, .qmllint.ini, pragma ComponentBehavior: Bound where needed): run tools/scripts/lint.ps1 -QmlOnly before pushing. QML never references engine/mpv symbols (boundary check). After Slice 046 use theme tokens only (token lint). Headless UI tests use QT_QPA_PLATFORM=offscreen and also run on Linux CI; anything needing a real window/GL is labeled needs-hw;interactive-session-only and visibly excluded from CI. Standing rules (Part 3A) apply.
 GOAL: A discoverable, remappable, conflict-aware shortcut system.
 INSTRUCTIONS:
 1. Define an `Action` registry (id, label key, default key sequences, category, enabled-predicate) as the single source for menus, tooltips, and bindings.
@@ -1265,6 +1301,7 @@ COMMIT: feat(ui): add configurable keyboard shortcuts
 
 ````text
 EXECUTE SLICE 053 — Fullscreen & overlay   [Phase 3 | Needs: 049, 043]
+SETUP NOTE (UI): QML lives in src/ui/qml (existing layout). qmllint must report 0 warnings exactly as CI runs it (-I build/<preset>/apps/desktop, .qmllint.ini, pragma ComponentBehavior: Bound where needed): run tools/scripts/lint.ps1 -QmlOnly before pushing. QML never references engine/mpv symbols (boundary check). After Slice 046 use theme tokens only (token lint). Headless UI tests use QT_QPA_PLATFORM=offscreen and also run on Linux CI; anything needing a real window/GL is labeled needs-hw;interactive-session-only and visibly excluded from CI. Standing rules (Part 3A) apply.
 GOAL: Consistent fullscreen with an auto-hiding, keyboard-accessible overlay.
 INSTRUCTIONS:
 1. Implement fullscreen toggle (F, double-click, button) with proper restoration of previous geometry/screen and Esc to exit.
@@ -1284,6 +1321,7 @@ COMMIT: feat(ui): add fullscreen and auto-hiding overlay
 
 ````text
 EXECUTE SLICE 054 — HiDPI & display handling   [Phase 3 | Needs: 053]
+SETUP NOTE (UI): QML lives in src/ui/qml (existing layout). qmllint must report 0 warnings exactly as CI runs it (-I build/<preset>/apps/desktop, .qmllint.ini, pragma ComponentBehavior: Bound where needed): run tools/scripts/lint.ps1 -QmlOnly before pushing. QML never references engine/mpv symbols (boundary check). After Slice 046 use theme tokens only (token lint). Headless UI tests use QT_QPA_PLATFORM=offscreen and also run on Linux CI; anything needing a real window/GL is labeled needs-hw;interactive-session-only and visibly excluded from CI. Standing rules (Part 3A) apply. Display scale and multi-monitor checks are manual: write docs/qa/DISPLAY_MATRIX.md as a checklist the user fills in; only this PC's displays can be verified.
 GOAL: Crisp rendering and stable layout across scale factors and monitor changes.
 INSTRUCTIONS:
 1. Verify HiDPI scale policy (Qt default fractional scaling) and ensure video surface uses physical pixels while UI uses logical units.
@@ -1303,6 +1341,7 @@ COMMIT: feat(ui): handle HiDPI and display changes
 
 ````text
 EXECUTE SLICE 055 — Accessibility baseline audit & fixes   [Phase 3 | Needs: 049, 053]
+SETUP NOTE (UI): QML lives in src/ui/qml (existing layout). qmllint must report 0 warnings exactly as CI runs it (-I build/<preset>/apps/desktop, .qmllint.ini, pragma ComponentBehavior: Bound where needed): run tools/scripts/lint.ps1 -QmlOnly before pushing. QML never references engine/mpv symbols (boundary check). After Slice 046 use theme tokens only (token lint). Headless UI tests use QT_QPA_PLATFORM=offscreen and also run on Linux CI; anything needing a real window/GL is labeled needs-hw;interactive-session-only and visibly excluded from CI. Standing rules (Part 3A) apply. Real screen-reader testing (Narrator/NVDA) cannot be done by the agent: write docs/qa/A11Y_AUDIT_1.md and mark screen-reader items BLOCKED until the user supplies results.
 GOAL: Core controls are usable by keyboard and assistive tech.
 INSTRUCTIONS:
 1. Audit every core control for accessible name/role/description/state and add missing `Accessible.*` properties.
@@ -1322,6 +1361,7 @@ COMMIT: feat(a11y): accessibility baseline audit and fixes
 
 ````text
 EXECUTE SLICE 056 — Error & feedback presentation   [Phase 3 | Needs: 013, 047]
+SETUP NOTE (UI): QML lives in src/ui/qml (existing layout). qmllint must report 0 warnings exactly as CI runs it (-I build/<preset>/apps/desktop, .qmllint.ini, pragma ComponentBehavior: Bound where needed): run tools/scripts/lint.ps1 -QmlOnly before pushing. QML never references engine/mpv symbols (boundary check). After Slice 046 use theme tokens only (token lint). Headless UI tests use QT_QPA_PLATFORM=offscreen and also run on Linux CI; anything needing a real window/GL is labeled needs-hw;interactive-session-only and visibly excluded from CI. Standing rules (Part 3A) apply.
 GOAL: Understandable, recoverable errors without modal spam.
 INSTRUCTIONS:
 1. Map every ErrorCode to a user-safe message key, a recovery action (Retry, Choose another file, Open settings, Dismiss), and a severity.
@@ -1341,9 +1381,10 @@ COMMIT: feat(ui): add non-intrusive error and loading feedback
 
 ````text
 EXECUTE SLICE 057 — Preferences UI   [Phase 3 | Needs: 025, 046, 052]
+SETUP NOTE (UI): QML lives in src/ui/qml (existing layout). qmllint must report 0 warnings exactly as CI runs it (-I build/<preset>/apps/desktop, .qmllint.ini, pragma ComponentBehavior: Bound where needed): run tools/scripts/lint.ps1 -QmlOnly before pushing. QML never references engine/mpv symbols (boundary check). After Slice 046 use theme tokens only (token lint). Headless UI tests use QT_QPA_PLATFORM=offscreen and also run on Linux CI; anything needing a real window/GL is labeled needs-hw;interactive-session-only and visibly excluded from CI. Standing rules (Part 3A) apply.
 GOAL: A settings UI that mirrors the validated settings model.
 INSTRUCTIONS:
-1. Build Preferences with sections: Playback, Appearance, Shortcuts, Privacy, Library (disabled until Phase 6), Advanced.
+1. Build Preferences with sections: Playback, Appearance, Shortcuts, Privacy, Library (disabled until Phase 6), Advanced. Include: skip intervals, default seek mode, stream cache size/duration limits (validated, applied through the engine only where the capability exists), and per-file memory toggles once Slice 169 exists (hide until then).
 2. Generate controls from setting metadata where practical so validation, ranges, and labels cannot drift from the model.
 3. Apply changes live where safe; mark settings requiring restart explicitly.
 4. Privacy section must show current data stored, with "Clear history", "Clear recent", and "Delete all app data" actions (with confirmation).
@@ -1360,6 +1401,7 @@ COMMIT: feat(ui): add preferences screen
 
 ````text
 EXECUTE SLICE 058 — Recent media & resume position   [Phase 3 | Needs: 025, 035]
+SETUP NOTE (LOGIC): Mock-first — unit tests use MockEngine, ManualDispatcher and the test clock; no real mpv, no real media, no sleeps. Anything needing real media/Qt goes through the PlaybackScenario headless harness or is labeled needs-hw;interactive-session-only. Standing rules (Part 3A) apply.
 GOAL: Privacy-aware recents with resume.
 INSTRUCTIONS:
 1. Implement `IRecentMediaStore` (file-backed for now; SQLite in Phase 6) storing locator, display title, last position, duration, last-opened time; cap at a configurable N.
@@ -1379,6 +1421,7 @@ COMMIT: feat(app): add recent media with resume
 
 ````text
 EXECUTE SLICE 059 — M3U import/export   [Phase 3 | Needs: 018, 058]
+SETUP NOTE (LOGIC): Mock-first — unit tests use MockEngine, ManualDispatcher and the test clock; no real mpv, no real media, no sleeps. Anything needing real media/Qt goes through the PlaybackScenario headless harness or is labeled needs-hw;interactive-session-only. Standing rules (Part 3A) apply.
 GOAL: Interoperable playlists with strict validation.
 INSTRUCTIONS:
 1. Implement M3U/M3U8 import (EXTM3U, EXTINF titles/durations, relative and absolute paths, UTF-8 and legacy encodings with BOM detection) and export with relative-path option.
@@ -1398,6 +1441,7 @@ COMMIT: feat(app): add M3U playlist import and export
 
 ````text
 EXECUTE SLICE 060 — Queue panel UI   [Phase 3 | Needs: 041, 059, 047]
+SETUP NOTE (UI): QML lives in src/ui/qml (existing layout). qmllint must report 0 warnings exactly as CI runs it (-I build/<preset>/apps/desktop, .qmllint.ini, pragma ComponentBehavior: Bound where needed): run tools/scripts/lint.ps1 -QmlOnly before pushing. QML never references engine/mpv symbols (boundary check). After Slice 046 use theme tokens only (token lint). Headless UI tests use QT_QPA_PLATFORM=offscreen and also run on Linux CI; anything needing a real window/GL is labeled needs-hw;interactive-session-only and visibly excluded from CI. Standing rules (Part 3A) apply.
 GOAL: A usable on-screen queue with reorder and management.
 INSTRUCTIONS:
 1. Build a side-panel/bottom-sheet queue list with current-item highlight, remove, clear, drag-to-reorder, and keyboard reordering (Alt+Up/Down).
@@ -1417,6 +1461,7 @@ COMMIT: feat(ui): add queue panel with reorder
 
 ````text
 EXECUTE SLICE 061 — Track & context menus   [Phase 3 | Needs: 038, 040, 047]
+SETUP NOTE (UI): QML lives in src/ui/qml (existing layout). qmllint must report 0 warnings exactly as CI runs it (-I build/<preset>/apps/desktop, .qmllint.ini, pragma ComponentBehavior: Bound where needed): run tools/scripts/lint.ps1 -QmlOnly before pushing. QML never references engine/mpv symbols (boundary check). After Slice 046 use theme tokens only (token lint). Headless UI tests use QT_QPA_PLATFORM=offscreen and also run on Linux CI; anything needing a real window/GL is labeled needs-hw;interactive-session-only and visibly excluded from CI. Standing rules (Part 3A) apply.
 GOAL: Discoverable access to audio/subtitle/delay/speed features.
 INSTRUCTIONS:
 1. Build an audio-track menu, subtitle-track menu (with "Off", "Load subtitle file..."), delay adjusters with reset, and aspect/zoom controls where supported.
@@ -1442,6 +1487,7 @@ COMMIT: feat(ui): add track and context menus
 
 ````text
 EXECUTE SLICE 062 — Android build target   [Phase 4 | Needs: 045, 010]
+SETUP NOTE (ANDROID): Requires the Android SDK/NDK/JDK and a pinned Qt for Android kit; run the prerequisite check first and STOP if missing (installing is a separate, user-approved large download). The agent can build APKs and run unit tests. On-device checks need a physical ARM64 device with USB debugging; the user runs the checklist from docs/qa/ and device-dependent acceptance items stay BLOCKED until adb logcat/screenshots are supplied. Add an Android CI job only after a local debug APK builds. Standing rules (Part 3A) apply.
 GOAL: A debug APK that builds reproducibly and launches the Qt shell.
 INSTRUCTIONS:
 1. Pin and document Qt for Android kits, NDK, SDK platform/build-tools, Gradle, AGP, and JDK versions in docs/contributor/BUILD_ANDROID.md and the toolchain table.
@@ -1461,6 +1507,7 @@ COMMIT: build(android): add Android build target
 
 ````text
 EXECUTE SLICE 063 — libmpv Android build & feasibility   [Phase 4 | Needs: 062, 030]
+SETUP NOTE (ANDROID): Requires the Android SDK/NDK/JDK and a pinned Qt for Android kit; run the prerequisite check first and STOP if missing (installing is a separate, user-approved large download). The agent can build APKs and run unit tests. On-device checks need a physical ARM64 device with USB debugging; the user runs the checklist from docs/qa/ and device-dependent acceptance items stay BLOCKED until adb logcat/screenshots are supplied. Add an Android CI job only after a local debug APK builds. Standing rules (Part 3A) apply. This slice is a go/no-go ADR: decide with evidence and record it.
 GOAL: Prove or disprove libmpv playback on Android early, with evidence.
 INSTRUCTIONS:
 1. Select a build path for libmpv + FFmpeg for Android (source build via a pinned script, or a vetted prebuilt) and record flags, licenses, and ABI outputs in an ADR + LICENSING.md.
@@ -1480,6 +1527,7 @@ COMMIT: feat(android): integrate libmpv and validate playback
 
 ````text
 EXECUTE SLICE 064 — Android shell & lifecycle   [Phase 4 | Needs: 063]
+SETUP NOTE (ANDROID): Requires the Android SDK/NDK/JDK and a pinned Qt for Android kit; run the prerequisite check first and STOP if missing (installing is a separate, user-approved large download). The agent can build APKs and run unit tests. On-device checks need a physical ARM64 device with USB debugging; the user runs the checklist from docs/qa/ and device-dependent acceptance items stay BLOCKED until adb logcat/screenshots are supplied. Add an Android CI job only after a local debug APK builds. Standing rules (Part 3A) apply.
 GOAL: Touch-first shell that survives lifecycle events.
 INSTRUCTIONS:
 1. Implement Android lifecycle bridging (onPause/onResume/onStop/onDestroy, configuration changes) into the application layer via a platform adapter; keep Kotlin minimal.
@@ -1499,6 +1547,7 @@ COMMIT: feat(android): add lifecycle-aware touch shell
 
 ````text
 EXECUTE SLICE 065 — SAF & content URIs   [Phase 4 | Needs: 064, 015]
+SETUP NOTE (ANDROID): Requires the Android SDK/NDK/JDK and a pinned Qt for Android kit; run the prerequisite check first and STOP if missing (installing is a separate, user-approved large download). The agent can build APKs and run unit tests. On-device checks need a physical ARM64 device with USB debugging; the user runs the checklist from docs/qa/ and device-dependent acceptance items stay BLOCKED until adb logcat/screenshots are supplied. Add an Android CI job only after a local debug APK builds. Standing rules (Part 3A) apply.
 GOAL: Reliable playback of user-selected media via content URIs.
 INSTRUCTIONS:
 1. Implement a Kotlin `ACTION_OPEN_DOCUMENT` / `OPEN_DOCUMENT_TREE` picker exposed to C++ via a narrow JNI interface; never treat content URIs as filesystem paths.
@@ -1518,6 +1567,7 @@ COMMIT: feat(android): add SAF picker and content-URI playback
 
 ````text
 EXECUTE SLICE 066 — Audio focus   [Phase 4 | Needs: 064]
+SETUP NOTE (ANDROID): Requires the Android SDK/NDK/JDK and a pinned Qt for Android kit; run the prerequisite check first and STOP if missing (installing is a separate, user-approved large download). The agent can build APKs and run unit tests. On-device checks need a physical ARM64 device with USB debugging; the user runs the checklist from docs/qa/ and device-dependent acceptance items stay BLOCKED until adb logcat/screenshots are supplied. Add an Android CI job only after a local debug APK builds. Standing rules (Part 3A) apply.
 GOAL: Correct behavior around calls, other media, and notifications.
 INSTRUCTIONS:
 1. Implement `AudioFocusRequest` (Kotlin glue + JNI) for GAIN, TRANSIENT, and DUCK, handling AUDIOFOCUS_LOSS/LOSS_TRANSIENT/LOSS_TRANSIENT_CAN_DUCK/GAIN.
@@ -1537,6 +1587,7 @@ COMMIT: feat(android): handle audio focus and becoming-noisy
 
 ````text
 EXECUTE SLICE 067 — Media session & background playback   [Phase 4 | Needs: 066]
+SETUP NOTE (ANDROID): Requires the Android SDK/NDK/JDK and a pinned Qt for Android kit; run the prerequisite check first and STOP if missing (installing is a separate, user-approved large download). The agent can build APKs and run unit tests. On-device checks need a physical ARM64 device with USB debugging; the user runs the checklist from docs/qa/ and device-dependent acceptance items stay BLOCKED until adb logcat/screenshots are supplied. Add an Android CI job only after a local debug APK builds. Standing rules (Part 3A) apply.
 GOAL: Notification controls and a defined background policy.
 INSTRUCTIONS:
 1. Implement a foreground service (correct `foregroundServiceType=mediaPlayback`, notification channel, permission handling for Android 13+ POST_NOTIFICATIONS) started only while playing in the background.
@@ -1556,6 +1607,7 @@ COMMIT: feat(android): add media session and background playback policy
 
 ````text
 EXECUTE SLICE 068 — Touch gestures   [Phase 4 | Needs: 064, 049]
+SETUP NOTE (ANDROID): Requires the Android SDK/NDK/JDK and a pinned Qt for Android kit; run the prerequisite check first and STOP if missing (installing is a separate, user-approved large download). The agent can build APKs and run unit tests. On-device checks need a physical ARM64 device with USB debugging; the user runs the checklist from docs/qa/ and device-dependent acceptance items stay BLOCKED until adb logcat/screenshots are supplied. Add an Android CI job only after a local debug APK builds. Standing rules (Part 3A) apply.
 GOAL: Discoverable, configurable gestures that don't break accessibility.
 INSTRUCTIONS:
 1. Implement horizontal drag to seek, vertical edge drags for volume (right) and brightness (left, window-level only), double-tap left/right to skip, single tap to toggle controls, long-press for 2x speed.
@@ -1575,6 +1627,7 @@ COMMIT: feat(android): add configurable touch gestures
 
 ````text
 EXECUTE SLICE 069 — Android rendering robustness   [Phase 4 | Needs: 063, 064]
+SETUP NOTE (ANDROID): Requires the Android SDK/NDK/JDK and a pinned Qt for Android kit; run the prerequisite check first and STOP if missing (installing is a separate, user-approved large download). The agent can build APKs and run unit tests. On-device checks need a physical ARM64 device with USB debugging; the user runs the checklist from docs/qa/ and device-dependent acceptance items stay BLOCKED until adb logcat/screenshots are supplied. Add an Android CI job only after a local debug APK builds. Standing rules (Part 3A) apply.
 GOAL: Stable video surface across lifecycle, rotation, and display modes.
 INSTRUCTIONS:
 1. Verify surface creation/destruction around background/foreground; ensure the render context detaches/reattaches without crashing or black frames.
@@ -1594,6 +1647,7 @@ COMMIT: fix(android): stabilize video surface lifecycle
 
 ````text
 EXECUTE SLICE 070 — Android PiP   [Phase 4 | Needs: 067, 069]
+SETUP NOTE (ANDROID): Requires the Android SDK/NDK/JDK and a pinned Qt for Android kit; run the prerequisite check first and STOP if missing (installing is a separate, user-approved large download). The agent can build APKs and run unit tests. On-device checks need a physical ARM64 device with USB debugging; the user runs the checklist from docs/qa/ and device-dependent acceptance items stay BLOCKED until adb logcat/screenshots are supplied. Add an Android CI job only after a local debug APK builds. Standing rules (Part 3A) apply.
 GOAL: PiP with correct lifecycle and graceful fallback.
 INSTRUCTIONS:
 1. Implement PiP entry (`enterPictureInPictureMode`) on supported API levels with correct aspect-ratio params and remote actions (play/pause, next/previous).
@@ -1613,6 +1667,7 @@ COMMIT: feat(android): add picture-in-picture
 
 ````text
 EXECUTE SLICE 071 — Android profiling & ABI policy   [Phase 4 | Needs: 069]
+SETUP NOTE (ANDROID): Requires the Android SDK/NDK/JDK and a pinned Qt for Android kit; run the prerequisite check first and STOP if missing (installing is a separate, user-approved large download). The agent can build APKs and run unit tests. On-device checks need a physical ARM64 device with USB debugging; the user runs the checklist from docs/qa/ and device-dependent acceptance items stay BLOCKED until adb logcat/screenshots are supplied. Add an Android CI job only after a local debug APK builds. Standing rules (Part 3A) apply.
 GOAL: Measure first, then decide ABI and size policy.
 INSTRUCTIONS:
 1. Profile cold start, time-to-first-frame, memory (PSS), CPU, and battery drain on at least one physical ARM64 device for 1080p H.264 and 4K HEVC/AV1 where supported.
@@ -1632,6 +1687,7 @@ COMMIT: docs(android): add performance report and ABI policy
 
 ````text
 EXECUTE SLICE 072 — Open-with, share, and deep intents   [Phase 4 | Needs: 065]
+SETUP NOTE (ANDROID): Requires the Android SDK/NDK/JDK and a pinned Qt for Android kit; run the prerequisite check first and STOP if missing (installing is a separate, user-approved large download). The agent can build APKs and run unit tests. On-device checks need a physical ARM64 device with USB debugging; the user runs the checklist from docs/qa/ and device-dependent acceptance items stay BLOCKED until adb logcat/screenshots are supplied. Add an Android CI job only after a local debug APK builds. Standing rules (Part 3A) apply.
 GOAL: Open media from other apps safely.
 INSTRUCTIONS:
 1. Register intent filters for `ACTION_VIEW` (video/*, audio/*, playlists) and `ACTION_SEND`; restrict `https` handling and do not claim broad schemes unnecessarily.
@@ -1657,6 +1713,7 @@ COMMIT: feat(android): handle external open and share intents
 
 ````text
 EXECUTE SLICE 073 — Windows packaging & installer   [Phase 5 | Needs: 045]
+SETUP NOTE (WINDOWS): Windows packaging is tested on this PC and, if available, in a clean VM; verify the deployment tool name in the installed Qt (windeployqt) rather than assuming it. Code signing needs certificates that do not exist yet: dry-run with throwaway test certificates only, never real secrets. Standing rules (Part 3A) apply.
 GOAL: An installable, cleanly removable Windows build.
 INSTRUCTIONS:
 1. Deploy Qt and runtime dependencies with `windeployqt` (or CMake deploy API) into a reproducible staging directory; include only needed plugins/DLLs and the libmpv/FFmpeg DLLs with their notices.
@@ -1676,6 +1733,7 @@ COMMIT: feat(windows): add installer and runtime deployment
 
 ````text
 EXECUTE SLICE 074 — Windows file associations & shell integration   [Phase 5 | Needs: 073]
+SETUP NOTE (WINDOWS): Windows packaging is tested on this PC and, if available, in a clean VM; verify the deployment tool name in the installed Qt (windeployqt) rather than assuming it. Code signing needs certificates that do not exist yet: dry-run with throwaway test certificates only, never real secrets. Standing rules (Part 3A) apply.
 GOAL: Open-with and default-app registration done the modern, non-hijacking way.
 INSTRUCTIONS:
 1. Register ProgIDs and "Open with" entries for supported extensions without forcibly taking default status; direct the user to Windows Default Apps settings for opt-in (Windows blocks silent default changes).
@@ -1695,6 +1753,7 @@ COMMIT: feat(windows): add file associations and shell integration
 
 ````text
 EXECUTE SLICE 075 — macOS bundle   [Phase 5 | Needs: 045]
+SETUP NOTE (MACOS): No Mac is available here. macOS builds can only be validated on a GitHub macOS runner; Gatekeeper, notarization and security-scoped bookmark behavior are BLOCKED until Mac access exists. Do not mark macOS items MET from another OS. Standing rules (Part 3A) apply.
 GOAL: A correct .app bundle with native conventions.
 INSTRUCTIONS:
 1. Produce an app bundle via CMake/`macdeployqt` with correct Info.plist (bundle ID from identity variable, document types/UTIs, minimum macOS), icons, and hardened-runtime entitlements (minimal set).
@@ -1714,6 +1773,7 @@ COMMIT: feat(macos): add app bundle and open-file handling
 
 ````text
 EXECUTE SLICE 076 — macOS security-scoped bookmarks   [Phase 5 | Needs: 075]
+SETUP NOTE (MACOS): No Mac is available here. macOS builds can only be validated on a GitHub macOS runner; Gatekeeper, notarization and security-scoped bookmark behavior are BLOCKED until Mac access exists. Do not mark macOS items MET from another OS. Standing rules (Part 3A) apply.
 GOAL: Persisted file access that survives restarts and permission changes.
 INSTRUCTIONS:
 1. Implement Objective-C++ glue for security-scoped bookmarks (create on user-selected file/folder, resolve on use, start/stop accessing correctly) behind `IFileOpener`/bookmark interface.
@@ -1733,6 +1793,7 @@ COMMIT: feat(macos): add security-scoped bookmark support
 
 ````text
 EXECUTE SLICE 077 — Linux packaging   [Phase 5 | Needs: 045]
+SETUP NOTE (LINUX): Linux packaging is validated in CI containers only; WSL and Docker are not installed on this PC. Desktop-environment checks (X11/Wayland/portals/file associations) are BLOCKED/untested unless the user runs them and supplies results. Standing rules (Part 3A) apply.
 GOAL: A maintainable first Linux packaging target with proper desktop integration.
 INSTRUCTIONS:
 1. Choose primary format(s) via ADR (Flatpak recommended for sandbox/runtimes; AppImage and distro packages as secondary) weighing maintenance cost, GPU/codec access, and portals.
@@ -1752,6 +1813,7 @@ COMMIT: feat(linux): add packaging baseline and desktop integration
 
 ````text
 EXECUTE SLICE 078 — Portals & sandbox permissions   [Phase 5 | Needs: 077]
+SETUP NOTE (LINUX): Linux packaging is validated in CI containers only; WSL and Docker are not installed on this PC. Desktop-environment checks (X11/Wayland/portals/file associations) are BLOCKED/untested unless the user runs them and supplies results. Standing rules (Part 3A) apply.
 GOAL: File access that works inside a sandbox with minimal permissions.
 INSTRUCTIONS:
 1. Use the XDG desktop portal file chooser (via Qt's platform integration) so selected files are accessible without broad filesystem permission.
@@ -1771,6 +1833,7 @@ COMMIT: feat(linux): support portals and sandboxed file access
 
 ````text
 EXECUTE SLICE 079 — CLI arguments   [Phase 5 | Needs: 051, 045]
+SETUP NOTE (LOGIC/FS): Mock-first. Use temp directories and local sockets/pipes in tests; abstract Windows named pipes vs POSIX sockets behind one interface. Standing rules (Part 3A) apply.
 GOAL: Predictable, safe command-line opening.
 INSTRUCTIONS:
 1. Implement `aurora-player [options] <file|url ...>` using QCommandLineParser with `--help`, `--version`, `--enqueue`, `--fullscreen`, `--paused`, `--start=<time>`.
@@ -1790,6 +1853,7 @@ COMMIT: feat(app): add validated command-line interface
 
 ````text
 EXECUTE SLICE 080 — Single instance   [Phase 5 | Needs: 079]
+SETUP NOTE (LOGIC/FS): Mock-first. Use temp directories and local sockets/pipes in tests; abstract Windows named pipes vs POSIX sockets behind one interface. Standing rules (Part 3A) apply.
 GOAL: One running instance by default, with safe request forwarding.
 INSTRUCTIONS:
 1. Implement single-instance detection via a named local socket/lock (QLocalServer/QLockFile or platform equivalent) scoped per user and per profile directory.
@@ -1809,6 +1873,7 @@ COMMIT: feat(app): add single-instance forwarding
 
 ````text
 EXECUTE SLICE 081 — Audio devices   [Phase 5 | Needs: 037]
+SETUP NOTE (PLATFORM): Per-OS adapters behind interfaces. Windows behavior is tested here; Linux is built in CI with fakes; macOS is untested or BLOCKED. Never mark an item MET from a different OS. Credential Manager (109) is testable on Windows; Secret Service/Keychain are untested. Standing rules (Part 3A) apply.
 GOAL: Device selection and graceful hot-unplug handling.
 INSTRUCTIONS:
 1. Enumerate output devices through the engine's device list property, mapping to stable device ids plus display names.
@@ -1828,6 +1893,7 @@ COMMIT: feat(playback): add audio device selection and recovery
 
 ````text
 EXECUTE SLICE 082 — Media keys & OS now-playing   [Phase 5 | Needs: 074, 076, 077]
+SETUP NOTE (PLATFORM): Per-OS adapters behind interfaces. Windows behavior is tested here; Linux is built in CI with fakes; macOS is untested or BLOCKED. Never mark an item MET from a different OS. Credential Manager (109) is testable on Windows; Secret Service/Keychain are untested. Standing rules (Part 3A) apply.
 GOAL: Hardware media keys and system overlays on every desktop OS.
 INSTRUCTIONS:
 1. Windows: integrate SMTC (play/pause/next/prev, metadata, position) behind `IMediaSessionAdapter`.
@@ -1847,6 +1913,7 @@ COMMIT: feat(platform): add OS media controls integration
 
 ````text
 EXECUTE SLICE 083 — Sleep/idle inhibition   [Phase 5 | Needs: 082]
+SETUP NOTE (PLATFORM): Per-OS adapters behind interfaces. Windows behavior is tested here; Linux is built in CI with fakes; macOS is untested or BLOCKED. Never mark an item MET from a different OS. Credential Manager (109) is testable on Windows; Secret Service/Keychain are untested. Standing rules (Part 3A) apply.
 GOAL: Prevent display sleep during video only, and always release.
 INSTRUCTIONS:
 1. Implement `IPowerInhibitor` per platform: Windows `SetThreadExecutionState`, macOS `IOPMAssertion`, Linux portal/`org.freedesktop.ScreenSaver`, Android `FLAG_KEEP_SCREEN_ON`.
@@ -1872,6 +1939,7 @@ COMMIT: feat(platform): add idle/sleep inhibition during playback
 
 ````text
 EXECUTE SLICE 084 — SQLite abstraction & migrations   [Phase 6 | Needs: 023, 025]
+SETUP NOTE (CATALOG): Tests use in-memory or temp-dir SQLite. Record the exact SQLite versions on Windows (MSYS2) and Linux CI by command output, keep them identical (pin; ADR), and verify FTS5 on both before relying on it. Nothing is stored when history is off. Standing rules (Part 3A) apply.
 GOAL: A safe, migratable database layer.
 INSTRUCTIONS:
 1. Add SQLite (pinned amalgamation or system lib per ADR) with a thin RAII wrapper: Database, Statement, Transaction; parameterized queries only (no string-built SQL).
@@ -1891,6 +1959,7 @@ COMMIT: feat(catalog): add SQLite layer with migrations
 
 ````text
 EXECUTE SLICE 085 — Catalog schema v1 & repositories   [Phase 6 | Needs: 084, 015]
+SETUP NOTE (CATALOG): Tests use in-memory or temp-dir SQLite. Record the exact SQLite versions on Windows (MSYS2) and Linux CI by command output, keep them identical (pin; ADR), and verify FTS5 on both before relying on it. Nothing is stored when history is off. Standing rules (Part 3A) apply.
 GOAL: A normalized schema behind repository interfaces.
 INSTRUCTIONS:
 1. Design schema v1: media_item (locator kind/value/hash, size, mtime), metadata, library_root, watch_state, playlist, playlist_entry, bookmark, schema meta; document with an ER diagram in docs/architecture/CATALOG_SCHEMA.md.
@@ -1910,6 +1979,7 @@ COMMIT: feat(catalog): add schema v1 and repositories
 
 ````text
 EXECUTE SLICE 086 — Safe metadata extraction   [Phase 6 | Needs: 085, 044]
+SETUP NOTE (CATALOG): Tests use in-memory or temp-dir SQLite. Record the exact SQLite versions on Windows (MSYS2) and Linux CI by command output, keep them identical (pin; ADR), and verify FTS5 on both before relying on it. Nothing is stored when history is off. Standing rules (Part 3A) apply.
 GOAL: Extract and normalize metadata without trusting the file.
 INSTRUCTIONS:
 1. Define `IMetadataExtractor` and implement it via the engine/FFmpeg-supported interface (e.g., a separate short-lived probing handle or ffprobe-equivalent library calls); never decode full streams for metadata.
@@ -1929,6 +1999,7 @@ COMMIT: feat(catalog): add safe metadata extraction
 
 ````text
 EXECUTE SLICE 087 — Library folder consent   [Phase 6 | Needs: 085, 057]
+SETUP NOTE (CATALOG): Tests use in-memory or temp-dir SQLite. Record the exact SQLite versions on Windows (MSYS2) and Linux CI by command output, keep them identical (pin; ADR), and verify FTS5 on both before relying on it. Nothing is stored when history is off. Standing rules (Part 3A) apply.
 GOAL: The library only ever touches folders the user explicitly adds.
 INSTRUCTIONS:
 1. Implement `LibraryRoots`: add/remove/enable/disable folders via the platform picker (SAF tree on Android, bookmarks on macOS, portals on Linux); nothing is scanned by default.
@@ -1948,6 +2019,7 @@ COMMIT: feat(catalog): add consent-gated library roots
 
 ````text
 EXECUTE SLICE 088 — Cancellable background scanner   [Phase 6 | Needs: 086, 087, 023]
+SETUP NOTE (CATALOG): Tests use in-memory or temp-dir SQLite. Record the exact SQLite versions on Windows (MSYS2) and Linux CI by command output, keep them identical (pin; ADR), and verify FTS5 on both before relying on it. Nothing is stored when history is off. Standing rules (Part 3A) apply.
 GOAL: A scanner that never blocks the UI and respects hard bounds.
 INSTRUCTIONS:
 1. Implement a scan pipeline: directory walker -> filter (extension + exclusion rules) -> probe queue -> batched DB writer; bounded queues between stages for backpressure.
@@ -1967,6 +2039,7 @@ COMMIT: feat(catalog): add bounded cancellable scanner
 
 ````text
 EXECUTE SLICE 089 — Incremental scan & change detection   [Phase 6 | Needs: 088]
+SETUP NOTE (CATALOG): Tests use in-memory or temp-dir SQLite. Record the exact SQLite versions on Windows (MSYS2) and Linux CI by command output, keep them identical (pin; ADR), and verify FTS5 on both before relying on it. Nothing is stored when history is off. Standing rules (Part 3A) apply.
 GOAL: Cheap rescans that stay correct through renames and deletions.
 INSTRUCTIONS:
 1. Detect changes using (size, mtime, optional partial-hash) fingerprints; skip unchanged files without re-probing.
@@ -1986,6 +2059,7 @@ COMMIT: feat(catalog): add incremental rescan and change reconciliation
 
 ````text
 EXECUTE SLICE 090 — Library views   [Phase 6 | Needs: 085, 060, 047]
+SETUP NOTE (CATALOG): Tests use in-memory or temp-dir SQLite. Record the exact SQLite versions on Windows (MSYS2) and Linux CI by command output, keep them identical (pin; ADR), and verify FTS5 on both before relying on it. Nothing is stored when history is off. Standing rules (Part 3A) apply.
 GOAL: Fast, virtualized browsing with honest empty/loading/error states.
 INSTRUCTIONS:
 1. Add views: Folders, Recent, Videos, Music (Albums/Artists/Tracks), Playlists, with a sidebar (desktop) / bottom bar (Android).
@@ -2005,6 +2079,7 @@ COMMIT: feat(ui): add virtualized library browsing
 
 ````text
 EXECUTE SLICE 091 — Thumbnail & artwork cache   [Phase 6 | Needs: 090, 086]
+SETUP NOTE (CATALOG): Tests use in-memory or temp-dir SQLite. Record the exact SQLite versions on Windows (MSYS2) and Linux CI by command output, keep them identical (pin; ADR), and verify FTS5 on both before relying on it. Nothing is stored when history is off. Standing rules (Part 3A) apply.
 GOAL: Generated thumbnails with strict budgets and privacy controls.
 INSTRUCTIONS:
 1. Generate video thumbnails (single frame at a heuristic timestamp) and extract embedded artwork via a sandboxed/size-capped path; only when the library feature is enabled.
@@ -2024,6 +2099,7 @@ COMMIT: feat(catalog): add bounded thumbnail and artwork cache
 
 ````text
 EXECUTE SLICE 092 — Watch history   [Phase 6 | Needs: 085, 058]
+SETUP NOTE (CATALOG): Tests use in-memory or temp-dir SQLite. Record the exact SQLite versions on Windows (MSYS2) and Linux CI by command output, keep them identical (pin; ADR), and verify FTS5 on both before relying on it. Nothing is stored when history is off. Standing rules (Part 3A) apply.
 GOAL: Predictable resume and completion tracking, fully clearable.
 INSTRUCTIONS:
 1. Migrate recents to the SQLite watch_state table, preserving existing data via a migration test.
@@ -2043,6 +2119,7 @@ COMMIT: feat(catalog): add watch history and resume
 
 ````text
 EXECUTE SLICE 093 — Library search   [Phase 6 | Needs: 085, 090]
+SETUP NOTE (CATALOG): Tests use in-memory or temp-dir SQLite. Record the exact SQLite versions on Windows (MSYS2) and Linux CI by command output, keep them identical (pin; ADR), and verify FTS5 on both before relying on it. Nothing is stored when history is off. Standing rules (Part 3A) apply.
 GOAL: Fast local search with parameterized queries.
 INSTRUCTIONS:
 1. Add an FTS5 index (or documented alternative) for title/artist/album/filename with Unicode-aware tokenization; keep it in sync via triggers or batched updates.
@@ -2062,6 +2139,7 @@ COMMIT: feat(catalog): add FTS search and filters
 
 ````text
 EXECUTE SLICE 094 — Persistent playlists & queue restore   [Phase 6 | Needs: 085, 018, 060]
+SETUP NOTE (CATALOG): Tests use in-memory or temp-dir SQLite. Record the exact SQLite versions on Windows (MSYS2) and Linux CI by command output, keep them identical (pin; ADR), and verify FTS5 on both before relying on it. Nothing is stored when history is off. Standing rules (Part 3A) apply.
 GOAL: User playlists and optional queue restoration.
 INSTRUCTIONS:
 1. Implement `IPlaylistStore` on SQLite: create/rename/delete, add/remove/reorder entries with stable ordering keys (avoid O(n) renumbering on each move).
@@ -2081,6 +2159,7 @@ COMMIT: feat(catalog): add persistent playlists and queue restore
 
 ````text
 EXECUTE SLICE 095 — Library data portability   [Phase 6 | Needs: 092, 094]
+SETUP NOTE (CATALOG): Tests use in-memory or temp-dir SQLite. Record the exact SQLite versions on Windows (MSYS2) and Linux CI by command output, keep them identical (pin; ADR), and verify FTS5 on both before relying on it. Nothing is stored when history is off. Standing rules (Part 3A) apply.
 GOAL: Users own their data: export, import, wipe.
 INSTRUCTIONS:
 1. Implement export of playlists, watch history, bookmarks, and settings to a versioned JSON/zip archive with no absolute paths unless the user opts in.
@@ -2108,9 +2187,10 @@ COMMIT: feat(catalog): add export, import, and wipe of user data
 
 ````text
 EXECUTE SLICE 096 — Chapters   [Phase 7 | Needs: 034, 049]
+SETUP NOTE (ENGINE): Unit-test logic mock-first. Verify real behavior with PlaybackScenario headless scenarios (vo=null/ao=null; generated fixtures added to tools/fixtures/generate.py + manifest). Capability detection decides what the UI shows: unsupported = disabled, never faked. Check mpv 0.42 option/property/command names against the installed mpv, not memory. The Linux CI mpv has no Lua, so treat "option not found" per feature with capability flags. Standing rules (Part 3A) apply.
 GOAL: Chapter navigation from container metadata.
 INSTRUCTIONS:
-1. Parse the engine's chapter list into a domain `Chapter` model (index, title, start/end), bounds-checked, with Unicode-safe titles and fallback names ("Chapter 3").
+1. Parse the engine's chapter list into a domain `Chapter` model (index, title, start/end), bounds-checked, with Unicode-safe titles and fallback names ("Chapter 3"). Wire live chapter-list node parsing into the mpv event path first (it was deferred from Slice 044; add it to the observed-property table and the mapper tests, as was done for track-list).
 2. Implement next/previous chapter and jump-to-chapter through the service; handle files with no chapters (controls disabled).
 3. Render chapter ticks on the scrubber with hover title tooltips and a chapter list panel.
 4. Handle malformed chapter data: overlapping, out-of-order, beyond-duration, zero-length — normalize or ignore with a debug log.
@@ -2127,10 +2207,11 @@ COMMIT: feat(playback): add chapter navigation
 
 ````text
 EXECUTE SLICE 097 — Bookmarks   [Phase 7 | Needs: 085, 096]
+SETUP NOTE (ENGINE): Unit-test logic mock-first. Verify real behavior with PlaybackScenario headless scenarios (vo=null/ao=null; generated fixtures added to tools/fixtures/generate.py + manifest). Capability detection decides what the UI shows: unsupported = disabled, never faked. Check mpv 0.42 option/property/command names against the installed mpv, not memory. The Linux CI mpv has no Lua, so treat "option not found" per feature with capability flags. Standing rules (Part 3A) apply.
 GOAL: User bookmarks with labels, persisted privately.
 INSTRUCTIONS:
 1. Add bookmark domain model (item id, position, label, created time) and `IBookmarkRepository` on SQLite.
-2. Implement add-at-current-position (shortcut), rename, delete, jump; show bookmarks on the scrubber and in a list panel.
+2. Implement add-at-current-position (shortcut), rename, delete, jump; show bookmarks on the scrubber and in a list panel. Support an optional short text note per bookmark (length-capped, Unicode-safe, shown in the list and tooltip, included in export/import).
 3. Survive media relocation: key by item identity/fingerprint with fallback to locator.
 4. Respect the history-off setting (bookmarks are explicit user data, so allow them, but make this behavior visible in Privacy settings).
 5. Include bookmarks in export/import (Slice 095).
@@ -2146,6 +2227,7 @@ COMMIT: feat(catalog): add bookmarks
 
 ````text
 EXECUTE SLICE 098 — Frame step & A-B loop   [Phase 7 | Needs: 036, 049]
+SETUP NOTE (ENGINE): Unit-test logic mock-first. Verify real behavior with PlaybackScenario headless scenarios (vo=null/ao=null; generated fixtures added to tools/fixtures/generate.py + manifest). Capability detection decides what the UI shows: unsupported = disabled, never faked. Check mpv 0.42 option/property/command names against the installed mpv, not memory. The Linux CI mpv has no Lua, so treat "option not found" per feature with capability flags. Standing rules (Part 3A) apply.
 GOAL: Precise navigation tools with defensive handling of bad inputs.
 INSTRUCTIONS:
 1. Implement frame-step forward/back through the engine commands where supported; set capability flag false otherwise and disable the controls.
@@ -2165,10 +2247,11 @@ COMMIT: feat(playback): add frame stepping and A-B repeat
 
 ````text
 EXECUTE SLICE 099 — Equalizer   [Phase 7 | Needs: 037]
+SETUP NOTE (ENGINE): Unit-test logic mock-first. Verify real behavior with PlaybackScenario headless scenarios (vo=null/ao=null; generated fixtures added to tools/fixtures/generate.py + manifest). Capability detection decides what the UI shows: unsupported = disabled, never faked. Check mpv 0.42 option/property/command names against the installed mpv, not memory. The Linux CI mpv has no Lua, so treat "option not found" per feature with capability flags. Standing rules (Part 3A) apply.
 GOAL: A safe EQ through a supported filter path.
 INSTRUCTIONS:
 1. Confirm the supported mpv/FFmpeg audio-filter path (e.g., `equalizer`/`superequalizer`/`firequalizer` via `af`) in the pinned build; record the choice and its latency/CPU characteristics.
-2. Define 10-band model (frequency, gain range e.g. ±12 dB) with presets (Flat, Bass boost, Vocal, ...), user presets, and reset.
+2. Define 10-band model (frequency, gain range e.g. ±12 dB) with presets (Flat, Bass boost, Vocal, ...), user presets, and reset. Add channel balance (left/right) and a night-mode dynamic range compression option (verify the supported filter in the pinned mpv/ffmpeg; label its tradeoffs). Volume boost above 100% (Slice 037 soft-boost) must require the limiter to be enabled and show the clipping warning.
 3. Add a preamp/limiter safeguard to prevent clipping when bands are boosted; show a clipping warning if the safeguard engages.
 4. Apply/clear filter chains atomically without audible glitches or audio dropouts; validate the filter string is built from typed values only (no string injection).
 5. Persist EQ state and expose capability false when the build lacks the filter.
@@ -2184,6 +2267,7 @@ COMMIT: feat(playback): add equalizer with clipping safeguard
 
 ````text
 EXECUTE SLICE 100 — Brightness/contrast/saturation/hue/gamma   [Phase 7 | Needs: 043]
+SETUP NOTE (ENGINE): Unit-test logic mock-first. Verify real behavior with PlaybackScenario headless scenarios (vo=null/ao=null; generated fixtures added to tools/fixtures/generate.py + manifest). Capability detection decides what the UI shows: unsupported = disabled, never faked. Check mpv 0.42 option/property/command names against the installed mpv, not memory. The Linux CI mpv has no Lua, so treat "option not found" per feature with capability flags. Standing rules (Part 3A) apply.
 GOAL: Truthful image adjustments only where supported.
 INSTRUCTIONS:
 1. Probe which adjustments the active video output/render path actually supports and set per-control capability flags.
@@ -2203,6 +2287,7 @@ COMMIT: feat(playback): add capability-aware video adjustments
 
 ````text
 EXECUTE SLICE 101 — Audio visualization   [Phase 7 | Needs: 048, 099]
+SETUP NOTE (ENGINE): Unit-test logic mock-first. Verify real behavior with PlaybackScenario headless scenarios (vo=null/ao=null; generated fixtures added to tools/fixtures/generate.py + manifest). Capability detection decides what the UI shows: unsupported = disabled, never faked. Check mpv 0.42 option/property/command names against the installed mpv, not memory. The Linux CI mpv has no Lua, so treat "option not found" per feature with capability flags. Standing rules (Part 3A) apply.
 GOAL: Optional, cheap visualization that never harms playback.
 INSTRUCTIONS:
 1. Choose a data source (engine-provided filter such as `showcqt`/`avectorscope`, or an app-side analyzer on a tapped PCM copy) and justify it against CPU and latency cost.
@@ -2222,6 +2307,7 @@ COMMIT: feat(playback): add optional low-cost audio visualization
 
 ````text
 EXECUTE SLICE 102 — HDR & color pipeline   [Phase 7 | Needs: 043, 069]
+SETUP NOTE (ENGINE): Unit-test logic mock-first. Verify real behavior with PlaybackScenario headless scenarios (vo=null/ao=null; generated fixtures added to tools/fixtures/generate.py + manifest). Capability detection decides what the UI shows: unsupported = disabled, never faked. Check mpv 0.42 option/property/command names against the installed mpv, not memory. The Linux CI mpv has no Lua, so treat "option not found" per feature with capability flags. Standing rules (Part 3A) apply.
 GOAL: Document what works; ship only validated behavior with SDR fallback.
 INSTRUCTIONS:
 1. Write docs/architecture/HDR_COLOR.md: per-platform/engine capabilities for HDR10/HLG/Dolby Vision (as base layer), tone mapping, color-space/primaries/range detection, and display HDR modes.
@@ -2241,6 +2327,7 @@ COMMIT: feat(playback): add validated HDR detection and SDR tone-mapping
 
 ````text
 EXECUTE SLICE 103 — HW decode capability reporting   [Phase 7 | Needs: 034]
+SETUP NOTE (ENGINE): Unit-test logic mock-first. Verify real behavior with PlaybackScenario headless scenarios (vo=null/ao=null; generated fixtures added to tools/fixtures/generate.py + manifest). Capability detection decides what the UI shows: unsupported = disabled, never faked. Check mpv 0.42 option/property/command names against the installed mpv, not memory. The Linux CI mpv has no Lua, so treat "option not found" per feature with capability flags. Standing rules (Part 3A) apply.
 GOAL: Know what hardware decode is actually in use, never guess from GPU names.
 INSTRUCTIONS:
 1. Query the engine for the active decoder (`hwdec-current`, `video-codec`) and expose `DecodePathInfo` (hardware/software, API such as d3d11va/videotoolbox/vaapi/mediacodec, codec, resolution).
@@ -2260,6 +2347,7 @@ COMMIT: feat(playback): add hardware-decode diagnostics
 
 ````text
 EXECUTE SLICE 104 — Safe HW decode fallback   [Phase 7 | Needs: 103]
+SETUP NOTE (ENGINE): Unit-test logic mock-first. Verify real behavior with PlaybackScenario headless scenarios (vo=null/ao=null; generated fixtures added to tools/fixtures/generate.py + manifest). Capability detection decides what the UI shows: unsupported = disabled, never faked. Check mpv 0.42 option/property/command names against the installed mpv, not memory. The Linux CI mpv has no Lua, so treat "option not found" per feature with capability flags. Standing rules (Part 3A) apply.
 GOAL: Failed hardware decode degrades to software without user-visible breakage.
 INSTRUCTIONS:
 1. Detect hwdec failures (init error, mid-stream decode errors, green/black frame heuristics via engine messages) and trigger a controlled fallback preserving position.
@@ -2279,6 +2367,7 @@ COMMIT: feat(playback): add hardware-decode fallback policy
 
 ````text
 EXECUTE SLICE 105 — ReplayGain / loudness normalization   [Phase 7 | Needs: 099, 086]
+SETUP NOTE (ENGINE): Unit-test logic mock-first. Verify real behavior with PlaybackScenario headless scenarios (vo=null/ao=null; generated fixtures added to tools/fixtures/generate.py + manifest). Capability detection decides what the UI shows: unsupported = disabled, never faked. Check mpv 0.42 option/property/command names against the installed mpv, not memory. The Linux CI mpv has no Lua, so treat "option not found" per feature with capability flags. Standing rules (Part 3A) apply.
 GOAL: Consistent volume across tracks without clipping.
 INSTRUCTIONS:
 1. Read ReplayGain tags (track/album) via metadata extraction and apply through the engine's replaygain options; modes: Off, Track, Album.
@@ -2298,6 +2387,7 @@ COMMIT: feat(playback): add ReplayGain and loudness normalization
 
 ````text
 EXECUTE SLICE 106 — Subtitle style & placement   [Phase 7 | Needs: 039, 046]
+SETUP NOTE (ENGINE): Unit-test logic mock-first. Verify real behavior with PlaybackScenario headless scenarios (vo=null/ao=null; generated fixtures added to tools/fixtures/generate.py + manifest). Capability detection decides what the UI shows: unsupported = disabled, never faked. Check mpv 0.42 option/property/command names against the installed mpv, not memory. The Linux CI mpv has no Lua, so treat "option not found" per feature with capability flags. Standing rules (Part 3A) apply.
 GOAL: Accessibility-first subtitle appearance.
 INSTRUCTIONS:
 1. Add settings for size, font family, color, outline, shadow, background box/opacity, bottom margin, and position; defaults chosen for legibility (high-contrast outline, readable size).
@@ -2317,6 +2407,7 @@ COMMIT: feat(playback): add subtitle styling controls
 
 ````text
 EXECUTE SLICE 107 — Stats overlay   [Phase 7 | Needs: 103]
+SETUP NOTE (ENGINE): Unit-test logic mock-first. Verify real behavior with PlaybackScenario headless scenarios (vo=null/ao=null; generated fixtures added to tools/fixtures/generate.py + manifest). Capability detection decides what the UI shows: unsupported = disabled, never faked. Check mpv 0.42 option/property/command names against the installed mpv, not memory. The Linux CI mpv has no Lua, so treat "option not found" per feature with capability flags. Standing rules (Part 3A) apply.
 GOAL: Transparent, honest playback metrics for users and testers.
 INSTRUCTIONS:
 1. Build a toggleable overlay (shortcut `I`) showing codec, resolution, fps, bitrate, decoder path, dropped frames (decoder/VO), A/V sync offset, cache state, audio device/format.
@@ -2336,6 +2427,8 @@ COMMIT: feat(ui): add playback statistics overlay
 
 ````text
 EXECUTE SLICE 108 — URL playback baseline   [Phase 7 | Needs: 035, 056]
+SETUP NOTE (ENGINE): Unit-test logic mock-first. Verify real behavior with PlaybackScenario headless scenarios (vo=null/ao=null; generated fixtures added to tools/fixtures/generate.py + manifest). Capability detection decides what the UI shows: unsupported = disabled, never faked. Check mpv 0.42 option/property/command names against the installed mpv, not memory. The Linux CI mpv has no Lua, so treat "option not found" per feature with capability flags. Standing rules (Part 3A) apply.
+SETUP NOTE (NETWORK): All tests run against a local controlled server; no internet or third-party services in tests. Threat model, consent, and off-by-default come before enabling any network feature. No credentials in logs. Verify which protocols the Windows mpv and the Linux CI mpv were built with — they differ. Standing rules (Part 3A) apply.
 GOAL: Safe opt-in playback of http(s) streams.
 INSTRUCTIONS:
 1. Implement `NetworkUrl` parsing and validation (scheme allow-list: http, https; reject `file:`, `javascript:`, custom schemes, embedded credentials in the URL, and control characters).
@@ -2361,6 +2454,7 @@ COMMIT: feat(playback): add safe network stream playback
 
 ````text
 EXECUTE SLICE 109 — Secure credential storage   [Phase 8 | Needs: 025, 108]
+SETUP NOTE (PLATFORM): Per-OS adapters behind interfaces. Windows behavior is tested here; Linux is built in CI with fakes; macOS is untested or BLOCKED. Never mark an item MET from a different OS. Credential Manager (109) is testable on Windows; Secret Service/Keychain are untested. Standing rules (Part 3A) apply.
 GOAL: One audited place for secrets; plaintext storage is forbidden.
 INSTRUCTIONS:
 1. Define `ICredentialStore` (put/get/delete by opaque key) with platform backends: Windows Credential Manager/DPAPI, macOS Keychain, Linux Secret Service (libsecret) via portal, Android Keystore-backed storage.
@@ -2380,6 +2474,7 @@ COMMIT: feat(security): add credential store abstraction
 
 ````text
 EXECUTE SLICE 110 — Subtitle provider abstraction & review checklist   [Phase 8 | Needs: 039, 108]
+SETUP NOTE (NETWORK): All tests run against a local controlled server; no internet or third-party services in tests. Threat model, consent, and off-by-default come before enabling any network feature. No credentials in logs. Verify which protocols the Windows mpv and the Linux CI mpv were built with — they differ. Standing rules (Part 3A) apply.
 GOAL: A reviewed design before any provider code exists.
 INSTRUCTIONS:
 1. Define `ISubtitleProvider` (search by hash/title/language, download, attribution, rate-limit hints) and result model, with no provider-specific types leaking.
@@ -2399,6 +2494,7 @@ COMMIT: docs(subtitles): add provider abstraction and consent design
 
 ````text
 EXECUTE SLICE 111 — One subtitle provider   [Phase 8 | Needs: 110, 109]
+SETUP NOTE (NETWORK): All tests run against a local controlled server; no internet or third-party services in tests. Threat model, consent, and off-by-default come before enabling any network feature. No credentials in logs. Verify which protocols the Windows mpv and the Linux CI mpv were built with — they differ. Standing rules (Part 3A) apply.
 GOAL: A single, legally cleared provider integration with explicit consent.
 INSTRUCTIONS:
 1. Implement exactly one provider that passed the Slice 110 checklist; the user supplies their own API credentials via the credential store.
@@ -2418,10 +2514,11 @@ COMMIT: feat(subtitles): add consent-based subtitle search
 
 ````text
 EXECUTE SLICE 112 — HLS/DASH/RTSP via the engine   [Phase 8 | Needs: 108]
+SETUP NOTE (NETWORK): All tests run against a local controlled server; no internet or third-party services in tests. Threat model, consent, and off-by-default come before enabling any network feature. No credentials in logs. Verify which protocols the Windows mpv and the Linux CI mpv were built with — they differ. Standing rules (Part 3A) apply.
 GOAL: Add protocols only through backend capability, with honest docs.
 INSTRUCTIONS:
 1. Inventory protocols supported by the pinned mpv/FFmpeg build (HLS, DASH, RTSP, RTMP, SRT, ...) and record in docs/architecture/PROTOCOLS.md with per-platform status.
-2. Enable an allow-list (initially HLS/DASH; evaluate RTSP) — disable others in engine options (`protocol_whitelist`) to reduce attack surface.
+2. Enable an allow-list (initially HLS/DASH; evaluate RTSP) — disable others in engine options (`protocol_whitelist`) to reduce attack surface. Enable RTSP natively only if the pinned engine build supports it and it passes a local test stream; keep it off by default behind a setting with a confirmation (plugins are not a protocol mechanism).
 3. Add ABR/quality selection exposure only if the engine surfaces it; otherwise show current variant info.
 4. Build controlled test streams (generated HLS with segments, DASH manifest) served from the local test server; test seek, live/unknown duration, discontinuity, 404 segments.
 5. Handle live streams in UI (no seekbar duration, "Live" badge, behind-live indicator) via existing capability model.
@@ -2437,6 +2534,7 @@ COMMIT: feat(playback): enable allow-listed streaming protocols
 
 ````text
 EXECUTE SLICE 113 — Network locations (design first)   [Phase 8 | Needs: 109, 088]
+SETUP NOTE (NETWORK): All tests run against a local controlled server; no internet or third-party services in tests. Threat model, consent, and off-by-default come before enabling any network feature. No credentials in logs. Verify which protocols the Windows mpv and the Linux CI mpv were built with — they differ. Standing rules (Part 3A) apply.
 GOAL: Threat model and credential handling documented BEFORE enabling any feature.
 INSTRUCTIONS:
 1. Write the threat model (docs/security/NETWORK_LOCATIONS.md): credential theft, MITM, SSRF-like abuse of LAN, malicious servers, path traversal, huge listings.
@@ -2456,6 +2554,7 @@ COMMIT: feat(network): add opt-in network locations
 
 ````text
 EXECUTE SLICE 114 — LAN discovery (opt-in)   [Phase 8 | Needs: 113]
+SETUP NOTE (NETWORK): All tests run against a local controlled server; no internet or third-party services in tests. Threat model, consent, and off-by-default come before enabling any network feature. No credentials in logs. Verify which protocols the Windows mpv and the Linux CI mpv were built with — they differ. Standing rules (Part 3A) apply.
 GOAL: Discovery only with explicit permission; no silent broadcast.
 INSTRUCTIONS:
 1. Implement SSDP discovery and UPnP/DLNA content-directory browsing via a vetted library or minimal, fuzz-tested parser; no discovery at startup.
@@ -2475,6 +2574,7 @@ COMMIT: feat(network): add opt-in UPnP discovery
 
 ````text
 EXECUTE SLICE 115 — Casting spike (decision record)   [Phase 8 | Needs: 114]
+SETUP NOTE (NETWORK): All tests run against a local controlled server; no internet or third-party services in tests. Threat model, consent, and off-by-default come before enabling any network feature. No credentials in logs. Verify which protocols the Windows mpv and the Linux CI mpv were built with — they differ. Standing rules (Part 3A) apply.
 GOAL: Evidence-based proceed/defer decision; no universal-casting promises.
 INSTRUCTIONS:
 1. Compare targets: Chromecast/Google Cast, AirPlay, DLNA renderer push, Miracast; for each note SDK/licensing, platform availability, codec/transcoding needs, DRM issues, and legal terms.
@@ -2494,6 +2594,7 @@ COMMIT: docs(casting): add casting feasibility ADR
 
 ````text
 EXECUTE SLICE 116 — Remote & HID input mapping   [Phase 8 | Needs: 052]
+SETUP NOTE (NETWORK): All tests run against a local controlled server; no internet or third-party services in tests. Threat model, consent, and off-by-default come before enabling any network feature. No credentials in logs. Verify which protocols the Windows mpv and the Linux CI mpv were built with — they differ. Standing rules (Part 3A) apply.
 GOAL: Consistent mapping for remotes, gamepads, and media keys.
 INSTRUCTIONS:
 1. Extend the Action registry with input-device bindings (media keys, HID consumer controls, gamepad buttons, IR remotes via OS key events).
@@ -2513,6 +2614,8 @@ COMMIT: feat(input): add remote and gamepad input mapping
 
 ````text
 EXECUTE SLICE 117 — 10-foot UI   [Phase 8 | Needs: 116, 046]
+SETUP NOTE (NETWORK): All tests run against a local controlled server; no internet or third-party services in tests. Threat model, consent, and off-by-default come before enabling any network feature. No credentials in logs. Verify which protocols the Windows mpv and the Linux CI mpv were built with — they differ. Standing rules (Part 3A) apply.
+SETUP NOTE (UI): QML lives in src/ui/qml (existing layout). qmllint must report 0 warnings exactly as CI runs it (-I build/<preset>/apps/desktop, .qmllint.ini, pragma ComponentBehavior: Bound where needed): run tools/scripts/lint.ps1 -QmlOnly before pushing. QML never references engine/mpv symbols (boundary check). After Slice 046 use theme tokens only (token lint). Headless UI tests use QT_QPA_PLATFORM=offscreen and also run on Linux CI; anything needing a real window/GL is labeled needs-hw;interactive-session-only and visibly excluded from CI. Standing rules (Part 3A) apply.
 GOAL: A directional-navigation UI for TVs and couch use.
 INSTRUCTIONS:
 1. Add a large-screen layout profile (bigger targets/typography via tokens) selectable by setting and auto-suggested on Android TV/leanback and large displays.
@@ -2540,6 +2643,7 @@ COMMIT: feat(ui): add large-screen navigation mode
 
 ````text
 EXECUTE SLICE 118 — Plugin threat model & API proposal   [Phase 9 | Needs: 045, 109]
+SETUP NOTE (PLUGIN): Do not start until Phases 1-7 are done and the threat model (Slice 129) is drafted. Choose the runtime by ADR with pinned versions and licenses. Plugins are off by default. Hostile sample plugins are mandatory tests. Standing rules (Part 3A) apply.
 GOAL: A reviewed design; zero plugin code loaded yet.
 INSTRUCTIONS:
 1. Write docs/security/PLUGINS.md: assets, attacker models (malicious plugin author, compromised update, supply chain, confused-deputy via plugin UI), and abuse cases (data exfiltration, resource exhaustion, UI spoofing, privilege escalation).
@@ -2559,6 +2663,7 @@ COMMIT: docs(plugins): add threat model and API proposal
 
 ````text
 EXECUTE SLICE 119 — Manifest, signatures, compatibility   [Phase 9 | Needs: 118]
+SETUP NOTE (PLUGIN): Do not start until Phases 1-7 are done and the threat model (Slice 129) is drafted. Choose the runtime by ADR with pinned versions and licenses. Plugins are off by default. Hostile sample plugins are mandatory tests. Standing rules (Part 3A) apply.
 GOAL: Strict, safe parsing and rejection of plugin packages.
 INSTRUCTIONS:
 1. Define a JSON manifest schema (id, name, version, author, apiVersion, requested capabilities, entry point, hashes, minimum app version) with strict limits on sizes and string lengths.
@@ -2578,6 +2683,7 @@ COMMIT: feat(plugins): add manifest validation and signature checks
 
 ````text
 EXECUTE SLICE 120 — Constrained host prototype   [Phase 9 | Needs: 119]
+SETUP NOTE (PLUGIN): Do not start until Phases 1-7 are done and the threat model (Slice 129) is drafted. Choose the runtime by ADR with pinned versions and licenses. Plugins are off by default. Hostile sample plugins are mandatory tests. Standing rules (Part 3A) apply.
 GOAL: Run one sample plugin under enforced limits.
 INSTRUCTIONS:
 1. Implement the chosen isolation (preferred: WASM runtime with fuel/memory limits, or an isolated child process with OS sandboxing — seccomp/AppContainer/sandbox-exec where available) as an out-of-tree-style module with a narrow interface.
@@ -2597,6 +2703,7 @@ COMMIT: feat(plugins): add constrained plugin host prototype
 
 ````text
 EXECUTE SLICE 121 — Capability broker   [Phase 9 | Needs: 120]
+SETUP NOTE (PLUGIN): Do not start until Phases 1-7 are done and the threat model (Slice 129) is drafted. Choose the runtime by ADR with pinned versions and licenses. Plugins are off by default. Hostile sample plugins are mandatory tests. Standing rules (Part 3A) apply.
 GOAL: Every plugin privilege goes through one audited choke point.
 INSTRUCTIONS:
 1. Implement a broker that checks granted capabilities on every host call, with per-call argument validation and rate limiting.
@@ -2616,6 +2723,7 @@ COMMIT: feat(plugins): add capability broker and audited IPC
 
 ````text
 EXECUTE SLICE 122 — Plugin management screen   [Phase 9 | Needs: 121, 057]
+SETUP NOTE (PLUGIN): Do not start until Phases 1-7 are done and the threat model (Slice 129) is drafted. Choose the runtime by ADR with pinned versions and licenses. Plugins are off by default. Hostile sample plugins are mandatory tests. Standing rules (Part 3A) apply.
 GOAL: Users can inspect, enable, and revoke — with plain-language permission text.
 INSTRUCTIONS:
 1. Build a Plugins settings page listing name, version, publisher, source, signature status, requested vs granted capabilities.
@@ -2635,6 +2743,7 @@ COMMIT: feat(ui): add plugin management and consent UI
 
 ````text
 EXECUTE SLICE 123 — Plugin developer documentation   [Phase 9 | Needs: 122]
+SETUP NOTE (PLUGIN): Do not start until Phases 1-7 are done and the threat model (Slice 129) is drafted. Choose the runtime by ADR with pinned versions and licenses. Plugins are off by default. Hostile sample plugins are mandatory tests. Standing rules (Part 3A) apply.
 GOAL: Enough documentation for a third party to build a safe plugin.
 INSTRUCTIONS:
 1. Write docs/contributor/PLUGIN_SDK.md: lifecycle, capability list, limits, manifest reference, signing steps, debugging, and compatibility policy.
@@ -2661,6 +2770,7 @@ COMMIT: docs(plugins): add plugin SDK documentation and sample
 
 ````text
 EXECUTE SLICE 124 — Rust workspace   [Phase 10 | Needs: 011, ADR justification]
+SETUP NOTE (RUST): An ADR with profiling/safety evidence must justify this phase before starting. Check the Rust toolchain here and on CI (pin via rust-toolchain.toml). If not justified, skip the phase and record it in HANDOFF.md. Standing rules (Part 3A) apply.
 GOAL: An independent, lint-clean Rust workspace integrated with CMake.
 INSTRUCTIONS:
 1. Create src/rust-services/ Cargo workspace with `rust-toolchain.toml` (pinned stable), committed Cargo.lock, edition 2021+, and `#![forbid(unsafe_code)]` everywhere except the explicit FFI crate.
@@ -2680,6 +2790,7 @@ COMMIT: build(rust): add optional Rust workspace
 
 ````text
 EXECUTE SLICE 125 — Rust C ABI   [Phase 10 | Needs: 124]
+SETUP NOTE (RUST): An ADR with profiling/safety evidence must justify this phase before starting. Check the Rust toolchain here and on CI (pin via rust-toolchain.toml). If not justified, skip the phase and record it in HANDOFF.md. Standing rules (Part 3A) apply.
 GOAL: A narrow, documented C ABI with no unwinding across the boundary.
 INSTRUCTIONS:
 1. Create a dedicated `ffi` crate exposing one capability through `extern "C"`: opaque handles, explicit create/destroy, bounded buffers with caller-provided capacity, and numeric error codes.
@@ -2699,6 +2810,7 @@ COMMIT: feat(rust): add narrow C ABI with panic containment
 
 ````text
 EXECUTE SLICE 126 — Rust worker (benchmark-justified)   [Phase 10 | Needs: 125, 086, 136 (pull forward)]
+SETUP NOTE (RUST): An ADR with profiling/safety evidence must justify this phase before starting. Check the Rust toolchain here and on CI (pin via rust-toolchain.toml). If not justified, skip the phase and record it in HANDOFF.md. Standing rules (Part 3A) apply.
 GOAL: Move one clearly-scoped task to Rust only if data supports it.
 INSTRUCTIONS:
 1. Select ONE task (e.g., tag/container header parsing with a safe parser, or directory-walk/fingerprinting) and write the measurable hypothesis (speed, memory, or safety gain) before coding.
@@ -2718,6 +2830,7 @@ COMMIT: feat(rust): add benchmarked metadata worker
 
 ````text
 EXECUTE SLICE 127 — Rust cancellation & shutdown   [Phase 10 | Needs: 126]
+SETUP NOTE (RUST): An ADR with profiling/safety evidence must justify this phase before starting. Check the Rust toolchain here and on CI (pin via rust-toolchain.toml). If not justified, skip the phase and record it in HANDOFF.md. Standing rules (Part 3A) apply.
 GOAL: Deterministic cancellation and clean shutdown with bounded queues.
 INSTRUCTIONS:
 1. Implement cancellation tokens passed across the ABI; operations poll/observe cancellation and return a Cancelled code promptly.
@@ -2737,6 +2850,7 @@ COMMIT: feat(rust): add cancellation, bounded queues, graceful shutdown
 
 ````text
 EXECUTE SLICE 128 — Rust supply chain   [Phase 10 | Needs: 124]
+SETUP NOTE (RUST): An ADR with profiling/safety evidence must justify this phase before starting. Check the Rust toolchain here and on CI (pin via rust-toolchain.toml). If not justified, skip the phase and record it in HANDOFF.md. Standing rules (Part 3A) apply.
 GOAL: Make Rust dependencies as auditable as the C++ ones.
 INSTRUCTIONS:
 1. Vendor or pin crates via `Cargo.lock` + checksum verification; require `--locked` in CI.
@@ -2762,6 +2876,7 @@ COMMIT: ci(rust): add supply-chain checks and SBOM output
 
 ````text
 EXECUTE SLICE 129 — Product threat model   [Phase 11 | Needs: 045]
+SETUP NOTE (SECURITY): Reuse existing scanners and validators (hand-written Redaction scanner, central validators, boundary/pin checks); do not add a second engine for the same job. libFuzzer needs Clang and runs in Linux CI; MinGW cannot run it. Standing rules (Part 3A) apply.
 GOAL: A living threat model with owners and severities.
 INSTRUCTIONS:
 1. Write docs/security/THREAT_MODEL.md using a structured method (STRIDE or similar) with a data-flow diagram covering file open, subtitle load, playlist import, network streams, library scan, IPC (single-instance), updates, plugins, and Android intents.
@@ -2781,6 +2896,7 @@ COMMIT: docs(security): add threat model
 
 ````text
 EXECUTE SLICE 130 — Structured redacting logs   [Phase 11 | Needs: 014, 129]
+SETUP NOTE (SECURITY): Reuse existing scanners and validators (hand-written Redaction scanner, central validators, boundary/pin checks); do not add a second engine for the same job. libFuzzer needs Clang and runs in Linux CI; MinGW cannot run it. Standing rules (Part 3A) apply.
 GOAL: Useful logs that are safe to share.
 INSTRUCTIONS:
 1. Implement a file sink with rotation (size/count caps), structured JSON-lines output, and per-category levels configurable at runtime.
@@ -2800,6 +2916,7 @@ COMMIT: feat(security): add redacting structured logging and diagnostic export
 
 ````text
 EXECUTE SLICE 131 — Untrusted-input hardening   [Phase 11 | Needs: 129]
+SETUP NOTE (SECURITY): Reuse existing scanners and validators (hand-written Redaction scanner, central validators, boundary/pin checks); do not add a second engine for the same job. libFuzzer needs Clang and runs in Linux CI; MinGW cannot run it. Standing rules (Part 3A) apply.
 GOAL: One audited set of validators used by every entry point.
 INSTRUCTIONS:
 1. Centralize validators for paths (normalization, traversal, reserved names, length, symlink policy), URLs (scheme allow-list, userinfo, IDN/homograph display, port/host rules), and archive extraction (zip-slip, bombs, symlinks).
@@ -2819,6 +2936,7 @@ COMMIT: feat(security): centralize and audit input validators
 
 ````text
 EXECUTE SLICE 132 — Fuzz harnesses   [Phase 11 | Needs: 131, 059, 119]
+SETUP NOTE (SECURITY): Reuse existing scanners and validators (hand-written Redaction scanner, central validators, boundary/pin checks); do not add a second engine for the same job. libFuzzer needs Clang and runs in Linux CI; MinGW cannot run it. Standing rules (Part 3A) apply.
 GOAL: Continuous fuzzing of app-owned parsers only.
 INSTRUCTIONS:
 1. Add libFuzzer (and optionally AFL++) harnesses for: M3U parser, playlist JSON, settings JSON, plugin manifest, URL/path validators, metadata normalizer, import archive reader, IPC frame decoder.
@@ -2838,9 +2956,10 @@ COMMIT: test(security): add fuzz harnesses for app-owned parsers
 
 ````text
 EXECUTE SLICE 133 — ASan/UBSan/TSan/LSan builds   [Phase 11 | Needs: 012]
+SETUP NOTE (SECURITY): Reuse existing scanners and validators (hand-written Redaction scanner, central validators, boundary/pin checks); do not add a second engine for the same job. libFuzzer needs Clang and runs in Linux CI; MinGW cannot run it. Standing rules (Part 3A) apply.
 GOAL: Memory and concurrency bugs fail CI.
 INSTRUCTIONS:
-1. Add CMake presets and CI jobs for ASan+UBSan, TSan, and LSan (where supported) on Linux, plus MSVC ASan on Windows and Apple Clang sanitizers on macOS where practical.
+1. Add CMake presets and CI jobs for ASan+UBSan, TSan, and LSan (where supported) on Linux, plus MSVC ASan on Windows and Apple Clang sanitizers on macOS where practical. Most of this already exists from Phase 2: asan/tsan presets and Linux CI jobs, tracked suppression files. Audit what exists, then add only what is missing (MSVC ASan if a Windows runner is used, macOS only if a runner is used, the nightly extended job).
 2. Maintain a minimal, reviewed suppression file; every suppression has an issue link, owner, and expiry date; third-party noise is suppressed narrowly by stack frame.
 3. Run the full unit/integration suite and the headless playback harness under sanitizers.
 4. Make failures actionable: symbolized stack traces uploaded as artifacts.
@@ -2857,9 +2976,10 @@ COMMIT: ci(quality): add sanitizer jobs
 
 ````text
 EXECUTE SLICE 134 — Static analysis CI   [Phase 11 | Needs: 011, 133]
+SETUP NOTE (SECURITY): Reuse existing scanners and validators (hand-written Redaction scanner, central validators, boundary/pin checks); do not add a second engine for the same job. libFuzzer needs Clang and runs in Linux CI; MinGW cannot run it. Standing rules (Part 3A) apply.
 GOAL: Enforced warning-free code with meaningful analysis.
 INSTRUCTIONS:
-1. Turn on AURORA_WARNINGS_AS_ERRORS in CI for first-party code; third-party headers are included as system includes.
+1. Turn on AURORA_WARNINGS_AS_ERRORS in CI for first-party code; third-party headers are included as system includes. Audit first: warnings-as-errors, clang-tidy (lint.sh), qmllint (0 warnings), the boundary checker, pin checks and action-pin verification already run in CI; add only the missing analyzers (cppcheck or CodeQL, gitleaks, REUSE/SPDX) and document what runs where.
 2. Run clang-tidy (full config) and cppcheck or CodeQL on PRs; baseline existing findings with a tracked burn-down rather than a blanket ignore.
 3. Add QML lint (`qmllint`) as a failing job, and Android lint + Kotlin detekt/ktlint.
 4. Add include-what-you-use or a header-hygiene check and the "forbidden include" guard from Slice 004.
@@ -2876,6 +2996,7 @@ COMMIT: ci(quality): enforce static analysis and warning policy
 
 ````text
 EXECUTE SLICE 135 — Engine failure recovery   [Phase 11 | Needs: 031, 092]
+SETUP NOTE (SECURITY): Reuse existing scanners and validators (hand-written Redaction scanner, central validators, boundary/pin checks); do not add a second engine for the same job. libFuzzer needs Clang and runs in Linux CI; MinGW cannot run it. Standing rules (Part 3A) apply.
 GOAL: Failures never corrupt state, and nothing phones home.
 INSTRUCTIONS:
 1. Implement an engine supervisor: detect engine failure/hang (watchdog on command responsiveness), reset state machine to Error/Idle, recreate the engine with backoff, and restore position where possible.
@@ -2895,6 +3016,7 @@ COMMIT: feat(reliability): add engine supervision and crash-safe recovery
 
 ````text
 EXECUTE SLICE 136 — Reproducible benchmarks   [Phase 11 | Needs: 044]
+SETUP NOTE (PERF): Benchmarks run on this PC with the hardware recorded; shared CI runners are never a performance gate. Use the Qt Quick profiler for UI work. Android measurements are BLOCKED until a device exists. Soak runs go overnight on this PC with user approval; CI runs a short seeded version. Standing rules (Part 3A) apply.
 GOAL: Measurement infrastructure; no marketing claims generated.
 INSTRUCTIONS:
 1. Build tools/benchmarks/ with scenarios: cold launch, time-to-first-frame, file-open latency, seek latency distribution, steady-state CPU/memory, dropped frames, UI scroll/interaction latency, battery (where measurable), library scan throughput.
@@ -2914,6 +3036,7 @@ COMMIT: feat(perf): add reproducible benchmark harness
 
 ````text
 EXECUTE SLICE 137 — QML/UI performance   [Phase 11 | Needs: 136, 090]
+SETUP NOTE (PERF): Benchmarks run on this PC with the hardware recorded; shared CI runners are never a performance gate. Use the Qt Quick profiler for UI work. Android measurements are BLOCKED until a device exists. Soak runs go overnight on this PC with user approval; CI runs a short seeded version. Standing rules (Part 3A) apply.
 GOAL: Fix only measured UI hotspots.
 INSTRUCTIONS:
 1. Profile with Qt Quick Profiler / QML scene-graph tracing: binding evaluation counts, scene-graph render time, model reset frequency, image decode, startup time.
@@ -2933,6 +3056,7 @@ COMMIT: perf(ui): optimize measured QML hotspots
 
 ````text
 EXECUTE SLICE 138 — Playback performance tuning   [Phase 11 | Needs: 136, 104]
+SETUP NOTE (PERF): Benchmarks run on this PC with the hardware recorded; shared CI runners are never a performance gate. Use the Qt Quick profiler for UI work. Android measurements are BLOCKED until a device exists. Soak runs go overnight on this PC with user approval; CI runs a short seeded version. Standing rules (Part 3A) apply.
 GOAL: Tune buffering and pipeline settings with evidence only.
 INSTRUCTIONS:
 1. Profile representative matrix: 1080p/4K x H.264/HEVC/AV1/VP9 x HW/SW decode x 24/30/60 fps on reference hardware per platform.
@@ -2952,6 +3076,7 @@ COMMIT: perf(playback): apply evidence-based tuning
 
 ````text
 EXECUTE SLICE 139 — Budgets & bounded eviction   [Phase 11 | Needs: 091, 138]
+SETUP NOTE (PERF): Benchmarks run on this PC with the hardware recorded; shared CI runners are never a performance gate. Use the Qt Quick profiler for UI work. Android measurements are BLOCKED until a device exists. Soak runs go overnight on this PC with user approval; CI runs a short seeded version. Standing rules (Part 3A) apply.
 GOAL: Every cache and queue has a defined ceiling.
 INSTRUCTIONS:
 1. Inventory all caches/queues: thumbnail cache, metadata cache, scan queues, engine demux cache, log buffers, UI image caches, event queues.
@@ -2971,6 +3096,7 @@ COMMIT: perf(core): add cache budgets and bounded eviction
 
 ````text
 EXECUTE SLICE 140 — Background & power policy   [Phase 11 | Needs: 067, 083, 139]
+SETUP NOTE (PERF): Benchmarks run on this PC with the hardware recorded; shared CI runners are never a performance gate. Use the Qt Quick profiler for UI work. Android measurements are BLOCKED until a device exists. Soak runs go overnight on this PC with user approval; CI runs a short seeded version. Standing rules (Part 3A) apply.
 GOAL: Do nothing when nothing is needed.
 INSTRUCTIONS:
 1. Audit all timers, watchers, animations, and background threads; each must have an owner and a stop condition tied to app/playback/visibility state.
@@ -2990,6 +3116,7 @@ COMMIT: perf(power): enforce background and battery policy
 
 ````text
 EXECUTE SLICE 141 — Soak testing   [Phase 11 | Needs: 133, 139]
+SETUP NOTE (PERF): Benchmarks run on this PC with the hardware recorded; shared CI runners are never a performance gate. Use the Qt Quick profiler for UI work. Android measurements are BLOCKED until a device exists. Soak runs go overnight on this PC with user approval; CI runs a short seeded version. Standing rules (Part 3A) apply.
 GOAL: Catch leaks and drift that short tests miss.
 INSTRUCTIONS:
 1. Build a soak runner executing randomized, seeded user-action sequences (open, seek, track switch, queue ops, fullscreen toggles, device change) against the headless and GUI builds.
@@ -3009,6 +3136,7 @@ COMMIT: test(reliability): add seeded soak test runner
 
 ````text
 EXECUTE SLICE 142 — Supply-chain CI gate   [Phase 11 | Needs: 003, 030, 128]
+SETUP NOTE (SECURITY): Reuse existing scanners and validators (hand-written Redaction scanner, central validators, boundary/pin checks); do not add a second engine for the same job. libFuzzer needs Clang and runs in Linux CI; MinGW cannot run it. Standing rules (Part 3A) apply.
 GOAL: New dependencies and CVEs surface automatically.
 INSTRUCTIONS:
 1. Generate a dependency inventory (C/C++ via lock/manifest, Gradle, Cargo, Python dev tools) with SPDX license ids and versions on every PR.
@@ -3034,6 +3162,7 @@ COMMIT: ci(security): add dependency vulnerability and license gate
 
 ````text
 EXECUTE SLICE 143 — i18n/l10n infrastructure   [Phase 12 | Needs: 057]
+SETUP NOTE (UI): QML lives in src/ui/qml (existing layout). qmllint must report 0 warnings exactly as CI runs it (-I build/<preset>/apps/desktop, .qmllint.ini, pragma ComponentBehavior: Bound where needed): run tools/scripts/lint.ps1 -QmlOnly before pushing. QML never references engine/mpv symbols (boundary check). After Slice 046 use theme tokens only (token lint). Headless UI tests use QT_QPA_PLATFORM=offscreen and also run on Linux CI; anything needing a real window/GL is labeled needs-hw;interactive-session-only and visibly excluded from CI. Standing rules (Part 3A) apply. Verify lupdate/lrelease availability in the installed Qt (MSYS2) and in the CI aqt install; do not assume tool names.
 GOAL: No hard-coded user-facing strings; plural-safe, extractable translations.
 INSTRUCTIONS:
 1. Adopt Qt's translation workflow (`qsTr`/`tr`, `lupdate`/`lrelease`, `.ts` files) wired into CMake (`qt_add_translations`); source language is English.
@@ -3053,6 +3182,7 @@ COMMIT: feat(i18n): add Qt translation workflow and language selection
 
 ````text
 EXECUTE SLICE 144 — Translation workflow & locale tests   [Phase 12 | Needs: 143]
+SETUP NOTE (UI): QML lives in src/ui/qml (existing layout). qmllint must report 0 warnings exactly as CI runs it (-I build/<preset>/apps/desktop, .qmllint.ini, pragma ComponentBehavior: Bound where needed): run tools/scripts/lint.ps1 -QmlOnly before pushing. QML never references engine/mpv symbols (boundary check). After Slice 046 use theme tokens only (token lint). Headless UI tests use QT_QPA_PLATFORM=offscreen and also run on Linux CI; anything needing a real window/GL is labeled needs-hw;interactive-session-only and visibly excluded from CI. Standing rules (Part 3A) apply.
 GOAL: Community-ready translation process with regression tests.
 INSTRUCTIONS:
 1. Add one complete non-English translation (e.g., a language with long words such as German) and one pseudo-locale (expanded/accented text) for layout testing.
@@ -3072,6 +3202,7 @@ COMMIT: feat(i18n): add first translation and locale regression tests
 
 ````text
 EXECUTE SLICE 145 — First-run & help   [Phase 12 | Needs: 057, 052]
+SETUP NOTE (UI): QML lives in src/ui/qml (existing layout). qmllint must report 0 warnings exactly as CI runs it (-I build/<preset>/apps/desktop, .qmllint.ini, pragma ComponentBehavior: Bound where needed): run tools/scripts/lint.ps1 -QmlOnly before pushing. QML never references engine/mpv symbols (boundary check). After Slice 046 use theme tokens only (token lint). Headless UI tests use QT_QPA_PLATFORM=offscreen and also run on Linux CI; anything needing a real window/GL is labeled needs-hw;interactive-session-only and visibly excluded from CI. Standing rules (Part 3A) apply.
 GOAL: Minimal onboarding that never blocks playback.
 INSTRUCTIONS:
 1. Implement a skippable first-run sheet (max 3 steps): how to open media, key controls/gestures, and privacy summary (what is stored, that nothing is sent).
@@ -3091,6 +3222,7 @@ COMMIT: feat(ui): add skippable onboarding and in-app help
 
 ````text
 EXECUTE SLICE 146 — User documentation   [Phase 12 | Needs: 145]
+SETUP NOTE (POST-MVP): Documentation/process slice; no code unless stated. Standing rules (Part 3A) apply.
 GOAL: Docs that match the shipped UI exactly.
 INSTRUCTIONS:
 1. Write docs/user/: Install (per platform), Quick start, Supported formats (qualified by build — generated from a build-info manifest, never hand-wavy), Playback controls, Subtitles, Audio, Library, Settings, Privacy, Troubleshooting, Uninstall and data removal.
@@ -3110,6 +3242,7 @@ COMMIT: docs(user): add user manual
 
 ````text
 EXECUTE SLICE 147 — Developer documentation   [Phase 12 | Needs: 146]
+SETUP NOTE (UI): QML lives in src/ui/qml (existing layout). qmllint must report 0 warnings exactly as CI runs it (-I build/<preset>/apps/desktop, .qmllint.ini, pragma ComponentBehavior: Bound where needed): run tools/scripts/lint.ps1 -QmlOnly before pushing. QML never references engine/mpv symbols (boundary check). After Slice 046 use theme tokens only (token lint). Headless UI tests use QT_QPA_PLATFORM=offscreen and also run on Linux CI; anything needing a real window/GL is labeled needs-hw;interactive-session-only and visibly excluded from CI. Standing rules (Part 3A) apply.
 GOAL: A fresh contributor can build and contribute.
 INSTRUCTIONS:
 1. Consolidate per-platform build guides (Windows, macOS, Linux, Android), dependency setup, test running, debugging (breakpoints, sanitizer, mpv logs), and profiling.
@@ -3129,6 +3262,7 @@ COMMIT: docs(contributor): add developer documentation
 
 ````text
 EXECUTE SLICE 148 — Visual & motion polish   [Phase 12 | Needs: 046, 055]
+SETUP NOTE (UI): QML lives in src/ui/qml (existing layout). qmllint must report 0 warnings exactly as CI runs it (-I build/<preset>/apps/desktop, .qmllint.ini, pragma ComponentBehavior: Bound where needed): run tools/scripts/lint.ps1 -QmlOnly before pushing. QML never references engine/mpv symbols (boundary check). After Slice 046 use theme tokens only (token lint). Headless UI tests use QT_QPA_PLATFORM=offscreen and also run on Linux CI; anything needing a real window/GL is labeled needs-hw;interactive-session-only and visibly excluded from CI. Standing rules (Part 3A) apply.
 GOAL: Consistency and calm — nothing that obscures playback.
 INSTRUCTIONS:
 1. Audit visual consistency against tokens: spacing, typography, icon sizes, corner radii, elevation, color roles across all screens and themes.
@@ -3148,6 +3282,7 @@ COMMIT: feat(ui): polish visuals and enforce motion policy
 
 ````text
 EXECUTE SLICE 149 — Accessibility audit 2   [Phase 12 | Needs: 148, 117]
+SETUP NOTE (UI): QML lives in src/ui/qml (existing layout). qmllint must report 0 warnings exactly as CI runs it (-I build/<preset>/apps/desktop, .qmllint.ini, pragma ComponentBehavior: Bound where needed): run tools/scripts/lint.ps1 -QmlOnly before pushing. QML never references engine/mpv symbols (boundary check). After Slice 046 use theme tokens only (token lint). Headless UI tests use QT_QPA_PLATFORM=offscreen and also run on Linux CI; anything needing a real window/GL is labeled needs-hw;interactive-session-only and visibly excluded from CI. Standing rules (Part 3A) apply.
 GOAL: Verify the complete app, not just the player screen.
 INSTRUCTIONS:
 1. Re-audit all screens (library, preferences, plugins, onboarding, dialogs, Android) against WCAG 2.2 AA relevant criteria and platform guidelines.
@@ -3173,6 +3308,7 @@ COMMIT: feat(a11y): complete second accessibility audit and fixes
 
 ````text
 EXECUTE SLICE 150 — SBOM & third-party notices   [Phase 13 | Needs: 142, 128]
+SETUP NOTE (RELEASE): No certificates or accounts exist. Dry-run signing with throwaway test certificates only; never request or store secrets in the repo or chat. Items needing user accounts (Authenticode, Apple Developer ID, Play signing) are BLOCKED until provided via CI secrets. Slice 157 also needs the license decision (003), the name/trademark check (002), and an LGPL/GPL audit of the actual mpv/ffmpeg binaries shipped (MSYS2 builds may carry GPL components; verify). Standing rules (Part 3A) apply.
 GOAL: Every shipped binary is accounted for.
 INSTRUCTIONS:
 1. Generate an SBOM (SPDX and/or CycloneDX) for each release artifact (per platform/ABI), including transitive native dependencies, fonts, and icons.
@@ -3192,6 +3328,7 @@ COMMIT: chore(release): add SBOM and third-party notices generation
 
 ````text
 EXECUTE SLICE 151 — Build reproducibility   [Phase 13 | Needs: 150]
+SETUP NOTE (RELEASE): No certificates or accounts exist. Dry-run signing with throwaway test certificates only; never request or store secrets in the repo or chat. Items needing user accounts (Authenticode, Apple Developer ID, Play signing) are BLOCKED until provided via CI secrets. Slice 157 also needs the license decision (003), the name/trademark check (002), and an LGPL/GPL audit of the actual mpv/ffmpeg binaries shipped (MSYS2 builds may carry GPL components; verify). Standing rules (Part 3A) apply.
 GOAL: Understand and reduce nondeterminism.
 INSTRUCTIONS:
 1. Pin toolchains, SDKs, dependency versions/hashes, and container images by digest; build in a clean, documented environment.
@@ -3211,6 +3348,7 @@ COMMIT: build(release): improve and document build reproducibility
 
 ````text
 EXECUTE SLICE 152 — Release signing   [Phase 13 | Needs: 073, 075, 077, 062]
+SETUP NOTE (RELEASE): No certificates or accounts exist. Dry-run signing with throwaway test certificates only; never request or store secrets in the repo or chat. Items needing user accounts (Authenticode, Apple Developer ID, Play signing) are BLOCKED until provided via CI secrets. Slice 157 also needs the license decision (003), the name/trademark check (002), and an LGPL/GPL audit of the actual mpv/ffmpeg binaries shipped (MSYS2 builds may carry GPL components; verify). Standing rules (Part 3A) apply.
 GOAL: A secure, documented signing procedure; keys never in the repo.
 INSTRUCTIONS:
 1. Document signing for each platform: Windows (Authenticode/MSIX with HSM or cloud signing), macOS (Developer ID + notarization + stapling), Linux (GPG-signed repos/Flatpak signatures), Android (Play App Signing / upload key, v2/v3 signatures).
@@ -3230,6 +3368,7 @@ COMMIT: docs(release): add signing strategy and CI signing pipeline
 
 ````text
 EXECUTE SLICE 153 — Install/upgrade/uninstall matrix   [Phase 13 | Needs: 152]
+SETUP NOTE (RELEASE): No certificates or accounts exist. Dry-run signing with throwaway test certificates only; never request or store secrets in the repo or chat. Items needing user accounts (Authenticode, Apple Developer ID, Play signing) are BLOCKED until provided via CI secrets. Slice 157 also needs the license decision (003), the name/trademark check (002), and an LGPL/GPL audit of the actual mpv/ffmpeg binaries shipped (MSYS2 builds may carry GPL components; verify). Standing rules (Part 3A) apply.
 GOAL: Data retention and upgrade paths verified on every platform.
 INSTRUCTIONS:
 1. Define the user-data retention policy: what uninstall removes, what it keeps (and offers to remove), and where data lives (reference DATA_LOCATIONS.md).
@@ -3249,6 +3388,7 @@ COMMIT: test(release): add installer upgrade and uninstall matrix
 
 ````text
 EXECUTE SLICE 154 — Update notification design   [Phase 13 | Needs: 152, 129]
+SETUP NOTE (RELEASE): No certificates or accounts exist. Dry-run signing with throwaway test certificates only; never request or store secrets in the repo or chat. Items needing user accounts (Authenticode, Apple Developer ID, Play signing) are BLOCKED until provided via CI secrets. Slice 157 also needs the license decision (003), the name/trademark check (002), and an LGPL/GPL audit of the actual mpv/ffmpeg binaries shipped (MSYS2 builds may carry GPL components; verify). Standing rules (Part 3A) apply.
 GOAL: Privacy-preserving, tamper-resistant updates — or none.
 INSTRUCTIONS:
 1. Decide the update strategy per channel: package managers/stores for most platforms; optional in-app "check for updates" that only notifies (no silent install).
@@ -3268,6 +3408,7 @@ COMMIT: feat(release): add opt-in signed update notification
 
 ````text
 EXECUTE SLICE 155 — RC gate   [Phase 13 | Needs: 150, 153, 129, 149]
+SETUP NOTE (RELEASE): No certificates or accounts exist. Dry-run signing with throwaway test certificates only; never request or store secrets in the repo or chat. Items needing user accounts (Authenticode, Apple Developer ID, Play signing) are BLOCKED until provided via CI secrets. Slice 157 also needs the license decision (003), the name/trademark check (002), and an LGPL/GPL audit of the actual mpv/ffmpeg binaries shipped (MSYS2 builds may carry GPL components; verify). Standing rules (Part 3A) apply.
 GOAL: An automated gate that blocks release on critical failures.
 INSTRUCTIONS:
 1. Define the gate checklist: CI green on all platforms, full test suite, sanitizer/fuzz/static jobs, supported-platform smoke tests, license audit + SBOM, security review (threat-model delta), performance report vs baseline, accessibility check, known-issues list, release notes.
@@ -3287,6 +3428,7 @@ COMMIT: ci(release): add release-candidate quality gate
 
 ````text
 EXECUTE SLICE 156 — Templates & release-note structure   [Phase 13 | Needs: 130, 107]
+SETUP NOTE (RELEASE): No certificates or accounts exist. Dry-run signing with throwaway test certificates only; never request or store secrets in the repo or chat. Items needing user accounts (Authenticode, Apple Developer ID, Play signing) are BLOCKED until provided via CI secrets. Slice 157 also needs the license decision (003), the name/trademark check (002), and an LGPL/GPL audit of the actual mpv/ffmpeg binaries shipped (MSYS2 builds may carry GPL components; verify). Standing rules (Part 3A) apply.
 GOAL: Actionable reports without collecting sensitive data.
 INSTRUCTIONS:
 1. Add issue forms: Bug report, Feature request, Playback compatibility report, Security report (pointing to private channel), Translation issue.
@@ -3306,6 +3448,7 @@ COMMIT: docs(community): add issue templates and release-note structure
 
 ````text
 EXECUTE SLICE 157 — MVP release   [Phase 13 | Needs: 155, 156, all MVP slices]
+SETUP NOTE (RELEASE): No certificates or accounts exist. Dry-run signing with throwaway test certificates only; never request or store secrets in the repo or chat. Items needing user accounts (Authenticode, Apple Developer ID, Play signing) are BLOCKED until provided via CI secrets. Slice 157 also needs the license decision (003), the name/trademark check (002), and an LGPL/GPL audit of the actual mpv/ffmpeg binaries shipped (MSYS2 builds may carry GPL components; verify). Standing rules (Part 3A) apply.
 GOAL: Publish only when every MVP criterion is met.
 INSTRUCTIONS:
 1. Walk the MVP must-have list (blueprint §1.3) item by item and attach evidence (test, doc, or artifact) for each; any unmet item blocks the release.
@@ -3331,6 +3474,7 @@ COMMIT: chore(release): publish MVP v<version>
 
 ````text
 EXECUTE SLICE 158 — User-submitted compatibility reports   [Phase 14 | Needs: 157]
+SETUP NOTE (POST-MVP): Documentation/process slice; no code unless stated. Standing rules (Part 3A) apply.
 GOAL: Learn from real hardware without telemetry.
 INSTRUCTIONS:
 1. Add an in-app "Report a playback problem" flow that builds a redacted diagnostic bundle locally and shows the exact contents before anything leaves the device.
@@ -3350,6 +3494,7 @@ COMMIT: feat(feedback): add privacy-respecting compatibility reporting
 
 ````text
 EXECUTE SLICE 159 — Triage rubric & ranked backlog   [Phase 14 | Needs: 157]
+SETUP NOTE (POST-MVP): Documentation/process slice; no code unless stated. Standing rules (Part 3A) apply.
 GOAL: Core quality outranks feature popularity.
 INSTRUCTIONS:
 1. Define a scoring rubric: user impact, playback reliability impact, platform coverage, maintenance cost, security/privacy risk, alignment with principles; weights documented.
@@ -3369,6 +3514,7 @@ COMMIT: docs(roadmap): add prioritization rubric and ranked backlog
 
 ````text
 EXECUTE SLICE 160 — Contributor onboarding   [Phase 14 | Needs: 147]
+SETUP NOTE (POST-MVP): Documentation/process slice; no code unless stated. Standing rules (Part 3A) apply.
 GOAL: A newcomer can pick a task and land a PR.
 INSTRUCTIONS:
 1. Curate "good first issue" and "help wanted" issues with clear scope, files, acceptance, and test guidance; maintain a minimum pool.
@@ -3388,6 +3534,7 @@ COMMIT: docs(community): improve contributor onboarding and ownership
 
 ````text
 EXECUTE SLICE 161 — Parity matrix   [Phase 14 | Needs: 157]
+SETUP NOTE (POST-MVP): Documentation/process slice; no code unless stated. Standing rules (Part 3A) apply.
 GOAL: Document what differs across platforms and why.
 INSTRUCTIONS:
 1. Build a feature x platform matrix (Windows/macOS/Linux/Android): playback, HW decode APIs, subtitles, library, network, PiP, media keys, file access, packaging, accessibility.
@@ -3407,6 +3554,7 @@ COMMIT: docs(release): add platform parity audit
 
 ````text
 EXECUTE SLICE 162 — Evidence-based roadmap   [Phase 14 | Needs: 158, 159, 161]
+SETUP NOTE (POST-MVP): Documentation/process slice; no code unless stated. Standing rules (Part 3A) apply.
 GOAL: Decide what's next from data, not feature count.
 INSTRUCTIONS:
 1. Collect evidence: measured performance vs targets, crash/bug trends, compatibility reports, parity gaps, maintainability metrics (build time, test flakiness, dependency age), community needs.
@@ -3420,6 +3568,411 @@ ACCEPTANCE:
 - [ ] Roadmap is evidence-based and clearly separates committed from exploratory work; claims audited.
 VERIFY: roadmap PR with linked evidence
 COMMIT: docs(roadmap): publish evidence-based roadmap review
+````
+
+---
+
+# Part 6 — Addendum slices (163–179): features added after the first playable milestone
+
+These 17 slices cover features requested after the original 162 were written. **Numbers are append-only so nothing is renumbered**; each slice says where in the execution order it belongs (**Insert after**). Run it at that point, not at the end. The standing rules in Part 3A apply to every slice.
+
+| Slice | Feature | Insert after | Needs |
+|---|---|---|---|
+| 163 | Video geometry: aspect modes, rotate/flip, zoom/pan/crop | 100 | 043, 061, 100 |
+| 164 | Desktop window modes: borderless, always-on-top, mini-player | 054 | 053, 054 |
+| 165 | Audio output: channel downmix, passthrough | 081 | 037, 081 |
+| 166 | Screenshot / frame export | 107 | 043, 107 |
+| 167 | Seek-preview thumbnail generator and cache | 091 | 044, 091 |
+| 168 | Seek-preview popup and chapter thumbnails | 096 | 049, 096, 167 |
+| 169 | Per-file memory (speed, volume, tracks, delays, geometry) | 092 | 038, 040, 092 |
+| 170 | Shows grouping, per-show preferences, next-episode autoplay | 094 | 093, 094, 169 |
+| 171 | Collections, tags, favorites | 093 | 085, 093 |
+| 172 | Portable mode | 073 | 025, 073 |
+| 173 | Custom URI scheme (aurora://), opt-in | 131 | 079, 080, 108, 131 |
+| 174 | Sleep timer and end-of-playback actions | 083 | 037, 083 |
+| 175 | Audio-only mode | 098 | 038, 048 |
+| 176 | User themes (data-only), accent color, density | 057 | 046, 057 |
+| 177 | Render quality profiles | 102 | 042, 102 |
+| 178 | Stream quality selection (HLS/DASH variants) | 112 | 107, 112 |
+| 179 | Multiple windows: design record only | 162 | 080, 157 |
+
+### Slice 163 — Video geometry: aspect, rotate/flip, zoom/pan/crop
+
+````text
+EXECUTE SLICE 163 — Video geometry   [Addendum | Needs: 043, 061, 100 | Insert after: 100]
+SETUP NOTE (ENGINE): Unit-test logic mock-first. Verify real behavior with PlaybackScenario headless scenarios (vo=null/ao=null; generated fixtures added to tools/fixtures/generate.py + manifest). Capability detection decides what the UI shows: unsupported = disabled, never faked. Check mpv 0.42 option/property/command names against the installed mpv, not memory. The Linux CI mpv has no Lua, so treat "option not found" per feature with capability flags. Standing rules (Part 3A) apply.
+GOAL: Aspect-ratio modes, rotation/flip, and zoom/pan/crop through one validated model, with capability-gated UI.
+INSTRUCTIONS:
+1. Define a pure domain `VideoGeometry` model: aspect mode (Original, Fit, Fill, Stretch, Crop, 16:9, 4:3, Custom ratio), rotation (0/90/180/270), flipH, flipV, zoom (bounded), pan offsets (bounded), and an optional crop rectangle; validators reject NaN, infinity, negative sizes, and out-of-range values with typed errors, and reset restores defaults.
+2. Map the model to engine properties only inside src/playback/mpv. Look up each property/filter name for aspect override, rotation, flips, zoom, pan, and crop in the installed mpv 0.42 documentation or `mpv --list-properties` output and show the evidence; flips and crop may need a video filter, and the Linux CI build of mpv may differ from Windows, so set a capability flag per feature instead of assuming.
+3. The video was recently found rendering upside down because of a render-path flip. Make sure user flips and rotation compose correctly with that fix: add a generated asymmetric test pattern fixture (distinct corners) and an orientation check for each flip/rotation combination (needs-hw;interactive-session-only for the on-screen part, a headless property round-trip for the rest).
+4. Expose set/reset geometry on the service and view model with echo suppression (same pattern as Slice 037), and add the aspect/rotate/zoom entries to the existing context menu from Slice 061 (QML, theme tokens only, qmllint 0 warnings); unsupported options are disabled with an explanation, never faked.
+5. Define limits and API for later users: pan is clamped so the video can never leave the viewport entirely, zoom has documented min/max, and the API is what Android pinch-zoom (Slice 068) will call; do not implement gestures here.
+6. Tests: validator and composition unit tests (mock-first), a headless scenario on real mpv proving the properties are applied and read back, and the orientation checks from step 3.
+NOT IN SCOPE: gestures, per-file persistence (Slice 169), render quality (Slice 177).
+ACCEPTANCE:
+- [ ] All geometry values validate; invalid input is rejected with typed errors.
+- [ ] Properties are applied on real mpv (headless scenario) and unsupported ones are capability-disabled.
+- [ ] Flip/rotate combinations render with the correct orientation (evidence from the asymmetric pattern).
+- [ ] qmllint 0 warnings; CTest counts before/after stated; CI green (I will confirm).
+VERIFY: `ctest --preset dev-debug -R geometry --output-on-failure` then the full ctest and the pre-push checklist.
+COMMIT: feat(playback): add video geometry controls
+````
+
+### Slice 164 — Desktop window modes: borderless, always-on-top, mini-player
+
+````text
+EXECUTE SLICE 164 — Desktop window modes   [Addendum | Needs: 053, 054 | Insert after: 054]
+SETUP NOTE (UI): QML lives in src/ui/qml (existing layout). qmllint must report 0 warnings exactly as CI runs it (-I build/<preset>/apps/desktop, .qmllint.ini, pragma ComponentBehavior: Bound where needed): run tools/scripts/lint.ps1 -QmlOnly before pushing. QML never references engine/mpv symbols (boundary check). After Slice 046 use theme tokens only (token lint). Headless UI tests use QT_QPA_PLATFORM=offscreen and also run on Linux CI; anything needing a real window/GL is labeled needs-hw;interactive-session-only and visibly excluded from CI. Standing rules (Part 3A) apply.
+GOAL: Borderless, always-on-top, and a small mini-player window, without breaking rendering or playback.
+INSTRUCTIONS:
+1. Add a window-mode model (normal, borderless, always-on-top flag, mini-player) to the settings/UI state with validated, persisted geometry per mode (reuse the geometry validation from Slice 054) and defaults that keep the current behavior.
+2. Implement the modes through Qt window flags; verify in the Qt 6.12 documentation which flags exist and which platform limits apply (for example always-on-top is not reliable on Wayland) and record that in a platform table instead of promising it everywhere.
+3. Changing flags can recreate the native window: prove with the render resource counters from Slice 043 that the render context is either preserved or recreated cleanly, and that playback resumes at the same position (headless counter test with the fake renderer, windowed check needs-hw;interactive-session-only).
+4. Build the mini-player as the desktop picture-in-picture equivalent (small, minimal chrome, overlay controls, remembers its own geometry) and document that it is not an OS-native PiP window.
+5. Register the actions in the Action registry with default shortcuts, menu entries, and accessible names; everything must work by keyboard alone, and tokens-only QML with qmllint 0 warnings.
+6. Tests: settings validation and state logic headless (also on Linux CI), windowed behavior needs-hw, and a docs/architecture/WINDOWING.md listing Windows (tested here), Linux and macOS (untested unless proven in CI).
+NOT IN SCOPE: Android PiP (Slice 070), multiple windows (Slice 179), native macOS PiP.
+ACCEPTANCE:
+- [ ] Each mode can be entered and left by mouse and keyboard, and geometry is restored.
+- [ ] Render counters show no leak and playback position is preserved across mode changes.
+- [ ] Platform limits are documented honestly; untested platforms are labeled.
+- [ ] qmllint 0 warnings; CTest counts stated; CI green (I will confirm).
+VERIFY: `ctest --preset dev-debug -R window_modes --output-on-failure` then the full ctest and the pre-push checklist.
+COMMIT: feat(ui): add desktop window modes and mini-player
+````
+
+### Slice 165 — Audio output: channel downmix and passthrough
+
+````text
+EXECUTE SLICE 165 — Audio downmix & passthrough   [Addendum | Needs: 037, 081 | Insert after: 081]
+SETUP NOTE (ENGINE): Unit-test logic mock-first. Verify real behavior with PlaybackScenario headless scenarios (vo=null/ao=null; generated fixtures added to tools/fixtures/generate.py + manifest). Capability detection decides what the UI shows: unsupported = disabled, never faked. Check mpv 0.42 option/property/command names against the installed mpv, not memory. The Linux CI mpv has no Lua, so treat "option not found" per feature with capability flags. Standing rules (Part 3A) apply.
+GOAL: Stereo downmix and opt-in passthrough with explicit rules for what each disables.
+INSTRUCTIONS:
+1. Define `AudioOutputConfig` (target channel layout: Auto/Stereo/other layouts the engine supports, downmix normalize on/off, passthrough formats opt-in list) with validation and conservative defaults (passthrough off); look up the mpv 0.42 option names in the installed documentation and show the evidence.
+2. Write the interaction table in code and docs: passthrough versus equalizer (Slice 099), loudness (Slice 105), volume boost, speed other than 1.0, and software volume; the service must disable the conflicting feature with a visible notice, never silently.
+3. Combine with device selection (Slice 081): passthrough is only attempted when the user enables it, and a failure (device refuses, format unsupported) falls back to decoded PCM with a non-modal notice; add a fault-injection test for the fallback path.
+4. Expose the config through the service and view model with capability gating and persistence, and show clear labels that passthrough bypasses volume control.
+5. Tests: mock-first validation and interaction-table tests; a headless real-mpv scenario that downmixes a generated 5.1 fixture to stereo and verifies the property and output channel count where the engine reports it; passthrough cannot run headless.
+6. Passthrough needs real hardware (an AV receiver or HDMI device): write docs/qa/AUDIO_PASSTHROUGH.md as a checklist the user runs, and mark that acceptance item BLOCKED until the user supplies the results.
+NOT IN SCOPE: spatial audio, per-device EQ profiles, Android audio routing.
+ACCEPTANCE:
+- [ ] Downmix applies and is verified on a 5.1 fixture; invalid config is rejected.
+- [ ] Interaction table is implemented and tested; conflicts produce notices.
+- [ ] Passthrough fallback to PCM is tested via fault injection; real passthrough is BLOCKED pending user hardware results.
+- [ ] CTest counts stated; CI green (I will confirm).
+VERIFY: `ctest --preset dev-debug -R audio_output --output-on-failure` then the full ctest and the pre-push checklist.
+COMMIT: feat(playback): add audio downmix and passthrough controls
+````
+
+### Slice 166 — Screenshot and frame export
+
+````text
+EXECUTE SLICE 166 — Frame export   [Addendum | Needs: 043, 107 | Insert after: 107]
+SETUP NOTE (ENGINE): Unit-test logic mock-first. Verify real behavior with PlaybackScenario headless scenarios (vo=null/ao=null; generated fixtures added to tools/fixtures/generate.py + manifest). Capability detection decides what the UI shows: unsupported = disabled, never faked. Check mpv 0.42 option/property/command names against the installed mpv, not memory. The Linux CI mpv has no Lua, so treat "option not found" per feature with capability flags. Standing rules (Part 3A) apply.
+GOAL: Save the current frame as PNG or JPEG, safely and without blocking the UI.
+INSTRUCTIONS:
+1. Define `IFrameExporter` in the app layer and implement it in the mpv adapter; verify the mpv 0.42 screenshot command names and modes (video only, with subtitles, window) in the installed documentation and show the evidence; set a capability flag when unavailable.
+2. Support PNG and JPEG with a validated JPEG quality setting, an option to include or exclude subtitles, and the current playback position stored in the result for the notification.
+3. Output location comes from a user-chosen folder through the existing file-picker abstraction or a validated default; build the file name from a sanitized title plus timestamp, reject traversal and reserved names, define the overwrite policy, and never log the full path.
+4. Run the export asynchronously with typed errors for permission, disk-full, and engine failures; on Android the destination must use scoped storage (SAF/MediaStore), which is documented and marked BLOCKED until device testing.
+5. Add the shortcut and menu entry through the Action registry and a non-blocking confirmation with an "open folder" action that goes through a platform abstraction (no shell strings).
+6. Tests: filename sanitization property tests, a fake exporter for the service and UI, and a headless real-mpv scenario that exports a frame of a generated fixture and checks image size and a few pixels.
+NOT IN SCOPE: video clip export, GIF, batch export, editing.
+ACCEPTANCE:
+- [ ] PNG and JPEG frames are written correctly (verified on a fixture); subtitle option works.
+- [ ] Hostile file names and paths are rejected; no raw paths in logs.
+- [ ] Failures are typed and non-modal; Android destination is documented and BLOCKED.
+- [ ] CTest counts stated; CI green (I will confirm).
+VERIFY: `ctest --preset dev-debug -R frame_export --output-on-failure` then the full ctest and the pre-push checklist.
+COMMIT: feat(playback): add screenshot and frame export
+````
+
+### Slice 167 — Seek-preview thumbnail generator and cache
+
+````text
+EXECUTE SLICE 167 — Preview thumbnail generator   [Addendum | Needs: 044, 091 | Insert after: 091]
+SETUP NOTE (ENGINE): Unit-test logic mock-first. Verify real behavior with PlaybackScenario headless scenarios (vo=null/ao=null; generated fixtures added to tools/fixtures/generate.py + manifest). Capability detection decides what the UI shows: unsupported = disabled, never faked. Check mpv 0.42 option/property/command names against the installed mpv, not memory. The Linux CI mpv has no Lua, so treat "option not found" per feature with capability flags. Standing rules (Part 3A) apply.
+GOAL: Fast, bounded, cancelable preview thumbnails for scrubbing, without disturbing playback.
+INSTRUCTIONS:
+1. Decide how to decode preview frames by measurement, not preference: compare a second headless mpv handle with screenshot-raw seeking against an ffmpeg-based extraction worker on the generated fixtures (latency per thumbnail, CPU, memory), record the numbers in an ADR, and keep the main playback engine untouched.
+2. Define `IThumbnailProvider` (request media id, timestamp, size; async result; cancelable) with coalescing so a fast scrub only decodes the latest request, bounded concurrency (1 or 2 workers), and per-request timeouts.
+3. Reuse the Slice 091 cache infrastructure for a bounded memory LRU plus an optional disk cache (content-addressed key = file fingerprint + time bucket + size), with eviction, invalidation on file change, and a privacy setting that disables the disk cache.
+4. Choose a time-bucket strategy (thumbnails every N seconds scaled by duration) with lazy generation on hover and optional background pre-generation only while idle; everything stops when the app is inactive, minimized, or the feature is disabled (Slice 140 policy); network streams are excluded by default.
+5. Treat media as untrusted: decode in the worker with timeouts and memory caps, cache failures negatively with expiry, and never let a decoder crash take down the app.
+6. Tests: mock provider tests for cancellation, coalescing and eviction (also on Linux CI), a headless real-media test that extracts correct frames from fixtures with a pixel check, and a bounded-memory test; clean up temp files.
+NOT IN SCOPE: the popup UI (Slice 168), library thumbnails (Slice 091 already covers them), online artwork.
+ACCEPTANCE:
+- [ ] The ADR records measured numbers for both options and the chosen one.
+- [ ] Rapid scrubbing results in canceled or coalesced requests, never a backlog.
+- [ ] Memory and disk caches stay under their configured limits; disabling the setting writes nothing.
+- [ ] CTest counts stated; CI green (I will confirm).
+VERIFY: `ctest --preset dev-debug -R preview_thumbs --output-on-failure` then the full ctest and the pre-push checklist.
+COMMIT: feat(catalog): add bounded preview thumbnail provider
+````
+
+### Slice 168 — Seek-preview popup and chapter thumbnails
+
+````text
+EXECUTE SLICE 168 — Seek preview UI   [Addendum | Needs: 049, 096, 167 | Insert after: 096]
+SETUP NOTE (UI): QML lives in src/ui/qml (existing layout). qmllint must report 0 warnings exactly as CI runs it (-I build/<preset>/apps/desktop, .qmllint.ini, pragma ComponentBehavior: Bound where needed): run tools/scripts/lint.ps1 -QmlOnly before pushing. QML never references engine/mpv symbols (boundary check). After Slice 046 use theme tokens only (token lint). Headless UI tests use QT_QPA_PLATFORM=offscreen and also run on Linux CI; anything needing a real window/GL is labeled needs-hw;interactive-session-only and visibly excluded from CI. Standing rules (Part 3A) apply.
+GOAL: A thumbnail popup above the timeline while hovering or scrubbing, plus thumbnails in the chapter list.
+INSTRUCTIONS:
+1. Build a SeekPreview QML component that shows a thumbnail, the timestamp, and the chapter title above the pointer position on the scrubber; it clamps inside the window at the edges, mirrors correctly in RTL, and uses theme tokens only.
+2. Wire hover and drag in the scrubber (Slice 049) through the view model, not the engine: debounce the requests, show a placeholder while loading, and fall back to a timestamp-only preview when thumbnails are disabled or unavailable.
+3. Show per-chapter thumbnails in the chapter list panel (Slice 096) using the same provider and the same cache.
+4. Accessibility: the preview is visual only; keyboard seeking announces the timestamp and chapter through the existing accessible mechanism without announcing on every hover event, and reduced-motion settings are honored.
+5. Add the settings (enabled, size, disabled by default for network streams) and make sure privacy settings are respected.
+6. Tests: view-model logic and edge clamping headless offscreen (also on Linux CI), qmllint 0 warnings, and a windowed visual check labeled needs-hw;interactive-session-only.
+NOT IN SCOPE: thumbnail generation (Slice 167), storyboard formats from streaming services.
+ACCEPTANCE:
+- [ ] The popup follows the pointer, never overflows the window, and degrades to a timestamp when no thumbnail exists.
+- [ ] Chapter thumbnails appear in the list; disabled mode shows none and generates none.
+- [ ] qmllint 0 warnings; token lint passes; CTest counts stated; CI green (I will confirm).
+VERIFY: `ctest --preset dev-debug -R seek_preview --output-on-failure`; `tools/scripts/lint.ps1 -QmlOnly -BuildDir build/dev-debug`
+COMMIT: feat(ui): add seek preview popup and chapter thumbnails
+````
+
+### Slice 169 — Per-file memory
+
+````text
+EXECUTE SLICE 169 — Per-file playback memory   [Addendum | Needs: 038, 040, 092 | Insert after: 092]
+SETUP NOTE (CATALOG): Tests use in-memory or temp-dir SQLite. Record the exact SQLite versions on Windows (MSYS2) and Linux CI by command output, keep them identical (pin; ADR), and verify FTS5 on both before relying on it. Nothing is stored when history is off. Standing rules (Part 3A) apply.
+GOAL: Remember speed, volume, tracks, delays, and geometry per file, only when the user wants it.
+INSTRUCTIONS:
+1. Define a `PlaybackPreferences` domain type per media item (speed, volume, audio and subtitle choice, subtitle/audio delay, aspect/geometry when Slice 163 exists), each field opt-in through settings ("remember per file"), stored sparsely (only values that differ from defaults).
+2. Store the preferences in the catalog (schema migration with a test) keyed by item identity/fingerprint with a locator fallback; nothing is stored when history is off, and the data is included in export/import (Slice 095).
+3. Document and test the precedence order: defaults, then show/folder preferences (Slice 170), then per-file preferences; apply them after the track list is known and reapply on TracksChanged.
+4. Remember tracks by language, title, and index heuristics, never by raw stream id, so a file with reordered tracks does not select the wrong one; add tests with stale-id cases.
+5. Save on stop, end, and background with throttling, flush on shutdown, and provide clear controls (per item, per folder, all) wired to the Privacy settings page.
+6. Tests: mock-first precedence and matching tests, history-off writes nothing, migration test from the previous schema, and a headless real-mpv scenario that reopens a fixture and sees the saved speed, volume, and subtitle track applied.
+NOT IN SCOPE: show-level logic (Slice 170), cross-device sync.
+ACCEPTANCE:
+- [ ] Saved preferences apply on reopen in the documented precedence order.
+- [ ] Reordered or missing tracks never apply a wrong selection.
+- [ ] History off means no preference rows are written; clear controls delete them.
+- [ ] CTest counts stated; CI green (I will confirm).
+VERIFY: `ctest --preset dev-debug -R per_file_prefs --output-on-failure` then the full ctest and the pre-push checklist.
+COMMIT: feat(catalog): add per-file playback preference memory
+````
+
+### Slice 170 — Shows, per-show preferences, next-episode autoplay
+
+````text
+EXECUTE SLICE 170 — Shows and autoplay   [Addendum | Needs: 093, 094, 169 | Insert after: 094]
+SETUP NOTE (CATALOG): Tests use in-memory or temp-dir SQLite. Record the exact SQLite versions on Windows (MSYS2) and Linux CI by command output, keep them identical (pin; ADR), and verify FTS5 on both before relying on it. Nothing is stored when history is off. Standing rules (Part 3A) apply.
+GOAL: Group episodes into shows, apply show-level preferences, and continue to the next episode predictably.
+INSTRUCTIONS:
+1. Group by folder by default, with optional filename parsing (SxxExx, 1x02, and similar) behind a setting; the parser is a pure, bounded function (no catastrophic backtracking) tested with Unicode, adversarial, and very long names.
+2. Store show-level preferences using the same fields as Slice 169 at show scope with lower precedence than per-file; users can override the grouping by merging or splitting shows, stored in the catalog with a migration test.
+3. Implement next-episode autoplay with numeric-aware natural ordering and a setting (off, ask, auto); when the queue ends, show a cancelable countdown overlay and honor repeat modes and the history-off setting.
+4. Handle gaps, specials, multi-part files, and duplicates with documented rules, and show a "continue watching" row in the library using the watch state from Slice 092 without extra per-row queries.
+5. The autoplay logic is a state machine driven by the test clock; the overlay is token-only QML with qmllint 0 warnings.
+6. Tests: parser corpus, ordering, autoplay state machine, precedence with Slice 169, and history-off behavior, all mock-first.
+NOT IN SCOPE: online metadata or poster lookup, subtitle downloading, cross-device sync.
+ACCEPTANCE:
+- [ ] Episodes group and order correctly on the test corpus, including hostile names.
+- [ ] Autoplay moves to the next episode per the setting and can be canceled.
+- [ ] Show-level preferences apply below per-file preferences.
+- [ ] qmllint 0 warnings; CTest counts stated; CI green (I will confirm).
+VERIFY: `ctest --preset dev-debug -R shows --output-on-failure` then the full ctest and the pre-push checklist.
+COMMIT: feat(catalog): add show grouping and next-episode autoplay
+````
+
+### Slice 171 — Collections, tags, and favorites
+
+````text
+EXECUTE SLICE 171 — Collections, tags, favorites   [Addendum | Needs: 085, 093 | Insert after: 093]
+SETUP NOTE (CATALOG): Tests use in-memory or temp-dir SQLite. Record the exact SQLite versions on Windows (MSYS2) and Linux CI by command output, keep them identical (pin; ADR), and verify FTS5 on both before relying on it. Nothing is stored when history is off. Standing rules (Part 3A) apply.
+GOAL: Let users organize media with favorites, tags, and manual collections.
+INSTRUCTIONS:
+1. Add a schema migration (with a migration test from the previous schema) for favorites, tags, and collections, and repository interfaces in domain terms with the SQLite implementation only in src/catalog.
+2. Tags are free text with length caps, Unicode normalization, and case-insensitive uniqueness; favorites are a toggle; decide in an ADR whether manual collections are separate from playlists or a playlist flag, and document the difference for users.
+3. Add the UI to filter by tag, favorite, and collection, with bulk tagging and full keyboard and screen-reader operation (tokens-only QML, qmllint 0 warnings).
+4. Integrate with search (Slice 093): tags are searchable or filterable using parameterized SQL only, and `EXPLAIN QUERY PLAN` shows the indexes are used.
+5. Include the new data in export/import (Slice 095) with the same validation limits, and make "delete all library data" remove it.
+6. Tests: migration, constraints, search, bulk operations, hostile tag strings, and a 100k-item performance check recorded in the PR.
+NOT IN SCOPE: smart/auto collections, sharing collections, cloud sync.
+ACCEPTANCE:
+- [ ] Favorites, tags, and collections persist, filter, and search correctly.
+- [ ] Migration and export/import round trips pass; hostile input is rejected or normalized.
+- [ ] Index use is shown with query plans; qmllint 0 warnings; CTest counts stated; CI green (I will confirm).
+VERIFY: `ctest --preset dev-debug -R tags --output-on-failure` then the full ctest and the pre-push checklist.
+COMMIT: feat(catalog): add favorites, tags, and collections
+````
+
+### Slice 172 — Portable mode
+
+````text
+EXECUTE SLICE 172 — Portable mode   [Addendum | Needs: 025, 073 | Insert after: 073]
+SETUP NOTE (PLATFORM): Per-OS adapters behind interfaces. Windows behavior is tested here; Linux is built in CI with fakes; macOS is untested or BLOCKED. Never mark an item MET from a different OS. Credential Manager (109) is testable on Windows; Secret Service/Keychain are untested. Standing rules (Part 3A) apply.
+GOAL: A portable build keeps all data next to the executable and never touches the system.
+INSTRUCTIONS:
+1. Define portable mode as a marker file next to the executable or a `--portable` command-line option, and resolve every data location (settings, database, caches, logs, themes) through IPlatformInfo so no module hardcodes a path; add a test that fails if any module resolves a path another way.
+2. In portable mode all data lives under a `data` folder next to the executable; check write permission at start and report a clear error for read-only locations (for example a locked USB stick) instead of silently falling back to the user profile.
+3. Handle removable media: library roots store a root id plus relative paths so a changed drive letter does not break the library, with documented behavior when a root is missing.
+4. Portable mode must not write to the registry or register file associations or URL schemes; keep the installer build and the portable zip clearly separated in the packaging output.
+5. Tests: path-resolver unit tests on temp directories, a "no writes outside the data folder" test with a fake file system or a file-write recorder, and a clean-folder run on this PC.
+6. Write docs/user/PORTABLE.md with how to create, move, back up, and delete a portable copy.
+NOT IN SCOPE: automatic migration between installed and portable modes beyond the existing export/import.
+ACCEPTANCE:
+- [ ] A portable run writes only inside its data folder (evidence from the test).
+- [ ] Read-only and missing-drive cases give clear errors.
+- [ ] No registry or association changes occur in portable mode.
+- [ ] CTest counts stated; CI green (I will confirm).
+VERIFY: `ctest --preset dev-debug -R portable --output-on-failure` then the full ctest and the pre-push checklist.
+COMMIT: feat(platform): add portable mode
+````
+
+### Slice 173 — Custom URI scheme (aurora://), opt-in
+
+````text
+EXECUTE SLICE 173 — aurora:// URI scheme   [Addendum | Needs: 079, 080, 108, 131 | Insert after: 131]
+SETUP NOTE (NETWORK): All tests run against a local controlled server; no internet or third-party services in tests. Threat model, consent, and off-by-default come before enabling any network feature. No credentials in logs. Verify which protocols the Windows mpv and the Linux CI mpv were built with — they differ. Standing rules (Part 3A) apply.
+GOAL: Open an https stream from a link, safely, only if the user enabled it.
+INSTRUCTIONS:
+1. Write the threat-model entry first (docs/security): any web page can trigger the scheme, so define the only allowed action (open an https URL), forbid local paths, extra arguments, and commands, and require a confirmation dialog showing the full host, with lookalike-character warnings from the central validators.
+2. Parse `aurora://open?url=<https-url>` strictly: length caps, a single percent-decoding pass, no embedded credentials, no control characters, and the same scheme allow-list and network-confirmation policy as Slice 108; reuse the validators from Slice 131 rather than writing new ones.
+3. Register the scheme per platform only when the setting is on (the setting is off by default): Windows under the current user when installed (never in portable mode), the macOS URL type in the bundle, and the Linux desktop entry handler; unregister when the setting is turned off or on uninstall.
+4. Route accepted links through the single-instance forwarding (Slice 080) into the normal open flow, never directly to the engine.
+5. Tests: a hostile-input corpus (encoded traversal, embedded credentials, huge URLs, nested schemes), a fuzz target seed (Slice 132), the confirmation flow headless, and a registration test with a fake registry/file system.
+NOT IN SCOPE: deep links into the library, authentication, accepting file: or other schemes.
+ACCEPTANCE:
+- [ ] Only well-formed https links reach the confirmation dialog; everything else is rejected with a typed error.
+- [ ] The scheme is not registered unless the user enables it, and unregistering works.
+- [ ] No link can open a local file or pass engine options.
+- [ ] CTest counts stated; CI green (I will confirm).
+VERIFY: `ctest --preset dev-debug -R uri_scheme --output-on-failure` then the full ctest and the pre-push checklist.
+COMMIT: feat(platform): add opt-in aurora URI scheme handler
+````
+
+### Slice 174 — Sleep timer and end-of-playback actions
+
+````text
+EXECUTE SLICE 174 — Sleep timer   [Addendum | Needs: 037, 083 | Insert after: 083]
+SETUP NOTE (UI): QML lives in src/ui/qml (existing layout). qmllint must report 0 warnings exactly as CI runs it (-I build/<preset>/apps/desktop, .qmllint.ini, pragma ComponentBehavior: Bound where needed): run tools/scripts/lint.ps1 -QmlOnly before pushing. QML never references engine/mpv symbols (boundary check). After Slice 046 use theme tokens only (token lint). Headless UI tests use QT_QPA_PLATFORM=offscreen and also run on Linux CI; anything needing a real window/GL is labeled needs-hw;interactive-session-only and visibly excluded from CI. Standing rules (Part 3A) apply.
+GOAL: Stop playback after a time or at the end of an item or queue, with a gentle fade and safe actions.
+INSTRUCTIONS:
+1. Model the sleep timer as a pure state machine over IClock: off, after N minutes, end of the current item, end of the queue, or after N items; the action is stop, pause, or quit the app, and the timer is not persisted across restarts.
+2. Add a configurable fade-out over the last seconds using the service volume API with echo suppression, and restore the previous volume afterwards; fade progress is driven by the clock so tests need no sleeps.
+3. Computer sleep, hibernate, and shutdown are optional extras behind a separate setting that is off by default, executed only through OS APIs behind an `IPowerActions` interface per platform (never a shell command), with a visible cancelable countdown before acting.
+4. Add the timer menu and a visible countdown with accessible names and keyboard access (tokens-only QML, qmllint 0 warnings); the timer keeps working while the window is minimized.
+5. On Android the action goes through the foreground service and media session from Slice 067 and is BLOCKED for acceptance until tested on a device.
+6. Tests: state machine and fade ramp with the test clock, cancellation, a fake `IPowerActions`, and a check that the power actions are never invoked unless the extra setting is on.
+NOT IN SCOPE: scheduled playback, alarms, wake-up timers.
+ACCEPTANCE:
+- [ ] Each timer mode ends playback at the right moment (test clock evidence) and the volume is restored afterwards.
+- [ ] Computer sleep or shutdown cannot happen unless the user enabled it and let the countdown finish.
+- [ ] qmllint 0 warnings; CTest counts stated; CI green (I will confirm).
+VERIFY: `ctest --preset dev-debug -R sleep_timer --output-on-failure` then the full ctest and the pre-push checklist.
+COMMIT: feat(app): add sleep timer and end-of-playback actions
+````
+
+### Slice 175 — Audio-only mode
+
+````text
+EXECUTE SLICE 175 — Audio-only mode   [Addendum | Needs: 038, 048 | Insert after: 098]
+SETUP NOTE (ENGINE): Unit-test logic mock-first. Verify real behavior with PlaybackScenario headless scenarios (vo=null/ao=null; generated fixtures added to tools/fixtures/generate.py + manifest). Capability detection decides what the UI shows: unsupported = disabled, never faked. Check mpv 0.42 option/property/command names against the installed mpv, not memory. The Linux CI mpv has no Lua, so treat "option not found" per feature with capability flags. Standing rules (Part 3A) apply.
+GOAL: Play only the audio of any file, saving CPU and power, and switch back without losing the position.
+INSTRUCTIONS:
+1. Add an `audioOnly` state to the service: video decoding is turned off through the engine (look up the correct mpv 0.42 property for disabling the video track in the installed documentation and show the evidence) and the video surface is hidden, showing the cover art or placeholder presentation from Slice 048.
+2. Enter audio-only automatically for audio files and by user toggle for video files; leaving the mode re-enables video at the same position without restarting playback, or reloads at the position if the engine requires it (document which).
+3. Stop rendering when hidden: prove with the render resource counters and the frame counter that no frames are drawn in audio-only mode.
+4. Tie in background playback: on Android, video playing in the background switches to audio-only (Slice 067 policy), tested with a mock lifecycle source and BLOCKED for device evidence.
+5. Offer the toggle through the Action registry, menu, and an accessible control; the preference can be remembered per file when Slice 169 exists.
+6. Tests: mock-first state logic, a headless real-mpv scenario showing the video track is off and audio continues, and a measurement note comparing CPU use with and without video decode on this PC.
+NOT IN SCOPE: visualizations (Slice 101), audio effects.
+ACCEPTANCE:
+- [ ] Audio-only plays with video decoding off and no frames rendered (evidence).
+- [ ] Switching back restores video at the same position.
+- [ ] CPU comparison is recorded; Android behavior is BLOCKED pending a device.
+- [ ] CTest counts stated; CI green (I will confirm).
+VERIFY: `ctest --preset dev-debug -R audio_only --output-on-failure` then the full ctest and the pre-push checklist.
+COMMIT: feat(playback): add audio-only mode
+````
+
+### Slice 176 — User themes (data only), accent color, density
+
+````text
+EXECUTE SLICE 176 — User themes   [Addendum | Needs: 046, 057 | Insert after: 057]
+SETUP NOTE (UI): QML lives in src/ui/qml (existing layout). qmllint must report 0 warnings exactly as CI runs it (-I build/<preset>/apps/desktop, .qmllint.ini, pragma ComponentBehavior: Bound where needed): run tools/scripts/lint.ps1 -QmlOnly before pushing. QML never references engine/mpv symbols (boundary check). After Slice 046 use theme tokens only (token lint). Headless UI tests use QT_QPA_PLATFORM=offscreen and also run on Linux CI; anything needing a real window/GL is labeled needs-hw;interactive-session-only and visibly excluded from CI. Standing rules (Part 3A) apply.
+GOAL: Let users change colors and density with theme files that can only override token values.
+INSTRUCTIONS:
+1. Define a versioned JSON theme format that can only override tokens (colors, accent, density multiplier, radii, motion scale); no scripts, no QML, no external files, URLs, or fonts; apply strict validation with size caps and warn about unknown keys.
+2. Check contrast on load using the same rules as the checker from Slice 046; reject or warn on low-contrast themes, and the High-Contrast theme can never be overridden.
+3. Add an app-layer loader, import and export through the file-picker abstraction, a theme list with remove, and storage in the app data theme folder (portable-mode aware).
+4. Add an accent color picker and a density selector (compact, comfortable, spacious) that update the tokens live in the Preferences screen (tokens-only QML, qmllint 0 warnings).
+5. Tests: a validation corpus (malformed, huge, hostile, unknown versions), the contrast gate, live switching under the offscreen platform, and seed entries added to the fuzz corpus.
+6. Write docs/user/THEMES.md with a working example theme file.
+NOT IN SCOPE: custom QML skins, a theme store, user fonts.
+ACCEPTANCE:
+- [ ] A valid theme changes the UI live; invalid or low-contrast themes are rejected or warned about.
+- [ ] A theme file cannot reference anything outside the token set.
+- [ ] qmllint 0 warnings; token lint passes; CTest counts stated; CI green (I will confirm).
+VERIFY: `ctest --preset dev-debug -R user_themes --output-on-failure`; `python tools/scripts/check-contrast.py`
+COMMIT: feat(ui): add user themes, accent color, and density
+````
+
+### Slice 177 — Render quality profiles
+
+````text
+EXECUTE SLICE 177 — Render quality profiles   [Addendum | Needs: 042, 102 | Insert after: 102]
+SETUP NOTE (ENGINE): Unit-test logic mock-first. Verify real behavior with PlaybackScenario headless scenarios (vo=null/ao=null; generated fixtures added to tools/fixtures/generate.py + manifest). Capability detection decides what the UI shows: unsupported = disabled, never faked. Check mpv 0.42 option/property/command names against the installed mpv, not memory. The Linux CI mpv has no Lua, so treat "option not found" per feature with capability flags. Standing rules (Part 3A) apply.
+GOAL: Offer honest quality/performance profiles for scaling and rendering, based on measurements.
+INSTRUCTIONS:
+1. Inventory what the pinned mpv 0.42 render path supports for scaling and rendering (scalers, debanding, interpolation, and similar) from the installed documentation and show the evidence; do not offer an "output resolution" or "decoder quality" control the engine cannot honor.
+2. Define profiles Fast, Balanced (default), and Quality as typed sets of engine options with a validated mapping, capability-gated per platform and render path (the libmpv render API on Windows versus Linux and Android may differ).
+3. Measure each profile on this PC with the stats overlay and benchmark scenarios (frame time, dropped frames, CPU, GPU use where available) on 1080p and 4K generated fixtures, record the results in docs/perf/RENDER_PROFILES.md with the hardware, and adopt the defaults only if the data supports them.
+4. Add the profile selector to Preferences (Slice 057) with a short explanation and reset, tokens-only QML with qmllint 0 warnings; unsupported options are disabled.
+5. Tests: mock-first mapping tests, and a windowed check (needs-hw;interactive-session-only) that each profile still renders correctly with the pixel and orientation checks.
+NOT IN SCOPE: shaders loaded from files, HDR changes (Slice 102), upscalers requiring extra downloads.
+ACCEPTANCE:
+- [ ] Each profile applies and renders correctly on this PC (pixel evidence).
+- [ ] Measured results are documented with hardware details and justify the default.
+- [ ] Unsupported options are disabled; qmllint 0 warnings; CTest counts stated; CI green (I will confirm).
+VERIFY: `ctest --preset dev-debug -R render_profiles --output-on-failure` then the full ctest and the pre-push checklist.
+COMMIT: feat(playback): add render quality profiles
+````
+
+### Slice 178 — Stream quality selection (HLS/DASH variants)
+
+````text
+EXECUTE SLICE 178 — Stream quality selection   [Addendum | Needs: 107, 112 | Insert after: 112]
+SETUP NOTE (ENGINE): Unit-test logic mock-first. Verify real behavior with PlaybackScenario headless scenarios (vo=null/ao=null; generated fixtures added to tools/fixtures/generate.py + manifest). Capability detection decides what the UI shows: unsupported = disabled, never faked. Check mpv 0.42 option/property/command names against the installed mpv, not memory. The Linux CI mpv has no Lua, so treat "option not found" per feature with capability flags. Standing rules (Part 3A) apply.
+GOAL: Choose Auto or a fixed variant for multi-variant HLS/DASH streams.
+INSTRUCTIONS:
+1. Define a `StreamVariant` model (id, bitrate, resolution, codec) and selection modes: Auto, Fixed variant, maximum resolution cap, and maximum bitrate cap, with validation and a capability flag.
+2. Find how the pinned mpv 0.42 exposes variants (track list entries, stream-specific options) from its documentation and from experiments against local test streams, and show the evidence; if it cannot be done, report that and keep the capability false instead of guessing.
+3. Build local multi-variant HLS and DASH test streams with ffmpeg served by the local test server from Slices 108 and 112, including a throttled variant to test stalls, and never use the internet in tests.
+4. Switching keeps the position, is rate-limited to avoid re-buffer storms, and the current variant is shown in the stats overlay (Slice 107); Auto displays the chosen variant.
+5. Add the quality menu in QML (tokens only, qmllint 0 warnings): hidden or disabled with an explanation for single-file and local sources.
+6. Tests: mock-first selection logic and caps, and local-server scenarios for variant listing, switching, and stalls.
+NOT IN SCOPE: DRM streams, extractor-based services, adaptive logic written by us.
+ACCEPTANCE:
+- [ ] Variants are listed from a local multi-variant stream and a selection takes effect (evidence).
+- [ ] Caps and Auto behave as specified; local files show no quality menu.
+- [ ] qmllint 0 warnings; CTest counts stated; CI green (I will confirm).
+VERIFY: `ctest --preset dev-debug -R stream_quality --output-on-failure` then the full ctest and the pre-push checklist.
+COMMIT: feat(playback): add stream quality selection
+````
+
+### Slice 179 — Multiple windows: design record only
+
+````text
+EXECUTE SLICE 179 — Multiple windows design   [Addendum | Needs: 080, 157 | Insert after: 162]
+SETUP NOTE (POST-MVP): Documentation/process slice; no code unless stated. Standing rules (Part 3A) apply.
+GOAL: Decide, with evidence, whether and how to support more than one player window. This slice writes a decision record only.
+INSTRUCTIONS:
+1. Write an ADR comparing options: several independent windows each with its own engine, a single engine with several views, and the existing "open in new instance" (Slice 080 `--new-instance`); tabs are explicitly excluded.
+2. List the conflicts each option creates: audio focus and output, idle/power inhibition, media keys and OS now-playing identity (MPRIS/SMTC), single-instance forwarding, settings ownership, library and history writes from several windows, and memory use.
+3. Identify the refactors required (composition root per window, engine pool, per-window view models) and the tests needed, with an effort estimate.
+4. Recommend proceed or defer with measurable triggers (for example user demand after release, or a measured need), and describe the minimal alternative that already exists today.
+NOT IN SCOPE: any code.
+ACCEPTANCE:
+- [ ] The ADR compares the options, lists the conflicts, and ends in a clear recommendation with triggers.
+- [ ] No code or dependency changes are included.
+VERIFY: ADR review; `git diff --stat` shows docs only.
+COMMIT: docs(adr): add multiple-windows design record
 ````
 
 ---
@@ -3446,6 +3999,9 @@ Phase 14: 158 → 159 → 160 → 161 → 162
 
 > **Early-pull candidates** (safe to move earlier if needed): 129 (threat model) before Phase 7; 133/134 (sanitizer/static CI) right after Phase 2; 136 (benchmark harness) right after Phase 3. Do **not** move Phase 9/10 earlier than their entry conditions.
 
+Execution order with addendum:
+001–054, 164, 055–057, 176, 058–073, 172, 074–081, 165, 082–083, 174, 084–091, 167, 092, 169, 093, 171, 094, 170, 095–096, 168, 097–098, 175, 099–100, 163, 101–102, 177, 103–107, 166, 108–112, 178, 113–131, 173, 132–162, 179.
+
 # Appendix B — Changes from the original 120-slice blueprint
 
 | Change | Detail |
@@ -3459,3 +4015,14 @@ Phase 14: 158 → 159 → 160 → 161 → 162
 | Cleanup | Original markdown rendering errors (stray `\` line breaks, broken bullet lists in §4 and Part V, collapsed numbered lists) were rewritten as proper tables, lists, and fenced blocks |
 
 > **Final reminder:** these 162 slices are a roadmap, not a promise that one agent can finish the application in one session. Start at Slice 001, keep every slice buildable, validate Android playback at Slice 063, and publish only measured claims.
+
+# Appendix C — Patch notes (setup-specific changes)
+
+This file was patched after Phase 2 to match the verified setup and the user's feature list.
+
+1. Part 3A added: standing rules and verified environment facts (Windows MSYS2 vs Linux CI, 60-second timeouts, mock-first, pre-push checklist, no values from memory, MET/NOT MET/BLOCKED).
+2. Slice 046 replaced: one source of truth for tokens, contrast checker wired to CTest and CI, token-usage lint with a planted-violation proof, accent and density as tokens, reduced-motion only if a supported API is verified.
+3. SETUP NOTE lines injected into Slices 047–179 (UI, LOGIC, ANDROID, WINDOWS, MACOS, LINUX, PLATFORM, CATALOG, ENGINE, NETWORK, PLUGIN, RUST, SECURITY, PERF, RELEASE, POST-MVP). They carry environment facts so each slice stays self-contained and paste-ready.
+4. Instruction appends (no new instruction numbers): 049 (custom speed, skip intervals, exact/fast seek), 057 (skip intervals, seek mode, cache limits, per-file toggles), 096 (live chapter-list parsing), 097 (bookmark notes), 099 (balance, night mode, limiter rule), 112 (RTSP native rules), 133 and 134 (audit existing CI before adding).
+5. Addendum Slices 163–179 added in Part 6 with Insert-after positions, so no existing number changed.
+6. Reasons: Windows and Linux dependencies differ (MSYS2 rolling vs pinned); Linux CI mpv has no Lua; MinGW cannot run sanitizers; the repo is private so the agent cannot read CI; real hardware (Android device, Mac, AV receiver, certificates) is absent and those items must stay BLOCKED until the user supplies evidence.

@@ -8,7 +8,11 @@ Item {
 
     property PlaybackViewModel viewModel: PlaybackViewModel {
     }
+    property bool platformOpenerActive: false
     property bool sidePanelOpen: false
+
+    signal platformSelectionAccepted(list<url> urls)
+    signal platformSelectionCancelled()
     property string customSpeedError: ""
 
     readonly property bool isCompact: root.width < 480
@@ -32,12 +36,91 @@ Item {
         speedMenu.closeMenu()
     }
 
+    function openPlatformDialog(mode: int, nameFilters: list<string>, initialFolder: url) {
+        root.platformOpenerActive = true
+        if (mode === 3) {
+            if (initialFolder.toString() !== "") {
+                folderDialog.currentFolder = initialFolder
+            }
+            folderDialog.open()
+            return
+        }
+        fileDialog.fileMode = (mode === 1) ? FileDialog.OpenFiles : FileDialog.OpenFile
+        fileDialog.nameFilters = nameFilters
+        if (initialFolder.toString() !== "") {
+            fileDialog.currentFolder = initialFolder
+        }
+        fileDialog.open()
+    }
+
     FileDialog {
         id: fileDialog
 
-        title: qsTr("Open Media File")
+        fileMode: FileDialog.OpenFiles
+        nameFilters: root.viewModel.mediaNameFilters
+        title: qsTr("Open Media Files")
 
-        onAccepted: root.viewModel.openLocalFile(fileDialog.selectedFile.toString())
+        onAccepted: {
+            if (root.platformOpenerActive) {
+                root.platformSelectionAccepted(fileDialog.selectedFiles)
+            } else {
+                const urls = []
+                for (const u of fileDialog.selectedFiles) {
+                    urls.push(u.toString())
+                }
+                root.viewModel.openLocalFiles(urls)
+            }
+            root.platformOpenerActive = false
+        }
+        onRejected: {
+            if (root.platformOpenerActive) {
+                root.platformSelectionCancelled()
+            }
+            root.platformOpenerActive = false
+        }
+    }
+
+    FolderDialog {
+        id: folderDialog
+
+        title: qsTr("Open Media Folder")
+
+        onAccepted: {
+            if (root.platformOpenerActive) {
+                root.platformSelectionAccepted([folderDialog.selectedFolder])
+            } else {
+                root.viewModel.openFolder(folderDialog.selectedFolder.toString())
+            }
+            root.platformOpenerActive = false
+        }
+        onRejected: {
+            if (root.platformOpenerActive) {
+                root.platformSelectionCancelled()
+            }
+            root.platformOpenerActive = false
+        }
+    }
+
+    Connections {
+        target: root.viewModel
+
+        function onOpenFileDialogRequested(multiSelect: bool, nameFilters: list<string>, initialFolder: url) {
+            root.platformOpenerActive = false
+            fileDialog.fileMode = multiSelect ? FileDialog.OpenFiles : FileDialog.OpenFile
+            fileDialog.nameFilters = nameFilters
+            if (initialFolder.toString() !== "") {
+                fileDialog.currentFolder = initialFolder
+            }
+            fileDialog.open()
+        }
+
+        function onOpenFolderDialogRequested(initialFolder: url) {
+            root.platformOpenerActive = false
+            if (initialFolder.toString() !== "") {
+                folderDialog.currentFolder = initialFolder
+            }
+            folderDialog.open()
+        }
     }
 
     Rectangle {
@@ -102,15 +185,19 @@ Item {
             id: errorBanner
 
             Layout.fillWidth: true
-            dismissible: false
+            dismissible: true
             objectName: "errorBanner"
-            text: root.viewModel.errorMessageKey !== ""
-                  ? qsTr("Playback error: %1").arg(root.viewModel.errorMessageKey)
-                  : (videoSurface.renderError !== ""
-                     ? qsTr("Render error: %1").arg(videoSurface.renderError)
-                     : "")
+            text: root.viewModel.inlineErrorMessage !== ""
+                  ? root.viewModel.inlineErrorMessage
+                  : (root.viewModel.errorMessageKey !== ""
+                     ? qsTr("Playback error: %1").arg(root.viewModel.errorMessageKey)
+                     : (videoSurface.renderError !== ""
+                        ? qsTr("Render error: %1").arg(videoSurface.renderError)
+                        : ""))
             tone: "danger"
             visible: text !== ""
+
+            onDismissed: root.viewModel.clearError()
         }
 
         // Stage + side-panel slot
@@ -191,17 +278,32 @@ Item {
                         text: qsTr("Open or drop a file")
                     }
 
-                    AuroraButton {
-                        id: emptyOpenButton
-
+                    RowLayout {
                         Layout.alignment: Qt.AlignHCenter
-                        accessibleName: qsTr("Open a local media file")
-                        iconSource: "qrc:/qt/qml/Aurora/Ui/src/ui/qml/assets/icons/folder.svg"
-                        objectName: "emptyOpenButton"
-                        primary: true
-                        text: qsTr("Open File")
+                        spacing: Theme.spacingSm
 
-                        onClicked: fileDialog.open()
+                        AuroraButton {
+                            id: emptyOpenButton
+
+                            accessibleName: qsTr("Open local media files")
+                            iconSource: "qrc:/qt/qml/Aurora/Ui/src/ui/qml/assets/icons/folder.svg"
+                            objectName: "emptyOpenButton"
+                            primary: true
+                            text: qsTr("Open File")
+
+                            onClicked: root.viewModel.requestOpenFiles(true)
+                        }
+
+                        AuroraButton {
+                            id: emptyOpenFolderButton
+
+                            accessibleName: qsTr("Open a folder of media files")
+                            iconSource: "qrc:/qt/qml/Aurora/Ui/src/ui/qml/assets/icons/folder.svg"
+                            objectName: "emptyOpenFolderButton"
+                            text: qsTr("Open Folder")
+
+                            onClicked: root.viewModel.requestOpenFolder()
+                        }
                     }
                 }
 
@@ -257,7 +359,7 @@ Item {
                     iconSource: "qrc:/qt/qml/Aurora/Ui/src/ui/qml/assets/icons/folder.svg"
                     objectName: "openFileButton"
 
-                    onClicked: fileDialog.open()
+                    onClicked: root.viewModel.requestOpenFiles(true)
                 }
 
                 AuroraIconButton {
@@ -655,6 +757,17 @@ Item {
         objectName: "overflowMenu"
 
         AuroraMenuItem {
+            iconSource: "qrc:/qt/qml/Aurora/Ui/src/ui/qml/assets/icons/folder.svg"
+            objectName: "openFolderMenuItem"
+            text: qsTr("Open Folder")
+
+            onTriggered: {
+                root.viewModel.requestOpenFolder()
+                overflowMenu.closeMenu()
+            }
+        }
+
+        AuroraMenuItem {
             enabled: root.viewModel.playbackState !== "Idle"
             iconSource: "qrc:/qt/qml/Aurora/Ui/src/ui/qml/assets/icons/previous.svg"
             text: qsTr("Previous")
@@ -662,6 +775,17 @@ Item {
 
             onTriggered: {
                 root.viewModel.previous()
+                overflowMenu.closeMenu()
+            }
+        }
+
+        AuroraMenuItem {
+            iconSource: "qrc:/qt/qml/Aurora/Ui/src/ui/qml/assets/icons/folder.svg"
+            objectName: "openFolderMenuItem"
+            text: qsTr("Open Folder")
+
+            onTriggered: {
+                root.viewModel.requestOpenFolder()
                 overflowMenu.closeMenu()
             }
         }
@@ -679,6 +803,17 @@ Item {
         }
 
         AuroraMenuItem {
+            iconSource: "qrc:/qt/qml/Aurora/Ui/src/ui/qml/assets/icons/folder.svg"
+            objectName: "openFolderMenuItem"
+            text: qsTr("Open Folder")
+
+            onTriggered: {
+                root.viewModel.requestOpenFolder()
+                overflowMenu.closeMenu()
+            }
+        }
+
+        AuroraMenuItem {
             enabled: root.viewModel.playbackState !== "Idle" && root.viewModel.seekSupported
             iconSource: "qrc:/qt/qml/Aurora/Ui/src/ui/qml/assets/icons/skip-back.svg"
             text: qsTr("Skip back %1s").arg(root.viewModel.skipBackwardSeconds)
@@ -686,6 +821,17 @@ Item {
 
             onTriggered: {
                 root.viewModel.skipBackward()
+                overflowMenu.closeMenu()
+            }
+        }
+
+        AuroraMenuItem {
+            iconSource: "qrc:/qt/qml/Aurora/Ui/src/ui/qml/assets/icons/folder.svg"
+            objectName: "openFolderMenuItem"
+            text: qsTr("Open Folder")
+
+            onTriggered: {
+                root.viewModel.requestOpenFolder()
                 overflowMenu.closeMenu()
             }
         }

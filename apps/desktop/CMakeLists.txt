@@ -21,6 +21,8 @@ endif()
 
 qt_add_executable(aurora_desktop
     main.cpp
+    ${CMAKE_SOURCE_DIR}/src/platform/include/aurora/platform/QtFileOpener.hpp
+    ${CMAKE_SOURCE_DIR}/src/platform/QtFileOpener.cpp
 )
 
 set_source_files_properties(
@@ -115,6 +117,7 @@ qt_add_qml_module(aurora_desktop
 
 target_include_directories(aurora_desktop
     PRIVATE
+        ${CMAKE_SOURCE_DIR}/src/platform/include
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/include
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge
         ${AURORA_TOKENS_GEN_DIR}

@@ -1,13 +1,18 @@
 #pragma once
 
+#include "aurora/app/IFileOpener.hpp"
 #include "aurora/app/IPlaybackService.hpp"
+#include "aurora/app/ISettingsStore.hpp"
 #include "aurora/app/concurrency/IDispatcher.hpp"
 #include "aurora/app/concurrency/ThreadAffinity.hpp"
 #include "aurora/app/playback/SeekBarModel.hpp"
+#include "aurora/domain/logging/LogSinks.hpp"
 #include "aurora/playback/IVideoRenderer.hpp"
 
 #include <QObject>
 #include <QString>
+#include <QStringList>
+#include <QUrl>
 #include <QVariantList>
 #include <QtQml/qqmlregistration.h>
 #include <chrono>
@@ -63,6 +68,13 @@ class PlaybackViewModel : public QObject {
     Q_PROPERTY(QString secondaryTimeText READ secondaryTimeText NOTIFY timeDisplayChanged)
     Q_PROPERTY(bool scrubbing READ scrubbing NOTIFY scrubbingChanged)
     Q_PROPERTY(double lastControlLatencyMs READ lastControlLatencyMs NOTIFY controlLatencyChanged)
+    Q_PROPERTY(QStringList mediaNameFilters READ mediaNameFilters CONSTANT)
+    Q_PROPERTY(bool playFirstEnqueueRest READ playFirstEnqueueRest WRITE setPlayFirstEnqueueRest
+                   NOTIFY playFirstEnqueueRestChanged)
+    Q_PROPERTY(bool historyEnabled READ historyEnabled WRITE setHistoryEnabled NOTIFY
+                   historyEnabledChanged)
+    Q_PROPERTY(QString inlineErrorMessage READ inlineErrorMessage NOTIFY inlineErrorMessageChanged)
+    Q_PROPERTY(QString lastOpenDirectory READ lastOpenDirectory NOTIFY lastOpenDirectoryChanged)
 
   public:
     explicit PlaybackViewModel(aurora::app::IPlaybackService* service = nullptr,
@@ -207,7 +219,36 @@ class PlaybackViewModel : public QObject {
         return lastControlLatencyMs_;
     }
 
+    void setFileOpener(aurora::app::IFileOpener* opener) noexcept {
+        fileOpener_ = opener;
+    }
+    void setSettingsStore(aurora::app::ISettingsStore* store);
+    void setLogger(aurora::domain::logging::ILogger* logger) noexcept {
+        logger_ = logger;
+    }
+
+    [[nodiscard]] QStringList mediaNameFilters() const;
+    [[nodiscard]] bool playFirstEnqueueRest() const noexcept {
+        return playFirstEnqueueRest_;
+    }
+    void setPlayFirstEnqueueRest(bool enabled);
+    [[nodiscard]] bool historyEnabled() const noexcept {
+        return historyEnabled_;
+    }
+    void setHistoryEnabled(bool enabled);
+    [[nodiscard]] QString inlineErrorMessage() const noexcept {
+        return inlineErrorMessage_;
+    }
+    [[nodiscard]] QString lastOpenDirectory() const noexcept {
+        return lastOpenDirectory_;
+    }
+
     Q_INVOKABLE void openLocalFile(const QString& pathOrUrl);
+    Q_INVOKABLE void openLocalFiles(const QStringList& pathsOrUrls);
+    Q_INVOKABLE void openFolder(const QString& folderPathOrUrl);
+    Q_INVOKABLE void requestOpenFiles(bool multiSelect = true);
+    Q_INVOKABLE void requestOpenFolder();
+    Q_INVOKABLE void clearError();
     Q_INVOKABLE void togglePlayPause();
     Q_INVOKABLE void play();
     Q_INVOKABLE void pause();
@@ -263,16 +304,32 @@ class PlaybackViewModel : public QObject {
     void timeDisplayChanged();
     void scrubbingChanged();
     void controlLatencyChanged();
+    void playFirstEnqueueRestChanged();
+    void historyEnabledChanged();
+    void inlineErrorMessageChanged();
+    void lastOpenDirectoryChanged();
+    void openFileDialogRequested(bool multiSelect, const QStringList& nameFilters,
+                                 const QUrl& initialFolder);
+    void openFolderDialogRequested(const QUrl& initialFolder);
 
   private:
     void applyState(aurora::domain::playback::PlaybackState state);
     void applyPosition(const aurora::domain::playback::PlaybackPosition& pos);
     void applyError(const aurora::domain::errors::Error& err);
+    void setInlineError(const QString& message, const aurora::domain::errors::Error* err = nullptr);
+    void rememberDirectoryIfAllowed(const QString& dirPath);
+    void openSingleValidatedLocator(const aurora::domain::media::MediaLocator& locator,
+                                    const QString& displayTitle);
+    void enqueueValidatedLocator(const aurora::domain::media::MediaLocator& locator,
+                                 const QString& displayTitle);
     void dispatchToUi(aurora::app::concurrency::Task fn);
     void recordControlLatency(std::chrono::steady_clock::time_point startedAt);
 
     aurora::app::IPlaybackService* service_;
     aurora::app::concurrency::IDispatcher* uiDispatcher_;
+    aurora::app::IFileOpener* fileOpener_{nullptr};
+    aurora::app::ISettingsStore* settingsStore_{nullptr};
+    aurora::domain::logging::ILogger* logger_{nullptr};
     aurora::playback::IVideoRenderer* videoRenderer_{nullptr};
     aurora::app::concurrency::ThreadAffinityChecker uiAffinity_{};
     std::unique_ptr<aurora::app::IClock> seekClock_;
@@ -296,6 +353,11 @@ class PlaybackViewModel : public QObject {
     QVariantList chapterMarkersMs_{};
     bool showRemainingTime_{false};
     double lastControlLatencyMs_{0.0};
+    bool playFirstEnqueueRest_{true};
+    bool historyEnabled_{false};
+    QString inlineErrorMessage_{};
+    QString lastOpenDirectory_{};
+    std::uint64_t nextItemSeq_{1};
     qint64 selectedAudioTrackId_{-1};
     qint64 selectedSubtitleTrackId_{-1};
     qint64 audioDelayMs_{0};

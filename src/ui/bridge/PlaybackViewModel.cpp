@@ -1,13 +1,17 @@
 #include "aurora/ui/bridge/PlaybackViewModel.hpp"
 
+#include "aurora/app/playback/MediaFileFilters.hpp"
+#include "aurora/domain/media/MediaItem.hpp"
 #include "aurora/domain/media/MediaLocator.hpp"
 
+#include <QDir>
 #include <QFileInfo>
 #include <QUrl>
 #include <algorithm>
 #include <chrono>
 #include <cmath>
 #include <utility>
+#include <variant>
 
 namespace aurora::ui::bridge {
 
@@ -36,6 +40,32 @@ constexpr int kMinSkipSeconds = 1;
 constexpr int kMaxSkipSeconds = 300;
 constexpr double kMinCustomSpeed = 0.25;
 constexpr double kMaxCustomSpeed = 4.0;
+constexpr std::string_view kHistorySettingKey = "privacy.recordHistory";
+constexpr std::string_view kLastDirSettingKey = "ui.lastOpenDirectory";
+
+QString toLocalPathString(const QString& pathOrUrl) {
+    QString localPath = pathOrUrl.trimmed();
+    const QUrl parsed(localPath);
+    if (parsed.isValid() && parsed.isLocalFile()) {
+        localPath = parsed.toLocalFile();
+    }
+    return localPath;
+}
+
+QString inlineReasonForError(const Error& err) {
+    switch (err.code) {
+    case ErrorCode::FileNotFound:
+        return QStringLiteral("Cannot open file: missing");
+    case ErrorCode::FilePermissionDenied:
+        return QStringLiteral("Cannot open file: permission denied");
+    case ErrorCode::FileUnsupportedFormat:
+        return QStringLiteral("Cannot open file: unknown or unsupported format");
+    case ErrorCode::FileReadFailed:
+        return QStringLiteral("Cannot open file: unreadable");
+    default:
+        return QStringLiteral("Cannot open file");
+    }
+}
 
 } // namespace
 
@@ -55,33 +85,122 @@ PlaybackViewModel::PlaybackViewModel(aurora::app::IPlaybackService* service,
 
 PlaybackViewModel::~PlaybackViewModel() = default;
 
-void PlaybackViewModel::openLocalFile(const QString& pathOrUrl) {
-    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::openLocalFile");
-    if (!service_) {
+void PlaybackViewModel::setSettingsStore(aurora::app::ISettingsStore* store) {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::setSettingsStore");
+    settingsStore_ = store;
+    if (settingsStore_ == nullptr) {
         return;
     }
-
-    QString localPath = pathOrUrl.trimmed();
-    const QUrl parsed(localPath);
-    if (parsed.isValid() && parsed.isLocalFile()) {
-        localPath = parsed.toLocalFile();
+    bool nextHistory = false;
+    if (auto res = settingsStore_->get(kHistorySettingKey); res.isOk() && res.value().has_value()) {
+        if (const auto* b = std::get_if<bool>(&*res.value())) {
+            nextHistory = *b;
+        }
     }
-
-    auto locatorRes = MediaLocator::fromLocalPath(localPath.toUtf8().toStdString());
-    if (locatorRes.isErr()) {
-        postErrorUpdate(locatorRes.error());
-        return;
+    setHistoryEnabled(nextHistory);
+    if (historyEnabled_) {
+        if (auto res = settingsStore_->get(kLastDirSettingKey);
+            res.isOk() && res.value().has_value()) {
+            if (const auto* s = std::get_if<std::string>(&*res.value())) {
+                const QString dir = QString::fromUtf8(s->data(), static_cast<qsizetype>(s->size()));
+                if (lastOpenDirectory_ != dir) {
+                    lastOpenDirectory_ = dir;
+                    emit lastOpenDirectoryChanged();
+                }
+            }
+        }
     }
+}
 
+QStringList PlaybackViewModel::mediaNameFilters() const {
+    QStringList out;
+    for (const auto& f :
+         aurora::app::playback::qtNameFiltersForMode(aurora::app::FileOpenMode::MultipleMedia)) {
+        out.push_back(QString::fromStdString(f));
+    }
+    return out;
+}
+
+void PlaybackViewModel::setPlayFirstEnqueueRest(bool enabled) {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::setPlayFirstEnqueueRest");
+    if (playFirstEnqueueRest_ != enabled) {
+        playFirstEnqueueRest_ = enabled;
+        emit playFirstEnqueueRestChanged();
+    }
+}
+
+void PlaybackViewModel::setHistoryEnabled(bool enabled) {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::setHistoryEnabled");
+    if (historyEnabled_ != enabled) {
+        historyEnabled_ = enabled;
+        emit historyEnabledChanged();
+    }
+    if (!historyEnabled_) {
+        if (!lastOpenDirectory_.isEmpty()) {
+            lastOpenDirectory_.clear();
+            emit lastOpenDirectoryChanged();
+        }
+        if (settingsStore_ != nullptr) {
+            (void)settingsStore_->set(kLastDirSettingKey, std::string{});
+        }
+    }
+}
+
+void PlaybackViewModel::clearError() {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::clearError");
     if (!errorMessageKey_.isEmpty()) {
         errorMessageKey_.clear();
         emit errorMessageKeyChanged();
     }
-    setMediaTitle(QFileInfo(localPath).fileName());
-    setHasVideo(true);
+    if (!inlineErrorMessage_.isEmpty()) {
+        inlineErrorMessage_.clear();
+        emit inlineErrorMessageChanged();
+    }
+}
 
+void PlaybackViewModel::setInlineError(const QString& message, const Error* err) {
+    if (err != nullptr) {
+        const QString nextKey = QString::fromUtf8(
+            err->userMessageKey.data(), static_cast<qsizetype>(err->userMessageKey.size()));
+        if (errorMessageKey_ != nextKey) {
+            errorMessageKey_ = nextKey;
+            emit errorMessageKeyChanged();
+        }
+        if (logger_ != nullptr) {
+            // Log only redacted error code/message; never emit raw file paths.
+            logger_->log(aurora::domain::logging::LogLevel::Warn, "open_file", err->format(false));
+        }
+    } else if (logger_ != nullptr && !message.isEmpty()) {
+        logger_->log(aurora::domain::logging::LogLevel::Warn, "open_file", "file_open_rejected");
+    }
+    if (inlineErrorMessage_ != message) {
+        inlineErrorMessage_ = message;
+        emit inlineErrorMessageChanged();
+    }
+}
+
+void PlaybackViewModel::rememberDirectoryIfAllowed(const QString& dirPath) {
+    if (!historyEnabled_ || dirPath.isEmpty()) {
+        return;
+    }
+    if (lastOpenDirectory_ != dirPath) {
+        lastOpenDirectory_ = dirPath;
+        emit lastOpenDirectoryChanged();
+    }
+    if (settingsStore_ != nullptr) {
+        (void)settingsStore_->set(kLastDirSettingKey, dirPath.toUtf8().toStdString());
+    }
+}
+
+void PlaybackViewModel::openSingleValidatedLocator(const MediaLocator& locator,
+                                                   const QString& displayTitle) {
+    if (!service_) {
+        return;
+    }
+    setMediaTitle(displayTitle);
+    setHasVideo(true);
     aurora::app::PlaybackOpenRequest request{
-        .locator = std::move(locatorRes.value()),
+        .locator = locator,
         .startPosition = std::nullopt,
         .startPaused = false,
     };
@@ -90,6 +209,162 @@ void PlaybackViewModel::openLocalFile(const QString& pathOrUrl) {
             postErrorUpdate(res.error());
         }
     });
+}
+
+void PlaybackViewModel::enqueueValidatedLocator(const MediaLocator& locator,
+                                                const QString& displayTitle) {
+    if (!service_) {
+        return;
+    }
+    auto itemRes = MediaItem::create("item-" + std::to_string(nextItemSeq_++), locator,
+                                     displayTitle.toUtf8().toStdString());
+    if (itemRes.isErr()) {
+        setInlineError(QStringLiteral("Cannot enqueue file"), &itemRes.error());
+        return;
+    }
+    const auto enqRes = service_->enqueue(std::move(itemRes.value()));
+    if (enqRes.isErr()) {
+        setInlineError(QStringLiteral("Cannot enqueue file"), &enqRes.error());
+    }
+}
+
+void PlaybackViewModel::openLocalFile(const QString& pathOrUrl) {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::openLocalFile");
+    openLocalFiles(QStringList{pathOrUrl});
+}
+
+void PlaybackViewModel::openLocalFiles(const QStringList& pathsOrUrls) {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::openLocalFiles");
+    if (pathsOrUrls.isEmpty()) {
+        return;
+    }
+
+    clearError();
+
+    bool openedFirst = false;
+    bool recordedDir = false;
+    for (const QString& entry : pathsOrUrls) {
+        const QString localPath = toLocalPathString(entry);
+        const std::string utf8Path = localPath.toUtf8().toStdString();
+
+        if (!recordedDir) {
+            const QFileInfo fi(localPath);
+            rememberDirectoryIfAllowed(fi.isDir() ? fi.absoluteFilePath() : fi.absolutePath());
+            recordedDir = true;
+        }
+
+        const auto validRes = aurora::app::playback::validateLocalMediaFile(utf8Path);
+        if (validRes.isErr()) {
+            setInlineError(inlineReasonForError(validRes.error()), &validRes.error());
+            continue;
+        }
+
+        auto locatorRes = MediaLocator::fromLocalPath(utf8Path);
+        if (locatorRes.isErr()) {
+            setInlineError(inlineReasonForError(locatorRes.error()), &locatorRes.error());
+            continue;
+        }
+
+        const QString title = QFileInfo(localPath).fileName();
+        if (playFirstEnqueueRest_ && !openedFirst) {
+            openSingleValidatedLocator(locatorRes.value(), title);
+            openedFirst = true;
+        } else {
+            enqueueValidatedLocator(locatorRes.value(), title);
+        }
+    }
+}
+
+void PlaybackViewModel::openFolder(const QString& folderPathOrUrl) {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::openFolder");
+    const QString localFolder = toLocalPathString(folderPathOrUrl);
+    if (localFolder.isEmpty()) {
+        return;
+    }
+
+    clearError();
+    rememberDirectoryIfAllowed(QDir(localFolder).absolutePath());
+
+    const auto filesRes =
+        aurora::app::playback::enumerateSupportedFolderMedia(localFolder.toUtf8().toStdString());
+    if (filesRes.isErr()) {
+        setInlineError(inlineReasonForError(filesRes.error()), &filesRes.error());
+        return;
+    }
+
+    if (filesRes.value().empty()) {
+        setInlineError(QStringLiteral("No supported media files found in folder"));
+        return;
+    }
+
+    QStringList paths;
+    paths.reserve(static_cast<qsizetype>(filesRes.value().size()));
+    for (const auto& p : filesRes.value()) {
+        paths.push_back(QString::fromUtf8(p.data(), static_cast<qsizetype>(p.size())));
+    }
+    openLocalFiles(paths);
+}
+
+void PlaybackViewModel::requestOpenFiles(bool multiSelect) {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::requestOpenFiles");
+    if (fileOpener_ != nullptr) {
+        fileOpener_->setInitialDirectory(historyEnabled_ ? lastOpenDirectory_.toUtf8().toStdString()
+                                                         : std::string{});
+        const auto mode = multiSelect ? aurora::app::FileOpenMode::MultipleMedia
+                                      : aurora::app::FileOpenMode::SingleMedia;
+        fileOpener_->openFiles(mode, [this](Result<std::vector<MediaLocator>> res) {
+            dispatchToUi([this, res = std::move(res)]() {
+                if (res.isErr()) {
+                    if (res.error().code != ErrorCode::PlatformDialogCancelled) {
+                        setInlineError(inlineReasonForError(res.error()), &res.error());
+                    }
+                    return;
+                }
+                QStringList paths;
+                for (const auto& loc : res.value()) {
+                    const auto sv = loc.rawString();
+                    paths.push_back(
+                        QString::fromUtf8(sv.data(), static_cast<qsizetype>(sv.size())));
+                }
+                openLocalFiles(paths);
+            });
+        });
+        return;
+    }
+
+    const QUrl initialFolder = (historyEnabled_ && !lastOpenDirectory_.isEmpty())
+                                   ? QUrl::fromLocalFile(lastOpenDirectory_)
+                                   : QUrl{};
+    emit openFileDialogRequested(multiSelect, mediaNameFilters(), initialFolder);
+}
+
+void PlaybackViewModel::requestOpenFolder() {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::requestOpenFolder");
+    if (fileOpener_ != nullptr) {
+        fileOpener_->setInitialDirectory(historyEnabled_ ? lastOpenDirectory_.toUtf8().toStdString()
+                                                         : std::string{});
+        fileOpener_->openFiles(
+            aurora::app::FileOpenMode::Folder, [this](Result<std::vector<MediaLocator>> res) {
+                dispatchToUi([this, res = std::move(res)]() {
+                    if (res.isErr()) {
+                        if (res.error().code != ErrorCode::PlatformDialogCancelled) {
+                            setInlineError(inlineReasonForError(res.error()), &res.error());
+                        }
+                        return;
+                    }
+                    if (!res.value().empty()) {
+                        const auto sv = res.value().front().rawString();
+                        openFolder(QString::fromUtf8(sv.data(), static_cast<qsizetype>(sv.size())));
+                    }
+                });
+            });
+        return;
+    }
+
+    const QUrl initialFolder = (historyEnabled_ && !lastOpenDirectory_.isEmpty())
+                                   ? QUrl::fromLocalFile(lastOpenDirectory_)
+                                   : QUrl{};
+    emit openFolderDialogRequested(initialFolder);
 }
 
 void PlaybackViewModel::togglePlayPause() {

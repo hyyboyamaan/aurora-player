@@ -51,3 +51,4 @@ endif()
 
 add_subdirectory(layout)
 add_subdirectory(transport)
+add_subdirectory(open_file)

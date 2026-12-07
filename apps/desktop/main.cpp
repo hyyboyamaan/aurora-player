@@ -2,6 +2,7 @@
 #include "aurora/app/concurrency/IDispatcher.hpp"
 #include "aurora/app/playback/PlaybackService.hpp"
 #include "aurora/domain/BuildInfo.hpp"
+#include "aurora/platform/QtFileOpener.hpp"
 #include "aurora/ui/bridge/PlaybackViewModel.hpp"
 #include "aurora/ui/bridge/Theme.hpp"
 #include "aurora/ui/bridge/VideoSurface.hpp"
@@ -207,11 +208,17 @@ int main(int argc, char* argv[]) {
         }
     }
 
+    aurora::platform::QtFileOpener fileOpener;
+    viewModel->setFileOpener(&fileOpener);
+    viewModel->setSettingsStore(&composition->settingsStore());
+    viewModel->setLogger(&composition->logger());
+
     int exitCode = 0;
     {
         QQmlApplicationEngine engine;
         engine.rootContext()->setContextProperty(QStringLiteral("appPlaybackViewModel"),
                                                  viewModel.get());
+        engine.rootContext()->setContextProperty(QStringLiteral("appFileOpener"), &fileOpener);
 
         bool loadFailed = false;
         QObject::connect(&engine, &QQmlEngine::warnings, &app,
@@ -244,6 +251,21 @@ int main(int argc, char* argv[]) {
 
         engine.rootObjects().first()->setProperty("playbackViewModel",
                                                   QVariant::fromValue(viewModel.get()));
+        if (auto* playerScreen =
+                engine.rootObjects().first()->findChild<QObject*>(QStringLiteral("playerScreen"))) {
+            QObject::connect(&fileOpener, &aurora::platform::QtFileOpener::dialogRequested,
+                             playerScreen,
+                             [playerScreen](int mode, const QStringList& nameFilters,
+                                            const QUrl& initialFolder) {
+                                 QMetaObject::invokeMethod(
+                                     playerScreen, "openPlatformDialog", Q_ARG(int, mode),
+                                     Q_ARG(QStringList, nameFilters), Q_ARG(QUrl, initialFolder));
+                             });
+            QObject::connect(playerScreen, SIGNAL(platformSelectionAccepted(QList<QUrl>)),
+                             &fileOpener, SLOT(completeSelection(QList<QUrl>)));
+            QObject::connect(playerScreen, SIGNAL(platformSelectionCancelled()), &fileOpener,
+                             SLOT(cancelSelection()));
+        }
 
         if (auto* theme = engine.singletonInstance<aurora::ui::bridge::Theme*>(
                 QStringLiteral("Aurora.Ui"), QStringLiteral("Theme"))) {

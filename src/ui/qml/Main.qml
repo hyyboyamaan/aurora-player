@@ -45,6 +45,7 @@ ApplicationWindow {
     Component {
         id: playerComponent
         PlayerScreen {
+            objectName: "playerScreen"
             viewModel: root.playbackViewModel
         }
     }

@@ -5,6 +5,7 @@
 #include "aurora/app/ISettingsStore.hpp"
 #include "aurora/app/concurrency/IDispatcher.hpp"
 #include "aurora/app/concurrency/ThreadAffinity.hpp"
+#include "aurora/app/playback/DropProcessor.hpp"
 #include "aurora/app/playback/SeekBarModel.hpp"
 #include "aurora/domain/logging/LogSinks.hpp"
 #include "aurora/playback/IVideoRenderer.hpp"
@@ -15,9 +16,11 @@
 #include <QUrl>
 #include <QVariantList>
 #include <QtQml/qqmlregistration.h>
+#include <atomic>
 #include <chrono>
 #include <cstdint>
 #include <memory>
+#include <thread>
 
 namespace aurora::ui::bridge {
 
@@ -75,6 +78,10 @@ class PlaybackViewModel : public QObject {
                    historyEnabledChanged)
     Q_PROPERTY(QString inlineErrorMessage READ inlineErrorMessage NOTIFY inlineErrorMessageChanged)
     Q_PROPERTY(QString lastOpenDirectory READ lastOpenDirectory NOTIFY lastOpenDirectoryChanged)
+    Q_PROPERTY(bool dropProcessing READ dropProcessing NOTIFY dropProgressChanged)
+    Q_PROPERTY(int dropProcessedCount READ dropProcessedCount NOTIFY dropProgressChanged)
+    Q_PROPERTY(int dropMediaCount READ dropMediaCount NOTIFY dropProgressChanged)
+    Q_PROPERTY(QString dropStatusText READ dropStatusText NOTIFY dropProgressChanged)
 
   public:
     explicit PlaybackViewModel(aurora::app::IPlaybackService* service = nullptr,
@@ -226,6 +233,22 @@ class PlaybackViewModel : public QObject {
     void setLogger(aurora::domain::logging::ILogger* logger) noexcept {
         logger_ = logger;
     }
+    void setDropLimits(aurora::app::playback::DropLimits limits) noexcept {
+        dropLimits_ = limits;
+    }
+
+    [[nodiscard]] bool dropProcessing() const noexcept {
+        return dropProcessing_;
+    }
+    [[nodiscard]] int dropProcessedCount() const noexcept {
+        return dropProcessedCount_;
+    }
+    [[nodiscard]] int dropMediaCount() const noexcept {
+        return dropMediaCount_;
+    }
+    [[nodiscard]] QString dropStatusText() const noexcept {
+        return dropStatusText_;
+    }
 
     [[nodiscard]] QStringList mediaNameFilters() const;
     [[nodiscard]] bool playFirstEnqueueRest() const noexcept {
@@ -248,6 +271,8 @@ class PlaybackViewModel : public QObject {
     Q_INVOKABLE void openFolder(const QString& folderPathOrUrl);
     Q_INVOKABLE void requestOpenFiles(bool multiSelect = true);
     Q_INVOKABLE void requestOpenFolder();
+    Q_INVOKABLE void handleDroppedUrls(const QStringList& urls);
+    Q_INVOKABLE void cancelDropProcessing();
     Q_INVOKABLE void clearError();
     Q_INVOKABLE void togglePlayPause();
     Q_INVOKABLE void play();
@@ -311,11 +336,14 @@ class PlaybackViewModel : public QObject {
     void openFileDialogRequested(bool multiSelect, const QStringList& nameFilters,
                                  const QUrl& initialFolder);
     void openFolderDialogRequested(const QUrl& initialFolder);
+    void dropProgressChanged();
 
   private:
     void applyState(aurora::domain::playback::PlaybackState state);
     void applyPosition(const aurora::domain::playback::PlaybackPosition& pos);
     void applyError(const aurora::domain::errors::Error& err);
+    void applyDropBatchResult(const aurora::app::playback::DropBatchResult& result,
+                              std::size_t rejectedSchemeCount, std::size_t rejectedLongPathCount);
     void setInlineError(const QString& message, const aurora::domain::errors::Error* err = nullptr);
     void rememberDirectoryIfAllowed(const QString& dirPath);
     void openSingleValidatedLocator(const aurora::domain::media::MediaLocator& locator,
@@ -358,6 +386,14 @@ class PlaybackViewModel : public QObject {
     QString inlineErrorMessage_{};
     QString lastOpenDirectory_{};
     std::uint64_t nextItemSeq_{1};
+    aurora::app::playback::DropLimits dropLimits_{};
+    std::shared_ptr<std::atomic<bool>> dropCancelFlag_{};
+    std::thread dropWorker_{};
+    std::uint64_t dropGeneration_{0};
+    bool dropProcessing_{false};
+    int dropProcessedCount_{0};
+    int dropMediaCount_{0};
+    QString dropStatusText_{};
     qint64 selectedAudioTrackId_{-1};
     qint64 selectedSubtitleTrackId_{-1};
     qint64 audioDelayMs_{0};

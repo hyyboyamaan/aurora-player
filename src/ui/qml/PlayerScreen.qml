@@ -180,6 +180,44 @@ Item {
             }
         }
 
+        // Drop processing progress + cancellation bar
+        Rectangle {
+            id: dropProgressBanner
+
+            Layout.fillWidth: true
+            Layout.preferredHeight: Theme.minTargetSize + Theme.spacingSm
+            color: Theme.surfaceVariant
+            objectName: "dropProgressBanner"
+            visible: root.viewModel.dropProcessing
+
+            RowLayout {
+                anchors.fill: dropProgressBanner
+                anchors.leftMargin: Theme.spacingMd
+                anchors.rightMargin: Theme.spacingMd
+                spacing: Theme.spacingSm
+
+                Text {
+                    Layout.fillWidth: true
+                    color: Theme.onSurface
+                    elide: Text.ElideRight
+                    font.family: Theme.fontFamily
+                    font.pixelSize: Theme.fontSizeSm
+                    objectName: "dropStatusLabel"
+                    text: root.viewModel.dropStatusText
+                }
+
+                AuroraButton {
+                    id: cancelDropButton
+
+                    accessibleName: qsTr("Cancel drop processing")
+                    objectName: "cancelDropButton"
+                    text: qsTr("Cancel")
+
+                    onClicked: root.viewModel.cancelDropProcessing()
+                }
+            }
+        }
+
         // Inline error banner
         AuroraBanner {
             id: errorBanner
@@ -303,16 +341,6 @@ Item {
                             text: qsTr("Open Folder")
 
                             onClicked: root.viewModel.requestOpenFolder()
-                        }
-                    }
-                }
-
-                DropArea {
-                    anchors.fill: stage
-
-                    onDropped: function(drop) {
-                        if (drop.hasUrls && drop.urls.length > 0) {
-                            root.viewModel.openLocalFile(drop.urls[0].toString())
                         }
                     }
                 }
@@ -868,6 +896,67 @@ Item {
             onTriggered: {
                 root.sidePanelOpen = !root.sidePanelOpen
                 overflowMenu.closeMenu()
+            }
+        }
+    }
+
+    // Window-wide drag-and-drop affordance
+    DropArea {
+        id: windowDropArea
+
+        anchors.fill: root
+        objectName: "windowDropArea"
+        z: 50
+
+        onDropped: function(drop) {
+            if (drop.hasUrls && drop.urls.length > 0) {
+                const urls = []
+                for (const u of drop.urls) {
+                    urls.push(u.toString())
+                }
+                root.viewModel.handleDroppedUrls(urls)
+                drop.acceptProposedAction()
+            }
+        }
+        onEntered: function(drag) {
+            if (drag.hasUrls) {
+                drag.acceptProposedAction()
+            }
+        }
+    }
+
+    Rectangle {
+        id: dropOverlay
+
+        anchors.fill: root
+        anchors.margins: Theme.spacingMd
+        border.color: Theme.accent
+        border.width: 2
+        color: Theme.surfaceVariant
+        objectName: "dropOverlay"
+        opacity: 0.92
+        radius: Theme.radiusLg
+        visible: windowDropArea.containsDrag
+        z: 60
+
+        ColumnLayout {
+            anchors.centerIn: dropOverlay
+            spacing: Theme.spacingMd
+
+            AuroraIcon {
+                Layout.alignment: Qt.AlignHCenter
+                color: Theme.accent
+                size: Theme.iconSizeLg
+                source: "qrc:/qt/qml/Aurora/Ui/src/ui/qml/assets/icons/folder.svg"
+            }
+
+            Text {
+                Layout.alignment: Qt.AlignHCenter
+                color: Theme.onSurface
+                font.family: Theme.fontFamily
+                font.pixelSize: Theme.fontSizeLg
+                font.weight: Theme.fontWeightBold
+                text: qsTr("Drop media, folders, or subtitles here")
             }
         }
     }

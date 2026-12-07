@@ -75,6 +75,7 @@ add_library(aurora_app_core STATIC
     src/app/composition/AppComposition.cpp
     src/app/concurrency/ManualDispatcher.cpp
     src/app/playback/AudioControlsModel.cpp
+    src/app/playback/DropProcessor.cpp
     src/app/playback/MediaFileFilters.cpp
     src/app/playback/PlaybackService.cpp
     src/app/playback/SeekBarModel.cpp

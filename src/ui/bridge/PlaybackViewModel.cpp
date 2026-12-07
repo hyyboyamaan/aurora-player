@@ -83,7 +83,14 @@ PlaybackViewModel::PlaybackViewModel(aurora::app::IPlaybackService* service,
     }
 }
 
-PlaybackViewModel::~PlaybackViewModel() = default;
+PlaybackViewModel::~PlaybackViewModel() {
+    if (dropCancelFlag_) {
+        dropCancelFlag_->store(true, std::memory_order_relaxed);
+    }
+    if (dropWorker_.joinable()) {
+        dropWorker_.join();
+    }
+}
 
 void PlaybackViewModel::setSettingsStore(aurora::app::ISettingsStore* store) {
     AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::setSettingsStore");
@@ -365,6 +372,212 @@ void PlaybackViewModel::requestOpenFolder() {
                                    ? QUrl::fromLocalFile(lastOpenDirectory_)
                                    : QUrl{};
     emit openFolderDialogRequested(initialFolder);
+}
+
+void PlaybackViewModel::cancelDropProcessing() {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::cancelDropProcessing");
+    ++dropGeneration_;
+    if (dropCancelFlag_) {
+        dropCancelFlag_->store(true, std::memory_order_relaxed);
+    }
+    if (dropWorker_.joinable()) {
+        dropWorker_.join();
+    }
+    if (dropProcessing_) {
+        dropProcessing_ = false;
+        dropStatusText_ = QStringLiteral("Drop cancelled");
+        emit dropProgressChanged();
+    }
+}
+
+void PlaybackViewModel::handleDroppedUrls(const QStringList& urls) {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::handleDroppedUrls");
+    cancelDropProcessing();
+    clearError();
+
+    if (urls.isEmpty()) {
+        return;
+    }
+
+    std::vector<std::string> localPaths;
+    std::size_t rejectedSchemeCount = 0;
+    std::size_t rejectedLongPathCount = 0;
+    bool truncatedByCap = false;
+
+    const qsizetype limit =
+        std::min<qsizetype>(urls.size(), static_cast<qsizetype>(dropLimits_.maxDroppedUrls));
+    if (urls.size() > limit) {
+        truncatedByCap = true;
+    }
+
+    for (qsizetype i = 0; i < limit; ++i) {
+        const QString raw = urls[i].trimmed();
+        if (raw.isEmpty()) {
+            continue;
+        }
+        if (static_cast<std::size_t>(raw.toUtf8().size()) > dropLimits_.maxPathLength) {
+            ++rejectedLongPathCount;
+            continue;
+        }
+
+        const QUrl parsed(raw);
+        const bool isFileScheme =
+            parsed.isValid() &&
+            parsed.scheme().compare(QStringLiteral("file"), Qt::CaseInsensitive) == 0 &&
+            parsed.isLocalFile() &&
+            (parsed.host().isEmpty() ||
+             parsed.host().compare(QStringLiteral("localhost"), Qt::CaseInsensitive) == 0);
+        if (!isFileScheme) {
+            ++rejectedSchemeCount;
+            continue;
+        }
+
+        const QString local = parsed.toLocalFile();
+        const std::string utf8 = local.toUtf8().toStdString();
+        if (utf8.size() > dropLimits_.maxPathLength) {
+            ++rejectedLongPathCount;
+            continue;
+        }
+        localPaths.push_back(utf8);
+    }
+
+    if (localPaths.empty()) {
+        aurora::app::playback::DropBatchResult emptyRes;
+        emptyRes.truncatedByCap = truncatedByCap;
+        applyDropBatchResult(emptyRes, rejectedSchemeCount, rejectedLongPathCount);
+        return;
+    }
+
+    const std::uint64_t gen = ++dropGeneration_;
+    auto cancelFlag = std::make_shared<std::atomic<bool>>(false);
+    dropCancelFlag_ = cancelFlag;
+    dropProcessing_ = true;
+    dropProcessedCount_ = 0;
+    dropMediaCount_ = 0;
+    dropStatusText_ = QStringLiteral("Scanning dropped items...");
+    emit dropProgressChanged();
+
+    const aurora::app::playback::DropLimits limits = dropLimits_;
+    dropWorker_ = std::thread([this, gen, localPaths = std::move(localPaths), limits, cancelFlag,
+                               rejectedSchemeCount, rejectedLongPathCount, truncatedByCap]() {
+        auto res = aurora::app::playback::processDroppedLocalPaths(
+            localPaths, limits, cancelFlag.get(),
+            [this, gen, cancelFlag](std::size_t processed, std::size_t mediaFound) {
+                if (cancelFlag->load(std::memory_order_relaxed)) {
+                    return;
+                }
+                dispatchToUi([this, gen, processed, mediaFound]() {
+                    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::dropProgress");
+                    if (gen != dropGeneration_) {
+                        return;
+                    }
+                    dropProcessedCount_ = static_cast<int>(processed);
+                    dropMediaCount_ = static_cast<int>(mediaFound);
+                    dropStatusText_ = QStringLiteral("Scanning (%1 items, %2 media)")
+                                          .arg(dropProcessedCount_)
+                                          .arg(dropMediaCount_);
+                    emit dropProgressChanged();
+                });
+            });
+        if (truncatedByCap) {
+            res.truncatedByCap = true;
+        }
+        dispatchToUi(
+            [this, gen, res = std::move(res), rejectedSchemeCount, rejectedLongPathCount]() {
+                AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::dropComplete");
+                if (gen != dropGeneration_) {
+                    return;
+                }
+                applyDropBatchResult(res, rejectedSchemeCount, rejectedLongPathCount);
+            });
+    });
+}
+
+void PlaybackViewModel::applyDropBatchResult(const aurora::app::playback::DropBatchResult& result,
+                                             std::size_t rejectedSchemeCount,
+                                             std::size_t rejectedLongPathCount) {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::applyDropBatchResult");
+    dropProcessing_ = false;
+    dropProcessedCount_ = static_cast<int>(result.mediaPaths.size() + result.subtitlePaths.size());
+    dropMediaCount_ = static_cast<int>(result.mediaPaths.size());
+
+    if (result.cancelled) {
+        dropStatusText_ = QStringLiteral("Drop cancelled");
+        emit dropProgressChanged();
+        return;
+    }
+
+    dropStatusText_.clear();
+    emit dropProgressChanged();
+
+    bool openedAnyMedia = false;
+    if (!result.mediaPaths.empty()) {
+        const QString firstPath =
+            QString::fromUtf8(result.mediaPaths.front().data(),
+                              static_cast<qsizetype>(result.mediaPaths.front().size()));
+        const QFileInfo fi(firstPath);
+        rememberDirectoryIfAllowed(fi.isDir() ? fi.absoluteFilePath() : fi.absolutePath());
+
+        for (std::size_t i = 0; i < result.mediaPaths.size(); ++i) {
+            const std::string& p = result.mediaPaths[i];
+            auto locRes = MediaLocator::fromLocalPath(p);
+            if (locRes.isErr()) {
+                setInlineError(inlineReasonForError(locRes.error()), &locRes.error());
+                continue;
+            }
+            const QString qPath = QString::fromUtf8(p.data(), static_cast<qsizetype>(p.size()));
+            const QString title = QFileInfo(qPath).fileName();
+            if (playFirstEnqueueRest_ && !openedAnyMedia) {
+                openSingleValidatedLocator(locRes.value(), title);
+                openedAnyMedia = true;
+            } else {
+                enqueueValidatedLocator(locRes.value(), title);
+            }
+        }
+    }
+
+    bool subtitleRequiresMedia = false;
+    if (!result.subtitlePaths.empty()) {
+        const bool canAttachSubtitle =
+            service_ != nullptr && (playbackState_ != QStringLiteral("Idle") || openedAnyMedia);
+        if (!canAttachSubtitle) {
+            subtitleRequiresMedia = true;
+        } else {
+            for (const std::string& subPath : result.subtitlePaths) {
+                auto locRes = MediaLocator::fromLocalPath(subPath);
+                if (locRes.isErr()) {
+                    setInlineError(inlineReasonForError(locRes.error()), &locRes.error());
+                    continue;
+                }
+                service_->addExternalSubtitle(locRes.value(), true, [this](Result<void> r) {
+                    if (r.isErr()) {
+                        postErrorUpdate(r.error());
+                    }
+                });
+            }
+        }
+    }
+
+    const std::size_t totalLong = rejectedLongPathCount + result.rejectedLongPathCount;
+    if (rejectedSchemeCount > 0) {
+        setInlineError(
+            QStringLiteral("Only local file:// drops are supported (network drops are blocked)"));
+    } else if (totalLong > 0) {
+        setInlineError(QStringLiteral("Cannot open dropped item: path exceeds maximum length"));
+    } else if (result.permissionDeniedCount > 0) {
+        setInlineError(QStringLiteral("Cannot open dropped item: permission denied"));
+    } else if (result.missingCount > 0) {
+        setInlineError(QStringLiteral("Cannot open dropped item: missing"));
+    } else if (result.unsupportedFormatCount > 0) {
+        setInlineError(QStringLiteral("Cannot open dropped item: unknown or unsupported format"));
+    } else if (subtitleRequiresMedia) {
+        setInlineError(QStringLiteral("Load a media file before dropping a subtitle"));
+    } else if (result.truncatedByCap) {
+        setInlineError(QStringLiteral("Dropped items capped at %1 files")
+                           .arg(static_cast<int>(dropLimits_.maxFolderFiles)));
+    } else if (!openedAnyMedia && result.mediaPaths.empty() && result.subtitlePaths.empty()) {
+        setInlineError(QStringLiteral("No supported media files found in dropped items"));
+    }
 }
 
 void PlaybackViewModel::togglePlayPause() {

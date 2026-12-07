@@ -411,7 +411,8 @@ SettingsLoadResult Settings::fromJson(std::string_view json,
             pbVal && std::holds_alternative<JsonObj>(pbVal->data)) {
             const auto& pb = std::get<JsonObj>(pbVal->data);
             for (const auto& [k, _] : pb) {
-                if (k != "defaultVolume" && k != "defaultSpeed" && k != "resumeThresholdMs") {
+                if (k != "defaultVolume" && k != "defaultSpeed" && k != "resumeThresholdMs" &&
+                    k != "skipForwardSeconds" && k != "skipBackwardSeconds" && k != "exactSeek") {
                     res.unknownFields.push_back("playback." + k);
                 }
             }
@@ -425,6 +426,22 @@ SettingsLoadResult Settings::fromJson(std::string_view json,
                                  PlaybackSettings::kMinResumeThresholdMs,
                                  PlaybackSettings::kMaxResumeThresholdMs,
                                  res.settings.playback.resumeThresholdMs, res.fallbackFields);
+            if (findKey(pb, "skipForwardSeconds")) {
+                validateAndAssignInt(pb, "skipForwardSeconds", "playback.skipForwardSeconds",
+                                     PlaybackSettings::kMinSkipSeconds,
+                                     PlaybackSettings::kMaxSkipSeconds,
+                                     res.settings.playback.skipForwardSeconds, res.fallbackFields);
+            }
+            if (findKey(pb, "skipBackwardSeconds")) {
+                validateAndAssignInt(pb, "skipBackwardSeconds", "playback.skipBackwardSeconds",
+                                     PlaybackSettings::kMinSkipSeconds,
+                                     PlaybackSettings::kMaxSkipSeconds,
+                                     res.settings.playback.skipBackwardSeconds, res.fallbackFields);
+            }
+            if (findKey(pb, "exactSeek")) {
+                validateAndAssignBool(pb, "exactSeek", "playback.exactSeek",
+                                      res.settings.playback.exactSeek, res.fallbackFields);
+            }
         } else {
             res.fallbackFields.emplace_back("playback");
         }
@@ -522,7 +539,10 @@ std::string Settings::toJson(const Data& data) {
         << "  \"playback\": {\n"
         << "    \"defaultVolume\": " << data.playback.defaultVolume << ",\n"
         << "    \"defaultSpeed\": " << data.playback.defaultSpeed << ",\n"
-        << "    \"resumeThresholdMs\": " << data.playback.resumeThresholdMs << "\n"
+        << "    \"resumeThresholdMs\": " << data.playback.resumeThresholdMs << ",\n"
+        << "    \"skipForwardSeconds\": " << data.playback.skipForwardSeconds << ",\n"
+        << "    \"skipBackwardSeconds\": " << data.playback.skipBackwardSeconds << ",\n"
+        << "    \"exactSeek\": " << (data.playback.exactSeek ? "true" : "false") << "\n"
         << "  },\n"
         << "  \"ui\": {\n"
         << "    \"theme\": \"" << toString(data.ui.theme) << "\",\n"

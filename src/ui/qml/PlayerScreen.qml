@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Dialogs
 import QtQuick.Layouts
 import Aurora.Ui 1.0
@@ -10,6 +9,7 @@ Item {
     property PlaybackViewModel viewModel: PlaybackViewModel {
     }
     property bool sidePanelOpen: false
+    property string customSpeedError: ""
 
     readonly property bool isCompact: root.width < 480
     readonly property bool isMedium: root.width >= 480 && root.width < 840
@@ -18,17 +18,18 @@ Item {
                                            ? "compact"
                                            : (root.isMedium ? "medium" : "expanded")
 
-    function formatTime(ms) {
-        var totalSec = Math.max(0, Math.floor(ms / 1000))
-        var hours = Math.floor(totalSec / 3600)
-        var mins = Math.floor((totalSec % 3600) / 60)
-        var secs = totalSec % 60
-        var mm = (mins < 10 ? "0" : "") + mins
-        var ss = (secs < 10 ? "0" : "") + secs
-        if (hours > 0) {
-            return hours + ":" + mm + ":" + ss
+    function formatTime(ms: real): string {
+        return root.viewModel.formatPositionMs(Math.round(ms))
+    }
+
+    function applyCustomSpeedText() {
+        var parsed = Number(customSpeedInput.text)
+        if (!isFinite(parsed) || !root.viewModel.setCustomSpeed(parsed)) {
+            root.customSpeedError = qsTr("Enter 0.25 to 4.0")
+            return
         }
-        return mm + ":" + ss
+        root.customSpeedError = ""
+        speedMenu.closeMenu()
     }
 
     FileDialog {
@@ -260,6 +261,37 @@ Item {
                 }
 
                 AuroraIconButton {
+                    id: previousButton
+
+                    accessibleName: qsTr("Previous item")
+                    enabled: root.viewModel.playbackState !== "Idle"
+                    iconSource: "qrc:/qt/qml/Aurora/Ui/src/ui/qml/assets/icons/previous.svg"
+                    objectName: "previousButton"
+                    tooltipText: qsTr("Previous")
+                    visible: !root.isCompact
+
+                    onClicked: root.viewModel.previous()
+                }
+
+                AuroraIconButton {
+                    id: skipBackButton
+
+                    accessibleDescription: root.viewModel.seekSupported
+                                           ? qsTr("Skip backward by configured interval")
+                                           : qsTr("Seeking is unavailable for this media")
+                    accessibleName: qsTr("Skip back %1 seconds").arg(root.viewModel.skipBackwardSeconds)
+                    enabled: root.viewModel.playbackState !== "Idle" && root.viewModel.seekSupported
+                    iconSource: "qrc:/qt/qml/Aurora/Ui/src/ui/qml/assets/icons/skip-back.svg"
+                    objectName: "skipBackButton"
+                    tooltipText: root.viewModel.seekSupported
+                                 ? qsTr("Skip back %1s").arg(root.viewModel.skipBackwardSeconds)
+                                 : qsTr("Seeking is unavailable for this media")
+                    visible: root.isExpanded
+
+                    onClicked: root.viewModel.skipBackward()
+                }
+
+                AuroraIconButton {
                     id: playPauseButton
 
                     accessibleName: root.viewModel.playbackState === "Playing"
@@ -271,39 +303,139 @@ Item {
                                 : "qrc:/qt/qml/Aurora/Ui/src/ui/qml/assets/icons/play.svg"
                     objectName: "playPauseButton"
                     primary: true
+                    tooltipText: root.viewModel.playbackState === "Playing"
+                                 ? qsTr("Pause")
+                                 : qsTr("Play")
 
                     onClicked: root.viewModel.togglePlayPause()
                 }
 
-                Text {
-                    id: elapsedLabel
+                AuroraIconButton {
+                    id: skipForwardButton
 
-                    Layout.minimumWidth: Theme.minTargetSize
-                    color: Theme.onSurface
-                    font.family: Theme.fontFamily
-                    font.pixelSize: Theme.fontSizeSm
-                    horizontalAlignment: Text.AlignRight
-                    objectName: "elapsedLabel"
-                    text: root.formatTime(root.viewModel.positionMs)
+                    accessibleDescription: root.viewModel.seekSupported
+                                           ? qsTr("Skip forward by configured interval")
+                                           : qsTr("Seeking is unavailable for this media")
+                    accessibleName: qsTr("Skip forward %1 seconds").arg(root.viewModel.skipForwardSeconds)
+                    enabled: root.viewModel.playbackState !== "Idle" && root.viewModel.seekSupported
+                    iconSource: "qrc:/qt/qml/Aurora/Ui/src/ui/qml/assets/icons/skip-forward.svg"
+                    objectName: "skipForwardButton"
+                    tooltipText: root.viewModel.seekSupported
+                                 ? qsTr("Skip forward %1s").arg(root.viewModel.skipForwardSeconds)
+                                 : qsTr("Seeking is unavailable for this media")
+                    visible: root.isExpanded
+
+                    onClicked: root.viewModel.skipForward()
+                }
+
+                AuroraIconButton {
+                    id: nextButton
+
+                    accessibleName: qsTr("Next item")
+                    enabled: root.viewModel.playbackState !== "Idle"
+                    iconSource: "qrc:/qt/qml/Aurora/Ui/src/ui/qml/assets/icons/next.svg"
+                    objectName: "nextButton"
+                    tooltipText: qsTr("Next")
                     visible: !root.isCompact
+
+                    onClicked: root.viewModel.next()
+                }
+
+                Item {
+                    id: timeToggleButton
+
+                    Accessible.description: qsTr("Toggle elapsed or remaining time")
+                    Accessible.focusable: true
+                    Accessible.name: root.viewModel.showRemainingTime
+                                     ? qsTr("Remaining time %1").arg(root.viewModel.primaryTimeText)
+                                     : qsTr("Elapsed time %1").arg(root.viewModel.primaryTimeText)
+                    Accessible.role: Accessible.Button
+                    Layout.minimumWidth: Theme.minTargetSize
+                    Layout.preferredHeight: Theme.minTargetSize
+                    Layout.preferredWidth: elapsedLabel.implicitWidth + Theme.spacingSm * 2
+                    activeFocusOnTab: true
+                    focus: true
+                    objectName: "timeToggleButton"
+                    visible: !root.isCompact
+
+                    Keys.onEnterPressed: function(event) {
+                        root.viewModel.toggleRemainingTime()
+                        event.accepted = true
+                    }
+                    Keys.onReturnPressed: function(event) {
+                        root.viewModel.toggleRemainingTime()
+                        event.accepted = true
+                    }
+                    Keys.onSpacePressed: function(event) {
+                        root.viewModel.toggleRemainingTime()
+                        event.accepted = true
+                    }
+
+                    Text {
+                        id: elapsedLabel
+
+                        anchors.centerIn: timeToggleButton
+                        color: Theme.onSurface
+                        font.family: Theme.fontFamily
+                        font.pixelSize: Theme.fontSizeSm
+                        horizontalAlignment: Text.AlignRight
+                        objectName: "elapsedLabel"
+                        text: root.viewModel.primaryTimeText
+                    }
+
+                    MouseArea {
+                        anchors.fill: timeToggleButton
+
+                        onClicked: {
+                            timeToggleButton.forceActiveFocus()
+                            root.viewModel.toggleRemainingTime()
+                        }
+                    }
                 }
 
                 AuroraSlider {
                     id: seekSlider
 
                     Layout.fillWidth: true
+                    accessibleDescription: root.viewModel.seekSupported
+                                           ? qsTr("Scrub or step through playback timeline")
+                                           : qsTr("Seeking is unavailable for this media")
                     accessibleName: qsTr("Seek position")
-                    enabled: root.viewModel.durationKnown && root.viewModel.durationMs > 0
+                    bufferedProgress: root.viewModel.bufferedProgress
+                    chapterMarkers: root.viewModel.chapterMarkersMs
+                    enabled: root.viewModel.seekSupported
+                             && root.viewModel.durationKnown
+                             && root.viewModel.durationMs > 0
                     from: 0
                     objectName: "seekSlider"
+                    stepSize: root.viewModel.skipForwardSeconds * 1000
                     to: root.viewModel.durationKnown && root.viewModel.durationMs > 0
                         ? root.viewModel.durationMs
                         : 1
-                    value: pressed ? value : root.viewModel.positionMs
+                    value: root.viewModel.scrubbing ? value : root.viewModel.positionMs
                     variant: "seek"
 
+                    onBeginScrub: function(ratio01) {
+                        root.viewModel.beginScrub(ratio01)
+                    }
+                    onEndScrub: function(ratio01) {
+                        root.viewModel.endScrub(ratio01)
+                    }
+                    onHoverPositionChanged: function(ratio01) {
+                        if (root.viewModel.durationKnown && root.viewModel.durationMs > 0) {
+                            seekSlider.hoverPreviewText = root.viewModel.formatPositionMs(
+                                        Math.round(ratio01 * root.viewModel.durationMs))
+                        } else {
+                            seekSlider.hoverPreviewText = ""
+                        }
+                    }
                     onMoved: function(newValue) {
-                        root.viewModel.seekAbsoluteMs(Math.round(newValue))
+                        if (!root.viewModel.scrubbing) {
+                            root.viewModel.seekAbsoluteMs(Math.round(newValue))
+                        }
+                    }
+                    onScrubMoved: function(ratio01) {
+                        root.viewModel.updateScrub(ratio01)
                     }
                 }
 
@@ -315,10 +447,33 @@ Item {
                     font.family: Theme.fontFamily
                     font.pixelSize: Theme.fontSizeSm
                     objectName: "durationLabel"
-                    text: root.viewModel.durationKnown
-                          ? root.formatTime(root.viewModel.durationMs)
-                          : "--:--"
+                    text: root.viewModel.secondaryTimeText
                     visible: !root.isCompact
+                }
+
+                AuroraButton {
+                    id: speedButton
+
+                    accessibleDescription: root.viewModel.speedSupported
+                                           ? qsTr("Open playback speed and seek options")
+                                           : qsTr("Speed control is unavailable for this media")
+                    accessibleName: qsTr("Playback speed %1x").arg(root.viewModel.speed.toFixed(2))
+                    enabled: root.viewModel.speedSupported
+                    objectName: "speedButton"
+                    text: root.viewModel.speed.toFixed(2) + "x"
+                    tooltipText: root.viewModel.speedSupported
+                                 ? qsTr("Playback speed & seek options")
+                                 : qsTr("Speed control is unavailable for this media")
+                    visible: root.isExpanded
+
+                    onClicked: {
+                        if (speedMenu.open) {
+                            speedMenu.closeMenu()
+                        } else {
+                            root.customSpeedError = ""
+                            speedMenu.showMenu()
+                        }
+                    }
                 }
 
                 AuroraIconButton {
@@ -373,6 +528,123 @@ Item {
     }
 
     AuroraMenu {
+        id: speedMenu
+
+        accessibleName: qsTr("Playback speed and seek settings")
+        anchors.bottom: root.bottom
+        anchors.bottomMargin: Theme.minTargetSize + Theme.spacingLg
+        anchors.right: root.right
+        anchors.rightMargin: Theme.spacingMd
+        objectName: "speedMenu"
+
+        AuroraMenuItem {
+            enabled: root.viewModel.speedSupported
+            text: "0.5x"
+
+            onTriggered: {
+                root.viewModel.setSpeed(0.5)
+                speedMenu.closeMenu()
+            }
+        }
+
+        AuroraMenuItem {
+            enabled: root.viewModel.speedSupported
+            text: "1.0x"
+
+            onTriggered: {
+                root.viewModel.setSpeed(1.0)
+                speedMenu.closeMenu()
+            }
+        }
+
+        AuroraMenuItem {
+            enabled: root.viewModel.speedSupported
+            text: "1.5x"
+
+            onTriggered: {
+                root.viewModel.setSpeed(1.5)
+                speedMenu.closeMenu()
+            }
+        }
+
+        AuroraMenuItem {
+            enabled: root.viewModel.speedSupported
+            text: "2.0x"
+
+            onTriggered: {
+                root.viewModel.setSpeed(2.0)
+                speedMenu.closeMenu()
+            }
+        }
+
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: Theme.spacingXs
+
+            Rectangle {
+                Layout.fillWidth: true
+                Layout.preferredHeight: Theme.minTargetSize
+                border.color: customSpeedInput.activeFocus ? Theme.focusRing : Theme.surfaceVariant
+                border.width: 1
+                color: Theme.surface
+                radius: Theme.radiusSm
+
+                TextInput {
+                    id: customSpeedInput
+
+                    Accessible.name: qsTr("Custom speed")
+                    Accessible.role: Accessible.EditableText
+                    anchors.fill: parent
+                    anchors.leftMargin: Theme.spacingSm
+                    anchors.rightMargin: Theme.spacingSm
+                    color: Theme.onSurface
+                    enabled: root.viewModel.speedSupported
+                    font.family: Theme.fontFamily
+                    font.pixelSize: Theme.fontSizeSm
+                    inputMethodHints: Qt.ImhFormattedNumbersOnly
+                    objectName: "customSpeedInput"
+                    verticalAlignment: TextInput.AlignVCenter
+
+                    onAccepted: root.applyCustomSpeedText()
+                }
+            }
+
+            AuroraButton {
+                id: applyCustomSpeedButton
+
+                accessibleName: qsTr("Apply custom speed")
+                enabled: root.viewModel.speedSupported
+                objectName: "applyCustomSpeedButton"
+                text: qsTr("Apply")
+
+                onClicked: root.applyCustomSpeedText()
+            }
+        }
+
+        Text {
+            color: Theme.danger
+            font.family: Theme.fontFamily
+            font.pixelSize: Theme.fontSizeXs
+            objectName: "customSpeedErrorLabel"
+            text: root.customSpeedError
+            visible: root.customSpeedError !== ""
+        }
+
+        AuroraToggle {
+            id: exactSeekToggle
+
+            accessibleName: qsTr("Exact seek")
+            checked: root.viewModel.exactSeek
+            objectName: "exactSeekToggle"
+            text: qsTr("Exact seek")
+
+            onToggled: function(checked) {
+                root.viewModel.exactSeek = checked
+            }
+        }
+    }
+
+    AuroraMenu {
         id: overflowMenu
 
         accessibleName: qsTr("Overflow playback controls")
@@ -381,6 +653,54 @@ Item {
         anchors.right: root.right
         anchors.rightMargin: Theme.spacingSm
         objectName: "overflowMenu"
+
+        AuroraMenuItem {
+            enabled: root.viewModel.playbackState !== "Idle"
+            iconSource: "qrc:/qt/qml/Aurora/Ui/src/ui/qml/assets/icons/previous.svg"
+            text: qsTr("Previous")
+            visible: root.isCompact
+
+            onTriggered: {
+                root.viewModel.previous()
+                overflowMenu.closeMenu()
+            }
+        }
+
+        AuroraMenuItem {
+            enabled: root.viewModel.playbackState !== "Idle"
+            iconSource: "qrc:/qt/qml/Aurora/Ui/src/ui/qml/assets/icons/next.svg"
+            text: qsTr("Next")
+            visible: root.isCompact
+
+            onTriggered: {
+                root.viewModel.next()
+                overflowMenu.closeMenu()
+            }
+        }
+
+        AuroraMenuItem {
+            enabled: root.viewModel.playbackState !== "Idle" && root.viewModel.seekSupported
+            iconSource: "qrc:/qt/qml/Aurora/Ui/src/ui/qml/assets/icons/skip-back.svg"
+            text: qsTr("Skip back %1s").arg(root.viewModel.skipBackwardSeconds)
+            visible: !root.isExpanded
+
+            onTriggered: {
+                root.viewModel.skipBackward()
+                overflowMenu.closeMenu()
+            }
+        }
+
+        AuroraMenuItem {
+            enabled: root.viewModel.playbackState !== "Idle" && root.viewModel.seekSupported
+            iconSource: "qrc:/qt/qml/Aurora/Ui/src/ui/qml/assets/icons/skip-forward.svg"
+            text: qsTr("Skip forward %1s").arg(root.viewModel.skipForwardSeconds)
+            visible: !root.isExpanded
+
+            onTriggered: {
+                root.viewModel.skipForward()
+                overflowMenu.closeMenu()
+            }
+        }
 
         AuroraMenuItem {
             iconSource: root.viewModel.muted

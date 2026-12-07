@@ -11,6 +11,7 @@ Item {
     property string accessibleDescription: ""
     property bool primary: false
     property bool keyPressed: false
+    property string tooltipText: ""
 
     signal clicked
 
@@ -111,5 +112,17 @@ Item {
             root.forceActiveFocus()
             root.clicked()
         }
+    }
+
+    AuroraTooltip {
+        id: tooltip
+
+        accessibleName: tooltip.text !== "" ? tooltip.text : root.accessibleName
+        anchors.bottom: root.top
+        anchors.bottomMargin: Theme.spacingXs
+        anchors.horizontalCenter: root.horizontalCenter
+        shown: root.tooltipText !== "" && (mouseArea.containsMouse || root.activeFocus)
+        text: root.tooltipText
+        z: 100
     }
 }

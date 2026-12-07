@@ -144,3 +144,28 @@ TEST_CASE("Settings::fromJson validates HighContrast theme and migrates hyphenat
     REQUIRE(migrated.settings.ui.theme == ThemeMode::HighContrast);
     REQUIRE(migrated.settings.ui.reducedMotion);
 }
+
+TEST_CASE("Settings::fromJson validates skip intervals and exactSeek", "[domain][settings_model]") {
+    auto d = Settings::defaults();
+    REQUIRE(d.playback.skipForwardSeconds == 10);
+    REQUIRE(d.playback.skipBackwardSeconds == 10);
+    REQUIRE_FALSE(d.playback.exactSeek);
+
+    d.playback.skipForwardSeconds = 30;
+    d.playback.skipBackwardSeconds = 5;
+    d.playback.exactSeek = true;
+    const auto rt = Settings::fromJson(Settings::toJson(d));
+    REQUIRE(rt.fallbackFields.empty());
+    REQUIRE(rt.settings.playback.skipForwardSeconds == 30);
+    REQUIRE(rt.settings.playback.skipBackwardSeconds == 5);
+    REQUIRE(rt.settings.playback.exactSeek);
+
+    const std::string bad = R"({
+        "schemaVersion": 1,
+        "playback": { "skipForwardSeconds": 9999, "skipBackwardSeconds": 0, "exactSeek": "yes" }
+    })";
+    const auto clamped = Settings::fromJson(bad);
+    REQUIRE(clamped.settings.playback.skipForwardSeconds == PlaybackSettings::kMaxSkipSeconds);
+    REQUIRE(clamped.settings.playback.skipBackwardSeconds == PlaybackSettings::kMinSkipSeconds);
+    REQUIRE_FALSE(clamped.settings.playback.exactSeek);
+}

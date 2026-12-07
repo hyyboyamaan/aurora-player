@@ -43,9 +43,16 @@ struct PlaybackSettings {
     static constexpr std::int64_t kMaxResumeThresholdMs = 3600000;
     static constexpr std::int64_t kDefaultResumeThresholdMs = 5000;
 
+    static constexpr std::int64_t kMinSkipSeconds = 1;
+    static constexpr std::int64_t kMaxSkipSeconds = 300;
+    static constexpr std::int64_t kDefaultSkipSeconds = 10;
+
     double defaultVolume{kDefaultVolume};
     double defaultSpeed{kDefaultSpeed};
     std::int64_t resumeThresholdMs{kDefaultResumeThresholdMs};
+    std::int64_t skipForwardSeconds{kDefaultSkipSeconds};
+    std::int64_t skipBackwardSeconds{kDefaultSkipSeconds};
+    bool exactSeek{false};
 
     bool operator==(const PlaybackSettings&) const = default;
 };

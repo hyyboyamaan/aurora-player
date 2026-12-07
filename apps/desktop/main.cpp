@@ -188,6 +188,25 @@ int main(int argc, char* argv[]) {
     viewModel = std::make_unique<aurora::ui::bridge::PlaybackViewModel>(nullptr, &uiDispatcher);
 #endif
 
+    if (auto res = composition->settingsStore().get("playback.skipForwardSeconds");
+        res.isOk() && res.value().has_value()) {
+        if (const auto* val = std::get_if<std::int64_t>(&*res.value())) {
+            viewModel->setSkipForwardSeconds(static_cast<int>(*val));
+        }
+    }
+    if (auto res = composition->settingsStore().get("playback.skipBackwardSeconds");
+        res.isOk() && res.value().has_value()) {
+        if (const auto* val = std::get_if<std::int64_t>(&*res.value())) {
+            viewModel->setSkipBackwardSeconds(static_cast<int>(*val));
+        }
+    }
+    if (auto res = composition->settingsStore().get("playback.exactSeek");
+        res.isOk() && res.value().has_value()) {
+        if (const auto* val = std::get_if<bool>(&*res.value())) {
+            viewModel->setExactSeek(*val);
+        }
+    }
+
     int exitCode = 0;
     {
         QQmlApplicationEngine engine;
@@ -198,8 +217,7 @@ int main(int argc, char* argv[]) {
         QObject::connect(&engine, &QQmlEngine::warnings, &app,
                          [](const QList<QQmlError>& warnings) {
                              for (const auto& w : warnings) {
-                                 std::cerr << "QML WARNING: " << w.toString().toStdString()
-                                           << "\n";
+                                 std::cerr << "QML WARNING: " << w.toString().toStdString() << "\n";
                              }
                          });
         QObject::connect(

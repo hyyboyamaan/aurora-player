@@ -3,12 +3,16 @@
 #include "aurora/app/IPlaybackService.hpp"
 #include "aurora/app/concurrency/IDispatcher.hpp"
 #include "aurora/app/concurrency/ThreadAffinity.hpp"
+#include "aurora/app/playback/SeekBarModel.hpp"
 #include "aurora/playback/IVideoRenderer.hpp"
 
 #include <QObject>
 #include <QString>
+#include <QVariantList>
 #include <QtQml/qqmlregistration.h>
+#include <chrono>
 #include <cstdint>
+#include <memory>
 
 namespace aurora::ui::bridge {
 
@@ -42,11 +46,29 @@ class PlaybackViewModel : public QObject {
     Q_PROPERTY(QString mediaTitle READ mediaTitle WRITE setMediaTitle NOTIFY mediaTitleChanged)
     Q_PROPERTY(double videoAspectRatio READ videoAspectRatio WRITE setVideoAspectRatio NOTIFY
                    videoAspectRatioChanged)
+    Q_PROPERTY(bool seekSupported READ seekSupported NOTIFY capabilitiesChanged)
+    Q_PROPERTY(bool speedSupported READ speedSupported NOTIFY capabilitiesChanged)
+    Q_PROPERTY(int skipForwardSeconds READ skipForwardSeconds WRITE setSkipForwardSeconds NOTIFY
+                   skipIntervalsChanged)
+    Q_PROPERTY(int skipBackwardSeconds READ skipBackwardSeconds WRITE setSkipBackwardSeconds NOTIFY
+                   skipIntervalsChanged)
+    Q_PROPERTY(bool exactSeek READ exactSeek WRITE setExactSeek NOTIFY exactSeekChanged)
+    Q_PROPERTY(double bufferedProgress READ bufferedProgress WRITE setBufferedProgress NOTIFY
+                   bufferedProgressChanged)
+    Q_PROPERTY(QVariantList chapterMarkersMs READ chapterMarkersMs WRITE setChapterMarkersMs NOTIFY
+                   chapterMarkersChanged)
+    Q_PROPERTY(bool showRemainingTime READ showRemainingTime WRITE setShowRemainingTime NOTIFY
+                   timeDisplayChanged)
+    Q_PROPERTY(QString primaryTimeText READ primaryTimeText NOTIFY timeDisplayChanged)
+    Q_PROPERTY(QString secondaryTimeText READ secondaryTimeText NOTIFY timeDisplayChanged)
+    Q_PROPERTY(bool scrubbing READ scrubbing NOTIFY scrubbingChanged)
+    Q_PROPERTY(double lastControlLatencyMs READ lastControlLatencyMs NOTIFY controlLatencyChanged)
 
   public:
     explicit PlaybackViewModel(aurora::app::IPlaybackService* service = nullptr,
                                aurora::app::concurrency::IDispatcher* uiDispatcher = nullptr,
                                QObject* parent = nullptr);
+    ~PlaybackViewModel() override;
 
     [[nodiscard]] QString playbackState() const noexcept {
         return playbackState_;
@@ -146,15 +168,64 @@ class PlaybackViewModel : public QObject {
         return videoRenderer_;
     }
 
+    [[nodiscard]] bool seekSupported() const noexcept {
+        return seekSupported_;
+    }
+    [[nodiscard]] bool speedSupported() const noexcept {
+        return speedSupported_;
+    }
+    [[nodiscard]] int skipForwardSeconds() const noexcept {
+        return skipForwardSeconds_;
+    }
+    void setSkipForwardSeconds(int seconds);
+    [[nodiscard]] int skipBackwardSeconds() const noexcept {
+        return skipBackwardSeconds_;
+    }
+    void setSkipBackwardSeconds(int seconds);
+    [[nodiscard]] bool exactSeek() const noexcept {
+        return exactSeek_;
+    }
+    void setExactSeek(bool exact);
+    [[nodiscard]] double bufferedProgress() const noexcept {
+        return bufferedProgress_;
+    }
+    void setBufferedProgress(double progress01);
+    [[nodiscard]] QVariantList chapterMarkersMs() const noexcept {
+        return chapterMarkersMs_;
+    }
+    void setChapterMarkersMs(const QVariantList& markersMs);
+    [[nodiscard]] bool showRemainingTime() const noexcept {
+        return showRemainingTime_;
+    }
+    void setShowRemainingTime(bool showRemaining);
+    [[nodiscard]] QString primaryTimeText() const;
+    [[nodiscard]] QString secondaryTimeText() const;
+    [[nodiscard]] bool scrubbing() const noexcept {
+        return seekBarModel_.isDragging();
+    }
+    [[nodiscard]] double lastControlLatencyMs() const noexcept {
+        return lastControlLatencyMs_;
+    }
+
     Q_INVOKABLE void openLocalFile(const QString& pathOrUrl);
     Q_INVOKABLE void togglePlayPause();
     Q_INVOKABLE void play();
     Q_INVOKABLE void pause();
     Q_INVOKABLE void stop();
+    Q_INVOKABLE void previous();
+    Q_INVOKABLE void next();
+    Q_INVOKABLE void skipForward();
+    Q_INVOKABLE void skipBackward();
     Q_INVOKABLE void seekAbsoluteMs(qint64 positionMs);
+    Q_INVOKABLE void beginScrub(double ratio01);
+    Q_INVOKABLE void updateScrub(double ratio01);
+    Q_INVOKABLE void endScrub(double ratio01);
+    Q_INVOKABLE void toggleRemainingTime();
+    [[nodiscard]] Q_INVOKABLE QString formatPositionMs(qint64 posMs) const;
     Q_INVOKABLE void setVolume(double volume01);
     Q_INVOKABLE void setMuted(bool muted);
     Q_INVOKABLE void setSpeed(double speed);
+    Q_INVOKABLE bool setCustomSpeed(double speed);
 
     // Marshalled property-update hooks called by application event wiring.
     void postStateUpdate(aurora::domain::playback::PlaybackState state);
@@ -185,17 +256,27 @@ class PlaybackViewModel : public QObject {
     void videoRendererChanged();
     void mediaTitleChanged();
     void videoAspectRatioChanged();
+    void skipIntervalsChanged();
+    void exactSeekChanged();
+    void bufferedProgressChanged();
+    void chapterMarkersChanged();
+    void timeDisplayChanged();
+    void scrubbingChanged();
+    void controlLatencyChanged();
 
   private:
     void applyState(aurora::domain::playback::PlaybackState state);
     void applyPosition(const aurora::domain::playback::PlaybackPosition& pos);
     void applyError(const aurora::domain::errors::Error& err);
     void dispatchToUi(aurora::app::concurrency::Task fn);
+    void recordControlLatency(std::chrono::steady_clock::time_point startedAt);
 
     aurora::app::IPlaybackService* service_;
     aurora::app::concurrency::IDispatcher* uiDispatcher_;
     aurora::playback::IVideoRenderer* videoRenderer_{nullptr};
     aurora::app::concurrency::ThreadAffinityChecker uiAffinity_{};
+    std::unique_ptr<aurora::app::IClock> seekClock_;
+    aurora::app::playback::SeekBarModel seekBarModel_;
 
     QString playbackState_{QStringLiteral("Idle")};
     qint64 positionMs_{0};
@@ -204,8 +285,17 @@ class PlaybackViewModel : public QObject {
     double volume_{1.0};
     bool muted_{false};
     double speed_{1.0};
+    bool seekSupported_{true};
+    bool speedSupported_{true};
     bool pitchCorrectionSupported_{true};
     bool pitchCorrectionEnabled_{true};
+    int skipForwardSeconds_{10};
+    int skipBackwardSeconds_{10};
+    bool exactSeek_{false};
+    double bufferedProgress_{0.0};
+    QVariantList chapterMarkersMs_{};
+    bool showRemainingTime_{false};
+    double lastControlLatencyMs_{0.0};
     qint64 selectedAudioTrackId_{-1};
     qint64 selectedSubtitleTrackId_{-1};
     qint64 audioDelayMs_{0};

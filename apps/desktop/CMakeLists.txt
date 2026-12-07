@@ -62,6 +62,10 @@ endforeach()
 set(AURORA_UI_ICON_RESOURCES
     ${CMAKE_SOURCE_DIR}/src/ui/qml/assets/icons/play.svg
     ${CMAKE_SOURCE_DIR}/src/ui/qml/assets/icons/pause.svg
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/assets/icons/previous.svg
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/assets/icons/next.svg
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/assets/icons/skip-back.svg
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/assets/icons/skip-forward.svg
     ${CMAKE_SOURCE_DIR}/src/ui/qml/assets/icons/volume.svg
     ${CMAKE_SOURCE_DIR}/src/ui/qml/assets/icons/mute.svg
     ${CMAKE_SOURCE_DIR}/src/ui/qml/assets/icons/folder.svg

@@ -16,7 +16,8 @@ Qt 6 / Qt Quick (QML) UI (src/ui/{bridge,qml}/, apps/desktop/)
 - **Playback Abstraction**: Pure C++20 `PlaybackEngine` interface in `src/playback/interface/`.
 - **libmpv Isolation**: **ONLY** `src/playback/mpv/` may `#include <mpv/...>` or call `mpv_*` APIs.
 - **Tooling & Fixtures**: Generator/verification scripts in `tools/scripts/` and `tools/fixtures/`.
-- **Authoritative Layout**: The real repository tree above is authoritative (blueprint paths in slice prompts are a guide only); all new slice files go into the existing directories.
+- **Authoritative Layout**: The real repository tree above is authoritative over blueprint paths in [`docs/AI_AGENT_SLICES.md`](docs/AI_AGENT_SLICES.md); all new slice files go into the existing directories.
+- **Slice Numbers**: [`docs/AI_AGENT_SLICES.md`](docs/AI_AGENT_SLICES.md) (162-slice blueprint) is the only source of slice numbers.
 - **Rust**: Only in isolated services and only when a slice explicitly calls for it (not in the MVP hot path).
 - **Persistence**: Local SQLite in `src/persistence/`.
 - **Offline & Privacy**: Ad-free, telemetry-free by default, open source, and fully functional offline for local playback.

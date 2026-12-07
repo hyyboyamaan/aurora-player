@@ -1,5 +1,7 @@
 # Aurora Player — Contributor Handoff Notes
 
+- **Slice Blueprint**: [`docs/AI_AGENT_SLICES.md`](../AI_AGENT_SLICES.md) (162-slice blueprint) is the only source of slice numbers; the repository layout in [`AGENTS.md`](../../AGENTS.md) is authoritative over the blueprint's paths.
+
 ## 1. Current State & Branch
 
 - **Branch**: `main`

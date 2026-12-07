@@ -10,6 +10,7 @@
 #include <QElapsedTimer>
 #include <QGuiApplication>
 #include <QImage>
+#include <QPixmap>
 #include <QQmlComponent>
 #include <QQmlContext>
 #include <QQmlEngine>
@@ -17,6 +18,7 @@
 #include <QQuickView>
 #include <QQuickWindow>
 #include <QSGRendererInterface>
+#include <QScreen>
 #include <QTimer>
 #include <cmath>
 #include <cstdint>
@@ -234,26 +236,47 @@ int main(int argc, char* argv[]) {
             if (mediaOpened && surface->videoReady() && service.state() == PlaybackState::Playing &&
                 surface->renderedFrameCount() >= 3) {
                 const QImage frame = view.grabWindow();
-                if (!frame.isNull() && frame.width() > 0 && frame.height() > 0) {
-                    const FrameStats stats = analyzeFrame(frame);
+                QImage screenFrame;
+                if (QScreen* scr = QGuiApplication::primaryScreen()) {
+                    screenFrame = scr->grabWindow(view.winId()).toImage();
+                }
+                const QImage& verifyImg =
+                    (!screenFrame.isNull() && screenFrame.width() > 0 && screenFrame.height() > 0)
+                        ? screenFrame
+                        : frame;
+                if (!verifyImg.isNull() && verifyImg.width() > 0 && verifyImg.height() > 0) {
+                    const FrameStats stats = analyzeFrame(verifyImg);
                     lastNonBlack = stats.nonBlackPixels;
                     lastTotal = stats.totalPixels;
                     if (stats.nonBlackPixels > stats.totalPixels / 10) {
-                        const QImage rgba = frame.convertToFormat(QImage::Format_RGBA8888);
+                        const QImage rgba = verifyImg.convertToFormat(QImage::Format_RGBA8888);
                         const int w = rgba.width();
                         const int h = rgba.height();
-                        const auto p1 = rgba.pixelColor(w / 24, h / 18);      // testsrc2 red bar
-                        const auto p2 = rgba.pixelColor(w / 3, h / 18);       // testsrc2 cyan bar
-                        const auto p3 = rgba.pixelColor((w * 3) / 5, h / 18); // testsrc2 blue bar
+                        // Asymmetric testsrc2 layout checks (catch vertical flip, horizontal
+                        // mirror, and 180-degree rotation):
+                        // - Top-left (w/16, h/12) is inside the dark timestamp box (not bright red)
+                        // - Bottom-left (w/16, 11h/12) is pure Red bar
+                        // - Left-middle (w/12, h/2) is pure Red bar
+                        // - Top-right (11w/12, h/12) is pure Cyan bar
+                        // - Middle-right (7w/12, h/2) is pure Blue bar
+                        const auto topLeft = rgba.pixelColor(w / 16, h / 12);
+                        const auto botLeft = rgba.pixelColor(w / 16, (h * 11) / 12);
+                        const auto leftMid = rgba.pixelColor(w / 12, h / 2);
+                        const auto topRight = rgba.pixelColor((w * 11) / 12, h / 12);
+                        const auto midBlue = rgba.pixelColor((w * 7) / 12, h / 2);
                         const auto nearColor = [](const QColor& c, int er, int eg, int eb,
                                                   int tol) {
                             return std::abs(c.red() - er) <= tol &&
                                    std::abs(c.green() - eg) <= tol &&
                                    std::abs(c.blue() - eb) <= tol;
                         };
-                        colorCheckPassed = nearColor(p1, 255, 0, 0, 35) &&
-                                           nearColor(p2, 0, 255, 212, 35) &&
-                                           nearColor(p3, 0, 0, 255, 35);
+                        const bool topLeftIsTimestampBox = !nearColor(topLeft, 255, 0, 0, 60) &&
+                                                           !nearColor(topLeft, 0, 255, 255, 60);
+                        colorCheckPassed = topLeftIsTimestampBox &&
+                                           nearColor(botLeft, 255, 0, 0, 40) &&
+                                           nearColor(leftMid, 255, 0, 0, 40) &&
+                                           nearColor(topRight, 0, 255, 255, 40) &&
+                                           nearColor(midBlue, 0, 0, 255, 40);
                         if (colorCheckPassed) {
                             frameVerified = true;
                             verifiedNonBlack = stats.nonBlackPixels;

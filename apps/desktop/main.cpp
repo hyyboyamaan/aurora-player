@@ -126,6 +126,7 @@ int main(int argc, char* argv[]) {
 
     const bool smokeExit = qEnvironmentVariableIsSet("AURORA_SMOKE_TEST_EXIT");
     bool e2eSmoke = qEnvironmentVariableIsSet("AURORA_E2E_SMOKE");
+    bool openGallery = false;
     QString initialFilePath;
     const QStringList args = QCoreApplication::arguments();
     for (int i = 1; i < args.size(); ++i) {
@@ -133,10 +134,15 @@ int main(int argc, char* argv[]) {
             e2eSmoke = true;
             continue;
         }
+        if (args[i] == QStringLiteral("--gallery")) {
+            openGallery = true;
+            continue;
+        }
         if (!args[i].startsWith(QLatin1Char('-')) && initialFilePath.isEmpty()) {
             initialFilePath = args[i];
         }
     }
+    (void)openGallery;
 
     auto composition = aurora::app::composition::AppComposition::createDefault();
     QtMainThreadDispatcher uiDispatcher(&app);
@@ -189,6 +195,13 @@ int main(int argc, char* argv[]) {
                                                  viewModel.get());
 
         bool loadFailed = false;
+        QObject::connect(&engine, &QQmlEngine::warnings, &app,
+                         [](const QList<QQmlError>& warnings) {
+                             for (const auto& w : warnings) {
+                                 std::cerr << "QML WARNING: " << w.toString().toStdString()
+                                           << "\n";
+                             }
+                         });
         QObject::connect(
             &engine, &QQmlApplicationEngine::objectCreationFailed, &app,
             [&loadFailed]() {
@@ -232,6 +245,18 @@ int main(int argc, char* argv[]) {
             }
             theme->applyUiSettings(themeMode, reducedMotion);
         }
+
+#ifdef AURORA_HAS_DEV_GALLERY
+        if (openGallery) {
+            if (auto* stackView = engine.rootObjects().first()->findChild<QObject*>(
+                    QStringLiteral("mainStackView"))) {
+                QMetaObject::invokeMethod(
+                    stackView, "replace",
+                    Q_ARG(QVariant, QUrl(QStringLiteral(
+                                        "qrc:/qt/qml/Aurora/Ui/ComponentGalleryScreen.qml"))));
+            }
+        }
+#endif
 
         auto* videoSurface =
             engine.rootObjects().first()->findChild<aurora::ui::bridge::VideoSurface*>(

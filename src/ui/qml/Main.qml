@@ -37,6 +37,7 @@ ApplicationWindow {
 
     StackView {
         id: stackView
+        objectName: "mainStackView"
         anchors.fill: parent
         initialItem: playerComponent
     }

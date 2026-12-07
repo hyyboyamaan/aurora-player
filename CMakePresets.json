@@ -23,6 +23,7 @@
         "CMAKE_BUILD_TYPE": "Debug",
         "AURORA_BUILD_TESTS": "ON",
         "AURORA_AUTO_ENABLE_BACKENDS": "ON",
+        "AURORA_ENABLE_DEV_GALLERY": "ON",
         "AURORA_WARNINGS_AS_ERRORS": "OFF"
       }
     },

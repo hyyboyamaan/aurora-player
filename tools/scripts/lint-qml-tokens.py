@@ -12,7 +12,8 @@ from pathlib import Path
 # - "transparent" is allowed for clear overlays.
 # - Theme.* and Qt.* expressions are allowed.
 HEX_COLOR_RE = re.compile(r"#[0-9A-Fa-f]{3,8}\b")
-NAMED_COLOR_RE = re.compile(r"\b(?:color|border\.color)\s*:\s*[\"']?([A-Za-z][A-Za-z0-9_.]*)[\"']?")
+NAMED_COLOR_QUOTED_RE = re.compile(r"\b(?:color|border\.color)\s*:\s*[\"']([A-Za-z]+)[\"']")
+NAMED_COLOR_BARE_RE = re.compile(r"\b(?:color|border\.color)\s*:\s*([A-Za-z]+)\s*(?:$|//|;)")
 FONT_PIXEL_SIZE_RE = re.compile(r"\bfont\.pixelSize\s*:\s*(\d+)\b")
 LAYOUT_LITERAL_RE = re.compile(
     r"\b(?:spacing|radius|margins|leftMargin|rightMargin|topMargin|bottomMargin)\s*:\s*(\d+)\b"
@@ -42,11 +43,12 @@ def main() -> int:
             if HEX_COLOR_RE.search(line):
                 violations.append(f"{rel}:{lineno}: [raw-hex-color] {stripped}")
 
-            for m in NAMED_COLOR_RE.finditer(line):
-                val = m.group(1)
-                if val.startswith("Theme.") or val.startswith("Qt.") or val in ALLOWED_NAMED_COLORS:
-                    continue
-                violations.append(f"{rel}:{lineno}: [raw-named-color] {stripped}")
+            for pattern in (NAMED_COLOR_QUOTED_RE, NAMED_COLOR_BARE_RE):
+                for m in pattern.finditer(line):
+                    val = m.group(1)
+                    if val in ALLOWED_NAMED_COLORS:
+                        continue
+                    violations.append(f"{rel}:{lineno}: [raw-named-color] {stripped}")
 
             if FONT_PIXEL_SIZE_RE.search(line):
                 violations.append(f"{rel}:{lineno}: [raw-font-pixelSize] {stripped}")

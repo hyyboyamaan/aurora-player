@@ -40,6 +40,51 @@ set_source_files_properties(
     PROPERTIES QT_RESOURCE_ALIAS SettingsScreen.qml
 )
 
+set(AURORA_UI_COMPONENT_QML_FILES
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/components/AuroraIcon.qml
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/components/AuroraIconButton.qml
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/components/AuroraButton.qml
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/components/AuroraSlider.qml
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/components/AuroraToggle.qml
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/components/AuroraMenuItem.qml
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/components/AuroraMenu.qml
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/components/AuroraTooltip.qml
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/components/AuroraBanner.qml
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/components/AuroraToast.qml
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/components/AuroraDialog.qml
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/components/AuroraListRow.qml
+)
+foreach(_qml_file IN LISTS AURORA_UI_COMPONENT_QML_FILES)
+    get_filename_component(_qml_name "${_qml_file}" NAME)
+    set_source_files_properties("${_qml_file}" PROPERTIES QT_RESOURCE_ALIAS "${_qml_name}")
+endforeach()
+
+set(AURORA_UI_ICON_RESOURCES
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/assets/icons/play.svg
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/assets/icons/pause.svg
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/assets/icons/volume.svg
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/assets/icons/mute.svg
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/assets/icons/folder.svg
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/assets/icons/close.svg
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/assets/icons/check.svg
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/assets/icons/info.svg
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/assets/icons/warning.svg
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/assets/icons/chevron-right.svg
+)
+foreach(_res_file IN LISTS AURORA_UI_ICON_RESOURCES)
+    get_filename_component(_res_name "${_res_file}" NAME)
+    set_source_files_properties("${_res_file}" PROPERTIES QT_RESOURCE_ALIAS "src/ui/qml/assets/icons/${_res_name}")
+endforeach()
+
+set(AURORA_UI_EXTRA_QML_FILES "")
+if(AURORA_ENABLE_DEV_GALLERY)
+    set_source_files_properties(
+        ${CMAKE_SOURCE_DIR}/src/ui/qml/ComponentGalleryScreen.qml
+        PROPERTIES QT_RESOURCE_ALIAS ComponentGalleryScreen.qml
+    )
+    list(APPEND AURORA_UI_EXTRA_QML_FILES ${CMAKE_SOURCE_DIR}/src/ui/qml/ComponentGalleryScreen.qml)
+endif()
+
 qt_add_qml_module(aurora_desktop
     URI Aurora.Ui
     VERSION 1.0
@@ -58,6 +103,10 @@ qt_add_qml_module(aurora_desktop
         ${CMAKE_SOURCE_DIR}/src/ui/qml/PlayerScreen.qml
         ${CMAKE_SOURCE_DIR}/src/ui/qml/LibraryScreen.qml
         ${CMAKE_SOURCE_DIR}/src/ui/qml/SettingsScreen.qml
+        ${AURORA_UI_COMPONENT_QML_FILES}
+        ${AURORA_UI_EXTRA_QML_FILES}
+    RESOURCES
+        ${AURORA_UI_ICON_RESOURCES}
 )
 
 target_include_directories(aurora_desktop
@@ -88,6 +137,10 @@ target_compile_definitions(aurora_desktop
         AURORA_APP_ID="${AURORA_APP_ID}"
         AURORA_DISPLAY_NAME="${AURORA_DISPLAY_NAME}"
 )
+
+if(AURORA_ENABLE_DEV_GALLERY)
+    target_compile_definitions(aurora_desktop PRIVATE AURORA_HAS_DEV_GALLERY=1)
+endif()
 
 aurora_set_compiler_warnings(aurora_desktop)
 
@@ -144,6 +197,8 @@ if(AURORA_BUILD_TESTS)
         set_tests_properties(ui.theme PROPERTIES
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
         )
+
+        add_subdirectory(${CMAKE_SOURCE_DIR}/tests/ui ${CMAKE_BINARY_DIR}/tests/ui)
     endif()
 
     if(AURORA_BUILD_MPV)

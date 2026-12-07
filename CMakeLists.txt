@@ -25,6 +25,7 @@ option(AURORA_BUILD_TESTS "Build unit tests" ON)
 option(AURORA_ENABLE_ANDROID "Enable Android build configuration" OFF)
 option(AURORA_ENABLE_RUST "Enable optional isolated Rust services" OFF)
 option(AURORA_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" OFF)
+option(AURORA_ENABLE_DEV_GALLERY "Include dev-only QML component gallery screen" OFF)
 
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 include(CompilerWarnings)

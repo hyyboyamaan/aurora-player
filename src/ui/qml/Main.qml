@@ -10,8 +10,8 @@ ApplicationWindow {
     visible: true
     width: 1024
     height: 640
-    minimumWidth: 640
-    minimumHeight: 400
+    minimumWidth: 360
+    minimumHeight: 360
     title: Qt.application.name + " " + Qt.application.version
 
     header: ToolBar {

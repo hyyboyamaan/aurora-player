@@ -40,6 +40,8 @@ void PlaybackViewModel::openLocalFile(const QString& pathOrUrl) {
         errorMessageKey_.clear();
         emit errorMessageKeyChanged();
     }
+    setMediaTitle(QFileInfo(localPath).fileName());
+    setHasVideo(true);
 
     aurora::app::PlaybackOpenRequest request{
         .locator = std::move(locatorRes.value()),
@@ -233,7 +235,11 @@ void PlaybackViewModel::postTracksUpdate(const std::vector<TrackInfo>& tracks) {
         AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::postTracksUpdate");
         qint64 nextAudio = -1;
         qint64 nextSub = -1;
+        bool nextHasVideo = false;
         for (const auto& t : tracks) {
+            if (t.kind == TrackKind::Video) {
+                nextHasVideo = true;
+            }
             if (!t.isSelected) {
                 continue;
             }
@@ -242,6 +248,9 @@ void PlaybackViewModel::postTracksUpdate(const std::vector<TrackInfo>& tracks) {
             } else if (t.kind == TrackKind::Subtitle) {
                 nextSub = static_cast<qint64>(t.id);
             }
+        }
+        if (!tracks.empty()) {
+            hasVideo_ = nextHasVideo;
         }
         if (selectedAudioTrackId_ != nextAudio || selectedSubtitleTrackId_ != nextSub) {
             selectedAudioTrackId_ = nextAudio;

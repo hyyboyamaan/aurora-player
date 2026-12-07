@@ -38,6 +38,10 @@ class PlaybackViewModel : public QObject {
     Q_PROPERTY(qint64 maxDelayMs READ maxDelayMs CONSTANT)
     Q_PROPERTY(QString errorMessageKey READ errorMessageKey NOTIFY errorMessageKeyChanged)
     Q_PROPERTY(QString surfaceNotice READ surfaceNotice NOTIFY surfaceNoticeChanged)
+    Q_PROPERTY(bool hasVideo READ hasVideo WRITE setHasVideo NOTIFY tracksChanged)
+    Q_PROPERTY(QString mediaTitle READ mediaTitle WRITE setMediaTitle NOTIFY mediaTitleChanged)
+    Q_PROPERTY(double videoAspectRatio READ videoAspectRatio WRITE setVideoAspectRatio NOTIFY
+                   videoAspectRatioChanged)
 
   public:
     explicit PlaybackViewModel(aurora::app::IPlaybackService* service = nullptr,
@@ -98,6 +102,33 @@ class PlaybackViewModel : public QObject {
     [[nodiscard]] QString surfaceNotice() const noexcept {
         return surfaceNotice_;
     }
+    [[nodiscard]] bool hasVideo() const noexcept {
+        return hasVideo_;
+    }
+    void setHasVideo(bool hasVideo) {
+        if (hasVideo_ != hasVideo) {
+            hasVideo_ = hasVideo;
+            emit tracksChanged();
+        }
+    }
+    [[nodiscard]] QString mediaTitle() const noexcept {
+        return mediaTitle_;
+    }
+    void setMediaTitle(const QString& title) {
+        if (mediaTitle_ != title) {
+            mediaTitle_ = title;
+            emit mediaTitleChanged();
+        }
+    }
+    [[nodiscard]] double videoAspectRatio() const noexcept {
+        return videoAspectRatio_;
+    }
+    void setVideoAspectRatio(double ratio) {
+        if (ratio > 0.0 && videoAspectRatio_ != ratio) {
+            videoAspectRatio_ = ratio;
+            emit videoAspectRatioChanged();
+        }
+    }
     void setSurfaceNotice(const QString& notice) {
         if (surfaceNotice_ != notice) {
             surfaceNotice_ = notice;
@@ -152,6 +183,8 @@ class PlaybackViewModel : public QObject {
     void errorMessageKeyChanged();
     void surfaceNoticeChanged();
     void videoRendererChanged();
+    void mediaTitleChanged();
+    void videoAspectRatioChanged();
 
   private:
     void applyState(aurora::domain::playback::PlaybackState state);
@@ -179,6 +212,9 @@ class PlaybackViewModel : public QObject {
     qint64 subDelayMs_{0};
     QString errorMessageKey_{};
     QString surfaceNotice_{};
+    bool hasVideo_{true};
+    QString mediaTitle_{};
+    double videoAspectRatio_{16.0 / 9.0};
 };
 
 } // namespace aurora::ui::bridge

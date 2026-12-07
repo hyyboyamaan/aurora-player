@@ -48,3 +48,5 @@ if(Qt6QuickTest_FOUND)
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
     )
 endif()
+
+add_subdirectory(layout)

@@ -232,7 +232,7 @@ int main(int argc, char* argv[]) {
                     [](Result<void>) {});
             }
             if (mediaOpened && surface->videoReady() && service.state() == PlaybackState::Playing &&
-                timer.elapsed() >= 2000) {
+                surface->renderedFrameCount() >= 3) {
                 const QImage frame = view.grabWindow();
                 if (!frame.isNull() && frame.width() > 0 && frame.height() > 0) {
                     const FrameStats stats = analyzeFrame(frame);

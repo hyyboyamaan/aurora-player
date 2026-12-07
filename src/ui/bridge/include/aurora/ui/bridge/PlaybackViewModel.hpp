@@ -82,6 +82,7 @@ class PlaybackViewModel : public QObject {
     Q_PROPERTY(int dropProcessedCount READ dropProcessedCount NOTIFY dropProgressChanged)
     Q_PROPERTY(int dropMediaCount READ dropMediaCount NOTIFY dropProgressChanged)
     Q_PROPERTY(QString dropStatusText READ dropStatusText NOTIFY dropProgressChanged)
+    Q_PROPERTY(bool fullscreen READ fullscreen WRITE setFullscreen NOTIFY fullscreenChanged)
 
   public:
     explicit PlaybackViewModel(aurora::app::IPlaybackService* service = nullptr,
@@ -249,6 +250,10 @@ class PlaybackViewModel : public QObject {
     [[nodiscard]] QString dropStatusText() const noexcept {
         return dropStatusText_;
     }
+    [[nodiscard]] bool fullscreen() const noexcept {
+        return fullscreen_;
+    }
+    void setFullscreen(bool fullscreen);
 
     [[nodiscard]] QStringList mediaNameFilters() const;
     [[nodiscard]] bool playFirstEnqueueRest() const noexcept {
@@ -283,6 +288,10 @@ class PlaybackViewModel : public QObject {
     Q_INVOKABLE void skipForward();
     Q_INVOKABLE void skipBackward();
     Q_INVOKABLE void seekAbsoluteMs(qint64 positionMs);
+    Q_INVOKABLE void seekRelativeMs(qint64 deltaMs);
+    Q_INVOKABLE void cycleAudioTrack();
+    Q_INVOKABLE void cycleSubtitleTrack();
+    Q_INVOKABLE void adjustSubDelayMs(qint64 deltaMs);
     Q_INVOKABLE void beginScrub(double ratio01);
     Q_INVOKABLE void updateScrub(double ratio01);
     Q_INVOKABLE void endScrub(double ratio01);
@@ -337,6 +346,7 @@ class PlaybackViewModel : public QObject {
                                  const QUrl& initialFolder);
     void openFolderDialogRequested(const QUrl& initialFolder);
     void dropProgressChanged();
+    void fullscreenChanged();
 
   private:
     void applyState(aurora::domain::playback::PlaybackState state);
@@ -394,6 +404,7 @@ class PlaybackViewModel : public QObject {
     int dropProcessedCount_{0};
     int dropMediaCount_{0};
     QString dropStatusText_{};
+    bool fullscreen_{false};
     qint64 selectedAudioTrackId_{-1};
     qint64 selectedSubtitleTrackId_{-1};
     qint64 audioDelayMs_{0};

@@ -7,7 +7,9 @@ import Aurora.Ui 1.0
 ApplicationWindow {
     id: root
     property PlaybackViewModel playbackViewModel: PlaybackViewModel {}
+    property ShortcutController shortcutController: ShortcutController {}
     visible: true
+    visibility: root.playbackViewModel.fullscreen ? Window.FullScreen : Window.Windowed
     width: 1024
     height: 640
     minimumWidth: 360
@@ -46,6 +48,7 @@ ApplicationWindow {
         id: playerComponent
         PlayerScreen {
             objectName: "playerScreen"
+            shortcutController: root.shortcutController
             viewModel: root.playbackViewModel
         }
     }

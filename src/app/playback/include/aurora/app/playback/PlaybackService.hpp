@@ -96,7 +96,7 @@ class PlaybackService final : public IPlaybackService,
     domain::errors::Result<void> setPitchCorrectionEnabled(bool enabled);
     domain::errors::Result<void> setSubDelay(std::chrono::milliseconds delay);
     domain::errors::Result<void> setSubDelaySeconds(double seconds);
-    domain::errors::Result<void> adjustSubDelay(std::chrono::milliseconds delta);
+    domain::errors::Result<void> adjustSubDelay(std::chrono::milliseconds delta) override;
     domain::errors::Result<void> resetSubDelay();
     domain::errors::Result<void> setAudioDelay(std::chrono::milliseconds delay);
     domain::errors::Result<void> setAudioDelaySeconds(double seconds);

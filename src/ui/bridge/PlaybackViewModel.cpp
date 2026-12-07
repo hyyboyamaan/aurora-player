@@ -717,6 +717,121 @@ void PlaybackViewModel::seekAbsoluteMs(qint64 posMs) {
     recordControlLatency(startedAt);
 }
 
+void PlaybackViewModel::setFullscreen(bool fullscreen) {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::setFullscreen");
+    if (fullscreen_ != fullscreen) {
+        fullscreen_ = fullscreen;
+        emit fullscreenChanged();
+    }
+}
+
+void PlaybackViewModel::seekRelativeMs(qint64 deltaMs) {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::seekRelativeMs");
+    const auto startedAt = std::chrono::steady_clock::now();
+    if (!service_ || !seekSupported_) {
+        return;
+    }
+    aurora::app::PlaybackSeekTarget target{
+        .relative = true,
+        .exact = exactSeek_,
+        .offset = std::chrono::milliseconds{deltaMs},
+    };
+    service_->seek(target, [this](Result<void> res) {
+        if (res.isErr()) {
+            postErrorUpdate(res.error());
+        }
+    });
+    recordControlLatency(startedAt);
+}
+
+void PlaybackViewModel::cycleAudioTrack() {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::cycleAudioTrack");
+    if (!service_) {
+        return;
+    }
+    const auto all = service_->tracks();
+    std::vector<std::int64_t> audioIds;
+    for (const auto& t : all) {
+        if (t.kind == TrackKind::Audio) {
+            audioIds.push_back(t.id);
+        }
+    }
+    if (audioIds.empty()) {
+        return;
+    }
+    auto it = std::find(audioIds.begin(), audioIds.end(), selectedAudioTrackId_);
+    std::int64_t nextId = audioIds.front();
+    if (it != audioIds.end() && std::next(it) != audioIds.end()) {
+        nextId = *std::next(it);
+    }
+    const auto res = service_->selectTrack(TrackKind::Audio, nextId);
+    if (res.isErr()) {
+        postErrorUpdate(res.error());
+        return;
+    }
+    if (selectedAudioTrackId_ != nextId) {
+        selectedAudioTrackId_ = nextId;
+        emit tracksChanged();
+    }
+}
+
+void PlaybackViewModel::cycleSubtitleTrack() {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::cycleSubtitleTrack");
+    if (!service_) {
+        return;
+    }
+    const auto all = service_->tracks();
+    std::vector<std::optional<std::int64_t>> subChoices;
+    for (const auto& t : all) {
+        if (t.kind == TrackKind::Subtitle) {
+            subChoices.emplace_back(t.id);
+        }
+    }
+    if (subChoices.empty()) {
+        return;
+    }
+    // Include Off (-1 / nullopt) at the end of the cycle.
+    subChoices.emplace_back(std::nullopt);
+
+    std::size_t nextIdx = 0;
+    if (selectedSubtitleTrackId_ >= 0) {
+        for (std::size_t i = 0; i + 1 < subChoices.size(); ++i) {
+            if (subChoices[i].has_value() && *subChoices[i] == selectedSubtitleTrackId_) {
+                nextIdx = i + 1;
+                break;
+            }
+        }
+    }
+    const std::optional<std::int64_t> nextOpt = subChoices[nextIdx];
+    const auto res = service_->selectTrack(TrackKind::Subtitle, nextOpt);
+    if (res.isErr()) {
+        postErrorUpdate(res.error());
+        return;
+    }
+    const qint64 nextId = nextOpt.has_value() ? static_cast<qint64>(*nextOpt) : -1;
+    if (selectedSubtitleTrackId_ != nextId) {
+        selectedSubtitleTrackId_ = nextId;
+        emit tracksChanged();
+    }
+}
+
+void PlaybackViewModel::adjustSubDelayMs(qint64 deltaMs) {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::adjustSubDelayMs");
+    if (!service_) {
+        return;
+    }
+    const auto res = service_->adjustSubDelay(std::chrono::milliseconds{deltaMs});
+    if (res.isErr()) {
+        postErrorUpdate(res.error());
+        return;
+    }
+    const qint64 next = std::clamp<qint64>(subDelayMs_ + deltaMs, minDelayMs(), maxDelayMs());
+    if (subDelayMs_ != next) {
+        subDelayMs_ = next;
+        emit subDelayMsChanged();
+    }
+}
+
 void PlaybackViewModel::beginScrub(double ratio01) {
     AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::beginScrub");
     const auto startedAt = std::chrono::steady_clock::now();

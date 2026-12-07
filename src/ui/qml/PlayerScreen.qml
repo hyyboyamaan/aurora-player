@@ -8,12 +8,28 @@ Item {
 
     property PlaybackViewModel viewModel: PlaybackViewModel {
     }
+    property ShortcutController shortcutController: ShortcutController {
+    }
     property bool platformOpenerActive: false
     property bool sidePanelOpen: false
 
     signal platformSelectionAccepted(list<url> urls)
     signal platformSelectionCancelled()
     property string customSpeedError: ""
+
+    Keys.onPressed: function(event) {
+        const focusItem = root.Window.activeFocusItem
+        const isTextInput = focusItem !== null
+                            && focusItem.Accessible.role === Accessible.EditableText
+        const isButton = focusItem !== null
+                         && (focusItem.Accessible.role === Accessible.Button
+                             || focusItem.Accessible.role === Accessible.CheckBox
+                             || focusItem.Accessible.role === Accessible.MenuItem)
+        if (root.shortcutController.dispatchKeyEvent(event.key, event.modifiers, isTextInput,
+                                                     isButton)) {
+            event.accepted = true
+        }
+    }
 
     readonly property bool isCompact: root.width < 480
     readonly property bool isMedium: root.width >= 480 && root.width < 840
@@ -397,7 +413,8 @@ Item {
                     enabled: root.viewModel.playbackState !== "Idle"
                     iconSource: "qrc:/qt/qml/Aurora/Ui/src/ui/qml/assets/icons/previous.svg"
                     objectName: "previousButton"
-                    tooltipText: qsTr("Previous")
+                    tooltipText: root.shortcutController.tooltipWithShortcut("queue.previous",
+                                                                             qsTr("Previous"))
                     visible: !root.isCompact
 
                     onClicked: root.viewModel.previous()
@@ -414,7 +431,9 @@ Item {
                     iconSource: "qrc:/qt/qml/Aurora/Ui/src/ui/qml/assets/icons/skip-back.svg"
                     objectName: "skipBackButton"
                     tooltipText: root.viewModel.seekSupported
-                                 ? qsTr("Skip back %1s").arg(root.viewModel.skipBackwardSeconds)
+                                 ? root.shortcutController.tooltipWithShortcut(
+                                       "playback.seek_back",
+                                       qsTr("Skip back %1s").arg(root.viewModel.skipBackwardSeconds))
                                  : qsTr("Seeking is unavailable for this media")
                     visible: root.isExpanded
 
@@ -433,9 +452,11 @@ Item {
                                 : "qrc:/qt/qml/Aurora/Ui/src/ui/qml/assets/icons/play.svg"
                     objectName: "playPauseButton"
                     primary: true
-                    tooltipText: root.viewModel.playbackState === "Playing"
-                                 ? qsTr("Pause")
-                                 : qsTr("Play")
+                    tooltipText: root.shortcutController.tooltipWithShortcut(
+                                     "playback.play_pause",
+                                     root.viewModel.playbackState === "Playing"
+                                     ? qsTr("Pause")
+                                     : qsTr("Play"))
 
                     onClicked: root.viewModel.togglePlayPause()
                 }
@@ -451,7 +472,9 @@ Item {
                     iconSource: "qrc:/qt/qml/Aurora/Ui/src/ui/qml/assets/icons/skip-forward.svg"
                     objectName: "skipForwardButton"
                     tooltipText: root.viewModel.seekSupported
-                                 ? qsTr("Skip forward %1s").arg(root.viewModel.skipForwardSeconds)
+                                 ? root.shortcutController.tooltipWithShortcut(
+                                       "playback.seek_forward",
+                                       qsTr("Skip forward %1s").arg(root.viewModel.skipForwardSeconds))
                                  : qsTr("Seeking is unavailable for this media")
                     visible: root.isExpanded
 
@@ -465,7 +488,8 @@ Item {
                     enabled: root.viewModel.playbackState !== "Idle"
                     iconSource: "qrc:/qt/qml/Aurora/Ui/src/ui/qml/assets/icons/next.svg"
                     objectName: "nextButton"
-                    tooltipText: qsTr("Next")
+                    tooltipText: root.shortcutController.tooltipWithShortcut("queue.next",
+                                                                             qsTr("Next"))
                     visible: !root.isCompact
 
                     onClicked: root.viewModel.next()

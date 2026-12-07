@@ -4,6 +4,7 @@
 #include "aurora/domain/BuildInfo.hpp"
 #include "aurora/platform/QtFileOpener.hpp"
 #include "aurora/ui/bridge/PlaybackViewModel.hpp"
+#include "aurora/ui/bridge/ShortcutController.hpp"
 #include "aurora/ui/bridge/Theme.hpp"
 #include "aurora/ui/bridge/VideoSurface.hpp"
 
@@ -213,6 +214,9 @@ int main(int argc, char* argv[]) {
     viewModel->setSettingsStore(&composition->settingsStore());
     viewModel->setLogger(&composition->logger());
 
+    aurora::ui::bridge::ShortcutController shortcutController(viewModel.get(),
+                                                              &composition->settingsStore());
+
     int exitCode = 0;
     {
         QQmlApplicationEngine engine;
@@ -251,6 +255,8 @@ int main(int argc, char* argv[]) {
 
         engine.rootObjects().first()->setProperty("playbackViewModel",
                                                   QVariant::fromValue(viewModel.get()));
+        engine.rootObjects().first()->setProperty("shortcutController",
+                                                  QVariant::fromValue(&shortcutController));
         if (auto* playerScreen =
                 engine.rootObjects().first()->findChild<QObject*>(QStringLiteral("playerScreen"))) {
             QObject::connect(&fileOpener, &aurora::platform::QtFileOpener::dialogRequested,

@@ -50,6 +50,10 @@ class IPlaybackService {
 
     virtual domain::errors::Result<void> selectTrack(domain::playback::TrackKind kind,
                                                      std::optional<std::int64_t> trackId) = 0;
+    virtual domain::errors::Result<void> adjustSubDelay(std::chrono::milliseconds delta) {
+        (void)delta;
+        return domain::errors::Result<void>::ok();
+    }
     virtual void addExternalSubtitle(const domain::media::MediaLocator& subtitleLocator,
                                      bool selectNow, CompletionCallback onDone) = 0;
     void addExternalSubtitle(const domain::media::MediaLocator& subtitleLocator,

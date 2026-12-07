@@ -74,6 +74,7 @@ target_link_libraries(aurora_app_interface INTERFACE aurora_core)
 add_library(aurora_app_core STATIC
     src/app/composition/AppComposition.cpp
     src/app/concurrency/ManualDispatcher.cpp
+    src/app/playback/ActionRegistry.cpp
     src/app/playback/AudioControlsModel.cpp
     src/app/playback/DropProcessor.cpp
     src/app/playback/MediaFileFilters.cpp

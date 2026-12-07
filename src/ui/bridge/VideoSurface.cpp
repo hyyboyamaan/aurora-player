@@ -168,7 +168,7 @@ class VideoSurfaceRenderer final : public QQuickFramebufferObject::Renderer {
 } // namespace
 
 VideoSurface::VideoSurface(QQuickItem* parent) : QQuickFramebufferObject(parent) {
-    setMirrorVertically(true);
+    setMirrorVertically(false);
     connect(this, &QQuickItem::windowChanged, this, &VideoSurface::onWindowChanged);
 }
 

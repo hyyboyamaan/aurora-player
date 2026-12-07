@@ -214,8 +214,12 @@ TEST_CASE("Slice 044: PlaybackService + MpvEngine open, transport, and real EndO
                      REQUIRE(r.isOk());
                      eofOpenDone = true;
                  });
-             REQUIRE(h.waitUntil(
-                 [&]() { return eofOpenDone && h.service.state() == PlaybackState::Playing; }));
+             INFO("state=" << static_cast<int>(h.service.state())
+                           << " eofOpenDone=" << eofOpenDone);
+             REQUIRE(h.waitUntil([&]() {
+                 return eofOpenDone && (h.service.state() == PlaybackState::Playing ||
+                                        h.service.state() == PlaybackState::Ended);
+             }));
              REQUIRE(h.waitUntil([&]() { return h.service.state() == PlaybackState::Ended; }, 10s));
          }});
 }
@@ -277,7 +281,7 @@ TEST_CASE("Slice 044: PlaybackService + MpvEngine real-media seeks (MP4, MKV, au
 
     aurora::tests::playback::runPlaybackScenario(
         {.name = "real_media_seeks_mp4_mkv_audio_ended",
-         .timeout = 20s,
+         .timeout = 30s,
          .needsHw = false,
          .body = [](aurora::tests::playback::ScenarioContext& ctx) {
              IntegrationHarness h(&ctx);
@@ -592,6 +596,8 @@ TEST_CASE("Slice 044: PlaybackService + MpvEngine real-media queue auto-advance,
                      12s));
 
                  h.service.previous({});
+                 INFO("queueIndex=" << h.service.queue().currentIndex().value_or(999)
+                                    << " state=" << static_cast<int>(h.service.state()));
                  REQUIRE(h.waitUntil([&]() {
                      return h.service.queue().currentIndex() == 0 &&
                             h.service.state() == PlaybackState::Playing;

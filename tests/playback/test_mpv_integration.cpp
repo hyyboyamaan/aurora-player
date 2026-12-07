@@ -124,11 +124,48 @@ struct RecordingServiceObserver final : public IPlaybackServiceObserver {
     }
 };
 
+struct CapturingLogger final : public ILogger {
+    mutable std::mutex mutex{};
+    std::deque<std::string> recentLogs{};
+
+    [[nodiscard]] LogLevel minLevel() const noexcept override {
+        return LogLevel::Trace;
+    }
+
+    void log(LogLevel /*level*/, std::string_view category, std::string_view message,
+             std::vector<LogField> fields = {}) override {
+        std::lock_guard<std::mutex> lock(mutex);
+        std::string entry = "[" + std::string(category) + "] " + std::string(message);
+        for (const auto& f : fields) {
+            entry += " " + f.key + "=" + f.value;
+        }
+        recentLogs.push_back(std::move(entry));
+        if (recentLogs.size() > 3) {
+            recentLogs.pop_front();
+        }
+    }
+
+    [[nodiscard]] std::string formattedRecentLogs() const {
+        std::lock_guard<std::mutex> lock(mutex);
+        if (recentLogs.empty()) {
+            return "none";
+        }
+        std::string out;
+        for (std::size_t i = 0; i < recentLogs.size(); ++i) {
+            if (i > 0) {
+                out += ";";
+            }
+            out += recentLogs[i];
+        }
+        return out;
+    }
+};
+
 struct IntegrationHarness {
     ManualDispatcher dispatcher{};
     MpvEngine engine;
     RealFixtureFs fs{};
-    NullLogger logger{};
+    CapturingLogger logger{};
     PlaybackService service;
     RecordingServiceObserver observer{};
     aurora::tests::playback::ScenarioContext* scenarioCtx{nullptr};
@@ -171,8 +208,10 @@ struct IntegrationHarness {
     }
 
     [[nodiscard]] std::string formatTimeoutDiagnostics(std::string_view scenarioName,
-                                                       std::int64_t timeoutMs,
-                                                       bool eofOpened) const {
+                                                       std::int64_t timeoutMs, bool eofOpened,
+                                                       int stepIndex = 0,
+                                                       std::string_view stepFile = {},
+                                                       std::string_view extraInfo = {}) const {
         const PlaybackState st = service.state();
         const auto posMs = observer.lastPosition.position.count();
         const auto durMs = observer.lastPosition.duration.has_value()
@@ -187,6 +226,20 @@ struct IntegrationHarness {
             << "last_position_ms=" << posMs << "\n"
             << "duration_ms=" << durMs << "\n"
             << "events=" << observer.formattedRecentEvents();
+        if (stepIndex > 0) {
+            oss << "\nstep_index=" << stepIndex << "\n"
+                << "step_file=" << stepFile;
+        }
+        if (st == PlaybackState::Error) {
+            const std::string detail = observer.errors.empty()
+                                           ? std::string("none")
+                                           : observer.errors.back().diagnosticDetail;
+            oss << "\nmpv_error_detail=" << (detail.empty() ? std::string("none") : detail)
+                << "\nlogs=" << logger.formattedRecentLogs();
+        }
+        if (!extraInfo.empty()) {
+            oss << "\n" << extraInfo;
+        }
         return oss.str();
     }
 };
@@ -339,8 +392,13 @@ TEST_CASE("Slice 044: PlaybackService + MpvEngine real-media seeks (MP4, MKV, au
          .body = [](aurora::tests::playback::ScenarioContext& ctx) {
              IntegrationHarness h(&ctx);
 
+             const auto waitBudget = aurora::tests::playback::PlaybackScenario::kWaitBudgetMs;
+             int stepIndex = 0;
+
              const auto openAndSeek = [&](std::string_view file, bool exact,
                                           std::int64_t targetMs) {
+                 ++stepIndex;
+                 const std::string stepFile(file);
                  bool opened = false;
                  h.service.open(
                      PlaybackOpenRequest{
@@ -349,10 +407,14 @@ TEST_CASE("Slice 044: PlaybackService + MpvEngine real-media seeks (MP4, MKV, au
                          REQUIRE(r.isOk());
                          opened = true;
                      });
-                 REQUIRE(h.waitUntil([&]() {
-                     return opened && h.service.state() == PlaybackState::Playing &&
-                            h.observer.lastPosition.duration.value_or(0ms) > 0ms;
-                 }));
+                 if (!h.waitUntil([&]() {
+                         return opened && h.service.state() == PlaybackState::Playing &&
+                                h.observer.lastPosition.duration.value_or(0ms) > 0ms;
+                     })) {
+                     FAIL(h.formatTimeoutDiagnostics("real_media_seeks_mp4_mkv_audio_ended",
+                                                     waitBudget.count(), opened, stepIndex,
+                                                     stepFile));
+                 }
 
                  bool sought = false;
                  h.service.seek(PlaybackSeekTarget{.relative = false,
@@ -362,9 +424,14 @@ TEST_CASE("Slice 044: PlaybackService + MpvEngine real-media seeks (MP4, MKV, au
                                     REQUIRE(r.isOk());
                                     sought = true;
                                 });
-                 REQUIRE(h.waitUntil([&]() {
-                     return sought && h.observer.lastPosition.position.count() >= targetMs - 300;
-                 }));
+                 if (!h.waitUntil([&]() {
+                         return sought &&
+                                h.observer.lastPosition.position.count() >= targetMs - 300;
+                     })) {
+                     FAIL(h.formatTimeoutDiagnostics("real_media_seeks_mp4_mkv_audio_ended",
+                                                     waitBudget.count(), opened, stepIndex,
+                                                     stepFile));
+                 }
              };
 
              openAndSeek("h264_aac.mp4", true, 1000);
@@ -374,21 +441,42 @@ TEST_CASE("Slice 044: PlaybackService + MpvEngine real-media seeks (MP4, MKV, au
              openAndSeek("audio.mp3", true, 1000);
              openAndSeek("audio.opus", true, 1000);
 
+             // Step 7 preflight: verify av1.mkv exists, is non-empty, and is readable.
+             ++stepIndex;
+             const std::string av1Name = "av1.mkv";
+             const auto av1Path = fixturePath(av1Name);
+             std::error_code av1Ec;
+             const bool av1Exists = std::filesystem::exists(av1Path, av1Ec);
+             const auto av1Size = av1Exists ? std::filesystem::file_size(av1Path, av1Ec) : 0ULL;
+             bool av1Readable = false;
+             if (av1Exists && av1Size > 0) {
+                 std::ifstream ifs(av1Path, std::ios::binary);
+                 char firstByte = 0;
+                 av1Readable = ifs.is_open() && static_cast<bool>(ifs.read(&firstByte, 1));
+             }
+             const std::string av1Preflight =
+                 "av1_exists=" + std::string(av1Exists ? "true" : "false") + "\n" +
+                 "av1_size_bytes=" + std::to_string(av1Size) + "\n" +
+                 "av1_readable=" + std::string(av1Readable ? "true" : "false");
+             INFO(av1Preflight);
+             REQUIRE(av1Exists);
+             REQUIRE(av1Size > 0);
+             REQUIRE(av1Readable);
+
              // Ended -> seek -> Playing resume on real MpvEngine (reloads with start= offset)
              bool eofOpened = false;
              h.service.open(
-                 PlaybackOpenRequest{
-                     MediaLocator::fromLocalPath(fixturePath("av1.mkv").string()).value()},
+                 PlaybackOpenRequest{MediaLocator::fromLocalPath(av1Path.string()).value()},
                  [&](Result<void> r) {
                      REQUIRE(r.isOk());
                      eofOpened = true;
                  });
-             const auto waitBudget = aurora::tests::playback::PlaybackScenario::kWaitBudgetMs;
              if (!h.waitUntil(
                      [&]() { return eofOpened && h.service.state() == PlaybackState::Ended; },
                      waitBudget)) {
                  FAIL(h.formatTimeoutDiagnostics("real_media_seeks_mp4_mkv_audio_ended",
-                                                 waitBudget.count(), eofOpened));
+                                                 waitBudget.count(), eofOpened, stepIndex, av1Name,
+                                                 av1Preflight));
              }
 
              bool seekFromEndedDone = false;
@@ -397,9 +485,13 @@ TEST_CASE("Slice 044: PlaybackService + MpvEngine real-media seeks (MP4, MKV, au
                                 REQUIRE(r.isOk());
                                 seekFromEndedDone = true;
                             });
-             REQUIRE(h.waitUntil([&]() {
-                 return seekFromEndedDone && h.service.state() == PlaybackState::Playing;
-             }));
+             if (!h.waitUntil([&]() {
+                     return seekFromEndedDone && h.service.state() == PlaybackState::Playing;
+                 })) {
+                 FAIL(h.formatTimeoutDiagnostics("real_media_seeks_mp4_mkv_audio_ended",
+                                                 waitBudget.count(), eofOpened, stepIndex, av1Name,
+                                                 av1Preflight));
+             }
          }});
 }
 

@@ -65,6 +65,13 @@ if(AURORA_BUILD_TESTS)
             AURORA_FIXTURES_DIR="${CMAKE_BINARY_DIR}/fixtures"
             AURORA_SCENARIO_TIMINGS_PATH="${CMAKE_BINARY_DIR}/playback_scenario_timings.json"
     )
+    if(CMAKE_CXX_FLAGS MATCHES "-fsanitize=[^ ]*(address|undefined)")
+        target_compile_definitions(aurora_mpv_integration_tests
+            PRIVATE AURORA_SANITIZER_ASAN_OR_UBSAN=1)
+    elseif(CMAKE_CXX_FLAGS MATCHES "-fsanitize=[^ ]*thread")
+        target_compile_definitions(aurora_mpv_integration_tests
+            PRIVATE AURORA_SANITIZER_TSAN=1)
+    endif()
     target_link_libraries(aurora_mpv_integration_tests
         PRIVATE
             aurora_mpv
@@ -74,4 +81,5 @@ if(AURORA_BUILD_TESTS)
     aurora_set_compiler_warnings(aurora_mpv_integration_tests)
 
     add_test(NAME playback.mpv_integration COMMAND aurora_mpv_integration_tests "[mpv_integration]")
+    add_test(NAME playback.mpv_wait_fault_injection COMMAND aurora_mpv_integration_tests "[.fault_injection]")
 endif()

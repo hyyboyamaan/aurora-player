@@ -8,6 +8,7 @@
 #include <filesystem>
 #include <fstream>
 #include <functional>
+#include <iostream>
 #include <mutex>
 #include <string>
 #include <thread>
@@ -98,14 +99,22 @@ class ScenarioContext {
 
     template <typename Pred>
     bool waitUntil(aurora::playback::mpv::MpvEngine& engine,
-                   aurora::app::concurrency::ManualDispatcher& dispatcher, Pred&& pred) {
+                   aurora::app::concurrency::ManualDispatcher& dispatcher, Pred&& pred,
+                   std::chrono::milliseconds timeout = std::chrono::milliseconds{0}) {
+        auto waitDeadline = deadline_;
+        if (timeout.count() > 0) {
+            const auto customDeadline = std::chrono::steady_clock::now() + timeout;
+            if (customDeadline < waitDeadline) {
+                waitDeadline = customDeadline;
+            }
+        }
         while (!pred()) {
             engine.pumpEvents();
             dispatcher.pumpAll();
             if (pred()) {
                 return true;
             }
-            if (std::chrono::steady_clock::now() >= deadline_) {
+            if (std::chrono::steady_clock::now() >= waitDeadline) {
                 return false;
             }
             std::this_thread::sleep_for(std::chrono::milliseconds(5));
@@ -122,6 +131,17 @@ class ScenarioContext {
 };
 
 struct PlaybackScenario {
+    static constexpr std::int64_t kBaseWaitBudgetMs = 10'000;
+    static constexpr std::int64_t kMaxWaitBudgetMs = 30'000;
+#if defined(AURORA_SANITIZER_ASAN_OR_UBSAN) || defined(__SANITIZE_ADDRESS__)
+    static constexpr std::int64_t kWaitMultiplier = 3;
+#elif defined(AURORA_SANITIZER_TSAN) || defined(__SANITIZE_THREAD__)
+    static constexpr std::int64_t kWaitMultiplier = 2;
+#else
+    static constexpr std::int64_t kWaitMultiplier = 1;
+#endif
+    static constexpr std::chrono::milliseconds kWaitBudgetMs{kBaseWaitBudgetMs * kWaitMultiplier};
+
     std::string name{};
     std::chrono::milliseconds timeout{std::chrono::seconds(10)};
     bool needsHw{false};
@@ -129,8 +149,17 @@ struct PlaybackScenario {
 };
 
 inline void runPlaybackScenario(const PlaybackScenario& scenario) {
+    REQUIRE(PlaybackScenario::kWaitBudgetMs.count() <= PlaybackScenario::kMaxWaitBudgetMs);
+    static std::once_flag budgetPrintOnce;
+    std::call_once(budgetPrintOnce, []() {
+        std::cerr << "[PlaybackScenario] effective wait budget: "
+                  << PlaybackScenario::kWaitBudgetMs.count()
+                  << " ms (multiplier=" << PlaybackScenario::kWaitMultiplier << ")\n";
+    });
+
+    const auto effectiveTimeout = scenario.timeout * PlaybackScenario::kWaitMultiplier;
     const auto start = std::chrono::steady_clock::now();
-    const auto deadline = start + scenario.timeout;
+    const auto deadline = start + effectiveTimeout;
     ScenarioContext ctx(deadline);
     bool passed = false;
     try {
@@ -138,15 +167,15 @@ inline void runPlaybackScenario(const PlaybackScenario& scenario) {
         const auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(
             std::chrono::steady_clock::now() - start);
         INFO("Scenario '" << scenario.name << "' exceeded hard timeout (" << elapsed.count()
-                          << "ms > " << scenario.timeout.count() << "ms)");
-        REQUIRE(elapsed <= scenario.timeout);
+                          << "ms > " << effectiveTimeout.count() << "ms)");
+        REQUIRE(elapsed <= effectiveTimeout);
         passed = true;
         ScenarioTimingLog::instance().record(ScenarioTimingRecord{
             .name = scenario.name,
             .needsHw = scenario.needsHw,
             .passed = passed,
             .durationMs = elapsed.count(),
-            .timeoutMs = scenario.timeout.count(),
+            .timeoutMs = effectiveTimeout.count(),
         });
     } catch (...) {
         const auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(
@@ -156,7 +185,7 @@ inline void runPlaybackScenario(const PlaybackScenario& scenario) {
             .needsHw = scenario.needsHw,
             .passed = false,
             .durationMs = elapsed.count(),
-            .timeoutMs = scenario.timeout.count(),
+            .timeoutMs = effectiveTimeout.count(),
         });
         throw;
     }

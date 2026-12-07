@@ -8,10 +8,12 @@
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
 #include <chrono>
+#include <deque>
 #include <filesystem>
 #include <fstream>
 #include <iterator>
 #include <memory>
+#include <sstream>
 #include <string>
 #include <thread>
 #include <vector>
@@ -71,24 +73,54 @@ class RealFixtureFs final : public IFileSystem {
 };
 
 struct RecordingServiceObserver final : public IPlaybackServiceObserver {
+    std::chrono::steady_clock::time_point startedAt{std::chrono::steady_clock::now()};
     PlaybackState lastState{PlaybackState::Idle};
     PlaybackPosition lastPosition{};
     std::vector<TrackInfo> lastTracks{};
     std::vector<Error> errors{};
+    std::deque<std::string> recentEvents{};
     int trackEvents{0};
+
+    void recordEvent(std::string_view name) {
+        const auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(
+                            std::chrono::steady_clock::now() - startedAt)
+                            .count();
+        recentEvents.push_back(std::string(name) + "@" + std::to_string(ms));
+        if (recentEvents.size() > 5) {
+            recentEvents.pop_front();
+        }
+    }
+
+    [[nodiscard]] std::string formattedRecentEvents() const {
+        if (recentEvents.empty()) {
+            return "none";
+        }
+        std::string out;
+        for (std::size_t i = 0; i < recentEvents.size(); ++i) {
+            if (i > 0) {
+                out += ";";
+            }
+            out += recentEvents[i];
+        }
+        return out;
+    }
 
     void onPlaybackStateChanged(PlaybackState state) override {
         lastState = state;
+        recordEvent(std::string("state:") + std::string(toString(state)));
     }
     void onPlaybackPositionChanged(const PlaybackPosition& pos) override {
         lastPosition = pos;
+        recordEvent("position");
     }
     void onPlaybackTracksChanged(const std::vector<TrackInfo>& tracks) override {
         lastTracks = tracks;
         ++trackEvents;
+        recordEvent("tracks");
     }
     void onPlaybackError(const Error& err) override {
         errors.push_back(err);
+        recordEvent(std::string("error:") + err.userMessageKey);
     }
 };
 
@@ -118,7 +150,8 @@ struct IntegrationHarness {
     }
 
     template <typename Pred>
-    bool waitUntil(Pred&& pred, std::chrono::milliseconds timeout = std::chrono::seconds(8)) {
+    bool waitUntil(Pred&& pred, std::chrono::milliseconds timeout =
+                                    aurora::tests::playback::PlaybackScenario::kWaitBudgetMs) {
         auto deadline = std::chrono::steady_clock::now() + timeout;
         if (scenarioCtx != nullptr && scenarioCtx->deadline() < deadline) {
             deadline = scenarioCtx->deadline();
@@ -135,6 +168,26 @@ struct IntegrationHarness {
             std::this_thread::sleep_for(5ms);
         }
         return true;
+    }
+
+    [[nodiscard]] std::string formatTimeoutDiagnostics(std::string_view scenarioName,
+                                                       std::int64_t timeoutMs,
+                                                       bool eofOpened) const {
+        const PlaybackState st = service.state();
+        const auto posMs = observer.lastPosition.position.count();
+        const auto durMs = observer.lastPosition.duration.has_value()
+                               ? observer.lastPosition.duration->count()
+                               : -1;
+        std::ostringstream oss;
+        oss << "scenario=" << scenarioName << "\n"
+            << "test_timeout_ms=" << timeoutMs << "\n"
+            << "eof_opened=" << (eofOpened ? "true" : "false") << "\n"
+            << "service_state_int=" << static_cast<int>(st) << "\n"
+            << "service_state_name=" << toString(st) << "\n"
+            << "last_position_ms=" << posMs << "\n"
+            << "duration_ms=" << durMs << "\n"
+            << "events=" << observer.formattedRecentEvents();
+        return oss.str();
     }
 };
 
@@ -220,7 +273,7 @@ TEST_CASE("Slice 044: PlaybackService + MpvEngine open, transport, and real EndO
                  return eofOpenDone && (h.service.state() == PlaybackState::Playing ||
                                         h.service.state() == PlaybackState::Ended);
              }));
-             REQUIRE(h.waitUntil([&]() { return h.service.state() == PlaybackState::Ended; }, 10s));
+             REQUIRE(h.waitUntil([&]() { return h.service.state() == PlaybackState::Ended; }));
          }});
 }
 
@@ -330,8 +383,13 @@ TEST_CASE("Slice 044: PlaybackService + MpvEngine real-media seeks (MP4, MKV, au
                      REQUIRE(r.isOk());
                      eofOpened = true;
                  });
-             REQUIRE(h.waitUntil(
-                 [&]() { return eofOpened && h.service.state() == PlaybackState::Ended; }, 10s));
+             const auto waitBudget = aurora::tests::playback::PlaybackScenario::kWaitBudgetMs;
+             if (!h.waitUntil(
+                     [&]() { return eofOpened && h.service.state() == PlaybackState::Ended; },
+                     waitBudget)) {
+                 FAIL(h.formatTimeoutDiagnostics("real_media_seeks_mp4_mkv_audio_ended",
+                                                 waitBudget.count(), eofOpened));
+             }
 
              bool seekFromEndedDone = false;
              h.service.seek(PlaybackSeekTarget{.relative = false, .exact = true, .offset = 200ms},
@@ -619,16 +677,48 @@ TEST_CASE("Slice 044: PlaybackService + MpvEngine real-media queue auto-advance,
                  REQUIRE(h.service.enqueue(makeFixtureItem("bad2", "truncated.mp4")).isOk());
                  h.service.openCurrentQueueItem({});
 
-                 REQUIRE(h.waitUntil(
-                     [&]() {
-                         for (const auto& e : h.observer.errors) {
-                             if (e.userMessageKey == "error.queue.all_items_failed") {
-                                 return true;
-                             }
+                 REQUIRE(h.waitUntil([&]() {
+                     for (const auto& e : h.observer.errors) {
+                         if (e.userMessageKey == "error.queue.all_items_failed") {
+                             return true;
                          }
-                         return false;
-                     },
-                     10s));
+                     }
+                     return false;
+                 }));
              }
+         }});
+}
+
+TEST_CASE("PlaybackScenario waitUntil fault-injection fast-fail bound", "[.fault_injection]") {
+    aurora::tests::playback::runPlaybackScenario(
+        {.name = "wait_until_fault_injection",
+         .timeout = 5s,
+         .needsHw = false,
+         .body = [](aurora::tests::playback::ScenarioContext& ctx) {
+             IntegrationHarness h(&ctx);
+             constexpr std::chrono::milliseconds kShortBudget{200};
+             const bool eofOpened = false; // Injected fault: never reaches Ended.
+
+             const auto t0 = std::chrono::steady_clock::now();
+             const bool completed = h.waitUntil(
+                 [&]() { return eofOpened && h.service.state() == PlaybackState::Ended; },
+                 kShortBudget);
+             const auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(
+                 std::chrono::steady_clock::now() - t0);
+
+             REQUIRE_FALSE(completed);
+             REQUIRE(elapsed <= kShortBudget + 200ms);
+
+             const std::string diag = h.formatTimeoutDiagnostics(
+                 "real_media_seeks_mp4_mkv_audio_ended", kShortBudget.count(), eofOpened);
+             REQUIRE(diag.find("scenario=real_media_seeks_mp4_mkv_audio_ended") !=
+                     std::string::npos);
+             REQUIRE(diag.find("test_timeout_ms=200") != std::string::npos);
+             REQUIRE(diag.find("eof_opened=false") != std::string::npos);
+             REQUIRE(diag.find("service_state_int=") != std::string::npos);
+             REQUIRE(diag.find("service_state_name=") != std::string::npos);
+             REQUIRE(diag.find("last_position_ms=") != std::string::npos);
+             REQUIRE(diag.find("duration_ms=") != std::string::npos);
+             REQUIRE(diag.find("events=") != std::string::npos);
          }});
 }

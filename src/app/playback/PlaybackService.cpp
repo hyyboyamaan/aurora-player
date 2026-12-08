@@ -756,6 +756,12 @@ Result<void> PlaybackService::resetSubDelay() {
     return setSubDelay(std::chrono::milliseconds{0});
 }
 
+Result<void> PlaybackService::setSubtitleMarginY(std::int64_t marginPx) {
+    const std::int64_t clamped = std::clamp<std::int64_t>(marginPx, 0, 500);
+    EngineCallScope scope(mutex_, inEngineCall_, engineCallThread_);
+    return engine_.setProperty("sub-margin-y", clamped);
+}
+
 Result<void> PlaybackService::setAudioDelay(std::chrono::milliseconds delay) {
     if (delay < kMinDelay || delay > kMaxDelay) {
         return Result<void>::err(makeError(ErrorCode::ConfigurationInvalid,

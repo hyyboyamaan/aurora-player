@@ -16,8 +16,69 @@ Item {
     signal platformSelectionAccepted(list<url> urls)
     signal platformSelectionCancelled()
     property string customSpeedError: ""
+    property Item trackedFocusItem: root.Window.activeFocusItem
+    onTrackedFocusItemChanged: root.syncOverlayInteractionState()
+
+    function isDescendantOf(item: Item, ancestor: Item): bool {
+        let cur = item
+        while (cur !== null) {
+            if (cur === ancestor) {
+                return true
+            }
+            cur = cur.parent
+        }
+        return false
+    }
+
+    function syncOverlayInteractionState() {
+        root.viewModel.pointerOverControls = titleHoverHandler.hovered
+                                             || controlBarHoverHandler.hovered
+        root.viewModel.menuOrDialogOpen = speedMenu.open || overflowMenu.open
+                                          || fileDialog.visible || folderDialog.visible
+        root.viewModel.keyboardFocusInOverlay = root.isDescendantOf(root.trackedFocusItem, controlBar)
+                                               || root.isDescendantOf(root.trackedFocusItem,
+                                                                      titleStrip)
+    }
+
+    function syncSubtitleMargin() {
+        const margin = (root.viewModel.fullscreen && root.viewModel.overlayVisible)
+                       ? Math.round(controlBar.height + Theme.spacingMd)
+                       : Theme.spacingMd
+        root.viewModel.subtitleBottomMarginPx = margin
+    }
+
+    Component.onCompleted: root.syncSubtitleMargin()
 
     Keys.onPressed: function(event) {
+        root.viewModel.onUserActivity()
+        if (event.key === Qt.Key_Escape) {
+            if (speedMenu.open) {
+                speedMenu.closeMenu()
+                event.accepted = true
+                return
+            }
+            if (overflowMenu.open) {
+                overflowMenu.closeMenu()
+                event.accepted = true
+                return
+            }
+            if (fileDialog.visible || folderDialog.visible) {
+                event.accepted = true
+                return
+            }
+            if (root.viewModel.fullscreen) {
+                root.viewModel.exitFullscreen()
+                event.accepted = true
+                return
+            }
+        }
+        if ((event.key === Qt.Key_Tab || event.key === Qt.Key_Backtab)
+                && root.viewModel.fullscreen && !root.viewModel.overlayVisible) {
+            root.viewModel.onUserActivity()
+            playPauseButton.forceActiveFocus()
+            event.accepted = true
+            return
+        }
         const focusItem = root.Window.activeFocusItem
         const isTextInput = focusItem !== null
                             && focusItem.Accessible.role === Accessible.EditableText
@@ -75,6 +136,7 @@ Item {
         fileMode: FileDialog.OpenFiles
         nameFilters: root.viewModel.mediaNameFilters
         title: qsTr("Open Media Files")
+        onVisibleChanged: root.syncOverlayInteractionState()
 
         onAccepted: {
             if (root.platformOpenerActive) {
@@ -100,6 +162,7 @@ Item {
         id: folderDialog
 
         title: qsTr("Open Media Folder")
+        onVisibleChanged: root.syncOverlayInteractionState()
 
         onAccepted: {
             if (root.platformOpenerActive) {
@@ -137,6 +200,24 @@ Item {
             }
             folderDialog.open()
         }
+
+        function onFullscreenChanged(): void {
+            root.syncSubtitleMargin()
+        }
+
+        function onOverlayStateChanged(): void {
+            root.syncSubtitleMargin()
+        }
+    }
+
+    Timer {
+        id: overlayAutoHideTimer
+
+        interval: 250
+        repeat: true
+        running: root.viewModel.fullscreen && root.viewModel.overlayVisible
+
+        onTriggered: root.viewModel.tickOverlayAutoHide()
     }
 
     Rectangle {
@@ -144,18 +225,31 @@ Item {
         color: Theme.surface
     }
 
-    ColumnLayout {
-        anchors.fill: root
-        spacing: 0
+    // Title / status strip (floats over stage in fullscreen)
+    Rectangle {
+        id: titleStrip
 
-        // Title / status strip
-        Rectangle {
-            id: titleStrip
+        anchors.left: root.left
+        anchors.right: root.right
+        anchors.top: root.top
+        color: Theme.surfaceVariant
+        height: Theme.minTargetSize
+        objectName: "titleStrip"
+        opacity: (!root.viewModel.fullscreen || root.viewModel.overlayVisible) ? 1.0 : 0.0
+        visible: opacity > 0.0
+        z: 20
 
-            Layout.fillWidth: true
-            Layout.preferredHeight: Theme.minTargetSize
-            color: Theme.surfaceVariant
-            objectName: "titleStrip"
+        Behavior on opacity {
+            NumberAnimation {
+                duration: Theme.motionNormalMs
+            }
+        }
+
+        HoverHandler {
+            id: titleHoverHandler
+
+            onHoveredChanged: root.syncOverlayInteractionState()
+        }
 
             RowLayout {
                 anchors.fill: titleStrip
@@ -195,6 +289,13 @@ Item {
                 }
             }
         }
+
+    ColumnLayout {
+        anchors.bottom: root.viewModel.fullscreen ? root.bottom : controlBar.top
+        anchors.left: root.left
+        anchors.right: root.right
+        anchors.top: root.viewModel.fullscreen ? root.top : titleStrip.bottom
+        spacing: 0
 
         // Drop processing progress + cancellation bar
         Rectangle {
@@ -274,6 +375,19 @@ Item {
                     objectName: "videoSurface"
                     viewModel: root.viewModel
                     visible: root.viewModel.hasVideo || root.viewModel.playbackState === "Idle"
+                }
+
+                MouseArea {
+                    id: stageMouseArea
+
+                    acceptedButtons: Qt.LeftButton
+                    anchors.fill: stage
+                    cursorShape: root.viewModel.cursorHidden ? Qt.BlankCursor : Qt.ArrowCursor
+                    hoverEnabled: true
+                    objectName: "stageMouseArea"
+
+                    onDoubleClicked: root.viewModel.toggleFullscreen()
+                    onPositionChanged: root.viewModel.onUserActivity()
                 }
 
                 // Audio-only presentation
@@ -380,15 +494,35 @@ Item {
                 }
             }
         }
+    }
 
-        // Responsive control bar
-        Rectangle {
-            id: controlBar
+    // Bottom control bar (floats over stage in fullscreen)
+    Rectangle {
+        id: controlBar
 
-            Layout.fillWidth: true
-            Layout.preferredHeight: Theme.minTargetSize + Theme.spacingMd
-            color: Theme.surfaceVariant
-            objectName: "controlBar"
+        anchors.bottom: root.bottom
+        anchors.left: root.left
+        anchors.right: root.right
+        color: Theme.surfaceVariant
+        height: Theme.minTargetSize + Theme.spacingMd
+        objectName: "controlBar"
+        opacity: (!root.viewModel.fullscreen || root.viewModel.overlayVisible) ? 1.0 : 0.0
+        visible: opacity > 0.0
+        z: 20
+
+        onHeightChanged: root.syncSubtitleMargin()
+
+        Behavior on opacity {
+            NumberAnimation {
+                duration: Theme.motionNormalMs
+            }
+        }
+
+        HoverHandler {
+            id: controlBarHoverHandler
+
+            onHoveredChanged: root.syncOverlayInteractionState()
+        }
 
             RowLayout {
                 anchors.fill: controlBar
@@ -662,6 +796,26 @@ Item {
                 }
 
                 AuroraIconButton {
+                    id: fullscreenButton
+
+                    accessibleName: root.viewModel.fullscreen
+                                    ? qsTr("Exit Fullscreen")
+                                    : qsTr("Fullscreen")
+                    iconSource: root.viewModel.fullscreen
+                                ? "qrc:/qt/qml/Aurora/Ui/src/ui/qml/assets/icons/close.svg"
+                                : "qrc:/qt/qml/Aurora/Ui/src/ui/qml/assets/icons/chevron-right.svg"
+                    objectName: "fullscreenButton"
+                    tooltipText: root.shortcutController.tooltipWithShortcut(
+                                     "view.fullscreen",
+                                     root.viewModel.fullscreen
+                                     ? qsTr("Exit Fullscreen")
+                                     : qsTr("Fullscreen"))
+                    visible: !root.isCompact
+
+                    onClicked: root.viewModel.toggleFullscreen()
+                }
+
+                AuroraIconButton {
                     id: overflowButton
 
                     accessibleName: qsTr("More playback controls")
@@ -679,7 +833,6 @@ Item {
                 }
             }
         }
-    }
 
     AuroraMenu {
         id: speedMenu
@@ -690,6 +843,12 @@ Item {
         anchors.right: root.right
         anchors.rightMargin: Theme.spacingMd
         objectName: "speedMenu"
+        onClosed: {
+            if (root.isDescendantOf(root.trackedFocusItem, speedMenu)) {
+                root.forceActiveFocus()
+            }
+        }
+        onOpenChanged: root.syncOverlayInteractionState()
 
         AuroraMenuItem {
             enabled: root.viewModel.speedSupported
@@ -807,6 +966,12 @@ Item {
         anchors.right: root.right
         anchors.rightMargin: Theme.spacingSm
         objectName: "overflowMenu"
+        onClosed: {
+            if (root.isDescendantOf(root.trackedFocusItem, overflowMenu)) {
+                root.forceActiveFocus()
+            }
+        }
+        onOpenChanged: root.syncOverlayInteractionState()
 
         AuroraMenuItem {
             iconSource: "qrc:/qt/qml/Aurora/Ui/src/ui/qml/assets/icons/folder.svg"
@@ -919,6 +1084,17 @@ Item {
 
             onTriggered: {
                 root.sidePanelOpen = !root.sidePanelOpen
+                overflowMenu.closeMenu()
+            }
+        }
+
+        AuroraMenuItem {
+            objectName: "fullscreenMenuItem"
+            text: root.viewModel.fullscreen ? qsTr("Exit Fullscreen") : qsTr("Fullscreen")
+            visible: root.isCompact
+
+            onTriggered: {
+                root.viewModel.toggleFullscreen()
                 overflowMenu.closeMenu()
             }
         }

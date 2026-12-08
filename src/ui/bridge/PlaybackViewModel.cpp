@@ -721,7 +721,99 @@ void PlaybackViewModel::setFullscreen(bool fullscreen) {
     AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::setFullscreen");
     if (fullscreen_ != fullscreen) {
         fullscreen_ = fullscreen;
+        overlayVisible_ = true;
+        lastActivityMs_ = activeOverlayClock()->steadyNowMs();
         emit fullscreenChanged();
+        emit overlayStateChanged();
+    }
+}
+
+void PlaybackViewModel::toggleFullscreen() {
+    setFullscreen(!fullscreen_);
+}
+
+void PlaybackViewModel::exitFullscreen() {
+    setFullscreen(false);
+}
+
+void PlaybackViewModel::onUserActivity() {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::onUserActivity");
+    lastActivityMs_ = activeOverlayClock()->steadyNowMs();
+    if (!overlayVisible_) {
+        overlayVisible_ = true;
+        emit overlayStateChanged();
+    }
+}
+
+void PlaybackViewModel::tickOverlayAutoHide() {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::tickOverlayAutoHide");
+    if (!fullscreen_ || !overlayVisible_ || pointerOverControls_ || menuOrDialogOpen_ ||
+        keyboardFocusInOverlay_ || !windowActive_) {
+        return;
+    }
+    const std::int64_t nowMs = activeOverlayClock()->steadyNowMs();
+    if (nowMs - lastActivityMs_ >= overlayAutoHideMs_) {
+        overlayVisible_ = false;
+        emit overlayStateChanged();
+    }
+}
+
+void PlaybackViewModel::setOverlayAutoHideMs(int ms) {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::setOverlayAutoHideMs");
+    const int clamped = std::clamp(ms, 500, 30000);
+    if (overlayAutoHideMs_ != clamped) {
+        overlayAutoHideMs_ = clamped;
+        emit overlayConfigChanged();
+    }
+}
+
+void PlaybackViewModel::setPointerOverControls(bool over) {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::setPointerOverControls");
+    if (pointerOverControls_ != over) {
+        pointerOverControls_ = over;
+        lastActivityMs_ = activeOverlayClock()->steadyNowMs();
+        emit overlayInteractionChanged();
+    }
+}
+
+void PlaybackViewModel::setMenuOrDialogOpen(bool open) {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::setMenuOrDialogOpen");
+    if (menuOrDialogOpen_ != open) {
+        menuOrDialogOpen_ = open;
+        lastActivityMs_ = activeOverlayClock()->steadyNowMs();
+        emit overlayInteractionChanged();
+    }
+}
+
+void PlaybackViewModel::setKeyboardFocusInOverlay(bool focused) {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::setKeyboardFocusInOverlay");
+    if (keyboardFocusInOverlay_ != focused) {
+        keyboardFocusInOverlay_ = focused;
+        lastActivityMs_ = activeOverlayClock()->steadyNowMs();
+        emit overlayInteractionChanged();
+    }
+}
+
+void PlaybackViewModel::setWindowActive(bool active) {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::setWindowActive");
+    if (windowActive_ != active) {
+        windowActive_ = active;
+        if (!active) {
+            overlayVisible_ = true;
+        }
+        emit overlayStateChanged();
+    }
+}
+
+void PlaybackViewModel::setSubtitleBottomMarginPx(int marginPx) {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::setSubtitleBottomMarginPx");
+    const int clamped = std::clamp(marginPx, 0, 500);
+    if (subtitleBottomMarginPx_ != clamped) {
+        subtitleBottomMarginPx_ = clamped;
+        if (service_) {
+            (void)service_->setSubtitleMarginY(clamped);
+        }
+        emit subtitleBottomMarginPxChanged();
     }
 }
 

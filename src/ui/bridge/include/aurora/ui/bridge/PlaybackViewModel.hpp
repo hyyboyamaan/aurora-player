@@ -83,6 +83,19 @@ class PlaybackViewModel : public QObject {
     Q_PROPERTY(int dropMediaCount READ dropMediaCount NOTIFY dropProgressChanged)
     Q_PROPERTY(QString dropStatusText READ dropStatusText NOTIFY dropProgressChanged)
     Q_PROPERTY(bool fullscreen READ fullscreen WRITE setFullscreen NOTIFY fullscreenChanged)
+    Q_PROPERTY(bool overlayVisible READ overlayVisible NOTIFY overlayStateChanged)
+    Q_PROPERTY(bool cursorHidden READ cursorHidden NOTIFY overlayStateChanged)
+    Q_PROPERTY(int overlayAutoHideMs READ overlayAutoHideMs WRITE setOverlayAutoHideMs NOTIFY
+                   overlayConfigChanged)
+    Q_PROPERTY(bool pointerOverControls READ pointerOverControls WRITE setPointerOverControls NOTIFY
+                   overlayInteractionChanged)
+    Q_PROPERTY(bool menuOrDialogOpen READ menuOrDialogOpen WRITE setMenuOrDialogOpen NOTIFY
+                   overlayInteractionChanged)
+    Q_PROPERTY(bool keyboardFocusInOverlay READ keyboardFocusInOverlay WRITE
+                   setKeyboardFocusInOverlay NOTIFY overlayInteractionChanged)
+    Q_PROPERTY(bool windowActive READ windowActive WRITE setWindowActive NOTIFY overlayStateChanged)
+    Q_PROPERTY(int subtitleBottomMarginPx READ subtitleBottomMarginPx WRITE
+                   setSubtitleBottomMarginPx NOTIFY subtitleBottomMarginPxChanged)
 
   public:
     explicit PlaybackViewModel(aurora::app::IPlaybackService* service = nullptr,
@@ -254,6 +267,39 @@ class PlaybackViewModel : public QObject {
         return fullscreen_;
     }
     void setFullscreen(bool fullscreen);
+    [[nodiscard]] bool overlayVisible() const noexcept {
+        return overlayVisible_;
+    }
+    [[nodiscard]] bool cursorHidden() const noexcept {
+        return fullscreen_ && !overlayVisible_ && windowActive_;
+    }
+    [[nodiscard]] int overlayAutoHideMs() const noexcept {
+        return overlayAutoHideMs_;
+    }
+    void setOverlayAutoHideMs(int ms);
+    [[nodiscard]] bool pointerOverControls() const noexcept {
+        return pointerOverControls_;
+    }
+    void setPointerOverControls(bool over);
+    [[nodiscard]] bool menuOrDialogOpen() const noexcept {
+        return menuOrDialogOpen_;
+    }
+    void setMenuOrDialogOpen(bool open);
+    [[nodiscard]] bool keyboardFocusInOverlay() const noexcept {
+        return keyboardFocusInOverlay_;
+    }
+    void setKeyboardFocusInOverlay(bool focused);
+    [[nodiscard]] bool windowActive() const noexcept {
+        return windowActive_;
+    }
+    void setWindowActive(bool active);
+    [[nodiscard]] int subtitleBottomMarginPx() const noexcept {
+        return subtitleBottomMarginPx_;
+    }
+    void setSubtitleBottomMarginPx(int marginPx);
+    void setOverlayClock(const aurora::app::IClock* clock) noexcept {
+        overlayClock_ = clock;
+    }
 
     [[nodiscard]] QStringList mediaNameFilters() const;
     [[nodiscard]] bool playFirstEnqueueRest() const noexcept {
@@ -271,6 +317,10 @@ class PlaybackViewModel : public QObject {
         return lastOpenDirectory_;
     }
 
+    Q_INVOKABLE void toggleFullscreen();
+    Q_INVOKABLE void exitFullscreen();
+    Q_INVOKABLE void onUserActivity();
+    Q_INVOKABLE void tickOverlayAutoHide();
     Q_INVOKABLE void openLocalFile(const QString& pathOrUrl);
     Q_INVOKABLE void openLocalFiles(const QStringList& pathsOrUrls);
     Q_INVOKABLE void openFolder(const QString& folderPathOrUrl);
@@ -347,6 +397,10 @@ class PlaybackViewModel : public QObject {
     void openFolderDialogRequested(const QUrl& initialFolder);
     void dropProgressChanged();
     void fullscreenChanged();
+    void overlayStateChanged();
+    void overlayConfigChanged();
+    void overlayInteractionChanged();
+    void subtitleBottomMarginPxChanged();
 
   private:
     void applyState(aurora::domain::playback::PlaybackState state);
@@ -362,6 +416,10 @@ class PlaybackViewModel : public QObject {
                                  const QString& displayTitle);
     void dispatchToUi(aurora::app::concurrency::Task fn);
     void recordControlLatency(std::chrono::steady_clock::time_point startedAt);
+
+    [[nodiscard]] const aurora::app::IClock* activeOverlayClock() const noexcept {
+        return overlayClock_ ? overlayClock_ : seekClock_.get();
+    }
 
     aurora::app::IPlaybackService* service_;
     aurora::app::concurrency::IDispatcher* uiDispatcher_;
@@ -405,6 +463,15 @@ class PlaybackViewModel : public QObject {
     int dropMediaCount_{0};
     QString dropStatusText_{};
     bool fullscreen_{false};
+    bool overlayVisible_{true};
+    int overlayAutoHideMs_{3000};
+    bool pointerOverControls_{false};
+    bool menuOrDialogOpen_{false};
+    bool keyboardFocusInOverlay_{false};
+    bool windowActive_{true};
+    int subtitleBottomMarginPx_{20};
+    std::int64_t lastActivityMs_{0};
+    const aurora::app::IClock* overlayClock_{nullptr};
     qint64 selectedAudioTrackId_{-1};
     qint64 selectedSubtitleTrackId_{-1};
     qint64 audioDelayMs_{0};

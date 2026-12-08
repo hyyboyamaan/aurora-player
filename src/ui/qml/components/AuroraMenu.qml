@@ -62,8 +62,10 @@ Item {
     }
 
     Keys.onEscapePressed: function(event) {
-        root.closeMenu()
-        event.accepted = true
+        if (root.open) {
+            root.closeMenu()
+            event.accepted = true
+        }
     }
     Keys.onUpPressed: function(event) {
         root.moveFocus(-1)

@@ -54,6 +54,10 @@ class IPlaybackService {
         (void)delta;
         return domain::errors::Result<void>::ok();
     }
+    virtual domain::errors::Result<void> setSubtitleMarginY(std::int64_t marginPx) {
+        (void)marginPx;
+        return domain::errors::Result<void>::ok();
+    }
     virtual void addExternalSubtitle(const domain::media::MediaLocator& subtitleLocator,
                                      bool selectNow, CompletionCallback onDone) = 0;
     void addExternalSubtitle(const domain::media::MediaLocator& subtitleLocator,

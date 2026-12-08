@@ -807,6 +807,9 @@ void PlaybackViewModel::setWindowActive(bool active) {
 
 void PlaybackViewModel::setSubtitleBottomMarginPx(int marginPx) {
     AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::setSubtitleBottomMarginPx");
+    // TODO(106): replace hardcoded 0..500 clamp with a configurable max once Slice 106
+    // owns subtitle bottom margin. mpv 0.42 sub-margin-y is unbounded in practice;
+    // 500 here is a temporary guard against absurd QML values.
     const int clamped = std::clamp(marginPx, 0, 500);
     if (subtitleBottomMarginPx_ != clamped) {
         subtitleBottomMarginPx_ = clamped;
@@ -814,6 +817,15 @@ void PlaybackViewModel::setSubtitleBottomMarginPx(int marginPx) {
             (void)service_->setSubtitleMarginY(clamped);
         }
         emit subtitleBottomMarginPxChanged();
+    }
+}
+
+void PlaybackViewModel::setUserMarginPx(int marginPx) {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::setUserMarginPx");
+    const int clamped = std::clamp(marginPx, 0, 500);
+    if (userMarginPx_ != clamped) {
+        userMarginPx_ = clamped;
+        emit userMarginPxChanged();
     }
 }
 

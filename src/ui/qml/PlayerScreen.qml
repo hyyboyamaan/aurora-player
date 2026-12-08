@@ -41,10 +41,14 @@ Item {
     }
 
     function syncSubtitleMargin() {
-        const margin = (root.viewModel.fullscreen && root.viewModel.overlayVisible)
-                       ? Math.round(controlBar.height + Theme.spacingMd)
-                       : Theme.spacingMd
-        root.viewModel.subtitleBottomMarginPx = margin
+        // TODO(106): Slice 106 will wire userMarginPx to a settings value and may
+        // change the composition rule to max(user, overlay) or user + overlay
+        // based on 106's own instruction 5.
+        const overlayClearance = (root.viewModel.fullscreen && root.viewModel.overlayVisible)
+                                 ? Math.round(controlBar.height + Theme.spacingMd)
+                                 : Theme.spacingMd
+        root.viewModel.subtitleBottomMarginPx = Math.max(root.viewModel.userMarginPx,
+                                                         overlayClearance)
     }
 
     Component.onCompleted: root.syncSubtitleMargin()
@@ -206,6 +210,10 @@ Item {
         }
 
         function onOverlayStateChanged(): void {
+            root.syncSubtitleMargin()
+        }
+
+        function onUserMarginPxChanged(): void {
             root.syncSubtitleMargin()
         }
     }

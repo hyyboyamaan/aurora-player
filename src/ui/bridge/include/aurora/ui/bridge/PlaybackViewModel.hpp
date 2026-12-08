@@ -96,6 +96,7 @@ class PlaybackViewModel : public QObject {
     Q_PROPERTY(bool windowActive READ windowActive WRITE setWindowActive NOTIFY overlayStateChanged)
     Q_PROPERTY(int subtitleBottomMarginPx READ subtitleBottomMarginPx WRITE
                    setSubtitleBottomMarginPx NOTIFY subtitleBottomMarginPxChanged)
+    Q_PROPERTY(int userMarginPx READ userMarginPx WRITE setUserMarginPx NOTIFY userMarginPxChanged)
 
   public:
     explicit PlaybackViewModel(aurora::app::IPlaybackService* service = nullptr,
@@ -297,6 +298,10 @@ class PlaybackViewModel : public QObject {
         return subtitleBottomMarginPx_;
     }
     void setSubtitleBottomMarginPx(int marginPx);
+    [[nodiscard]] int userMarginPx() const noexcept {
+        return userMarginPx_;
+    }
+    void setUserMarginPx(int marginPx);
     void setOverlayClock(const aurora::app::IClock* clock) noexcept {
         overlayClock_ = clock;
     }
@@ -401,6 +406,7 @@ class PlaybackViewModel : public QObject {
     void overlayConfigChanged();
     void overlayInteractionChanged();
     void subtitleBottomMarginPxChanged();
+    void userMarginPxChanged();
 
   private:
     void applyState(aurora::domain::playback::PlaybackState state);
@@ -470,6 +476,7 @@ class PlaybackViewModel : public QObject {
     bool keyboardFocusInOverlay_{false};
     bool windowActive_{true};
     int subtitleBottomMarginPx_{20};
+    int userMarginPx_{0};
     std::int64_t lastActivityMs_{0};
     const aurora::app::IClock* overlayClock_{nullptr};
     qint64 selectedAudioTrackId_{-1};

@@ -309,6 +309,18 @@ class FullscreenTests final : public QObject {
         QCOMPARE(theme.motionNormalMs(), 0);
         QCOMPARE(theme.motionFastMs(), 0);
     }
+
+    void userMarginComposesWithOverlayClearance() {
+        PlayerScreenHarness h;
+        QVERIFY(h.init());
+
+        h.viewModel.setUserMarginPx(200);
+        h.viewModel.setFullscreen(false);
+        QCoreApplication::processEvents();
+
+        QVERIFY(!h.viewModel.fullscreen());
+        QCOMPARE(h.viewModel.subtitleBottomMarginPx(), 200);
+    }
 };
 
 QTEST_MAIN(FullscreenTests)

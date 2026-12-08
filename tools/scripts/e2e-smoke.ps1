@@ -1,7 +1,8 @@
 param(
     [string]$Executable = "",
     [string]$BuildDir = "",
-    [int]$TimeoutSeconds = 60
+    [int]$TimeoutSeconds = 60,
+    [Parameter()] [string]$InjectStderr = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -83,9 +84,9 @@ try {
     $stdoutText = $stdoutTask.GetAwaiter().GetResult()
     $stderrText = $stderrTask.GetAwaiter().GetResult()
     # Test hook: inject simulated stderr to exercise the filter below without a real app crash.
-    # Used only by the local test harness; unset in production runs.
-    if (-not [string]::IsNullOrWhiteSpace($env:E2E_SMOKE_TEST_STDERR)) {
-        $stderrText = $env:E2E_SMOKE_TEST_STDERR
+    # Passed explicitly as -InjectStderr; empty in production/CI runs.
+    if (-not [string]::IsNullOrWhiteSpace($InjectStderr)) {
+        $stderrText = $InjectStderr
     }
     if (-not [string]::IsNullOrWhiteSpace($stdoutText)) {
         Write-Output $stdoutText.TrimEnd()

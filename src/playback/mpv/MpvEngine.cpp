@@ -661,7 +661,7 @@ Result<void> MpvEngine::seek(const SeekRequest& request) {
             if (rc < 0) {
                 return Result<void>::err(translateMpvError(rc, "seek"));
             }
-            impl_->transitionToLocked(PlaybackState::Playing, externalTasks);
+            impl_->transitionToLocked(PlaybackState::Loading, externalTasks);
         } else {
             const double sec = static_cast<double>(request.offset.count()) / 1000.0;
             const std::string secStr = std::to_string(sec);

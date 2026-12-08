@@ -151,6 +151,9 @@ inline void runEngineContractSuite(const EngineContractConfig& cfg) {
             250ms,
         });
         REQUIRE(seekRes.isOk());
+        if (cfg.driveLoadToReady) {
+            cfg.driveLoadToReady(*engine);
+        }
         if (cfg.drainEvents) {
             cfg.drainEvents(*engine);
         }

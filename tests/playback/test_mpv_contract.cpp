@@ -2,8 +2,21 @@
 #include "contract/EngineContractTests.hpp"
 
 #include <catch2/catch_test_macros.hpp>
+#include <chrono>
 #include <filesystem>
 #include <memory>
+
+namespace {
+
+#if defined(AURORA_SANITIZER_ASAN_OR_UBSAN) || defined(__SANITIZE_ADDRESS__)
+constexpr std::int64_t kWaitMultiplier = 3;
+#elif defined(AURORA_SANITIZER_TSAN) || defined(__SANITIZE_THREAD__)
+constexpr std::int64_t kWaitMultiplier = 2;
+#else
+constexpr std::int64_t kWaitMultiplier = 1;
+#endif
+
+} // namespace
 
 using namespace aurora::domain::media;
 using namespace aurora::playback;
@@ -28,13 +41,14 @@ TEST_CASE("EngineContractTests pass for MpvEngine with synthetic fixture",
         .driveLoadToReady =
             [](IPlaybackEngine& engine) {
                 auto& mpv = static_cast<MpvEngine&>(engine);
-                REQUIRE(mpv.waitForState(aurora::domain::playback::PlaybackState::Playing));
+                REQUIRE(mpv.waitForState(aurora::domain::playback::PlaybackState::Playing,
+                                         std::chrono::seconds(5) * kWaitMultiplier));
             },
         .driveToEnded =
             [](IPlaybackEngine& engine) {
                 auto& mpv = static_cast<MpvEngine&>(engine);
                 REQUIRE(mpv.waitForState(aurora::domain::playback::PlaybackState::Ended,
-                                         std::chrono::seconds(6)));
+                                         std::chrono::seconds(6) * kWaitMultiplier));
             },
         .drainEvents =
             [](IPlaybackEngine& engine) { static_cast<MpvEngine&>(engine).pumpEvents(); },
@@ -144,4 +158,39 @@ TEST_CASE("MpvEngine delivers events outside mutex without deadlocking on re-ent
     engine.pumpEvents();
     REQUIRE(listener.calls == 1);
     engine.shutdown();
+}
+
+TEST_CASE("MpvEngine waitForState(Playing) fault-injection fast-fail bound", "[.fault_injection]") {
+    using namespace std::chrono_literals;
+    const std::filesystem::path fixturePath =
+        std::filesystem::path(AURORA_FIXTURES_DIR) / "h264_aac.mp4";
+    if (!std::filesystem::exists(fixturePath)) {
+        SKIP("h264_aac.mp4 fixture not present");
+    }
+
+    // 1. When Playing is impossible (engine stays Idle), waitForState returns false within bound.
+    {
+        MpvEngine engine(MpvEngineConfig{.vo = "null", .ao = "null", .allowNetwork = false});
+        REQUIRE(engine.isInitialized());
+        constexpr std::chrono::milliseconds kShortBudget{200};
+        const auto t0 = std::chrono::steady_clock::now();
+        const bool reached =
+            engine.waitForState(aurora::domain::playback::PlaybackState::Playing, kShortBudget);
+        const auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(
+            std::chrono::steady_clock::now() - t0);
+        REQUIRE_FALSE(reached);
+        REQUIRE(elapsed <= kShortBudget + 200ms);
+        engine.shutdown();
+    }
+
+    // 2. When Playing is possible (valid media loaded), waitForState reaches Playing.
+    {
+        MpvEngine engine(MpvEngineConfig{.vo = "null", .ao = "null", .allowNetwork = false});
+        REQUIRE(engine.isInitialized());
+        REQUIRE(engine.load(MediaLocator::fromLocalPath(fixturePath.string()).value()).isOk());
+        REQUIRE(engine.waitForState(aurora::domain::playback::PlaybackState::Playing,
+                                    std::chrono::seconds(5) * kWaitMultiplier));
+        REQUIRE(engine.state() == aurora::domain::playback::PlaybackState::Playing);
+        engine.shutdown();
+    }
 }

@@ -49,9 +49,15 @@ if(AURORA_BUILD_TESTS)
             Catch2::Catch2WithMain
     )
     aurora_set_compiler_warnings(aurora_mpv_tests)
+    if(CMAKE_CXX_FLAGS MATCHES "-fsanitize=[^ ]*(address|undefined)")
+        target_compile_definitions(aurora_mpv_tests PRIVATE AURORA_SANITIZER_ASAN_OR_UBSAN=1)
+    elseif(CMAKE_CXX_FLAGS MATCHES "-fsanitize=[^ ]*thread")
+        target_compile_definitions(aurora_mpv_tests PRIVATE AURORA_SANITIZER_TSAN=1)
+    endif()
 
     add_test(NAME playback.mpv_lifecycle COMMAND aurora_mpv_tests "[mpv_lifecycle]")
     add_test(NAME playback.mpv_contract COMMAND aurora_mpv_tests "[engine_contract]")
+    add_test(NAME playback.mpv_contract_fault_injection COMMAND aurora_mpv_tests "[.fault_injection]")
 
     add_executable(aurora_mpv_integration_tests
         ${CMAKE_SOURCE_DIR}/tests/playback/test_mpv_integration.cpp

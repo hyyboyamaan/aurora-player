@@ -227,7 +227,7 @@ struct MpvEngine::Impl {
 
         mpv_handle* rawHandle = handle.get();
         eventPump = std::make_unique<MpvEventPump>(
-            [rawHandle]() -> RawMpvEvent {
+            [this, rawHandle]() -> RawMpvEvent {
                 const mpv_event* ev = mpv_wait_event(rawHandle, 0.0);
                 if (ev == nullptr || ev->event_id == MPV_EVENT_NONE) {
                     return RawMpvEvent{RawEventKind::None, 0, 0.0};
@@ -249,6 +249,25 @@ struct MpvEngine::Impl {
                 case MPV_EVENT_PLAYBACK_RESTART:
                     snap.type = MpvRawEventType::PlaybackRestart;
                     break;
+                case MPV_EVENT_LOG_MESSAGE: {
+                    const auto* msg = static_cast<const mpv_event_log_message*>(ev->data);
+                    if (msg != nullptr && msg->text != nullptr) {
+                        std::string line;
+                        if (msg->prefix != nullptr) {
+                            line += msg->prefix;
+                            line += ": ";
+                        }
+                        line += msg->text;
+                        while (!line.empty() && (line.back() == '\n' || line.back() == '\r')) {
+                            line.pop_back();
+                        }
+                        if (!line.empty()) {
+                            std::lock_guard<std::mutex> diagLock(rawDiagMutex);
+                            lastMpvLogLine = std::move(line);
+                        }
+                    }
+                    break;
+                }
                 case MPV_EVENT_END_FILE: {
                     raw.kind = RawEventKind::EndFile;
                     snap.type = MpvRawEventType::EndFile;
@@ -265,10 +284,25 @@ struct MpvEngine::Impl {
                         case MPV_END_FILE_REASON_QUIT:
                             snap.endFileReason = MpvEndFileReason::Quit;
                             break;
-                        case MPV_END_FILE_REASON_ERROR:
+                        case MPV_END_FILE_REASON_ERROR: {
                             snap.endFileReason = MpvEndFileReason::Error;
                             snap.endFileErrorKind = MpvEndFileErrorKind::Generic;
+                            const char* errText = mpv_error_string(ef->error);
+                            std::string rawDetail =
+                                (errText != nullptr) ? std::string(errText) : std::string();
+                            {
+                                std::lock_guard<std::mutex> diagLock(rawDiagMutex);
+                                if (!lastMpvLogLine.empty()) {
+                                    if (!rawDetail.empty()) {
+                                        rawDetail += " | ";
+                                    }
+                                    rawDetail += lastMpvLogLine;
+                                }
+                                lastRawError = rawDetail;
+                            }
+                            snap.errorDetail = std::move(rawDetail);
                             break;
+                        }
                         case MPV_END_FILE_REASON_REDIRECT:
                             snap.endFileReason = MpvEndFileReason::Redirect;
                             break;
@@ -428,6 +462,9 @@ struct MpvEngine::Impl {
 
     MpvEngineConfig config;
     mutable std::mutex mutex{};
+    mutable std::mutex rawDiagMutex{};
+    std::string lastMpvLogLine{};
+    std::string lastRawError{};
     std::condition_variable stateCv{};
     MpvHandle handle{};
     std::unique_ptr<MpvVideoRenderer> videoRenderer{};
@@ -925,6 +962,20 @@ IVideoRenderer* MpvEngine::videoRenderer() noexcept {
         return nullptr;
     }
     return impl_->videoRenderer.get();
+}
+
+std::string MpvEngine::lastRawMpvError() const {
+    {
+        std::lock_guard<std::mutex> diagLock(impl_->rawDiagMutex);
+        if (!impl_->lastRawError.empty()) {
+            return impl_->lastRawError;
+        }
+    }
+    std::lock_guard<std::mutex> lock(impl_->mutex);
+    if (impl_->initError.has_value()) {
+        return impl_->initError->diagnosticDetail;
+    }
+    return {};
 }
 
 } // namespace aurora::playback::mpv

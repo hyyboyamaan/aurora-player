@@ -234,7 +234,9 @@ struct IntegrationHarness {
             const std::string detail = observer.errors.empty()
                                            ? std::string("none")
                                            : observer.errors.back().diagnosticDetail;
+            const std::string rawErr = engine.lastRawMpvError();
             oss << "\nmpv_error_detail=" << (detail.empty() ? std::string("none") : detail)
+                << "\nmpv_error_raw=" << (rawErr.empty() ? std::string("none") : rawErr)
                 << "\nlogs=" << logger.formattedRecentLogs();
         }
         if (!extraInfo.empty()) {
@@ -812,5 +814,22 @@ TEST_CASE("PlaybackScenario waitUntil fault-injection fast-fail bound", "[.fault
              REQUIRE(diag.find("last_position_ms=") != std::string::npos);
              REQUIRE(diag.find("duration_ms=") != std::string::npos);
              REQUIRE(diag.find("events=") != std::string::npos);
+
+             // Deliberately load a broken fixture directly on MpvEngine to capture real mpv error.
+             if (requireFixture("zero_duration_corrupt.mp4")) {
+                 bool errOpen = false;
+                 h.service.open(
+                     PlaybackOpenRequest{MediaLocator::fromLocalPath(
+                                             fixturePath("zero_duration_corrupt.mp4").string())
+                                             .value()},
+                     [&](Result<void> r) { errOpen = r.isOk(); });
+                 (void)h.waitUntil([&]() { return h.service.state() == PlaybackState::Error; }, 2s);
+                 const std::string errDiag = h.formatTimeoutDiagnostics(
+                     "real_media_seeks_mp4_mkv_audio_ended", kShortBudget.count(), errOpen, 7,
+                     "zero_duration_corrupt.mp4");
+                 std::cerr << "[fault_injection_mpv_error_diag]\n" << errDiag << "\n";
+                 REQUIRE(errDiag.find("mpv_error_raw=") != std::string::npos);
+                 REQUIRE(errDiag.find("mpv_error_raw=none") == std::string::npos);
+             }
          }});
 }

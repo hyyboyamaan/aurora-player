@@ -68,6 +68,7 @@ class MpvEngine final : public IPlaybackEngine {
     [[nodiscard]] domain::playback::PlaybackState state() const noexcept;
     [[nodiscard]] bool isInitialized() const noexcept;
     [[nodiscard]] std::optional<domain::errors::Error> initError() const noexcept;
+    [[nodiscard]] std::string lastRawMpvError() const;
 
   private:
     struct Impl;

@@ -58,6 +58,10 @@ class IPlaybackService {
         (void)marginPx;
         return domain::errors::Result<void>::ok();
     }
+    virtual domain::errors::Result<void> setDisplayRefreshRateHz(double hz) {
+        (void)hz;
+        return domain::errors::Result<void>::ok();
+    }
     virtual void addExternalSubtitle(const domain::media::MediaLocator& subtitleLocator,
                                      bool selectNow, CompletionCallback onDone) = 0;
     void addExternalSubtitle(const domain::media::MediaLocator& subtitleLocator,

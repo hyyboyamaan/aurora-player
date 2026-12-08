@@ -8,6 +8,8 @@
 #include <QPointer>
 #include <QQuickOpenGLUtils>
 #include <QQuickWindow>
+#include <QScreen>
+#include <cmath>
 
 namespace aurora::ui::bridge {
 
@@ -170,6 +172,8 @@ class VideoSurfaceRenderer final : public QQuickFramebufferObject::Renderer {
 VideoSurface::VideoSurface(QQuickItem* parent) : QQuickFramebufferObject(parent) {
     setMirrorVertically(false);
     connect(this, &QQuickItem::windowChanged, this, &VideoSurface::onWindowChanged);
+    connect(this, &QQuickItem::widthChanged, this, &VideoSurface::syncDisplayMetrics);
+    connect(this, &QQuickItem::heightChanged, this, &VideoSurface::syncDisplayMetrics);
 }
 
 VideoSurface::~VideoSurface() = default;
@@ -186,6 +190,7 @@ void VideoSurface::setViewModel(PlaybackViewModel* vm) {
         connect(viewModel_, &PlaybackViewModel::videoRendererChanged, this, &QQuickItem::update);
     }
     emit viewModelChanged();
+    syncDisplayMetrics();
     update();
 }
 
@@ -262,11 +267,60 @@ void VideoSurface::onWindowChanged(QQuickWindow* window) {
     if (connectedWindow_ != nullptr) {
         disconnect(connectedWindow_, &QQuickWindow::sceneGraphInvalidated, this,
                    &VideoSurface::onSceneGraphInvalidated);
+        disconnect(connectedWindow_, &QWindow::screenChanged, this, &VideoSurface::onScreenChanged);
     }
     connectedWindow_ = window;
     if (connectedWindow_ != nullptr) {
         connect(connectedWindow_, &QQuickWindow::sceneGraphInvalidated, this,
                 &VideoSurface::onSceneGraphInvalidated, Qt::DirectConnection);
+        connect(connectedWindow_, &QWindow::screenChanged, this, &VideoSurface::onScreenChanged);
+        onScreenChanged(connectedWindow_->screen());
+    } else {
+        onScreenChanged(nullptr);
+    }
+}
+
+void VideoSurface::onScreenChanged(QScreen* screen) {
+    if (connectedScreen_ != screen) {
+        if (connectedScreen_ != nullptr) {
+            disconnect(connectedScreen_, &QScreen::physicalDotsPerInchChanged, this,
+                       &VideoSurface::syncDisplayMetrics);
+            disconnect(connectedScreen_, &QScreen::refreshRateChanged, this,
+                       &VideoSurface::syncDisplayMetrics);
+        }
+        connectedScreen_ = screen;
+        if (connectedScreen_ != nullptr) {
+            connect(connectedScreen_, &QScreen::physicalDotsPerInchChanged, this,
+                    &VideoSurface::syncDisplayMetrics);
+            connect(connectedScreen_, &QScreen::refreshRateChanged, this,
+                    &VideoSurface::syncDisplayMetrics);
+        }
+    }
+    syncDisplayMetrics();
+    update();
+}
+
+void VideoSurface::syncDisplayMetrics() {
+    const qreal nextDpr =
+        (connectedWindow_ != nullptr && connectedWindow_->effectiveDevicePixelRatio() > 0.0)
+            ? connectedWindow_->effectiveDevicePixelRatio()
+            : 1.0;
+    const QSize nextPhysicalSize(std::max(0, static_cast<int>(std::lround(width() * nextDpr))),
+                                 std::max(0, static_cast<int>(std::lround(height() * nextDpr))));
+
+    const bool dprChanged = std::abs(devicePixelRatio_ - nextDpr) > 0.001;
+    const bool sizeChanged = (physicalPixelSize_ != nextPhysicalSize);
+    if (dprChanged || sizeChanged) {
+        devicePixelRatio_ = nextDpr;
+        physicalPixelSize_ = nextPhysicalSize;
+        emit displayMetricsChanged();
+    }
+    if (dprChanged) {
+        update();
+    }
+    if (viewModel_ != nullptr && connectedScreen_ != nullptr &&
+        connectedScreen_->refreshRate() >= 10.0) {
+        viewModel_->setDisplayRefreshRateHz(connectedScreen_->refreshRate());
     }
 }
 

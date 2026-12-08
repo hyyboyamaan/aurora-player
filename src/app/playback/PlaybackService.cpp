@@ -765,6 +765,18 @@ Result<void> PlaybackService::setSubtitleMarginY(std::int64_t marginPx) {
     return engine_.setProperty("sub-margin-y", clamped);
 }
 
+Result<void> PlaybackService::setDisplayRefreshRateHz(double hz) {
+    if (!std::isfinite(hz) || hz < 10.0 || hz > 500.0) {
+        return Result<void>::err(
+            makeError(ErrorCode::ConfigurationInvalid, "error.playback.invalid_refresh_rate",
+                      "display refresh rate must be finite and within 10..500 Hz"));
+    }
+    // Note: Under vo=libmpv (OpenGL FBO render API embedded in Qt Quick), Qt Quick drives
+    // swapchain/vsync via QQuickWindow; display-fps-override hints libmpv frame pacing only.
+    EngineCallScope scope(mutex_, inEngineCall_, engineCallThread_);
+    return engine_.setProperty("display-fps-override", hz);
+}
+
 Result<void> PlaybackService::setAudioDelay(std::chrono::milliseconds delay) {
     if (delay < kMinDelay || delay > kMaxDelay) {
         return Result<void>::err(makeError(ErrorCode::ConfigurationInvalid,

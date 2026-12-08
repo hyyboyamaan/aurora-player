@@ -4,6 +4,8 @@
 
 #include <QQuickFramebufferObject>
 #include <QQuickWindow>
+#include <QScreen>
+#include <QSize>
 #include <QString>
 #include <QtQml/qqmlregistration.h>
 #include <atomic>
@@ -22,6 +24,8 @@ class VideoSurface : public QQuickFramebufferObject {
     Q_PROPERTY(bool videoReady READ videoReady NOTIFY videoReadyChanged)
     Q_PROPERTY(QString renderError READ renderError NOTIFY renderErrorChanged)
     Q_PROPERTY(QString surfaceNotice READ surfaceNotice NOTIFY surfaceNoticeChanged)
+    Q_PROPERTY(qreal devicePixelRatio READ devicePixelRatio NOTIFY displayMetricsChanged)
+    Q_PROPERTY(QSize physicalPixelSize READ physicalPixelSize NOTIFY displayMetricsChanged)
 
   public:
     explicit VideoSurface(QQuickItem* parent = nullptr);
@@ -40,6 +44,12 @@ class VideoSurface : public QQuickFramebufferObject {
     }
     [[nodiscard]] QString surfaceNotice() const noexcept {
         return surfaceNotice_;
+    }
+    [[nodiscard]] qreal devicePixelRatio() const noexcept {
+        return devicePixelRatio_;
+    }
+    [[nodiscard]] QSize physicalPixelSize() const noexcept {
+        return physicalPixelSize_;
     }
     [[nodiscard]] std::uint64_t renderedFrameCount() const noexcept {
         return renderedFrameCount_.load(std::memory_order_acquire);
@@ -70,14 +80,20 @@ class VideoSurface : public QQuickFramebufferObject {
     void videoReadyChanged();
     void renderErrorChanged();
     void surfaceNoticeChanged();
+    void displayMetricsChanged();
 
   private slots:
     void onWindowChanged(QQuickWindow* window);
+    void onScreenChanged(QScreen* screen);
+    void syncDisplayMetrics();
     void onSceneGraphInvalidated();
 
   private:
     PlaybackViewModel* viewModel_{nullptr};
     QQuickWindow* connectedWindow_{nullptr};
+    QScreen* connectedScreen_{nullptr};
+    qreal devicePixelRatio_{1.0};
+    QSize physicalPixelSize_{0, 0};
     bool videoReady_{false};
     bool surfaceLost_{false};
     QString renderError_{};

@@ -20,8 +20,8 @@ Item {
         fillMode: Image.PreserveAspectFit
         smooth: true
         source: root.source
-        sourceSize.height: root.size
-        sourceSize.width: root.size
+        sourceSize.height: Math.max(Theme.iconSizeSm, Math.ceil(root.size * Screen.devicePixelRatio))
+        sourceSize.width: Math.max(Theme.iconSizeSm, Math.ceil(root.size * Screen.devicePixelRatio))
         visible: false
     }
 

@@ -98,6 +98,7 @@ class PlaybackService final : public IPlaybackService,
     domain::errors::Result<void> setSubDelaySeconds(double seconds);
     domain::errors::Result<void> adjustSubDelay(std::chrono::milliseconds delta) override;
     domain::errors::Result<void> setSubtitleMarginY(std::int64_t marginPx) override;
+    domain::errors::Result<void> setDisplayRefreshRateHz(double hz) override;
     domain::errors::Result<void> resetSubDelay();
     domain::errors::Result<void> setAudioDelay(std::chrono::milliseconds delay);
     domain::errors::Result<void> setAudioDelaySeconds(double seconds);

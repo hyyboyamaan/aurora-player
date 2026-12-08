@@ -829,6 +829,21 @@ void PlaybackViewModel::setUserMarginPx(int marginPx) {
     }
 }
 
+void PlaybackViewModel::setDisplayRefreshRateHz(double hz) {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::setDisplayRefreshRateHz");
+    if (!std::isfinite(hz) || hz <= 0.0) {
+        return;
+    }
+    const double clamped = std::clamp(hz, 10.0, 500.0);
+    if (std::abs(displayRefreshRateHz_ - clamped) > 0.01) {
+        displayRefreshRateHz_ = clamped;
+        if (service_) {
+            (void)service_->setDisplayRefreshRateHz(clamped);
+        }
+        emit displayRefreshRateHzChanged();
+    }
+}
+
 void PlaybackViewModel::seekRelativeMs(qint64 deltaMs) {
     AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::seekRelativeMs");
     const auto startedAt = std::chrono::steady_clock::now();

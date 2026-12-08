@@ -7,6 +7,7 @@
 #include "aurora/ui/bridge/ShortcutController.hpp"
 #include "aurora/ui/bridge/Theme.hpp"
 #include "aurora/ui/bridge/VideoSurface.hpp"
+#include "aurora/ui/bridge/WindowGeometry.hpp"
 
 #ifdef AURORA_HAS_MPV
 #include "aurora/playback/mpv/MpvEngine.hpp"
@@ -21,6 +22,7 @@
 #include <QQuickStyle>
 #include <QQuickWindow>
 #include <QSGRendererInterface>
+#include <QScreen>
 #include <QThread>
 #include <QTimer>
 #include <QUrl>
@@ -118,6 +120,10 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
+    // Keep Qt 6 default fractional HiDPI scaling (PassThrough) so UI uses logical units
+    // while VideoSurface renders at physical pixels.
+    QGuiApplication::setHighDpiScaleFactorRoundingPolicy(
+        Qt::HighDpiScaleFactorRoundingPolicy::PassThrough);
     QGuiApplication app(argc, argv);
     QGuiApplication::setOrganizationDomain(QStringLiteral(AURORA_APP_ID));
     QGuiApplication::setOrganizationName(QStringLiteral(AURORA_APP_ID));
@@ -307,6 +313,78 @@ int main(int argc, char* argv[]) {
         auto* videoSurface =
             engine.rootObjects().first()->findChild<aurora::ui::bridge::VideoSurface*>(
                 QStringLiteral("videoSurface"));
+
+        if (auto* mainWindow = qobject_cast<QQuickWindow*>(engine.rootObjects().first())) {
+            const auto collectScreenRects = []() {
+                QList<QRect> rects;
+                for (const QScreen* scr : QGuiApplication::screens()) {
+                    if (scr != nullptr) {
+                        rects.push_back(scr->availableGeometry());
+                    }
+                }
+                return rects;
+            };
+            const auto primaryRect = []() {
+                const QScreen* primary = QGuiApplication::primaryScreen();
+                return primary != nullptr ? primary->availableGeometry() : QRect(0, 0, 1280, 720);
+            };
+
+            if (!smokeExit && !e2eSmoke) {
+                const auto restored = aurora::ui::bridge::WindowGeometryManager::load(
+                    composition->settingsStore(), collectScreenRects(), primaryRect());
+                mainWindow->setGeometry(restored.x, restored.y, restored.width, restored.height);
+                if (restored.maximized) {
+                    mainWindow->setVisibility(QWindow::Maximized);
+                }
+
+                auto persistGeometry = [mainWindow, store = &composition->settingsStore()]() {
+                    if (mainWindow->visibility() == QWindow::FullScreen ||
+                        mainWindow->visibility() == QWindow::Minimized) {
+                        return;
+                    }
+                    aurora::ui::bridge::WindowGeometryState state{
+                        .x = mainWindow->x(),
+                        .y = mainWindow->y(),
+                        .width = mainWindow->width(),
+                        .height = mainWindow->height(),
+                        .maximized = (mainWindow->visibility() == QWindow::Maximized),
+                    };
+                    aurora::ui::bridge::WindowGeometryManager::save(*store, state);
+                };
+                QObject::connect(mainWindow, &QWindow::xChanged, &app,
+                                 [persistGeometry](int) { persistGeometry(); });
+                QObject::connect(mainWindow, &QWindow::yChanged, &app,
+                                 [persistGeometry](int) { persistGeometry(); });
+                QObject::connect(mainWindow, &QWindow::widthChanged, &app,
+                                 [persistGeometry](int) { persistGeometry(); });
+                QObject::connect(mainWindow, &QWindow::heightChanged, &app,
+                                 [persistGeometry](int) { persistGeometry(); });
+                QObject::connect(mainWindow, &QWindow::visibilityChanged, &app,
+                                 [persistGeometry](QWindow::Visibility) { persistGeometry(); });
+            }
+
+            QObject::connect(
+                &app, &QGuiApplication::screenRemoved, mainWindow,
+                [mainWindow, collectScreenRects, primaryRect](QScreen*) {
+                    if (mainWindow->visibility() == QWindow::FullScreen) {
+                        return;
+                    }
+                    const aurora::ui::bridge::WindowGeometryState current{
+                        .x = mainWindow->x(),
+                        .y = mainWindow->y(),
+                        .width = mainWindow->width(),
+                        .height = mainWindow->height(),
+                        .maximized = (mainWindow->visibility() == QWindow::Maximized),
+                    };
+                    const auto validated = aurora::ui::bridge::WindowGeometryManager::validate(
+                        current, collectScreenRects(), primaryRect());
+                    if (validated.x != current.x || validated.y != current.y ||
+                        validated.width != current.width || validated.height != current.height) {
+                        mainWindow->setGeometry(validated.x, validated.y, validated.width,
+                                                validated.height);
+                    }
+                });
+        }
 
         if (!initialFilePath.isEmpty() && !smokeExit) {
             if (videoSurface != nullptr && videoSurface->videoReady()) {

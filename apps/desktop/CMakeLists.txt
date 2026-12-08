@@ -106,6 +106,8 @@ qt_add_qml_module(aurora_desktop
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/Theme.cpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/VideoSurface.hpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/VideoSurface.cpp
+        ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/WindowGeometry.hpp
+        ${CMAKE_SOURCE_DIR}/src/ui/bridge/WindowGeometry.cpp
     QML_FILES
         ${CMAKE_SOURCE_DIR}/src/ui/qml/Main.qml
         ${CMAKE_SOURCE_DIR}/src/ui/qml/PlayerScreen.qml

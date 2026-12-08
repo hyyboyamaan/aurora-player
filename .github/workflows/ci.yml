@@ -29,6 +29,16 @@ jobs:
           sudo ln -sf /usr/bin/clang-format-23 /usr/bin/clang-format
           clang-format --version
 
+      - name: Install pinned actionlint and lint workflow files
+        run: |
+          set -euo pipefail
+          mkdir -p ci-tools/actionlint
+          curl -fsSL https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz \
+            | tar -xz -C ci-tools/actionlint
+          chmod +x ci-tools/actionlint/actionlint
+          ci-tools/actionlint/actionlint --version
+          ci-tools/actionlint/actionlint .github/workflows/*.yml
+
       - name: Verify GitHub Action pins
         run: python3 tools/scripts/verify-action-pins.py
 

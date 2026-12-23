@@ -1,0 +1,2466 @@
+{
+  "schema_version": 1,
+  "project": "Aurora Player (Provisional Codename)",
+  "max_attempts_per_slice": 3,
+  "current_slice": null,
+  "last_updated": "2026-12-23",
+  "stats": {
+    "total": 179,
+    "done": 61,
+    "pending": 117,
+    "in_progress": 0,
+    "blocked": 1
+  },
+  "slices": [
+    {
+      "id": "001",
+      "phase": "P0",
+      "title": "Product charter",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [],
+      "status": "done",
+      "attempts": 1,
+      "commit": "9c84ab9",
+      "notes": "Completed and committed (9c84ab9)."
+    },
+    {
+      "id": "002",
+      "phase": "P0",
+      "title": "Project identity and naming rules",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "001"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "884447a",
+      "notes": "Completed and committed (884447a)."
+    },
+    {
+      "id": "003",
+      "phase": "P0",
+      "title": "License strategy",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "001"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "212a610",
+      "notes": "Completed and committed (212a610)."
+    },
+    {
+      "id": "004",
+      "phase": "P0",
+      "title": "Architecture overview",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "001"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "5432262",
+      "notes": "Completed and committed (5432262)."
+    },
+    {
+      "id": "005",
+      "phase": "P0",
+      "title": "ADR template and initial ADRs",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "004"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "a3c8db9",
+      "notes": "Completed and committed (a3c8db9)."
+    },
+    {
+      "id": "006",
+      "phase": "P0",
+      "title": "Repository structure",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "004",
+        "005"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "a07b188",
+      "notes": "Completed and committed (a07b188)."
+    },
+    {
+      "id": "007",
+      "phase": "P0",
+      "title": "AGENTS.md",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "006"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "ebe0c68",
+      "notes": "Completed and committed (ebe0c68)."
+    },
+    {
+      "id": "008",
+      "phase": "P0",
+      "title": "Community and policy files",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "007"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "ce6a311",
+      "notes": "Completed and committed (ce6a311)."
+    },
+    {
+      "id": "009",
+      "phase": "P0",
+      "title": "CMake baseline",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "006"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "0eddacc",
+      "notes": "Completed and committed (0eddacc)."
+    },
+    {
+      "id": "010",
+      "phase": "P0",
+      "title": "Presets, toolchains, and dependency pinning policy",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "009"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "a4601cd",
+      "notes": "Completed and committed (a4601cd)."
+    },
+    {
+      "id": "011",
+      "phase": "P0",
+      "title": "Formatting and static analysis baseline",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "009"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "8f68c74",
+      "notes": "Completed and committed (8f68c74)."
+    },
+    {
+      "id": "012",
+      "phase": "P0",
+      "title": "Initial CI",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "010",
+        "011"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "6522a3b",
+      "notes": "Completed and committed (6522a3b)."
+    },
+    {
+      "id": "013",
+      "phase": "P1",
+      "title": "Error and result model",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "009"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "1f7a181",
+      "notes": "Completed and committed (1f7a181)."
+    },
+    {
+      "id": "014",
+      "phase": "P1",
+      "title": "Logger interface",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "013"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "4331450",
+      "notes": "Completed and committed (4331450)."
+    },
+    {
+      "id": "015",
+      "phase": "P1",
+      "title": "Media item and metadata models",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "013"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "383b597",
+      "notes": "Completed and committed (383b597)."
+    },
+    {
+      "id": "016",
+      "phase": "P1",
+      "title": "Playback state, position, track, and capability models",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "015"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "7f1c2c3",
+      "notes": "Completed and committed (7f1c2c3)."
+    },
+    {
+      "id": "017",
+      "phase": "P1",
+      "title": "Queue model",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "015"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "099d03e",
+      "notes": "Completed and committed (099d03e)."
+    },
+    {
+      "id": "018",
+      "phase": "P1",
+      "title": "Playlist serialization model",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "017"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "6cf3034",
+      "notes": "Completed and committed (6cf3034)."
+    },
+    {
+      "id": "019",
+      "phase": "P1",
+      "title": "PlaybackEngine interface",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "016"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "98c5c27",
+      "notes": "Completed and committed (98c5c27)."
+    },
+    {
+      "id": "020",
+      "phase": "P1",
+      "title": "Mock engine and contract test suite",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "019"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "21f4722",
+      "notes": "Completed and committed (21f4722)."
+    },
+    {
+      "id": "021",
+      "phase": "P1",
+      "title": "Application service interfaces",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "016",
+        "017",
+        "019"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "538da59",
+      "notes": "Completed and committed (538da59)."
+    },
+    {
+      "id": "022",
+      "phase": "P1",
+      "title": "Playback state machine",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "016"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "806da00",
+      "notes": "Completed and committed (806da00)."
+    },
+    {
+      "id": "023",
+      "phase": "P1",
+      "title": "Threading and dispatch model",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "021",
+        "022"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "cc3411d",
+      "notes": "Completed and committed (cc3411d)."
+    },
+    {
+      "id": "024",
+      "phase": "P1",
+      "title": "Settings model",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "013"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "33113ff",
+      "notes": "Completed and committed (33113ff)."
+    },
+    {
+      "id": "025",
+      "phase": "P1",
+      "title": "Settings persistence",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "024",
+        "021"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "a2549c6",
+      "notes": "Completed and committed (a2549c6)."
+    },
+    {
+      "id": "026",
+      "phase": "P1",
+      "title": "Composition root",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "021",
+        "023",
+        "025"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "0ddc0b8",
+      "notes": "Completed and committed (0ddc0b8)."
+    },
+    {
+      "id": "027",
+      "phase": "P1",
+      "title": "Qt Quick application shell",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "026"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "8c091f0",
+      "notes": "Completed and committed (8c091f0)."
+    },
+    {
+      "id": "028",
+      "phase": "P1",
+      "title": "QML \u2194 application bridge",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "027",
+        "021"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "11441a3",
+      "notes": "Completed and committed (11441a3)."
+    },
+    {
+      "id": "029",
+      "phase": "P2",
+      "title": "Fixture generator and manifest",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "010"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "0572896",
+      "notes": "Completed and committed (0572896)."
+    },
+    {
+      "id": "030",
+      "phase": "P2",
+      "title": "libmpv dependency integration (desktop)",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "003",
+        "010"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "ca9981d",
+      "notes": "Completed and committed (ca9981d)."
+    },
+    {
+      "id": "031",
+      "phase": "P2",
+      "title": "libmpv lifecycle adapter",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "020",
+        "030"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "1725e98",
+      "notes": "Completed and committed (1725e98)."
+    },
+    {
+      "id": "032",
+      "phase": "P2",
+      "title": "mpv event loop integration",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "031",
+        "023"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "116d5fc",
+      "notes": "Completed and committed (116d5fc)."
+    },
+    {
+      "id": "033",
+      "phase": "P2",
+      "title": "Map mpv events to domain events",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "032"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "2f06722",
+      "notes": "Completed and committed (2f06722)."
+    },
+    {
+      "id": "034",
+      "phase": "P2",
+      "title": "Property observation layer",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "033"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "ee34dc4",
+      "notes": "Completed and committed (ee34dc4)."
+    },
+    {
+      "id": "035",
+      "phase": "P2",
+      "title": "Load, play, pause, stop",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "022",
+        "034"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "173e1f9",
+      "notes": "Completed and committed (173e1f9)."
+    },
+    {
+      "id": "036",
+      "phase": "P2",
+      "title": "Seek and time display",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "035"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "3d80d6e",
+      "notes": "Completed and committed (3d80d6e)."
+    },
+    {
+      "id": "037",
+      "phase": "P2",
+      "title": "Volume, mute, speed",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "035",
+        "025"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "568d9df",
+      "notes": "Completed and committed (568d9df)."
+    },
+    {
+      "id": "038",
+      "phase": "P2",
+      "title": "Audio and subtitle track selection",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "034",
+        "035"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "0b4d96c",
+      "notes": "Completed and committed (0b4d96c)."
+    },
+    {
+      "id": "039",
+      "phase": "P2",
+      "title": "External subtitle loading",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "038"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "fa574ec",
+      "notes": "Completed and committed (fa574ec)."
+    },
+    {
+      "id": "040",
+      "phase": "P2",
+      "title": "Subtitle and audio delay",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "039",
+        "037"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "0c51484",
+      "notes": "Completed and committed (0c51484)."
+    },
+    {
+      "id": "041",
+      "phase": "P2",
+      "title": "Queue \u2194 engine integration",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "017",
+        "035"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "46ba267",
+      "notes": "Completed and committed (46ba267)."
+    },
+    {
+      "id": "042",
+      "phase": "P2",
+      "title": "Video rendering into Qt Quick",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "031",
+        "028"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "cc83bb0",
+      "notes": "Completed and committed (cc83bb0)."
+    },
+    {
+      "id": "043",
+      "phase": "P2",
+      "title": "Render lifecycle robustness",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "042"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "9536107",
+      "notes": "Completed and committed (9536107)."
+    },
+    {
+      "id": "044",
+      "phase": "P2",
+      "title": "Headless playback integration harness",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "029",
+        "035",
+        "036"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "3d7f3e6",
+      "notes": "Completed and committed (3d7f3e6)."
+    },
+    {
+      "id": "045",
+      "phase": "P2",
+      "title": "First playable vertical slice",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "040",
+        "043",
+        "044"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "c3694d3",
+      "notes": "Completed and committed (c3694d3)."
+    },
+    {
+      "id": "046",
+      "phase": "P3",
+      "title": "Design system tokens",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "045"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "b34829d",
+      "notes": "Completed and committed (b34829d)."
+    },
+    {
+      "id": "047",
+      "phase": "P3",
+      "title": "Component primitives",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "046"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "5044baa",
+      "notes": "Completed and committed (5044baa)."
+    },
+    {
+      "id": "048",
+      "phase": "P3",
+      "title": "Main player layout",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "047"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "a17953a",
+      "notes": "Completed and committed (a17953a)."
+    },
+    {
+      "id": "049",
+      "phase": "P3",
+      "title": "Transport controls and scrubber",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "048",
+        "036"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "e0bc016",
+      "notes": "Completed and committed (e0bc016)."
+    },
+    {
+      "id": "050",
+      "phase": "P3",
+      "title": "File open dialog",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "045"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "60fa4ce",
+      "notes": "Completed and committed (60fa4ce)."
+    },
+    {
+      "id": "051",
+      "phase": "P3",
+      "title": "Desktop drag and drop",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "050"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "c478325",
+      "notes": "Completed and committed (c478325)."
+    },
+    {
+      "id": "052",
+      "phase": "P3",
+      "title": "Keyboard shortcuts",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "049"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "a0f2e27",
+      "notes": "Completed and committed (a0f2e27)."
+    },
+    {
+      "id": "053",
+      "phase": "P3",
+      "title": "Fullscreen and overlay controls",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "049",
+        "043"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "d7871a0",
+      "notes": "Completed and committed (d7871a0); follow-up composable subtitle margin for Slice 106 in 2b2ceaf."
+    },
+    {
+      "id": "054",
+      "phase": "P3",
+      "title": "Window and display handling",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "053"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": "acdc0fc",
+      "notes": "Completed and committed (acdc0fc); hardware multi-DPI/monitor manual matrix in docs/qa/DISPLAY_MATRIX.md remains open for user."
+    },
+    {
+      "id": "055",
+      "phase": "P3",
+      "title": "Accessibility baseline",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "049",
+        "053"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": null,
+      "notes": "Completed and verified locally in batch 055-061 (ui.a11y passed; A11Y_AUDIT_1.md added; screen reader manual checks marked BLOCKED)."
+    },
+    {
+      "id": "056",
+      "phase": "P3",
+      "title": "Feedback and error UI",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "013",
+        "047"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": null,
+      "notes": "Completed and verified locally in batch 055-061 (ui.error_ui passed; ErrorFeedbackMapper/Controller and AuroraBanner recovery/copy/details)."
+    },
+    {
+      "id": "057",
+      "phase": "P3",
+      "title": "Preferences screen",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "025",
+        "046",
+        "052"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": null,
+      "notes": "Completed and verified locally in batch 055-061 (ui.preferences passed; PreferencesViewModel and SettingsScreen)."
+    },
+    {
+      "id": "058",
+      "phase": "P3",
+      "title": "Recent media and resume",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "025",
+        "035"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": null,
+      "notes": "Completed and verified locally in batch 055-061 (app.recents passed; JsonRecentMediaStore and ResumePolicy)."
+    },
+    {
+      "id": "059",
+      "phase": "P3",
+      "title": "Playlist import/export (M3U/M3U8)",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "018",
+        "058"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": null,
+      "notes": "Completed and verified locally in batch 055-061 (app.m3u passed; M3uPlaylistCodec with BOM/CRLF/traversal/scheme protections)."
+    },
+    {
+      "id": "060",
+      "phase": "P3",
+      "title": "Queue and playlist panel",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "041",
+        "059",
+        "047"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": null,
+      "notes": "Completed and verified locally in batch 055-061 (ui.queue_ui passed; QueueListModel and AuroraQueuePanel)."
+    },
+    {
+      "id": "061",
+      "phase": "P3",
+      "title": "Track, subtitle, and context menus",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "038",
+        "040",
+        "047"
+      ],
+      "status": "done",
+      "attempts": 1,
+      "commit": null,
+      "notes": "Completed and verified locally in batch 055-061 (ui.menus passed; PlaybackViewModel track/delay APIs, PlayerScreen track menus & videoContextMenu)."
+    },
+    {
+      "id": "062",
+      "phase": "P4",
+      "title": "Android build target",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "045",
+        "010"
+      ],
+      "status": "blocked",
+      "attempts": 1,
+      "commit": null,
+      "notes": "BLOCKED: Android SDK/NDK/JDK and Qt for Android kit missing on host (ANDROID_HOME/ANDROID_SDK_ROOT/ANDROID_NDK_ROOT/JAVA_HOME unset). Install requires operator approval."
+    },
+    {
+      "id": "063",
+      "phase": "P4",
+      "title": "libmpv on Android",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "062",
+        "030"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending; blocked transitively on Slice 062 Android prerequisites."
+    },
+    {
+      "id": "064",
+      "phase": "P4",
+      "title": "Android shell and lifecycle",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "063"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending; blocked transitively on Slice 062 Android prerequisites."
+    },
+    {
+      "id": "065",
+      "phase": "P4",
+      "title": "Android Storage Access Framework",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "064",
+        "015"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending; blocked transitively on Slice 062 Android prerequisites."
+    },
+    {
+      "id": "066",
+      "phase": "P4",
+      "title": "Android audio focus",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "064"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending; blocked transitively on Slice 062 Android prerequisites."
+    },
+    {
+      "id": "067",
+      "phase": "P4",
+      "title": "Android media session, notification, background audio",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "066"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending; blocked transitively on Slice 062 Android prerequisites."
+    },
+    {
+      "id": "068",
+      "phase": "P4",
+      "title": "Android gestures",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "064",
+        "049"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending; blocked transitively on Slice 062 Android prerequisites."
+    },
+    {
+      "id": "069",
+      "phase": "P4",
+      "title": "Android rendering and surface validation",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "063",
+        "064"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending; blocked transitively on Slice 062 Android prerequisites."
+    },
+    {
+      "id": "070",
+      "phase": "P4",
+      "title": "Android picture-in-picture",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "067",
+        "069"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending; blocked transitively on Slice 062 Android prerequisites."
+    },
+    {
+      "id": "071",
+      "phase": "P4",
+      "title": "Android performance and ABI policy",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "069"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "072",
+      "phase": "P4",
+      "title": "Android intents and sharing",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "065"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "073",
+      "phase": "P5",
+      "title": "Windows packaging",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "045"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "074",
+      "phase": "P5",
+      "title": "Windows integration",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "073"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "075",
+      "phase": "P5",
+      "title": "macOS app bundle",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "045"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "076",
+      "phase": "P5",
+      "title": "macOS bookmarks, menus, and sandbox readiness",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "075"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "077",
+      "phase": "P5",
+      "title": "Linux packaging baseline",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "045"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "078",
+      "phase": "P5",
+      "title": "Linux portals and sandbox",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "077"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "079",
+      "phase": "P5",
+      "title": "Command line and file-association routing",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "051",
+        "045"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "080",
+      "phase": "P5",
+      "title": "Single-instance behavior",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "079"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "081",
+      "phase": "P5",
+      "title": "Desktop audio device handling",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "037"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "082",
+      "phase": "P5",
+      "title": "OS media controls",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "074",
+        "076",
+        "077"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "083",
+      "phase": "P5",
+      "title": "Power and screensaver inhibition",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "082"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "084",
+      "phase": "P6",
+      "title": "SQLite foundation",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "023",
+        "025"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "085",
+      "phase": "P6",
+      "title": "Catalog schema and repositories",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "084",
+        "015"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "086",
+      "phase": "P6",
+      "title": "Metadata extraction",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "085",
+        "044"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "087",
+      "phase": "P6",
+      "title": "Opt-in library folders",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "085",
+        "057"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "088",
+      "phase": "P6",
+      "title": "Background scanner",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "086",
+        "087",
+        "023"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "089",
+      "phase": "P6",
+      "title": "Incremental rescan",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "088"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "090",
+      "phase": "P6",
+      "title": "Library browsing UI",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "085",
+        "060",
+        "047"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "091",
+      "phase": "P6",
+      "title": "Artwork and thumbnails",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "090",
+        "086"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "092",
+      "phase": "P6",
+      "title": "Resume and watch history",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "085",
+        "058"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "093",
+      "phase": "P6",
+      "title": "Search and filters",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "085",
+        "090"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "094",
+      "phase": "P6",
+      "title": "Playlist persistence in the database",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "085",
+        "018",
+        "060"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "095",
+      "phase": "P6",
+      "title": "Library backup, export, and reset",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "092",
+        "094"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "096",
+      "phase": "P7",
+      "title": "Chapters",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "034",
+        "049"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "097",
+      "phase": "P7",
+      "title": "Bookmarks",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "085",
+        "096"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "098",
+      "phase": "P7",
+      "title": "Frame stepping and AB repeat",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "036",
+        "049"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "099",
+      "phase": "P7",
+      "title": "Equalizer",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "037"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "100",
+      "phase": "P7",
+      "title": "Video adjustment controls",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "043"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "101",
+      "phase": "P7",
+      "title": "Audio visualization",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "048",
+        "099"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "102",
+      "phase": "P7",
+      "title": "HDR and color handling",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "043",
+        "069"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "103",
+      "phase": "P7",
+      "title": "Hardware decode diagnostics",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "034"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "104",
+      "phase": "P7",
+      "title": "Hardware decode fallback",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "103"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "105",
+      "phase": "P7",
+      "title": "Loudness and ReplayGain",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "099",
+        "086"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "106",
+      "phase": "P7",
+      "title": "Subtitle styling controls",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "039",
+        "046"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "107",
+      "phase": "P7",
+      "title": "Playback statistics overlay",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "103"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "108",
+      "phase": "P7",
+      "title": "Network stream baseline",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "035",
+        "056"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "109",
+      "phase": "P8",
+      "title": "Credential store abstraction",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "025",
+        "108"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "110",
+      "phase": "P8",
+      "title": "Subtitle discovery design",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "039",
+        "108"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "111",
+      "phase": "P8",
+      "title": "Subtitle search and download",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "110",
+        "109"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "112",
+      "phase": "P8",
+      "title": "Streaming protocol expansion",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "108"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "113",
+      "phase": "P8",
+      "title": "SMB/WebDAV network locations",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "109",
+        "088"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "114",
+      "phase": "P8",
+      "title": "DLNA/UPnP discovery",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "113"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "115",
+      "phase": "P8",
+      "title": "Casting feasibility spike",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "114"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "116",
+      "phase": "P8",
+      "title": "Remote-control input",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "052"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "117",
+      "phase": "P8",
+      "title": "Large-screen / TV-friendly mode",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "116",
+        "046"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "118",
+      "phase": "P9",
+      "title": "Plugin threat model and API proposal",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "045",
+        "109"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "119",
+      "phase": "P9",
+      "title": "Plugin manifest and validation",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "118"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "120",
+      "phase": "P9",
+      "title": "Plugin host prototype",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "119"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "121",
+      "phase": "P9",
+      "title": "Capability broker and IPC",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "120"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "122",
+      "phase": "P9",
+      "title": "Plugin management UI",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "121",
+        "057"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "123",
+      "phase": "P9",
+      "title": "Plugin SDK docs and sample",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "122"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "124",
+      "phase": "P10",
+      "title": "Rust workspace bootstrap",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "011"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "125",
+      "phase": "P10",
+      "title": "C ABI boundary",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "124"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "126",
+      "phase": "P10",
+      "title": "Rust metadata/index worker",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "125",
+        "086",
+        "136"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "127",
+      "phase": "P10",
+      "title": "Rust service cancellation and shutdown",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "126"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "128",
+      "phase": "P10",
+      "title": "Rust supply-chain and CI hardening",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "124"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "129",
+      "phase": "P11",
+      "title": "Threat model",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "045"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "130",
+      "phase": "P11",
+      "title": "Secure logging",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "014",
+        "129"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "131",
+      "phase": "P11",
+      "title": "Input hardening for paths, URLs, and archives",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "129"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "132",
+      "phase": "P11",
+      "title": "Fuzz critical parsers",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "131",
+        "059",
+        "119"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "133",
+      "phase": "P11",
+      "title": "Sanitizer CI",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "012"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "134",
+      "phase": "P11",
+      "title": "Static analysis and warnings policy",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "011",
+        "133"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "135",
+      "phase": "P11",
+      "title": "Crash and error recovery",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "031",
+        "092"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "136",
+      "phase": "P11",
+      "title": "Benchmark harness",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "044"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "137",
+      "phase": "P11",
+      "title": "UI profiling and optimization",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "136",
+        "090"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "138",
+      "phase": "P11",
+      "title": "Playback profiling and optimization",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "136",
+        "104"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "139",
+      "phase": "P11",
+      "title": "Memory and cache budgets",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "091",
+        "138"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "140",
+      "phase": "P11",
+      "title": "Battery and background policy",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "067",
+        "083",
+        "139"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "141",
+      "phase": "P11",
+      "title": "Soak and long-running tests",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "133",
+        "139"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "142",
+      "phase": "P11",
+      "title": "Dependency vulnerability and license gate",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "003",
+        "030",
+        "128"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "143",
+      "phase": "P12",
+      "title": "Localization infrastructure",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "057"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "144",
+      "phase": "P12",
+      "title": "First translation and locale tests",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "143"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "145",
+      "phase": "P12",
+      "title": "Onboarding and in-app help",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "057",
+        "052"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "146",
+      "phase": "P12",
+      "title": "User manual",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "145"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "147",
+      "phase": "P12",
+      "title": "Developer documentation",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "146"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "148",
+      "phase": "P12",
+      "title": "Design polish and motion",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "046",
+        "055"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "149",
+      "phase": "P12",
+      "title": "Accessibility audit, round 2",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "148",
+        "117"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "150",
+      "phase": "P13",
+      "title": "Dependency, SBOM, and notices audit",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "142",
+        "128"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "151",
+      "phase": "P13",
+      "title": "Reproducible build investigation",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "150"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "152",
+      "phase": "P13",
+      "title": "Signing and notarization strategy",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "073",
+        "075",
+        "077",
+        "062"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "153",
+      "phase": "P13",
+      "title": "Installer upgrade and uninstall tests",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "152"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "154",
+      "phase": "P13",
+      "title": "Update-check design (opt-in)",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "152",
+        "129"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "155",
+      "phase": "P13",
+      "title": "Release-candidate quality gate",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "150",
+        "153",
+        "129",
+        "149"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "156",
+      "phase": "P13",
+      "title": "Issue templates and release notes",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "130",
+        "107"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "157",
+      "phase": "P13",
+      "title": "MVP release",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "155",
+        "156"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "158",
+      "phase": "P14",
+      "title": "Compatibility feedback pipeline",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "157"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "159",
+      "phase": "P14",
+      "title": "Feature-request prioritization",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "157"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "160",
+      "phase": "P14",
+      "title": "Community contribution onboarding",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "147"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "161",
+      "phase": "P14",
+      "title": "Platform parity audit",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "157"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "162",
+      "phase": "P14",
+      "title": "Strategic roadmap review",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "158",
+        "159",
+        "161"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending."
+    },
+    {
+      "id": "163",
+      "phase": "Addendum",
+      "title": "Video geometry: aspect, rotate/flip, zoom/pan/crop",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "043",
+        "061",
+        "100"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending (Addendum; insert after Slice 100)."
+    },
+    {
+      "id": "164",
+      "phase": "Addendum",
+      "title": "Desktop window modes: borderless, always-on-top, mini-player",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "053",
+        "054"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending (Addendum; insert after Slice 054)."
+    },
+    {
+      "id": "165",
+      "phase": "Addendum",
+      "title": "Audio output: channel downmix and passthrough",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "037",
+        "081"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending (Addendum; insert after Slice 081)."
+    },
+    {
+      "id": "166",
+      "phase": "Addendum",
+      "title": "Screenshot and frame export",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "043",
+        "107"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending (Addendum; insert after Slice 107)."
+    },
+    {
+      "id": "167",
+      "phase": "Addendum",
+      "title": "Seek-preview thumbnail generator and cache",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "044",
+        "091"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending (Addendum; insert after Slice 091)."
+    },
+    {
+      "id": "168",
+      "phase": "Addendum",
+      "title": "Seek-preview popup and chapter thumbnails",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "049",
+        "096",
+        "167"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending (Addendum; insert after Slice 096)."
+    },
+    {
+      "id": "169",
+      "phase": "Addendum",
+      "title": "Per-file memory",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "038",
+        "040",
+        "092"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending (Addendum; insert after Slice 092)."
+    },
+    {
+      "id": "170",
+      "phase": "Addendum",
+      "title": "Shows, per-show preferences, next-episode autoplay",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "093",
+        "094",
+        "169"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending (Addendum; insert after Slice 094)."
+    },
+    {
+      "id": "171",
+      "phase": "Addendum",
+      "title": "Collections, tags, and favorites",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "085",
+        "093"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending (Addendum; insert after Slice 093)."
+    },
+    {
+      "id": "172",
+      "phase": "Addendum",
+      "title": "Portable mode",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "025",
+        "073"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending (Addendum; insert after Slice 073)."
+    },
+    {
+      "id": "173",
+      "phase": "Addendum",
+      "title": "Custom URI scheme (aurora://), opt-in",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "079",
+        "080",
+        "108",
+        "131"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending (Addendum; insert after Slice 131)."
+    },
+    {
+      "id": "174",
+      "phase": "Addendum",
+      "title": "Sleep timer and end-of-playback actions",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "037",
+        "083"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending (Addendum; insert after Slice 083)."
+    },
+    {
+      "id": "175",
+      "phase": "Addendum",
+      "title": "Audio-only mode",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "038",
+        "048"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending (Addendum; insert after Slice 098)."
+    },
+    {
+      "id": "176",
+      "phase": "Addendum",
+      "title": "User themes (data only), accent color, density",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "046",
+        "057"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending (Insert after: 057). Partial token override foundation landed in ead19af; JSON user themes, contrast gate, Preferences UI, and docs/user/THEMES.md remain."
+    },
+    {
+      "id": "177",
+      "phase": "Addendum",
+      "title": "Render quality profiles",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "042",
+        "102"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending (Addendum; insert after Slice 102)."
+    },
+    {
+      "id": "178",
+      "phase": "Addendum",
+      "title": "Stream quality selection (HLS/DASH variants)",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "107",
+        "112"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending (Addendum; insert after Slice 112)."
+    },
+    {
+      "id": "179",
+      "phase": "Addendum",
+      "title": "Multiple windows: design record only",
+      "file": "docs/AI_AGENT_SLICES.md",
+      "depends_on": [
+        "080",
+        "157"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending (Addendum; insert after Slice 162)."
+    }
+  ]
+}

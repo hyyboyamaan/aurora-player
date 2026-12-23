@@ -934,6 +934,88 @@ void PlaybackViewModel::cycleSubtitleTrack() {
     }
 }
 
+QVariantList PlaybackViewModel::audioTracks() const {
+    QVariantList out;
+    if (!service_) {
+        return out;
+    }
+    for (const auto& t : service_->tracks()) {
+        if (t.kind != TrackKind::Audio) {
+            continue;
+        }
+        QVariantMap row;
+        row.insert(QStringLiteral("id"), static_cast<qint64>(t.id));
+        const std::string label = t.displayName();
+        row.insert(QStringLiteral("label"),
+                   QString::fromUtf8(label.data(), static_cast<qsizetype>(label.size())));
+        row.insert(QStringLiteral("selected"), t.id == selectedAudioTrackId_);
+        out.push_back(row);
+    }
+    return out;
+}
+
+QVariantList PlaybackViewModel::subtitleTracks() const {
+    QVariantList out;
+    if (!service_) {
+        return out;
+    }
+    for (const auto& t : service_->tracks()) {
+        if (t.kind != TrackKind::Subtitle) {
+            continue;
+        }
+        QVariantMap row;
+        row.insert(QStringLiteral("id"), static_cast<qint64>(t.id));
+        const std::string label = t.displayName();
+        row.insert(QStringLiteral("label"),
+                   QString::fromUtf8(label.data(), static_cast<qsizetype>(label.size())));
+        row.insert(QStringLiteral("selected"), t.id == selectedSubtitleTrackId_);
+        out.push_back(row);
+    }
+    return out;
+}
+
+void PlaybackViewModel::selectAudioTrack(qint64 trackId) {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::selectAudioTrack");
+    if (!service_) {
+        return;
+    }
+    const auto res = service_->selectTrack(TrackKind::Audio, trackId);
+    if (res.isErr()) {
+        postErrorUpdate(res.error());
+        return;
+    }
+    if (selectedAudioTrackId_ != trackId) {
+        selectedAudioTrackId_ = trackId;
+        emit tracksChanged();
+    }
+}
+
+void PlaybackViewModel::selectSubtitleTrack(qint64 trackId) {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::selectSubtitleTrack");
+    if (!service_) {
+        return;
+    }
+    const std::optional<std::int64_t> opt =
+        trackId >= 0 ? std::optional<std::int64_t>(trackId) : std::nullopt;
+    const auto res = service_->selectTrack(TrackKind::Subtitle, opt);
+    if (res.isErr()) {
+        postErrorUpdate(res.error());
+        return;
+    }
+    const qint64 normalized = opt.has_value() ? *opt : -1;
+    if (selectedSubtitleTrackId_ != normalized) {
+        selectedSubtitleTrackId_ = normalized;
+        emit tracksChanged();
+    }
+}
+
+void PlaybackViewModel::resetSubDelay() {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::resetSubDelay");
+    if (subDelayMs_ != 0) {
+        adjustSubDelayMs(-subDelayMs_);
+    }
+}
+
 void PlaybackViewModel::adjustSubDelayMs(qint64 deltaMs) {
     AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::adjustSubDelayMs");
     if (!service_) {

@@ -55,6 +55,7 @@ set(AURORA_UI_COMPONENT_QML_FILES
     ${CMAKE_SOURCE_DIR}/src/ui/qml/components/AuroraToast.qml
     ${CMAKE_SOURCE_DIR}/src/ui/qml/components/AuroraDialog.qml
     ${CMAKE_SOURCE_DIR}/src/ui/qml/components/AuroraListRow.qml
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/components/AuroraQueuePanel.qml
 )
 foreach(_qml_file IN LISTS AURORA_UI_COMPONENT_QML_FILES)
     get_filename_component(_qml_name "${_qml_file}" NAME)
@@ -98,8 +99,14 @@ qt_add_qml_module(aurora_desktop
     SOURCES
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/AppViewModel.hpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/AppViewModel.cpp
+        ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/ErrorFeedback.hpp
+        ${CMAKE_SOURCE_DIR}/src/ui/bridge/ErrorFeedback.cpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/PlaybackViewModel.hpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/PlaybackViewModel.cpp
+        ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/PreferencesViewModel.hpp
+        ${CMAKE_SOURCE_DIR}/src/ui/bridge/PreferencesViewModel.cpp
+        ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/QueueListModel.hpp
+        ${CMAKE_SOURCE_DIR}/src/ui/bridge/QueueListModel.cpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/ShortcutController.hpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/ShortcutController.cpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/Theme.hpp

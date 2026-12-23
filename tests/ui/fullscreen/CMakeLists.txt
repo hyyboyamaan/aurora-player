@@ -21,6 +21,8 @@ qt_add_qml_module(aurora_fullscreen_tests
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/AppViewModel.cpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/PlaybackViewModel.hpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/PlaybackViewModel.cpp
+        ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/QueueListModel.hpp
+        ${CMAKE_SOURCE_DIR}/src/ui/bridge/QueueListModel.cpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/ShortcutController.hpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/ShortcutController.cpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/Theme.hpp

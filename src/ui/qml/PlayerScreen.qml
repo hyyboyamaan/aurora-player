@@ -1,3 +1,4 @@
+pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Dialogs
 import QtQuick.Layouts
@@ -34,6 +35,8 @@ Item {
         root.viewModel.pointerOverControls = titleHoverHandler.hovered
                                              || controlBarHoverHandler.hovered
         root.viewModel.menuOrDialogOpen = speedMenu.open || overflowMenu.open
+                                          || audioTrackMenu.open || subtitleTrackMenu.open
+                                          || videoContextMenu.open
                                           || fileDialog.visible || folderDialog.visible
         root.viewModel.keyboardFocusInOverlay = root.isDescendantOf(root.trackedFocusItem, controlBar)
                                                || root.isDescendantOf(root.trackedFocusItem,
@@ -56,6 +59,21 @@ Item {
     Keys.onPressed: function(event) {
         root.viewModel.onUserActivity()
         if (event.key === Qt.Key_Escape) {
+            if (videoContextMenu.open) {
+                videoContextMenu.closeMenu()
+                event.accepted = true
+                return
+            }
+            if (audioTrackMenu.open) {
+                audioTrackMenu.closeMenu()
+                event.accepted = true
+                return
+            }
+            if (subtitleTrackMenu.open) {
+                subtitleTrackMenu.closeMenu()
+                event.accepted = true
+                return
+            }
             if (speedMenu.open) {
                 speedMenu.closeMenu()
                 event.accepted = true
@@ -266,6 +284,8 @@ Item {
                 spacing: Theme.spacingSm
 
                 Text {
+                    Accessible.name: text
+                    Accessible.role: Accessible.StaticText
                     Layout.fillWidth: true
                     color: Theme.onSurface
                     elide: Text.ElideRight
@@ -279,6 +299,8 @@ Item {
                 }
 
                 Text {
+                    Accessible.name: qsTr("Playback state: %1").arg(root.viewModel.playbackState)
+                    Accessible.role: Accessible.StaticText
                     color: Theme.disabled
                     font.family: Theme.fontFamily
                     font.pixelSize: Theme.fontSizeSm
@@ -297,6 +319,17 @@ Item {
                 }
             }
         }
+
+    // Accessible live-region announcement target for playback state and error updates
+    Item {
+        Accessible.name: errorBanner.visible
+                         ? errorBanner.text
+                         : qsTr("Playback %1").arg(root.viewModel.playbackState)
+        Accessible.role: Accessible.AlertMessage
+        height: 0
+        objectName: "a11yLiveRegion"
+        width: 0
+    }
 
     ColumnLayout {
         anchors.bottom: root.viewModel.fullscreen ? root.bottom : controlBar.top
@@ -348,6 +381,7 @@ Item {
             id: errorBanner
 
             Layout.fillWidth: true
+            accessibleName: text !== "" ? text : qsTr("Playback error notification")
             dismissible: true
             objectName: "errorBanner"
             text: root.viewModel.inlineErrorMessage !== ""
@@ -388,13 +422,24 @@ Item {
                 MouseArea {
                     id: stageMouseArea
 
-                    acceptedButtons: Qt.LeftButton
+                    acceptedButtons: Qt.LeftButton | Qt.RightButton
                     anchors.fill: stage
                     cursorShape: root.viewModel.cursorHidden ? Qt.BlankCursor : Qt.ArrowCursor
                     hoverEnabled: true
                     objectName: "stageMouseArea"
 
-                    onDoubleClicked: root.viewModel.toggleFullscreen()
+                    onClicked: function(mouse) {
+                        if (mouse.button === Qt.RightButton) {
+                            videoContextMenu.showMenu()
+                        } else if (videoContextMenu.open) {
+                            videoContextMenu.closeMenu()
+                        }
+                    }
+                    onDoubleClicked: function(mouse) {
+                        if (mouse.button === Qt.LeftButton) {
+                            root.viewModel.toggleFullscreen()
+                        }
+                    }
                     onPositionChanged: root.viewModel.onUserActivity()
                 }
 
@@ -493,12 +538,9 @@ Item {
                 objectName: "sidePanelSlot"
                 visible: root.sidePanelOpen && !root.isCompact
 
-                Text {
-                    anchors.centerIn: sidePanelSlot
-                    color: Theme.onSurface
-                    font.family: Theme.fontFamily
-                    font.pixelSize: Theme.fontSizeSm
-                    text: qsTr("Queue / Info Panel Slot")
+                AuroraQueuePanel {
+                    anchors.fill: sidePanelSlot
+                    objectName: "queuePanel"
                 }
             }
         }
@@ -803,6 +845,45 @@ Item {
                     }
                 }
 
+                AuroraButton {
+                    id: audioTracksButton
+
+                    accessibleName: qsTr("Audio tracks")
+                    enabled: root.viewModel.audioTracks.length > 0
+                    objectName: "audioTracksButton"
+                    text: qsTr("Audio")
+                    tooltipText: root.shortcutController.tooltipWithShortcut(
+                                     "tracks.cycle_audio", qsTr("Audio Tracks"))
+                    visible: root.isExpanded
+
+                    onClicked: {
+                        if (audioTrackMenu.open) {
+                            audioTrackMenu.closeMenu()
+                        } else {
+                            audioTrackMenu.showMenu()
+                        }
+                    }
+                }
+
+                AuroraButton {
+                    id: subtitleTracksButton
+
+                    accessibleName: qsTr("Subtitle tracks and delay")
+                    objectName: "subtitleTracksButton"
+                    text: qsTr("Subtitles")
+                    tooltipText: root.shortcutController.tooltipWithShortcut(
+                                     "tracks.cycle_subtitle", qsTr("Subtitles"))
+                    visible: root.isExpanded
+
+                    onClicked: {
+                        if (subtitleTrackMenu.open) {
+                            subtitleTrackMenu.closeMenu()
+                        } else {
+                            subtitleTrackMenu.showMenu()
+                        }
+                    }
+                }
+
                 AuroraIconButton {
                     id: fullscreenButton
 
@@ -1104,6 +1185,190 @@ Item {
             onTriggered: {
                 root.viewModel.toggleFullscreen()
                 overflowMenu.closeMenu()
+            }
+        }
+    }
+
+    AuroraMenu {
+        id: audioTrackMenu
+
+        accessibleName: qsTr("Audio tracks")
+        anchors.bottom: root.bottom
+        anchors.bottomMargin: Theme.minTargetSize + Theme.spacingLg
+        anchors.right: root.right
+        anchors.rightMargin: Theme.spacingLg
+        objectName: "audioTrackMenu"
+        onClosed: {
+            if (root.isDescendantOf(root.trackedFocusItem, audioTrackMenu)) {
+                root.forceActiveFocus()
+            }
+        }
+        onOpenChanged: root.syncOverlayInteractionState()
+
+        Repeater {
+            model: root.viewModel.audioTracks
+
+            delegate: AuroraMenuItem {
+                required property var modelData
+
+                iconSource: modelData.selected
+                            ? "qrc:/qt/qml/Aurora/Ui/src/ui/qml/assets/icons/check.svg"
+                            : ""
+                text: String(modelData.label)
+
+                onTriggered: {
+                    root.viewModel.selectAudioTrack(Number(modelData.id))
+                    audioTrackMenu.closeMenu()
+                }
+            }
+        }
+    }
+
+    AuroraMenu {
+        id: subtitleTrackMenu
+
+        accessibleName: qsTr("Subtitle tracks and delay")
+        anchors.bottom: root.bottom
+        anchors.bottomMargin: Theme.minTargetSize + Theme.spacingLg
+        anchors.right: root.right
+        anchors.rightMargin: Theme.spacingMd
+        objectName: "subtitleTrackMenu"
+        onClosed: {
+            if (root.isDescendantOf(root.trackedFocusItem, subtitleTrackMenu)) {
+                root.forceActiveFocus()
+            }
+        }
+        onOpenChanged: root.syncOverlayInteractionState()
+
+        AuroraMenuItem {
+            iconSource: root.viewModel.selectedSubtitleTrackId < 0
+                        ? "qrc:/qt/qml/Aurora/Ui/src/ui/qml/assets/icons/check.svg"
+                        : ""
+            objectName: "subtitleOffMenuItem"
+            text: qsTr("Off")
+
+            onTriggered: {
+                root.viewModel.selectSubtitleTrack(-1)
+                subtitleTrackMenu.closeMenu()
+            }
+        }
+
+        Repeater {
+            model: root.viewModel.subtitleTracks
+
+            delegate: AuroraMenuItem {
+                required property var modelData
+
+                iconSource: modelData.selected
+                            ? "qrc:/qt/qml/Aurora/Ui/src/ui/qml/assets/icons/check.svg"
+                            : ""
+                text: String(modelData.label)
+
+                onTriggered: {
+                    root.viewModel.selectSubtitleTrack(Number(modelData.id))
+                    subtitleTrackMenu.closeMenu()
+                }
+            }
+        }
+
+        AuroraMenuItem {
+            iconSource: "qrc:/qt/qml/Aurora/Ui/src/ui/qml/assets/icons/folder.svg"
+            objectName: "loadSubtitleMenuItem"
+            text: qsTr("Load subtitle file...")
+
+            onTriggered: {
+                root.viewModel.requestOpenFiles(false)
+                subtitleTrackMenu.closeMenu()
+            }
+        }
+
+        AuroraMenuItem {
+            objectName: "subDelayMinusMenuItem"
+            text: qsTr("Subtitle delay -100 ms (%1 ms)").arg(root.viewModel.subDelayMs)
+
+            onTriggered: root.viewModel.adjustSubDelayMs(-100)
+        }
+
+        AuroraMenuItem {
+            objectName: "subDelayPlusMenuItem"
+            text: qsTr("Subtitle delay +100 ms (%1 ms)").arg(root.viewModel.subDelayMs)
+
+            onTriggered: root.viewModel.adjustSubDelayMs(100)
+        }
+
+        AuroraMenuItem {
+            enabled: root.viewModel.subDelayMs !== 0
+            objectName: "subDelayResetMenuItem"
+            text: qsTr("Reset subtitle delay")
+
+            onTriggered: root.viewModel.resetSubDelay()
+        }
+    }
+
+    AuroraMenu {
+        id: videoContextMenu
+
+        accessibleName: qsTr("Video player context menu")
+        anchors.centerIn: root
+        objectName: "videoContextMenu"
+        onClosed: {
+            if (root.isDescendantOf(root.trackedFocusItem, videoContextMenu)) {
+                root.forceActiveFocus()
+            }
+        }
+        onOpenChanged: root.syncOverlayInteractionState()
+
+        AuroraMenuItem {
+            enabled: root.viewModel.playbackState !== "Idle"
+            text: root.shortcutController.tooltipWithShortcut(
+                      "playback.play_pause",
+                      root.viewModel.playbackState === "Playing" ? qsTr("Pause") : qsTr("Play"))
+
+            onTriggered: {
+                root.viewModel.togglePlayPause()
+                videoContextMenu.closeMenu()
+            }
+        }
+
+        AuroraMenuItem {
+            text: root.shortcutController.tooltipWithShortcut(
+                      "playback.mute", root.viewModel.muted ? qsTr("Unmute") : qsTr("Mute"))
+
+            onTriggered: {
+                root.viewModel.setMuted(!root.viewModel.muted)
+                videoContextMenu.closeMenu()
+            }
+        }
+
+        AuroraMenuItem {
+            text: root.shortcutController.tooltipWithShortcut(
+                      "view.fullscreen",
+                      root.viewModel.fullscreen ? qsTr("Exit Fullscreen") : qsTr("Fullscreen"))
+
+            onTriggered: {
+                root.viewModel.toggleFullscreen()
+                videoContextMenu.closeMenu()
+            }
+        }
+
+        AuroraMenuItem {
+            enabled: root.viewModel.audioTracks.length > 0
+            text: root.shortcutController.tooltipWithShortcut(
+                      "tracks.cycle_audio", qsTr("Audio Tracks..."))
+
+            onTriggered: {
+                videoContextMenu.closeMenu()
+                audioTrackMenu.showMenu()
+            }
+        }
+
+        AuroraMenuItem {
+            text: root.shortcutController.tooltipWithShortcut(
+                      "tracks.cycle_subtitle", qsTr("Subtitles & Delay..."))
+
+            onTriggered: {
+                videoContextMenu.closeMenu()
+                subtitleTrackMenu.showMenu()
             }
         }
     }

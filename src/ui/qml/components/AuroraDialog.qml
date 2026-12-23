@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Aurora.Ui 1.0
 
-Item {
+FocusScope {
     id: root
 
     property string title: ""
@@ -10,6 +10,7 @@ Item {
     property string confirmText: qsTr("OK")
     property string cancelText: qsTr("Cancel")
     property bool open: false
+    property Item previousFocusItem: null
     property string accessibleName: root.title
     property string accessibleDescription: root.message
 
@@ -17,13 +18,18 @@ Item {
     signal rejected
 
     function openDialog() {
+        root.previousFocusItem = root.Window.activeFocusItem
         root.open = true
+        root.forceActiveFocus()
         confirmButton.forceActiveFocus()
     }
 
     function rejectDialog() {
         if (root.open) {
             root.open = false
+            if (root.previousFocusItem !== null) {
+                root.previousFocusItem.forceActiveFocus()
+            }
             root.rejected()
         }
     }
@@ -31,6 +37,9 @@ Item {
     function acceptDialog() {
         if (root.open) {
             root.open = false
+            if (root.previousFocusItem !== null) {
+                root.previousFocusItem.forceActiveFocus()
+            }
             root.accepted()
         }
     }
@@ -49,8 +58,10 @@ Item {
     }
 
     Keys.onEscapePressed: function(event) {
-        root.rejectDialog()
-        event.accepted = true
+        if (root.open) {
+            root.rejectDialog()
+            event.accepted = true
+        }
     }
 
     Rectangle {
@@ -109,6 +120,8 @@ Item {
                     AuroraButton {
                         id: cancelButton
 
+                        KeyNavigation.backtab: confirmButton
+                        KeyNavigation.tab: confirmButton
                         accessibleName: root.cancelText
                         text: root.cancelText
 
@@ -118,6 +131,8 @@ Item {
                     AuroraButton {
                         id: confirmButton
 
+                        KeyNavigation.backtab: cancelButton
+                        KeyNavigation.tab: cancelButton
                         accessibleName: root.confirmText
                         primary: true
                         text: root.confirmText

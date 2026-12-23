@@ -1,0 +1,7 @@
+#EXTM3U
+../../etc/passwd
+file:///etc/passwd
+javascript:alert(1)
+ftp://example.invalid/bad.mkv
+#EXTINF:10,Valid Local
+clip.mp4

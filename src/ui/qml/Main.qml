@@ -8,6 +8,7 @@ ApplicationWindow {
     id: root
     property PlaybackViewModel playbackViewModel: PlaybackViewModel {}
     property ShortcutController shortcutController: ShortcutController {}
+    property PreferencesViewModel preferencesViewModel: PreferencesViewModel {}
     property int savedX: 100
     property int savedY: 100
     property int savedWidth: 1024
@@ -98,6 +99,8 @@ ApplicationWindow {
 
     Component {
         id: settingsComponent
-        SettingsScreen {}
+        SettingsScreen {
+            viewModel: root.preferencesViewModel
+        }
     }
 }

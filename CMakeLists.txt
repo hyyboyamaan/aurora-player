@@ -78,10 +78,13 @@ add_library(aurora_app_core STATIC
     src/app/playback/AudioControlsModel.cpp
     src/app/playback/DropProcessor.cpp
     src/app/playback/MediaFileFilters.cpp
+    src/app/playback/M3uPlaylistCodec.cpp
     src/app/playback/PlaybackService.cpp
+    src/app/playback/ResumePolicy.cpp
     src/app/playback/SeekBarModel.cpp
     src/app/playback/SubtitleLoader.cpp
     src/app/storage/JsonSettingsStore.cpp
+    src/app/storage/RecentMediaStore.cpp
     src/app/storage/StdFileSystem.cpp
 )
 target_include_directories(aurora_app_core
@@ -177,8 +180,10 @@ if(AURORA_BUILD_TESTS)
         tests/app/test_delays.cpp
         tests/app/test_dispatch.cpp
         tests/app/test_ext_subs.cpp
+        tests/app/test_m3u.cpp
         tests/app/test_playback_transport.cpp
         tests/app/test_queue_playback.cpp
+        tests/app/test_recents.cpp
         tests/app/test_seek.cpp
         tests/app/test_settings_store.cpp
         tests/app/test_tracks.cpp
@@ -220,8 +225,10 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME app.delays COMMAND aurora_core_tests "[delays]")
     add_test(NAME app.dispatch COMMAND aurora_core_tests "[dispatch]")
     add_test(NAME app.ext_subs COMMAND aurora_core_tests "[ext_subs]")
+    add_test(NAME app.m3u COMMAND aurora_core_tests "[m3u]")
     add_test(NAME app.playback_transport COMMAND aurora_core_tests "[playback_transport]")
     add_test(NAME app.queue_playback COMMAND aurora_core_tests "[queue_playback]")
+    add_test(NAME app.recents COMMAND aurora_core_tests "[recents]")
     add_test(NAME app.seek COMMAND aurora_core_tests "[seek]")
     add_test(NAME app.settings_store COMMAND aurora_core_tests "[settings_store]")
     add_test(NAME app.tracks COMMAND aurora_core_tests "[tracks]")

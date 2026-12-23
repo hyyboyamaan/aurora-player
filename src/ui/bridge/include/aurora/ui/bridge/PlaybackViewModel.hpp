@@ -44,6 +44,8 @@ class PlaybackViewModel : public QObject {
         bool pitchCorrectionEnabled READ pitchCorrectionEnabled NOTIFY pitchCorrectionChanged)
     Q_PROPERTY(qint64 selectedAudioTrackId READ selectedAudioTrackId NOTIFY tracksChanged)
     Q_PROPERTY(qint64 selectedSubtitleTrackId READ selectedSubtitleTrackId NOTIFY tracksChanged)
+    Q_PROPERTY(QVariantList audioTracks READ audioTracks NOTIFY tracksChanged)
+    Q_PROPERTY(QVariantList subtitleTracks READ subtitleTracks NOTIFY tracksChanged)
     Q_PROPERTY(qint64 audioDelayMs READ audioDelayMs NOTIFY audioDelayMsChanged)
     Q_PROPERTY(qint64 subDelayMs READ subDelayMs NOTIFY subDelayMsChanged)
     Q_PROPERTY(qint64 minDelayMs READ minDelayMs CONSTANT)
@@ -142,6 +144,8 @@ class PlaybackViewModel : public QObject {
     [[nodiscard]] qint64 selectedSubtitleTrackId() const noexcept {
         return selectedSubtitleTrackId_;
     }
+    [[nodiscard]] QVariantList audioTracks() const;
+    [[nodiscard]] QVariantList subtitleTracks() const;
     [[nodiscard]] qint64 audioDelayMs() const noexcept {
         return audioDelayMs_;
     }
@@ -352,7 +356,10 @@ class PlaybackViewModel : public QObject {
     Q_INVOKABLE void seekRelativeMs(qint64 deltaMs);
     Q_INVOKABLE void cycleAudioTrack();
     Q_INVOKABLE void cycleSubtitleTrack();
+    Q_INVOKABLE void selectAudioTrack(qint64 trackId);
+    Q_INVOKABLE void selectSubtitleTrack(qint64 trackId);
     Q_INVOKABLE void adjustSubDelayMs(qint64 deltaMs);
+    Q_INVOKABLE void resetSubDelay();
     Q_INVOKABLE void beginScrub(double ratio01);
     Q_INVOKABLE void updateScrub(double ratio01);
     Q_INVOKABLE void endScrub(double ratio01);

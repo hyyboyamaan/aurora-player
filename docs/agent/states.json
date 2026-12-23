@@ -7,9 +7,9 @@
   "stats": {
     "total": 179,
     "done": 61,
-    "pending": 117,
+    "pending": 118,
     "in_progress": 0,
-    "blocked": 1
+    "blocked": 0
   },
   "slices": [
     {
@@ -846,10 +846,10 @@
         "045",
         "010"
       ],
-      "status": "blocked",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "commit": null,
-      "notes": "BLOCKED: Android SDK/NDK/JDK and Qt for Android kit missing on host (ANDROID_HOME/ANDROID_SDK_ROOT/ANDROID_NDK_ROOT/JAVA_HOME unset). Install requires operator approval."
+      "notes": "Unblocked: Microsoft OpenJDK 17.0.21, Android SDK (platform-tools 37.0.3, platforms;android-35, build-tools;35.0.0), NDK 27.2.12479018, and Qt 6.6.3 (android_arm64_v8a + mingw_64 host) installed and configured on Windows host."
     },
     {
       "id": "063",
@@ -863,7 +863,7 @@
       "status": "pending",
       "attempts": 0,
       "commit": null,
-      "notes": "Pending; blocked transitively on Slice 062 Android prerequisites."
+      "notes": "Pending (Phase 4 Android)."
     },
     {
       "id": "064",
@@ -876,7 +876,7 @@
       "status": "pending",
       "attempts": 0,
       "commit": null,
-      "notes": "Pending; blocked transitively on Slice 062 Android prerequisites."
+      "notes": "Pending (Phase 4 Android)."
     },
     {
       "id": "065",
@@ -890,7 +890,7 @@
       "status": "pending",
       "attempts": 0,
       "commit": null,
-      "notes": "Pending; blocked transitively on Slice 062 Android prerequisites."
+      "notes": "Pending (Phase 4 Android)."
     },
     {
       "id": "066",
@@ -903,7 +903,7 @@
       "status": "pending",
       "attempts": 0,
       "commit": null,
-      "notes": "Pending; blocked transitively on Slice 062 Android prerequisites."
+      "notes": "Pending (Phase 4 Android)."
     },
     {
       "id": "067",
@@ -916,7 +916,7 @@
       "status": "pending",
       "attempts": 0,
       "commit": null,
-      "notes": "Pending; blocked transitively on Slice 062 Android prerequisites."
+      "notes": "Pending (Phase 4 Android)."
     },
     {
       "id": "068",
@@ -930,7 +930,7 @@
       "status": "pending",
       "attempts": 0,
       "commit": null,
-      "notes": "Pending; blocked transitively on Slice 062 Android prerequisites."
+      "notes": "Pending (Phase 4 Android)."
     },
     {
       "id": "069",
@@ -944,7 +944,7 @@
       "status": "pending",
       "attempts": 0,
       "commit": null,
-      "notes": "Pending; blocked transitively on Slice 062 Android prerequisites."
+      "notes": "Pending (Phase 4 Android)."
     },
     {
       "id": "070",
@@ -958,7 +958,7 @@
       "status": "pending",
       "attempts": 0,
       "commit": null,
-      "notes": "Pending; blocked transitively on Slice 062 Android prerequisites."
+      "notes": "Pending (Phase 4 Android)."
     },
     {
       "id": "071",

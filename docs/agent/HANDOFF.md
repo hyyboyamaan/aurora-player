@@ -4,10 +4,10 @@
 
 - **Last Updated**: `2026-12-23`
 - **Current Branch**: `main`
-- **Latest Verified Commit**: `df3da06` *(base before batch `055`–`061` + `docs/agent/` consolidated commit)*
-- **Current Milestone**: Phase 3 Complete (`046`–`061`); Phase 4 Android (`062`–`070`) blocked at `062`
+- **Latest Verified Commit**: `801acb4` (`2026-12-23`, `feat: implement slices 055-061 and agent memory`)
+- **Current Milestone**: Phase 3 Complete (`046`–`061`); Phase 4 Android (`062`–`070`) prerequisites installed and ready
 - **Current Phase**: `P4` (Phase 4 — Android adaptation)
-- **Current Slice**: `null` (Slice `062` is `blocked`; no slice `in_progress`)
+- **Current Slice**: `null` (Slice `062` is `pending` and ready; awaiting remote CI verification on `801acb4`)
 
 ## 2. Overall Progress
 
@@ -15,8 +15,8 @@ Source of truth: `docs/agent/states.json`
 
 - **Total Slices**: `179` (`162` core + `17` addendum)
 - **Completed (`done`)**: `61` (`34.1%`) — Slices `001`–`061` (Phases 0, 1, 2, 3)
-- **Blocked (`blocked`)**: `1` — Slice `062` (Android SDK/NDK/JDK & Qt-for-Android kit missing on host)
-- **Pending (`pending`)**: `117` — Slices `063`–`179` (`063`–`070` transitively waiting on `062`)
+- **Blocked (`blocked`)**: `0`
+- **Pending (`pending`)**: `118` — Slices `062`–`179`
 - **In Progress (`in_progress`)**: `0`
 
 ## 3. Recently Completed Work
@@ -47,18 +47,15 @@ Completed in the **Slices 055–061** batch (completing all of Phase 3 Desktop U
 
 ## 4. Current Work
 
-Batch `055`–`070` paused after completing `055`–`061` because **Slice 062** (`Android Build & Packaging`) failed its host prerequisite check (`ANDROID_HOME`, `ANDROID_SDK_ROOT`, `ANDROID_NDK_ROOT`, `JAVA_HOME` all unset; no `adb`, `sdkmanager`, `javac`, `gradle`, or Qt-for-Android kit). Per `AGENTS.md` and `docs/AI_AGENT_SLICES.md:1490`, execution stopped rather than improvising or installing large SDKs without operator approval.
+No slice is currently in progress (`current_slice: null`). On `2026-12-23`, Android prerequisites for **Slice 062** were installed and configured on the Windows host (`JAVA_HOME`, `ANDROID_HOME`, `ANDROID_SDK_ROOT`, `ANDROID_NDK_ROOT`, `QT_ANDROID_ARM64_DIR`, `QT_HOST_PATH`).
 
 ## 5. Next Action
 
-1. **Wait for operator CI verification** on the consolidated `055`–`061` batch push.
-2. **Choose next track with operator**:
-   - **Option A (Unblock Phase 4 Android `062`–`070`)**: Install/configure Android SDK, NDK, JDK 17+, and Qt for Android (`ANDROID_HOME`, `ANDROID_NDK_ROOT`, `JAVA_HOME`, Qt Android kit), then execute Slice `062` (`docs/AI_AGENT_SLICES.md:1490`).
-   - **Option B (Proceed with Desktop Phase 5)**: If Android tooling will be deferred to a dedicated environment, proceed to the first desktop-only Phase 5 slice whose dependencies are satisfied (e.g. Slice `073`).
+1. **Wait for operator CI verification** on `801acb4` (`feat: implement slices 055-061 and agent memory`).
+2. **Execute Slice 062 — Android build target** (`docs/AI_AGENT_SLICES.md:1490`), now unblocked.
 
 ## 6. Outstanding Issues
 
-- **Blocked Slice `062` (and transitive `063`–`070`)**: Missing Android SDK/NDK/JDK and Qt-for-Android kit on Windows host.
 - **Manual QA Pending**:
   - `docs/qa/DISPLAY_MATRIX.md` (multi-DPI / dual-monitor / display-sleep hardware rows).
   - `docs/qa/A11Y_AUDIT_1.md` (NVDA/Narrator, VoiceOver, Orca screen-reader verification marked `BLOCKED`).

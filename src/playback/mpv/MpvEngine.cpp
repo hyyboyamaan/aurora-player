@@ -525,6 +525,11 @@ Result<void> MpvEngine::load(const MediaLocator& locator, const LoadOptions& opt
         const int pauseFlag = options.startPaused ? 1 : 0;
         (void)mpv_set_property(impl_->handle.get(), "pause", MPV_FORMAT_FLAG,
                                const_cast<int*>(&pauseFlag));
+        // Reset per-file track selections to auto so stale explicit IDs (e.g. vid=1 from a
+        // video-only file) do not interfere when loading an audio-only or different-layout file.
+        (void)mpv_set_property_string(impl_->handle.get(), "vid", "auto");
+        (void)mpv_set_property_string(impl_->handle.get(), "aid", "auto");
+        (void)mpv_set_property_string(impl_->handle.get(), "sid", "auto");
 
         const std::string target(locator.rawString());
         const char* cmd[] = {"loadfile", target.c_str(), "replace", nullptr};

@@ -65,8 +65,8 @@ std::string decodeToUtf8(std::string_view raw) {
         const bool le = static_cast<unsigned char>(raw[0]) == 0xFF;
         std::string out;
         for (std::size_t i = 2; i + 1 < raw.size(); i += 2) {
-            const auto b0 = static_cast<unsigned char>(raw[i]);
-            const auto b1 = static_cast<unsigned char>(raw[i + 1]);
+            const std::uint32_t b0 = static_cast<unsigned char>(raw[i]);
+            const std::uint32_t b1 = static_cast<unsigned char>(raw[i + 1]);
             const std::uint32_t unit = le ? (b0 | (b1 << 8U)) : ((b0 << 8U) | b1);
             appendUtf8(out, unit);
         }

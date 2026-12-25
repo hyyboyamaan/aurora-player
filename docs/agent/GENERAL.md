@@ -16,10 +16,11 @@ Before beginning any development work, read in order:
 
 1. `docs/agent/GENERAL.md`
 2. `docs/agent/CONTEXT.md`
-3. `docs/agent/FAILED.md`
-4. `docs/agent/HANDOFF.md`
-5. `docs/agent/states.json`
-6. `AGENTS.md` and the target slice specification in `docs/AI_AGENT_SLICES.md`.
+3. `docs/agent/NAVIGATION.md` (CINS architectural routing & index queries)
+4. `docs/agent/FAILED.md`
+5. `docs/agent/HANDOFF.md`
+6. `docs/agent/states.json`
+7. `AGENTS.md` and the target slice specification in `docs/AI_AGENT_SLICES.md`.
 
 If an agent has already read these files in the current session, it may reread only those that changed, provided no updates were missed.
 
@@ -40,7 +41,7 @@ When sources conflict, do not silently pick whichever is convenient: investigate
 
 1. Read the complete slice specification in `docs/AI_AGENT_SLICES.md`.
 2. Verify all `depends_on` slices are `done` in `docs/agent/states.json`.
-3. Inspect relevant source files and existing tests.
+3. Inspect relevant source files and existing tests using `docs/agent/NAVIGATION.md` and `python docs/agent/cins.py query|impact` before broad directory searches.
 4. Search `docs/agent/FAILED.md` for related failures and prevention rules.
 5. Check `docs/agent/CONTEXT.md` and `AGENTS.md` for architectural boundaries and constraints.
 6. Confirm the slice is `pending` (or resumable) and check its `attempts` count (`< 3`).
@@ -66,8 +67,9 @@ Never start implementation while required prerequisites remain unresolved.
 4. Record any newly discovered failures or pitfalls in `docs/agent/FAILED.md`.
 5. Update `docs/agent/CONTEXT.md` if architecture, dependencies, or key decisions changed.
 6. Update `docs/agent/states.json` (`status: "done"` or `"blocked"`, `commit`, `notes`, `current_slice: null`, recalculated `stats`, validated JSON).
-7. Update `docs/agent/HANDOFF.md` with exact verification evidence and the next action.
-8. Report the outcome with evidence.
+7. Run `python docs/agent/cins.py update && python docs/agent/cins.py verify` so `docs/agent/CODEBASE_INDEX.json` stays synchronized with tracked files.
+8. Update `docs/agent/HANDOFF.md` with exact verification evidence and the next action.
+9. Report the outcome with evidence.
 
 ## 7. Failure Handling & Attempt Cap
 

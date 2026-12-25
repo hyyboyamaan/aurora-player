@@ -59,3 +59,10 @@ Qt 6 / Qt Quick (QML) UI (src/ui/{bridge,qml}/, apps/desktop/)
   - Documentation: `docs/` (`docs/PRODUCT_CHARTER.md`, `docs/IDENTITY.md`, `docs/LICENSING.md`, `docs/architecture/OVERVIEW.md`).
   - ADRs: `docs/decisions/` (use `docs/decisions/0000-template.md`).
 - **Handoff Notes**: Record slice handoff status, blockers, and next-slice notes in `docs/contributor/HANDOFF.md` (once introduced) and in the slice completion summary.
+
+## 7. Codebase Intelligence & Navigation System (CINS)
+
+All CINS files reside in `docs/agent/`:
+- **Start here**: Read `docs/agent/NAVIGATION.md` before broad directory exploration.
+- **Query & Impact**: Use `python docs/agent/cins.py query <term>` to locate files/symbols and `python docs/agent/cins.py impact <path>` before editing headers/interfaces.
+- **Maintain**: Run `python docs/agent/cins.py update` and `python docs/agent/cins.py verify` after adding, renaming, deleting, or structurally changing tracked files.

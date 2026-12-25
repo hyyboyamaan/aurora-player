@@ -1,0 +1,4895 @@
+{
+  "file_count": 422,
+  "files": {
+    ".clang-format": {
+      "blob": "c14978b5e7d53592",
+      "includes": [],
+      "kind": "other",
+      "purpose": "Other file .clang-format",
+      "subsystem": "root",
+      "symbols": []
+    },
+    ".clang-tidy": {
+      "blob": "e6ef9beee833693b",
+      "includes": [],
+      "kind": "other",
+      "purpose": "Other file .clang-tidy",
+      "subsystem": "root",
+      "symbols": []
+    },
+    ".editorconfig": {
+      "blob": "f6f92d50b42ee1ac",
+      "includes": [],
+      "kind": "other",
+      "purpose": "Other file .editorconfig",
+      "subsystem": "root",
+      "symbols": []
+    },
+    ".gitattributes": {
+      "blob": "4308f77775d6f20c",
+      "includes": [],
+      "kind": "other",
+      "purpose": "Other file .gitattributes",
+      "subsystem": "root",
+      "symbols": []
+    },
+    ".github/ISSUE_TEMPLATE/bug_report.md": {
+      "blob": "e6440554fcd7b403",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Markdown documentation bug_report.md",
+      "subsystem": "ci",
+      "symbols": []
+    },
+    ".github/ISSUE_TEMPLATE/feature_request.md": {
+      "blob": "67eae3990cea1f75",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Markdown documentation feature_request.md",
+      "subsystem": "ci",
+      "symbols": []
+    },
+    ".github/PULL_REQUEST_TEMPLATE.md": {
+      "blob": "32ff769dd1f3e2d4",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Markdown documentation PULL_REQUEST_TEMPLATE.md",
+      "subsystem": "ci",
+      "symbols": []
+    },
+    ".github/workflows/ci.yml": {
+      "blob": "b3bb5ee030dad17a",
+      "includes": [],
+      "kind": "config",
+      "purpose": "Config file ci.yml",
+      "subsystem": "ci",
+      "symbols": []
+    },
+    ".gitignore": {
+      "blob": "54a23ec8cd299040",
+      "includes": [],
+      "kind": "other",
+      "purpose": "Other file .gitignore",
+      "subsystem": "root",
+      "symbols": []
+    },
+    ".pre-commit-config.yaml": {
+      "blob": "e75d3a55485be5fd",
+      "includes": [],
+      "kind": "config",
+      "purpose": "Config file .pre-commit-config.yaml",
+      "subsystem": "root",
+      "symbols": []
+    },
+    ".qmllint.ini": {
+      "blob": "f28a998f06c6431e",
+      "includes": [],
+      "kind": "config",
+      "purpose": "Config file .qmllint.ini",
+      "subsystem": "root",
+      "symbols": []
+    },
+    "AGENTS.md": {
+      "blob": "d428cfc2f2ca002e",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "AGENTS.md \u2014 Aurora Player *(Provisional Codename)* Standing Agent Instructions",
+      "subsystem": "root",
+      "symbols": []
+    },
+    "CMakeLists.txt": {
+      "blob": "61cfb4bdd97c4379",
+      "includes": [],
+      "kind": "build",
+      "purpose": "CMake build definitions (aurora_core, aurora_playback_interface, aurora_app_interface, aurora_app_core)",
+      "subsystem": "root",
+      "symbols": [
+        "aurora_core",
+        "aurora_playback_interface",
+        "aurora_app_interface",
+        "aurora_app_core",
+        "aurora_player",
+        "aurora_core_tests",
+        "domain.build_info",
+        "domain.errors",
+        "domain.logger",
+        "domain.media_item",
+        "domain.playback_models",
+        "domain.playlist",
+        "domain.queue",
+        "domain.settings_model",
+        "domain.state_machine",
+        "playback.interface",
+        "playback.engine_contract",
+        "playback.mpv_events",
+        "playback.mpv_mapper",
+        "playback.mpv_props",
+        "app.interfaces",
+        "app.cli",
+        "app.single_instance",
+        "app.audio_controls",
+        "app.composition"
+      ]
+    },
+    "CMakePresets.json": {
+      "blob": "0d3fd25a33953444",
+      "includes": [],
+      "kind": "build",
+      "purpose": "Build file CMakePresets.json",
+      "subsystem": "root",
+      "symbols": []
+    },
+    "CODE_OF_CONDUCT.md": {
+      "blob": "bbf93627df0a7661",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Code of Conduct",
+      "subsystem": "root",
+      "symbols": []
+    },
+    "CONTRIBUTING.md": {
+      "blob": "8e2e20c157533e1d",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Contributing to Aurora Player *(Provisional Codename)*",
+      "subsystem": "root",
+      "symbols": []
+    },
+    "README.md": {
+      "blob": "c529e224796b4bef",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Aurora Player *(Provisional Codename)*",
+      "subsystem": "root",
+      "symbols": []
+    },
+    "SECURITY.md": {
+      "blob": "40f847456872bf8d",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Security Policy",
+      "subsystem": "root",
+      "symbols": []
+    },
+    "THIRD_PARTY_NOTICES.md": {
+      "blob": "133efd0a6e4b3144",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Third-Party Notices",
+      "subsystem": "root",
+      "symbols": []
+    },
+    "VERSION": {
+      "blob": "e9dd8507f4bf0c6f",
+      "includes": [],
+      "kind": "other",
+      "purpose": "Other file VERSION",
+      "subsystem": "root",
+      "symbols": []
+    },
+    "apps/README.md": {
+      "blob": "de942ab60247bea9",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "apps/",
+      "subsystem": "apps.README.md",
+      "symbols": []
+    },
+    "apps/android/CMakeLists.txt": {
+      "blob": "99ff087dd1d997b8",
+      "includes": [],
+      "kind": "build",
+      "purpose": "CMake build definitions (aurora_android)",
+      "subsystem": "apps.android",
+      "symbols": [
+        "aurora_android"
+      ]
+    },
+    "apps/android/android-package/AndroidManifest.xml": {
+      "blob": "9bcbc04c36077cc1",
+      "includes": [],
+      "kind": "config",
+      "purpose": "Config file AndroidManifest.xml",
+      "subsystem": "apps.android",
+      "symbols": []
+    },
+    "apps/android/android-package/build.gradle": {
+      "blob": "5366f2d32e73ea67",
+      "includes": [],
+      "kind": "config",
+      "purpose": "Config file build.gradle",
+      "subsystem": "apps.android",
+      "symbols": []
+    },
+    "apps/android/android-package/src/org/example/aurora/AudioFocusHelper.java": {
+      "blob": "2576ae0177b7fdc1",
+      "includes": [],
+      "kind": "source",
+      "purpose": "Source file AudioFocusHelper.java",
+      "subsystem": "apps.android",
+      "symbols": []
+    },
+    "apps/android/android-package/src/org/example/aurora/AuroraActivity.java": {
+      "blob": "ae9e67c972770434",
+      "includes": [],
+      "kind": "source",
+      "purpose": "Source file AuroraActivity.java",
+      "subsystem": "apps.android",
+      "symbols": []
+    },
+    "apps/android/android-package/src/org/example/aurora/AuroraMediaService.java": {
+      "blob": "269ad23f9f0c7465",
+      "includes": [],
+      "kind": "source",
+      "purpose": "Source file AuroraMediaService.java",
+      "subsystem": "apps.android",
+      "symbols": []
+    },
+    "apps/android/main.cpp": {
+      "blob": "6e0c6a677b1fc563",
+      "includes": [
+        "aurora/app/composition/AppComposition.hpp",
+        "aurora/app/concurrency/IDispatcher.hpp",
+        "aurora/app/playback/PlaybackService.hpp",
+        "aurora/domain/BuildInfo.hpp",
+        "aurora/platform/QtFileOpener.hpp",
+        "aurora/ui/bridge/PlaybackViewModel.hpp",
+        "aurora/ui/bridge/ShortcutController.hpp",
+        "aurora/ui/bridge/Theme.hpp",
+        "aurora/playback/mpv/MpvEngine.hpp"
+      ],
+      "kind": "source",
+      "purpose": "Defines QtMainThreadDispatcher, PlaybackObserverBridge",
+      "subsystem": "apps.android",
+      "symbols": [
+        "QtMainThreadDispatcher",
+        "PlaybackObserverBridge"
+      ]
+    },
+    "apps/desktop/CMakeLists.txt": {
+      "blob": "5e41ec1de76917de",
+      "includes": [],
+      "kind": "build",
+      "purpose": "CMake build definitions (aurora_desktop, ui.shell_smoke, aurora_viewmodel_tests, ui.viewmodel)",
+      "subsystem": "apps.desktop",
+      "symbols": [
+        "aurora_desktop",
+        "ui.shell_smoke",
+        "aurora_viewmodel_tests",
+        "ui.viewmodel",
+        "aurora_theme_tests",
+        "ui.theme",
+        "aurora_render_smoke_tests",
+        "ui.render_smoke",
+        "aurora_render_lifecycle_tests",
+        "ui.render_lifecycle",
+        "aurora_render_stress_tests",
+        "ui.render_stress",
+        "ui.e2e_smoke"
+      ]
+    },
+    "apps/desktop/main.cpp": {
+      "blob": "866f63c8c1975177",
+      "includes": [
+        "aurora/app/CliParser.hpp",
+        "aurora/app/SingleInstanceGuard.hpp",
+        "aurora/app/composition/AppComposition.hpp",
+        "aurora/app/concurrency/IDispatcher.hpp",
+        "aurora/app/playback/PlaybackService.hpp",
+        "aurora/app/qt/QtSingleInstanceChannel.hpp",
+        "aurora/domain/BuildInfo.hpp",
+        "aurora/platform/QtFileOpener.hpp",
+        "aurora/ui/bridge/PlaybackViewModel.hpp",
+        "aurora/ui/bridge/ShortcutController.hpp",
+        "aurora/ui/bridge/Theme.hpp",
+        "aurora/ui/bridge/VideoSurface.hpp",
+        "aurora/ui/bridge/WindowGeometry.hpp",
+        "aurora/playback/mpv/MpvEngine.hpp"
+      ],
+      "kind": "source",
+      "purpose": "Defines QtMainThreadDispatcher, PlaybackObserverBridge, FileOpenEventFilter",
+      "subsystem": "apps.desktop",
+      "symbols": [
+        "QtMainThreadDispatcher",
+        "PlaybackObserverBridge",
+        "FileOpenEventFilter"
+      ]
+    },
+    "clippy.toml": {
+      "blob": "96730c7132d97be3",
+      "includes": [],
+      "kind": "config",
+      "purpose": "Config file clippy.toml",
+      "subsystem": "root",
+      "symbols": []
+    },
+    "cmake/CompilerWarnings.cmake": {
+      "blob": "8232641259882812",
+      "includes": [],
+      "kind": "build",
+      "purpose": "Build file CompilerWarnings.cmake",
+      "subsystem": "root",
+      "symbols": []
+    },
+    "cmake/FindAuroraMpv.cmake": {
+      "blob": "a60909ddad7de8a7",
+      "includes": [],
+      "kind": "build",
+      "purpose": "Build file FindAuroraMpv.cmake",
+      "subsystem": "root",
+      "symbols": []
+    },
+    "cmake/mpv-pins.json": {
+      "blob": "fc3b4da7269112e7",
+      "includes": [],
+      "kind": "config",
+      "purpose": "Config file mpv-pins.json",
+      "subsystem": "root",
+      "symbols": []
+    },
+    "docs/AI_AGENT_PATCH_PACK.md": {
+      "blob": "68b324c542b9de71",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Aurora Player \u2014 Blueprint Patch Pack",
+      "subsystem": "docs.AI_AGENT_PATCH_PACK.md",
+      "symbols": []
+    },
+    "docs/AI_AGENT_SLICES.md": {
+      "blob": "63a4c7f4ad45162c",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Aurora Player \u2014 Agent Execution Blueprint",
+      "subsystem": "docs.AI_AGENT_SLICES.md",
+      "symbols": []
+    },
+    "docs/ASSETS.md": {
+      "blob": "244df78163454b91",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Project Assets Registry",
+      "subsystem": "docs.ASSETS.md",
+      "symbols": []
+    },
+    "docs/IDENTITY.md": {
+      "blob": "3e4708bc3e7bd131",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Project Identity & Naming Rules",
+      "subsystem": "docs.IDENTITY.md",
+      "symbols": []
+    },
+    "docs/LICENSING.md": {
+      "blob": "f5571f39e27921b0",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Licensing Strategy & Dependency Audit (Decision Pending)",
+      "subsystem": "docs.LICENSING.md",
+      "symbols": []
+    },
+    "docs/PRODUCT_CHARTER.md": {
+      "blob": "432428363eb13806",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Aurora Player (Provisional Codename) \u2014 Product Charter",
+      "subsystem": "docs.PRODUCT_CHARTER.md",
+      "symbols": []
+    },
+    "docs/README.md": {
+      "blob": "7bcaf21d5ae174b9",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "docs/",
+      "subsystem": "docs.README.md",
+      "symbols": []
+    },
+    "docs/agent/CONTEXT.md": {
+      "blob": "a4d255d50f180ec8",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "CONTEXT.md \u2014 Permanent Project Knowledge & Architectural Context",
+      "subsystem": "docs.agent",
+      "symbols": []
+    },
+    "docs/agent/FAILED.md": {
+      "blob": "33dee0af2ffc23c6",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "FAILED.md \u2014 Permanent Failure Database & Anti-Regression Memory",
+      "subsystem": "docs.agent",
+      "symbols": []
+    },
+    "docs/agent/GENERAL.md": {
+      "blob": "8e2800d4a4446f7c",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "GENERAL.md \u2014 Master Agent Operating Protocol",
+      "subsystem": "docs.agent",
+      "symbols": []
+    },
+    "docs/agent/HANDOFF.md": {
+      "blob": "fb200ad79ce69cfc",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "HANDOFF.md \u2014 Current Operational State & Continuity",
+      "subsystem": "docs.agent",
+      "symbols": []
+    },
+    "docs/agent/NAVIGATION.md": {
+      "blob": "1967bde7760a3159",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "NAVIGATION.md \u2014 Codebase Intelligence & Navigation Atlas",
+      "subsystem": "docs.agent",
+      "symbols": []
+    },
+    "docs/agent/cins.py": {
+      "blob": "fa27da5046b3cc07",
+      "includes": [],
+      "kind": "script",
+      "purpose": "Codebase Intelligence & Navigation System (CINS) CLI for Aurora Player.",
+      "subsystem": "docs.agent",
+      "symbols": [
+        "git_tracked_files",
+        "classify_file",
+        "extract_metadata",
+        "load_index",
+        "save_index",
+        "cmd_update",
+        "cmd_verify",
+        "cmd_query",
+        "cmd_impact",
+        "cmd_stats",
+        "main"
+      ]
+    },
+    "docs/agent/states.json": {
+      "blob": "2a8ef9a181103daa",
+      "includes": [],
+      "kind": "config",
+      "purpose": "Config file states.json",
+      "subsystem": "docs.agent",
+      "symbols": []
+    },
+    "docs/architecture/ANDROID_AUDIO_FOCUS.md": {
+      "blob": "e104459791e53dd1",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Android Audio Focus Architecture (Slice 066)",
+      "subsystem": "docs.architecture",
+      "symbols": []
+    },
+    "docs/architecture/ANDROID_MEDIA_SESSION.md": {
+      "blob": "6e325aa8b77bf879",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Android MediaSession & Background Playback Policy (Slice 067)",
+      "subsystem": "docs.architecture",
+      "symbols": []
+    },
+    "docs/architecture/APP_INTERFACES.md": {
+      "blob": "036c28dca1516470",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Application Service Interfaces \u2014 Aurora Player *(Provisional Codename)*",
+      "subsystem": "docs.architecture",
+      "symbols": []
+    },
+    "docs/architecture/COMPOSITION.md": {
+      "blob": "581c4169cf7c19f9",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Composition Root & Lifecycle \u2014 Aurora Player *(Provisional Codename)*",
+      "subsystem": "docs.architecture",
+      "symbols": []
+    },
+    "docs/architecture/DESIGN_TOKENS.md": {
+      "blob": "2fe25244c64f3f13",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Aurora Player \u2014 Design Tokens & Themes",
+      "subsystem": "docs.architecture",
+      "symbols": []
+    },
+    "docs/architecture/ENGINE_CONTRACT.md": {
+      "blob": "00d8cf6333b851e6",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "PlaybackEngine Contract \u2014 Aurora Player *(Provisional Codename)*",
+      "subsystem": "docs.architecture",
+      "symbols": []
+    },
+    "docs/architecture/ERRORS.md": {
+      "blob": "e28d3fe6c0184ca5",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Error & Result Taxonomy \u2014 Aurora Player *(Provisional Codename)*",
+      "subsystem": "docs.architecture",
+      "symbols": []
+    },
+    "docs/architecture/GAPLESS.md": {
+      "blob": "3e5383ecc6fd83bd",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Gapless Playback & Prefetch \u2014 Design Note (Slice 041)",
+      "subsystem": "docs.architecture",
+      "symbols": []
+    },
+    "docs/architecture/MPV_MAPPING.md": {
+      "blob": "c89baaa2aa4a51ec",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "libmpv Event & Error Mapping \u2014 Aurora Player *(Provisional Codename)*",
+      "subsystem": "docs.architecture",
+      "symbols": []
+    },
+    "docs/architecture/OVERVIEW.md": {
+      "blob": "e7315735a1435680",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Architecture Overview \u2014 Aurora Player *(Provisional Codename)*",
+      "subsystem": "docs.architecture",
+      "symbols": []
+    },
+    "docs/architecture/PLAYBACK_STATES.md": {
+      "blob": "6a8d9c54321fda63",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Playback State Machine \u2014 Aurora Player *(Provisional Codename)*",
+      "subsystem": "docs.architecture",
+      "symbols": []
+    },
+    "docs/architecture/QML_BRIDGE.md": {
+      "blob": "0dae237c3ea8566a",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "QML \u2194 Application Bridge \u2014 Aurora Player *(Provisional Codename)*",
+      "subsystem": "docs.architecture",
+      "symbols": []
+    },
+    "docs/architecture/QUEUE.md": {
+      "blob": "994a717234d0b17a",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Playback Queue Semantics \u2014 Aurora Player *(Provisional Codename)*",
+      "subsystem": "docs.architecture",
+      "symbols": []
+    },
+    "docs/architecture/README.md": {
+      "blob": "a13e21502363a728",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Aurora Player (Provisional Codename) Architecture",
+      "subsystem": "docs.architecture",
+      "symbols": []
+    },
+    "docs/architecture/RENDERING.md": {
+      "blob": "c5fe8c2a4230ff46",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Aurora Player \u2014 Qt Quick / libmpv Rendering Architecture",
+      "subsystem": "docs.architecture",
+      "symbols": []
+    },
+    "docs/architecture/THREADING.md": {
+      "blob": "7cca5c46b50b77af",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Threading & Dispatch Model \u2014 Aurora Player *(Provisional Codename)*",
+      "subsystem": "docs.architecture",
+      "symbols": []
+    },
+    "docs/contributor/BUILD_ANDROID.md": {
+      "blob": "e2de69a237bb1257",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Building Aurora Player for Android",
+      "subsystem": "docs.contributor",
+      "symbols": []
+    },
+    "docs/contributor/BUILD_LINUX.md": {
+      "blob": "b0e3c1dec00f549d",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Building on Linux \u2014 Aurora Player *(Provisional Codename)*",
+      "subsystem": "docs.contributor",
+      "symbols": []
+    },
+    "docs/contributor/BUILD_LINUX_PACKAGES.md": {
+      "blob": "9f35b9feb7a20101",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Linux Packaging & Desktop Integration (Slice 077)",
+      "subsystem": "docs.contributor",
+      "symbols": []
+    },
+    "docs/contributor/BUILD_MACOS.md": {
+      "blob": "c050e16c6b84de96",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Building on macOS \u2014 Aurora Player *(Provisional Codename)*",
+      "subsystem": "docs.contributor",
+      "symbols": []
+    },
+    "docs/contributor/BUILD_WINDOWS.md": {
+      "blob": "866e2f47aa486e2f",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Building on Windows \u2014 Aurora Player *(Provisional Codename)*",
+      "subsystem": "docs.contributor",
+      "symbols": []
+    },
+    "docs/contributor/DEPENDENCIES.md": {
+      "blob": "479004e9bac85590",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Dependency Pinning & Toolchain Policy",
+      "subsystem": "docs.contributor",
+      "symbols": []
+    },
+    "docs/contributor/HANDOFF.md": {
+      "blob": "4ba06121e389b2a2",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Aurora Player \u2014 Contributor Handoff Notes",
+      "subsystem": "docs.contributor",
+      "symbols": []
+    },
+    "docs/contributor/LOGGING.md": {
+      "blob": "56a7e74186b19423",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Logging Rules & Abstraction",
+      "subsystem": "docs.contributor",
+      "symbols": []
+    },
+    "docs/contributor/MACOS_NOTARIZATION.md": {
+      "blob": "f9d1eee800cb2142",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "macOS Notarization Plan (Deferred Execution to Slice 152)",
+      "subsystem": "docs.contributor",
+      "symbols": []
+    },
+    "docs/contributor/QUICKSTART.md": {
+      "blob": "1a2f7146495b98b5",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Aurora Player \u2014 Developer Quickstart",
+      "subsystem": "docs.contributor",
+      "symbols": []
+    },
+    "docs/contributor/TESTING.md": {
+      "blob": "c2acebc54f2d3635",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Testing Guide \u2014 Aurora Player *(Provisional Codename)*",
+      "subsystem": "docs.contributor",
+      "symbols": []
+    },
+    "docs/decisions/0000-template.md": {
+      "blob": "ec83e0248bcbc562",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "ADR-NNNN: Title",
+      "subsystem": "docs.decisions",
+      "symbols": []
+    },
+    "docs/decisions/0001-qt6-qml-ui.md": {
+      "blob": "8775f9a40d6f3d71",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "ADR-0001: Qt 6 / Qt Quick (QML) for UI",
+      "subsystem": "docs.decisions",
+      "symbols": []
+    },
+    "docs/decisions/0002-cpp20-application-core.md": {
+      "blob": "eb1c7eaeb3c829a7",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "ADR-0002: C++20 Application and Domain Core",
+      "subsystem": "docs.decisions",
+      "symbols": []
+    },
+    "docs/decisions/0003-libmpv-initial-engine.md": {
+      "blob": "87938dc609141cfe",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "ADR-0003: libmpv as Initial Engine Behind PlaybackEngine",
+      "subsystem": "docs.decisions",
+      "symbols": []
+    },
+    "docs/decisions/0004-sqlite-persistence.md": {
+      "blob": "6721824cfb6db371",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "ADR-0004: SQLite for Local Persistence",
+      "subsystem": "docs.decisions",
+      "symbols": []
+    },
+    "docs/decisions/0005-optional-isolated-rust-services.md": {
+      "blob": "3b6245edad04b8dc",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "ADR-0005: Optional Isolated Rust Services (Not in MVP Hot Path)",
+      "subsystem": "docs.decisions",
+      "symbols": []
+    },
+    "docs/decisions/0006-test-framework-catch2.md": {
+      "blob": "d4646992dee6d220",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "ADR-0006: Catch2 v3 as C++20 Unit Test Framework",
+      "subsystem": "docs.decisions",
+      "symbols": []
+    },
+    "docs/decisions/0007-dependency-manager-vcpkg.md": {
+      "blob": "2b05eddec9c22a31",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "ADR-0007: Dependency Management via vcpkg Manifest Mode (Plus Pinned Tarballs Where Needed)",
+      "subsystem": "docs.decisions",
+      "symbols": []
+    },
+    "docs/decisions/0008-libmpv-desktop-acquisition.md": {
+      "blob": "0ed53470601cd684",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "ADR-0008: libmpv Desktop Acquisition Strategy",
+      "subsystem": "docs.decisions",
+      "symbols": []
+    },
+    "docs/decisions/0009-layered-architecture-and-mpv-isolation.md": {
+      "blob": "5fecea6ef123be37",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "ADR-0009: Layered Architecture and libmpv Isolation",
+      "subsystem": "docs.decisions",
+      "symbols": []
+    },
+    "docs/decisions/0010-offline-privacy-and-persistence.md": {
+      "blob": "55d25f79bf591fa9",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "ADR-0010: Offline-First Privacy, Zero Telemetry, and SQLite Persistence",
+      "subsystem": "docs.decisions",
+      "symbols": []
+    },
+    "docs/decisions/0011-qt6-version-pin.md": {
+      "blob": "440fdc31fd739a95",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "ADR-0011: Qt 6 Version Pin (MSYS2 UCRT64 Dev Environment)",
+      "subsystem": "docs.decisions",
+      "symbols": []
+    },
+    "docs/decisions/0012-android-libmpv-vs-media3.md": {
+      "blob": "fd66724036eef381",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "ADR-0012: Android Playback Backend (`libmpv` + MediaCodec vs. Media3 Fallback)",
+      "subsystem": "docs.decisions",
+      "symbols": []
+    },
+    "docs/decisions/0013-android-abi-policy.md": {
+      "blob": "a49f1ca257f59c9b",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "ADR-0013: Android ABI Packaging Policy",
+      "subsystem": "docs.decisions",
+      "symbols": []
+    },
+    "docs/decisions/0014-windows-installer-technology.md": {
+      "blob": "e4fbef7304bc8862",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "ADR-0014: Windows Installer Technology (Inno Setup vs. WiX/MSI vs. NSIS vs. MSIX)",
+      "subsystem": "docs.decisions",
+      "symbols": []
+    },
+    "docs/decisions/0015-macos-arch-policy.md": {
+      "blob": "8bb6f86219c5dc89",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "ADR-0015: macOS Architecture Packaging Policy",
+      "subsystem": "docs.decisions",
+      "symbols": []
+    },
+    "docs/decisions/0016-macos-sandbox-posture.md": {
+      "blob": "198f50da8ffa120c",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "ADR-0016: macOS Sandbox Posture (Direct Distribution vs. App Sandbox)",
+      "subsystem": "docs.decisions",
+      "symbols": []
+    },
+    "docs/decisions/0017-linux-packaging-format.md": {
+      "blob": "503f010e235241dd",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "ADR-0017: Linux Packaging Format (Flatpak Primary, AppImage/Distro Secondary)",
+      "subsystem": "docs.decisions",
+      "symbols": []
+    },
+    "docs/decisions/README.md": {
+      "blob": "90f84104935bb215",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Architecture Decision Records (ADRs)",
+      "subsystem": "docs.decisions",
+      "symbols": []
+    },
+    "docs/qa/A11Y_AUDIT_1.md": {
+      "blob": "5059f2f8490c2466",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Accessibility Baseline Audit 1 (Slice 055)",
+      "subsystem": "docs.qa",
+      "symbols": []
+    },
+    "docs/qa/ANDROID_BENCHMARK_071.md": {
+      "blob": "ebdc71eeceee092f",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Android Benchmark Report (Slice 071)",
+      "subsystem": "docs.qa",
+      "symbols": []
+    },
+    "docs/qa/ANDROID_LIBMPV.md": {
+      "blob": "4cc4d71e60524858",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Android `libmpv` + MediaCodec Verification Checklist (Slice 063)",
+      "subsystem": "docs.qa",
+      "symbols": []
+    },
+    "docs/qa/ANDROID_LIFECYCLE.md": {
+      "blob": "c38cbf444efd7df6",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Android Lifecycle & Touch Shell Checklist (Slice 064)",
+      "subsystem": "docs.qa",
+      "symbols": []
+    },
+    "docs/qa/ANDROID_PIP.md": {
+      "blob": "0b228a45caa5ee3a",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Android Picture-in-Picture (PiP) Matrix (Slice 070)",
+      "subsystem": "docs.qa",
+      "symbols": []
+    },
+    "docs/qa/ANDROID_RENDER_MATRIX.md": {
+      "blob": "17f8ebe1055c4eb7",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Android Rendering & Surface Matrix (Slice 069)",
+      "subsystem": "docs.qa",
+      "symbols": []
+    },
+    "docs/qa/ANDROID_SMOKE.md": {
+      "blob": "266ab1f0803d718e",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Android Shell Smoke Checklist (Slice 062)",
+      "subsystem": "docs.qa",
+      "symbols": []
+    },
+    "docs/qa/DISPLAY_MATRIX.md": {
+      "blob": "ed2218ea9f95c7ce",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Display & HiDPI Manual Test Matrix (Slice 054)",
+      "subsystem": "docs.qa",
+      "symbols": []
+    },
+    "docs/qa/LINUX_PACKAGING.md": {
+      "blob": "96478101080e3918",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Linux Packaging & Desktop Environment Checklist (Slice 077)",
+      "subsystem": "docs.qa",
+      "symbols": []
+    },
+    "docs/qa/LINUX_SANDBOX.md": {
+      "blob": "ec4f999ac9d73a44",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Linux Portals & Sandbox Verification (Slice 078)",
+      "subsystem": "docs.qa",
+      "symbols": []
+    },
+    "docs/qa/MACOS_BOOKMARKS.md": {
+      "blob": "c92a9d53ca6c693a",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "macOS Security-Scoped Bookmarks Checklist (Slice 076)",
+      "subsystem": "docs.qa",
+      "symbols": []
+    },
+    "docs/qa/MACOS_BUNDLE.md": {
+      "blob": "4cfb78720d615114",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "macOS `.app` Bundle & Gatekeeper Checklist (Slice 075)",
+      "subsystem": "docs.qa",
+      "symbols": []
+    },
+    "docs/qa/SAF_MATRIX.md": {
+      "blob": "50232451f11635ff",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Android SAF & Content-URI Provider Matrix (Slice 065)",
+      "subsystem": "docs.qa",
+      "symbols": []
+    },
+    "docs/qa/WINDOWS_INSTALL.md": {
+      "blob": "d7c3c709b2b7895b",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Windows Packaging & Clean-VM Install Checklist (Slice 073)",
+      "subsystem": "docs.qa",
+      "symbols": []
+    },
+    "docs/user/CLI.md": {
+      "blob": "188233fb6e6cdcde",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Aurora Player Command-Line Interface",
+      "subsystem": "docs.user",
+      "symbols": []
+    },
+    "docs/user/DATA_LOCATIONS.md": {
+      "blob": "e00c0660b6d6ceb3",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "User Data & Settings Locations \u2014 Aurora Player *(Provisional Codename)*",
+      "subsystem": "docs.user",
+      "symbols": []
+    },
+    "docs/user/SHORTCUTS.md": {
+      "blob": "382d005f704923e5",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Keyboard Shortcuts",
+      "subsystem": "docs.user",
+      "symbols": []
+    },
+    "packaging/README.md": {
+      "blob": "753cc8997aee7978",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "packaging/",
+      "subsystem": "packaging.README.md",
+      "symbols": []
+    },
+    "packaging/linux/org.example.aurora.desktop": {
+      "blob": "09a954af33d604bf",
+      "includes": [],
+      "kind": "config",
+      "purpose": "Config file org.example.aurora.desktop",
+      "subsystem": "packaging.linux",
+      "symbols": []
+    },
+    "packaging/linux/org.example.aurora.metainfo.xml": {
+      "blob": "388385b693c21c37",
+      "includes": [],
+      "kind": "config",
+      "purpose": "Config file org.example.aurora.metainfo.xml",
+      "subsystem": "packaging.linux",
+      "symbols": []
+    },
+    "packaging/linux/org.example.aurora.svg": {
+      "blob": "04428813ee062691",
+      "includes": [],
+      "kind": "asset",
+      "purpose": "Asset file (org.example.aurora.svg)",
+      "subsystem": "packaging.linux",
+      "symbols": []
+    },
+    "packaging/linux/org.example.aurora.yml": {
+      "blob": "b91f1ae43342c082",
+      "includes": [],
+      "kind": "config",
+      "purpose": "Config file org.example.aurora.yml",
+      "subsystem": "packaging.linux",
+      "symbols": []
+    },
+    "packaging/macos/Aurora.entitlements": {
+      "blob": "5183e3a4fa94892e",
+      "includes": [],
+      "kind": "config",
+      "purpose": "Config file Aurora.entitlements",
+      "subsystem": "packaging.macos",
+      "symbols": []
+    },
+    "packaging/macos/Info.plist.in": {
+      "blob": "6302207eb547ef1b",
+      "includes": [],
+      "kind": "config",
+      "purpose": "Config file Info.plist.in",
+      "subsystem": "packaging.macos",
+      "symbols": []
+    },
+    "packaging/macos/bundle-macos.sh": {
+      "blob": "4ee48d721b45f7c5",
+      "includes": [],
+      "kind": "script",
+      "purpose": "Script file bundle-macos.sh",
+      "subsystem": "packaging.macos",
+      "symbols": []
+    },
+    "packaging/windows/THIRD_PARTY_NOTICES.txt": {
+      "blob": "b6dd0e83ce85d907",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Docs file THIRD_PARTY_NOTICES.txt",
+      "subsystem": "packaging.windows",
+      "symbols": []
+    },
+    "packaging/windows/aurora-setup.iss": {
+      "blob": "9975a0b07f634ad2",
+      "includes": [],
+      "kind": "config",
+      "purpose": "Config file aurora-setup.iss",
+      "subsystem": "packaging.windows",
+      "symbols": []
+    },
+    "rustfmt.toml": {
+      "blob": "8031adff0cf41874",
+      "includes": [],
+      "kind": "config",
+      "purpose": "Config file rustfmt.toml",
+      "subsystem": "root",
+      "symbols": []
+    },
+    "src/README.md": {
+      "blob": "15daa14cb69b97bf",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "src/",
+      "subsystem": "src.README.md",
+      "symbols": []
+    },
+    "src/app/CliParser.cpp": {
+      "blob": "31354d4b78e0e37e",
+      "includes": [
+        "aurora/app/CliParser.hpp",
+        "aurora/domain/BuildInfo.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/app",
+      "subsystem": "app",
+      "symbols": []
+    },
+    "src/app/SingleInstanceGuard.cpp": {
+      "blob": "3b63145fc7624147",
+      "includes": [
+        "aurora/app/SingleInstanceGuard.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/app",
+      "subsystem": "app",
+      "symbols": []
+    },
+    "src/app/composition/AppComposition.cpp": {
+      "blob": "9b38de7149e2c470",
+      "includes": [
+        "aurora/app/composition/AppComposition.hpp",
+        "aurora/app/concurrency/ManualDispatcher.hpp",
+        "aurora/app/storage/JsonSettingsStore.hpp",
+        "aurora/app/storage/StdFileSystem.hpp",
+        "aurora/domain/logging/LogSinks.hpp"
+      ],
+      "kind": "source",
+      "purpose": "Defines SystemClock, HostPlatformInfo, PlaceholderEngine",
+      "subsystem": "app.composition",
+      "symbols": [
+        "SystemClock",
+        "HostPlatformInfo",
+        "PlaceholderEngine"
+      ]
+    },
+    "src/app/composition/include/aurora/app/composition/AppComposition.hpp": {
+      "blob": "8308e331f7d2cd2a",
+      "includes": [
+        "aurora/app/ISettingsStore.hpp",
+        "aurora/app/ISystemServices.hpp",
+        "aurora/app/concurrency/IDispatcher.hpp",
+        "aurora/app/storage/IFileSystem.hpp",
+        "aurora/domain/logging/ILogger.hpp",
+        "aurora/playback/IPlaybackEngine.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines AppComposition, Dependencies",
+      "subsystem": "app.composition",
+      "symbols": [
+        "AppComposition",
+        "Dependencies"
+      ]
+    },
+    "src/app/concurrency/ManualDispatcher.cpp": {
+      "blob": "1c6c4fd6c4662043",
+      "includes": [
+        "aurora/app/concurrency/ManualDispatcher.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/app/concurrency",
+      "subsystem": "app.concurrency",
+      "symbols": []
+    },
+    "src/app/include/aurora/app/CliParser.hpp": {
+      "blob": "751268c0a36d3b78",
+      "includes": [],
+      "kind": "header",
+      "purpose": "Defines CliAction, CliTargetKind, CliTarget, CliOptions...",
+      "subsystem": "app",
+      "symbols": [
+        "CliAction",
+        "CliTargetKind",
+        "CliTarget",
+        "CliOptions",
+        "CliParseResult",
+        "CliParser"
+      ]
+    },
+    "src/app/include/aurora/app/IFileOpener.hpp": {
+      "blob": "b87e47acd5b5dd1f",
+      "includes": [
+        "aurora/domain/errors/Result.hpp",
+        "aurora/domain/media/MediaLocator.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines FileOpenMode, IFileOpener",
+      "subsystem": "app",
+      "symbols": [
+        "FileOpenMode",
+        "IFileOpener"
+      ]
+    },
+    "src/app/include/aurora/app/IPlaybackService.hpp": {
+      "blob": "0e19e4b9ea45eb61",
+      "includes": [
+        "aurora/domain/errors/Result.hpp",
+        "aurora/domain/media/MediaItem.hpp",
+        "aurora/domain/media/MediaLocator.hpp",
+        "aurora/domain/playback/PlaybackCapabilities.hpp",
+        "aurora/domain/playback/PlaybackPosition.hpp",
+        "aurora/domain/playback/PlaybackState.hpp",
+        "aurora/domain/playback/TrackInfo.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines PlaybackOpenRequest, PlaybackSeekTarget, IPlaybackService",
+      "subsystem": "app",
+      "symbols": [
+        "PlaybackOpenRequest",
+        "PlaybackSeekTarget",
+        "IPlaybackService"
+      ]
+    },
+    "src/app/include/aurora/app/IPlaylistStore.hpp": {
+      "blob": "c3cd886bd8472ae2",
+      "includes": [
+        "aurora/domain/errors/Result.hpp",
+        "aurora/domain/playlist/Playlist.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines PlaylistSummary, IPlaylistStore",
+      "subsystem": "app",
+      "symbols": [
+        "PlaylistSummary",
+        "IPlaylistStore"
+      ]
+    },
+    "src/app/include/aurora/app/IRecentMediaStore.hpp": {
+      "blob": "2b9c3de84a14607a",
+      "includes": [
+        "aurora/domain/errors/Result.hpp",
+        "aurora/domain/media/MediaItem.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines RecentMediaEntry, IRecentMediaStore",
+      "subsystem": "app",
+      "symbols": [
+        "RecentMediaEntry",
+        "IRecentMediaStore"
+      ]
+    },
+    "src/app/include/aurora/app/ISettingsStore.hpp": {
+      "blob": "0c240ff5b0183459",
+      "includes": [
+        "aurora/domain/errors/Result.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines ISettingsStore",
+      "subsystem": "app",
+      "symbols": [
+        "ISettingsStore"
+      ]
+    },
+    "src/app/include/aurora/app/ISystemServices.hpp": {
+      "blob": "ee57ccfb31cac5ca",
+      "includes": [],
+      "kind": "header",
+      "purpose": "Defines IClock, IIdGenerator, IPlatformInfo",
+      "subsystem": "app",
+      "symbols": [
+        "IClock",
+        "IIdGenerator",
+        "IPlatformInfo"
+      ]
+    },
+    "src/app/include/aurora/app/SingleInstanceGuard.hpp": {
+      "blob": "da6012ae388d640d",
+      "includes": [
+        "aurora/app/CliParser.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines ForwardedLaunchRequest, ILocalIpcChannel, SingleInstanceOutcome, SingleInstanceGuard",
+      "subsystem": "app",
+      "symbols": [
+        "ForwardedLaunchRequest",
+        "ILocalIpcChannel",
+        "SingleInstanceOutcome",
+        "SingleInstanceGuard"
+      ]
+    },
+    "src/app/include/aurora/app/concurrency/IDispatcher.hpp": {
+      "blob": "ba472dff600567c0",
+      "includes": [],
+      "kind": "header",
+      "purpose": "Defines IDispatcher, SerialQueue, State",
+      "subsystem": "app",
+      "symbols": [
+        "IDispatcher",
+        "SerialQueue",
+        "State"
+      ]
+    },
+    "src/app/include/aurora/app/concurrency/ManualDispatcher.hpp": {
+      "blob": "7828ea037d3a7f87",
+      "includes": [
+        "aurora/app/concurrency/IDispatcher.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines ManualDispatcher, DelayedEntry",
+      "subsystem": "app",
+      "symbols": [
+        "ManualDispatcher",
+        "DelayedEntry"
+      ]
+    },
+    "src/app/include/aurora/app/concurrency/ThreadAffinity.hpp": {
+      "blob": "506c49e20b684a2c",
+      "includes": [],
+      "kind": "header",
+      "purpose": "Defines ThreadAffinityChecker",
+      "subsystem": "app",
+      "symbols": [
+        "ThreadAffinityChecker"
+      ]
+    },
+    "src/app/include/aurora/app/storage/IFileSystem.hpp": {
+      "blob": "6d81653d2deb0982",
+      "includes": [
+        "aurora/domain/errors/Result.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines IFileSystem",
+      "subsystem": "app",
+      "symbols": [
+        "IFileSystem"
+      ]
+    },
+    "src/app/include/aurora/app/storage/JsonSettingsStore.hpp": {
+      "blob": "c630037f8e884180",
+      "includes": [
+        "aurora/app/ISettingsStore.hpp",
+        "aurora/app/ISystemServices.hpp",
+        "aurora/app/storage/IFileSystem.hpp",
+        "aurora/domain/logging/ILogger.hpp",
+        "aurora/domain/settings/Settings.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines SettingsWarningEvent, JsonSettingsStore",
+      "subsystem": "app",
+      "symbols": [
+        "SettingsWarningEvent",
+        "JsonSettingsStore"
+      ]
+    },
+    "src/app/include/aurora/app/storage/RecentMediaStore.hpp": {
+      "blob": "cf3fe681e566f8d9",
+      "includes": [
+        "aurora/app/IRecentMediaStore.hpp",
+        "aurora/app/ISystemServices.hpp",
+        "aurora/app/storage/IFileSystem.hpp",
+        "aurora/domain/logging/ILogger.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines JsonRecentMediaStore",
+      "subsystem": "app",
+      "symbols": [
+        "JsonRecentMediaStore"
+      ]
+    },
+    "src/app/include/aurora/app/storage/StdFileSystem.hpp": {
+      "blob": "e44350b5a5fdb94e",
+      "includes": [
+        "aurora/app/storage/IFileSystem.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines StdFileSystem",
+      "subsystem": "app",
+      "symbols": [
+        "StdFileSystem"
+      ]
+    },
+    "src/app/main.cpp": {
+      "blob": "aa8033247bff4582",
+      "includes": [
+        "aurora/domain/BuildInfo.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/app",
+      "subsystem": "app",
+      "symbols": []
+    },
+    "src/app/playback/ActionRegistry.cpp": {
+      "blob": "2d04305c2abcaefc",
+      "includes": [
+        "aurora/app/playback/ActionRegistry.hpp",
+        "aurora/domain/errors/Error.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/app/playback",
+      "subsystem": "app.playback",
+      "symbols": []
+    },
+    "src/app/playback/AudioControlsModel.cpp": {
+      "blob": "3acc12524d4c9cc6",
+      "includes": [
+        "aurora/app/playback/AudioControlsModel.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/app/playback",
+      "subsystem": "app.playback",
+      "symbols": []
+    },
+    "src/app/playback/DropProcessor.cpp": {
+      "blob": "085606d4d51e7b47",
+      "includes": [
+        "aurora/app/playback/DropProcessor.hpp",
+        "aurora/app/playback/MediaFileFilters.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/app/playback",
+      "subsystem": "app.playback",
+      "symbols": []
+    },
+    "src/app/playback/M3uPlaylistCodec.cpp": {
+      "blob": "9851f2131be26dc1",
+      "includes": [
+        "aurora/app/playback/M3uPlaylistCodec.hpp",
+        "aurora/domain/errors/ErrorCode.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/app/playback",
+      "subsystem": "app.playback",
+      "symbols": []
+    },
+    "src/app/playback/MediaFileFilters.cpp": {
+      "blob": "e568bf140b2fdff6",
+      "includes": [
+        "aurora/app/playback/MediaFileFilters.hpp",
+        "aurora/app/playback/SubtitleLoader.hpp",
+        "aurora/domain/errors/Error.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/app/playback",
+      "subsystem": "app.playback",
+      "symbols": []
+    },
+    "src/app/playback/PlaybackService.cpp": {
+      "blob": "0ff66d7559ea24cf",
+      "includes": [
+        "aurora/app/playback/PlaybackService.hpp"
+      ],
+      "kind": "source",
+      "purpose": "Defines EngineCallScope",
+      "subsystem": "app.playback",
+      "symbols": [
+        "EngineCallScope"
+      ]
+    },
+    "src/app/playback/ResumePolicy.cpp": {
+      "blob": "62fefce775fa8236",
+      "includes": [
+        "aurora/app/playback/ResumePolicy.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/app/playback",
+      "subsystem": "app.playback",
+      "symbols": []
+    },
+    "src/app/playback/SeekBarModel.cpp": {
+      "blob": "dc7809275febb5d9",
+      "includes": [
+        "aurora/app/playback/SeekBarModel.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/app/playback",
+      "subsystem": "app.playback",
+      "symbols": []
+    },
+    "src/app/playback/SubtitleLoader.cpp": {
+      "blob": "ee7bc290c13079a2",
+      "includes": [
+        "aurora/app/playback/SubtitleLoader.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/app/playback",
+      "subsystem": "app.playback",
+      "symbols": []
+    },
+    "src/app/playback/include/aurora/app/playback/ActionRegistry.hpp": {
+      "blob": "9646a0fac1f4258c",
+      "includes": [
+        "aurora/app/ISettingsStore.hpp",
+        "aurora/domain/errors/Result.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines ActionContext, ActionSpec, ActionRegistry",
+      "subsystem": "app.playback",
+      "symbols": [
+        "ActionContext",
+        "ActionSpec",
+        "ActionRegistry"
+      ]
+    },
+    "src/app/playback/include/aurora/app/playback/AudioControlsModel.hpp": {
+      "blob": "b245e766e2ef2dfe",
+      "includes": [
+        "aurora/app/ISystemServices.hpp",
+        "aurora/app/playback/PlaybackService.hpp",
+        "aurora/domain/errors/Result.hpp",
+        "aurora/domain/playback/PlaybackCapabilities.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines AudioControlsModel",
+      "subsystem": "app.playback",
+      "symbols": [
+        "AudioControlsModel"
+      ]
+    },
+    "src/app/playback/include/aurora/app/playback/DropProcessor.hpp": {
+      "blob": "ae7d6e7d18a2e6f7",
+      "includes": [],
+      "kind": "header",
+      "purpose": "Defines DropLimits, DropBatchResult",
+      "subsystem": "app.playback",
+      "symbols": [
+        "DropLimits",
+        "DropBatchResult"
+      ]
+    },
+    "src/app/playback/include/aurora/app/playback/M3uPlaylistCodec.hpp": {
+      "blob": "efecbd536c181e83",
+      "includes": [
+        "aurora/domain/errors/Result.hpp",
+        "aurora/domain/media/MediaItem.hpp",
+        "aurora/domain/playlist/Playlist.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines M3uImportOptions, M3uExportOptions, M3uSkippedEntry, M3uImportSummary...",
+      "subsystem": "app.playback",
+      "symbols": [
+        "M3uImportOptions",
+        "M3uExportOptions",
+        "M3uSkippedEntry",
+        "M3uImportSummary",
+        "M3uPlaylistCodec"
+      ]
+    },
+    "src/app/playback/include/aurora/app/playback/MediaFileFilters.hpp": {
+      "blob": "7baef2b480a0f013",
+      "includes": [
+        "aurora/app/IFileOpener.hpp",
+        "aurora/domain/errors/Result.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines MediaFileKind, MediaFilterSpec",
+      "subsystem": "app.playback",
+      "symbols": [
+        "MediaFileKind",
+        "MediaFilterSpec"
+      ]
+    },
+    "src/app/playback/include/aurora/app/playback/PlaybackService.hpp": {
+      "blob": "98c44d1d81ecfa9a",
+      "includes": [
+        "aurora/app/IPlaybackService.hpp",
+        "aurora/app/ISettingsStore.hpp",
+        "aurora/app/ISystemServices.hpp",
+        "aurora/app/concurrency/IDispatcher.hpp",
+        "aurora/app/playback/SubtitleLoader.hpp",
+        "aurora/app/storage/IFileSystem.hpp",
+        "aurora/domain/logging/ILogger.hpp",
+        "aurora/domain/playback/PlaybackError.hpp",
+        "aurora/domain/playback/PlaybackStateMachine.hpp",
+        "aurora/domain/queue/PlaybackQueue.hpp",
+        "aurora/playback/IPlaybackEngine.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines IPlaybackServiceObserver, PlaybackService, PendingTrackSelection, PendingQueueAction",
+      "subsystem": "app.playback",
+      "symbols": [
+        "IPlaybackServiceObserver",
+        "PlaybackService",
+        "PendingTrackSelection",
+        "PendingQueueAction"
+      ]
+    },
+    "src/app/playback/include/aurora/app/playback/ResumePolicy.hpp": {
+      "blob": "4b04673d2674e5d0",
+      "includes": [],
+      "kind": "header",
+      "purpose": "Defines ResumeMode, ResumeDecision, ResumePolicy",
+      "subsystem": "app.playback",
+      "symbols": [
+        "ResumeMode",
+        "ResumeDecision",
+        "ResumePolicy"
+      ]
+    },
+    "src/app/playback/include/aurora/app/playback/SeekBarModel.hpp": {
+      "blob": "f1fbd2d18de10f7f",
+      "includes": [
+        "aurora/app/IPlaybackService.hpp",
+        "aurora/app/ISystemServices.hpp",
+        "aurora/domain/playback/PlaybackPosition.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines SeekBarModel",
+      "subsystem": "app.playback",
+      "symbols": [
+        "SeekBarModel"
+      ]
+    },
+    "src/app/playback/include/aurora/app/playback/SubtitleLoader.hpp": {
+      "blob": "41156da20a2ab54c",
+      "includes": [],
+      "kind": "header",
+      "purpose": "Defines SubtitleEncoding, SubtitleEncodingResult",
+      "subsystem": "app.playback",
+      "symbols": [
+        "SubtitleEncoding",
+        "SubtitleEncodingResult"
+      ]
+    },
+    "src/app/qt/QtDispatcher.cpp": {
+      "blob": "90cd30dd12992174",
+      "includes": [],
+      "kind": "source",
+      "purpose": "C++ source in src/app/qt",
+      "subsystem": "app.qt",
+      "symbols": []
+    },
+    "src/app/qt/QtDispatcher.hpp": {
+      "blob": "7f8f2d409dad3092",
+      "includes": [
+        "aurora/app/concurrency/IDispatcher.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines QtDispatcher",
+      "subsystem": "app.qt",
+      "symbols": [
+        "QtDispatcher"
+      ]
+    },
+    "src/app/qt/QtSingleInstanceChannel.cpp": {
+      "blob": "292615c3a7820d07",
+      "includes": [
+        "aurora/app/qt/QtSingleInstanceChannel.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/app/qt",
+      "subsystem": "app.qt",
+      "symbols": []
+    },
+    "src/app/qt/include/aurora/app/qt/QtSingleInstanceChannel.hpp": {
+      "blob": "b7fedcae904b1144",
+      "includes": [
+        "aurora/app/SingleInstanceGuard.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines QtSingleInstanceChannel",
+      "subsystem": "app.qt",
+      "symbols": [
+        "QtSingleInstanceChannel"
+      ]
+    },
+    "src/app/storage/JsonSettingsStore.cpp": {
+      "blob": "c349d8a1f3cbba95",
+      "includes": [
+        "aurora/app/storage/JsonSettingsStore.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/app/storage",
+      "subsystem": "app.storage",
+      "symbols": []
+    },
+    "src/app/storage/RecentMediaStore.cpp": {
+      "blob": "9b8fd902f2318586",
+      "includes": [
+        "aurora/app/storage/RecentMediaStore.hpp",
+        "aurora/domain/errors/ErrorCode.hpp",
+        "aurora/domain/media/MediaLocator.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/app/storage",
+      "subsystem": "app.storage",
+      "symbols": []
+    },
+    "src/app/storage/StdFileSystem.cpp": {
+      "blob": "13a1927d6fb0b35a",
+      "includes": [
+        "aurora/app/storage/StdFileSystem.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/app/storage",
+      "subsystem": "app.storage",
+      "symbols": []
+    },
+    "src/domain/BuildInfo.cpp": {
+      "blob": "814ebc9a46b9b709",
+      "includes": [
+        "aurora/domain/BuildInfo.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/domain",
+      "subsystem": "domain",
+      "symbols": []
+    },
+    "src/domain/errors/Error.cpp": {
+      "blob": "12220f985c443ebd",
+      "includes": [
+        "aurora/domain/errors/Error.hpp",
+        "aurora/domain/errors/Redaction.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/domain/errors",
+      "subsystem": "domain.errors",
+      "symbols": []
+    },
+    "src/domain/errors/Redaction.cpp": {
+      "blob": "f4f3482f1a42fc2b",
+      "includes": [
+        "aurora/domain/errors/Redaction.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/domain/errors",
+      "subsystem": "domain.errors",
+      "symbols": []
+    },
+    "src/domain/include/aurora/domain/BuildInfo.hpp": {
+      "blob": "c2631e6d4df022fb",
+      "includes": [],
+      "kind": "header",
+      "purpose": "Defines BuildInfo",
+      "subsystem": "domain",
+      "symbols": [
+        "BuildInfo"
+      ]
+    },
+    "src/domain/include/aurora/domain/errors/Error.hpp": {
+      "blob": "7c4be631b4cfe0cb",
+      "includes": [
+        "aurora/domain/errors/ErrorCode.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines Error",
+      "subsystem": "domain",
+      "symbols": [
+        "Error"
+      ]
+    },
+    "src/domain/include/aurora/domain/errors/ErrorCode.hpp": {
+      "blob": "9f67836120a2a9f4",
+      "includes": [],
+      "kind": "header",
+      "purpose": "Defines ErrorCategory, ErrorCode",
+      "subsystem": "domain",
+      "symbols": [
+        "ErrorCategory",
+        "ErrorCode"
+      ]
+    },
+    "src/domain/include/aurora/domain/errors/Redaction.hpp": {
+      "blob": "110bb124f0f568ef",
+      "includes": [],
+      "kind": "header",
+      "purpose": "C++ header in src/domain/include/aurora/domain/errors",
+      "subsystem": "domain",
+      "symbols": []
+    },
+    "src/domain/include/aurora/domain/errors/Result.hpp": {
+      "blob": "4f52cfaaa692bf65",
+      "includes": [
+        "aurora/domain/errors/Error.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines Result",
+      "subsystem": "domain",
+      "symbols": [
+        "Result"
+      ]
+    },
+    "src/domain/include/aurora/domain/logging/ILogger.hpp": {
+      "blob": "6be6161bacabe538",
+      "includes": [
+        "aurora/domain/logging/Sensitive.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines LogLevel, LogField, LogRecord, ILogger",
+      "subsystem": "domain",
+      "symbols": [
+        "LogLevel",
+        "LogField",
+        "LogRecord",
+        "ILogger"
+      ]
+    },
+    "src/domain/include/aurora/domain/logging/LogSinks.hpp": {
+      "blob": "c9ed9173f925903f",
+      "includes": [
+        "aurora/domain/logging/ILogger.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines NullLogger, InMemoryLogger, ConsoleLogger",
+      "subsystem": "domain",
+      "symbols": [
+        "NullLogger",
+        "InMemoryLogger",
+        "ConsoleLogger"
+      ]
+    },
+    "src/domain/include/aurora/domain/logging/Sensitive.hpp": {
+      "blob": "f5bcd3867b233d6c",
+      "includes": [],
+      "kind": "header",
+      "purpose": "Defines Sensitive, IsSensitive",
+      "subsystem": "domain",
+      "symbols": [
+        "Sensitive",
+        "IsSensitive"
+      ]
+    },
+    "src/domain/include/aurora/domain/media/MediaItem.hpp": {
+      "blob": "824c9e9c4b71e66e",
+      "includes": [
+        "aurora/domain/errors/Result.hpp",
+        "aurora/domain/media/MediaLocator.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines MediaItem",
+      "subsystem": "domain",
+      "symbols": [
+        "MediaItem"
+      ]
+    },
+    "src/domain/include/aurora/domain/media/MediaLocator.hpp": {
+      "blob": "0ff83876f8367909",
+      "includes": [
+        "aurora/domain/errors/Result.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines LocatorKind, LocalPath, ContentUri, NetworkUrl...",
+      "subsystem": "domain",
+      "symbols": [
+        "LocatorKind",
+        "LocalPath",
+        "ContentUri",
+        "NetworkUrl",
+        "MediaLocator"
+      ]
+    },
+    "src/domain/include/aurora/domain/media/MediaMetadata.hpp": {
+      "blob": "4f6cab5ed9570d3c",
+      "includes": [
+        "aurora/domain/errors/Result.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines StreamSummary, ChapterPlaceholder, MediaMetadata",
+      "subsystem": "domain",
+      "symbols": [
+        "StreamSummary",
+        "ChapterPlaceholder",
+        "MediaMetadata"
+      ]
+    },
+    "src/domain/include/aurora/domain/playback/PlaybackCapabilities.hpp": {
+      "blob": "c7e0da9257f11982",
+      "includes": [],
+      "kind": "header",
+      "purpose": "Defines PlaybackCapability, PlaybackCapabilities",
+      "subsystem": "domain",
+      "symbols": [
+        "PlaybackCapability",
+        "PlaybackCapabilities"
+      ]
+    },
+    "src/domain/include/aurora/domain/playback/PlaybackError.hpp": {
+      "blob": "b48f9635b2d0c50f",
+      "includes": [
+        "aurora/domain/errors/Error.hpp",
+        "aurora/domain/media/MediaLocator.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines PlaybackError",
+      "subsystem": "domain",
+      "symbols": [
+        "PlaybackError"
+      ]
+    },
+    "src/domain/include/aurora/domain/playback/PlaybackPosition.hpp": {
+      "blob": "51d0825252c6bde7",
+      "includes": [],
+      "kind": "header",
+      "purpose": "Defines PlaybackPosition",
+      "subsystem": "domain",
+      "symbols": [
+        "PlaybackPosition"
+      ]
+    },
+    "src/domain/include/aurora/domain/playback/PlaybackState.hpp": {
+      "blob": "fef36e9b1ee70456",
+      "includes": [],
+      "kind": "header",
+      "purpose": "Defines PlaybackState",
+      "subsystem": "domain",
+      "symbols": [
+        "PlaybackState"
+      ]
+    },
+    "src/domain/include/aurora/domain/playback/PlaybackStateMachine.hpp": {
+      "blob": "28cf48f825d53825",
+      "includes": [
+        "aurora/domain/errors/Result.hpp",
+        "aurora/domain/playback/PlaybackState.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines PlaybackEvent, Transition, TransitionRule, PlaybackStateMachine",
+      "subsystem": "domain",
+      "symbols": [
+        "PlaybackEvent",
+        "Transition",
+        "TransitionRule",
+        "PlaybackStateMachine"
+      ]
+    },
+    "src/domain/include/aurora/domain/playback/TrackInfo.hpp": {
+      "blob": "de5a527b314373ec",
+      "includes": [],
+      "kind": "header",
+      "purpose": "Defines TrackKind, TrackInfo",
+      "subsystem": "domain",
+      "symbols": [
+        "TrackKind",
+        "TrackInfo"
+      ]
+    },
+    "src/domain/include/aurora/domain/playlist/Playlist.hpp": {
+      "blob": "29860fc102b8f4a9",
+      "includes": [
+        "aurora/domain/errors/Result.hpp",
+        "aurora/domain/media/MediaItem.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines PlaylistLimits, PlaylistEntry, Playlist",
+      "subsystem": "domain",
+      "symbols": [
+        "PlaylistLimits",
+        "PlaylistEntry",
+        "Playlist"
+      ]
+    },
+    "src/domain/include/aurora/domain/playlist/PlaylistSerializer.hpp": {
+      "blob": "801671db54167bc4",
+      "includes": [
+        "aurora/domain/errors/Result.hpp",
+        "aurora/domain/playlist/Playlist.hpp"
+      ],
+      "kind": "header",
+      "purpose": "C++ header in src/domain/include/aurora/domain/playlist",
+      "subsystem": "domain",
+      "symbols": []
+    },
+    "src/domain/include/aurora/domain/queue/PlaybackQueue.hpp": {
+      "blob": "65680b2415c212c5",
+      "includes": [
+        "aurora/domain/errors/Result.hpp",
+        "aurora/domain/media/MediaItem.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines RepeatMode, QueueEntry, IQueueObserver, PlaybackQueue",
+      "subsystem": "domain",
+      "symbols": [
+        "RepeatMode",
+        "QueueEntry",
+        "IQueueObserver",
+        "PlaybackQueue"
+      ]
+    },
+    "src/domain/include/aurora/domain/settings/Settings.hpp": {
+      "blob": "d27e04f7ed4067f3",
+      "includes": [],
+      "kind": "header",
+      "purpose": "Defines ThemeMode, PlaybackSettings, UiSettings, PrivacySettings...",
+      "subsystem": "domain",
+      "symbols": [
+        "ThemeMode",
+        "PlaybackSettings",
+        "UiSettings",
+        "PrivacySettings",
+        "LibrarySettings",
+        "SettingsLoadResult",
+        "SettingsData",
+        "Settings"
+      ]
+    },
+    "src/domain/logging/LogSinks.cpp": {
+      "blob": "f3f3377f4cd59e16",
+      "includes": [
+        "aurora/domain/logging/LogSinks.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/domain/logging",
+      "subsystem": "domain.logging",
+      "symbols": []
+    },
+    "src/domain/media/MediaItem.cpp": {
+      "blob": "a8a709066c03f731",
+      "includes": [
+        "aurora/domain/media/MediaItem.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/domain/media",
+      "subsystem": "domain.media",
+      "symbols": []
+    },
+    "src/domain/media/MediaLocator.cpp": {
+      "blob": "21bf2569fc2afa75",
+      "includes": [
+        "aurora/domain/media/MediaLocator.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/domain/media",
+      "subsystem": "domain.media",
+      "symbols": []
+    },
+    "src/domain/media/MediaMetadata.cpp": {
+      "blob": "87ccbb26e251bb97",
+      "includes": [
+        "aurora/domain/media/MediaMetadata.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/domain/media",
+      "subsystem": "domain.media",
+      "symbols": []
+    },
+    "src/domain/playback/PlaybackPosition.cpp": {
+      "blob": "dcb55e1d985b5b15",
+      "includes": [
+        "aurora/domain/playback/PlaybackPosition.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/domain/playback",
+      "subsystem": "domain.playback",
+      "symbols": []
+    },
+    "src/domain/playback/PlaybackStateMachine.cpp": {
+      "blob": "1184e8794f01227d",
+      "includes": [
+        "aurora/domain/playback/PlaybackStateMachine.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/domain/playback",
+      "subsystem": "domain.playback",
+      "symbols": []
+    },
+    "src/domain/playback/TrackInfo.cpp": {
+      "blob": "51e5a0e475c06862",
+      "includes": [
+        "aurora/domain/playback/TrackInfo.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/domain/playback",
+      "subsystem": "domain.playback",
+      "symbols": []
+    },
+    "src/domain/playlist/Playlist.cpp": {
+      "blob": "3a4a31cb95da8046",
+      "includes": [
+        "aurora/domain/playlist/Playlist.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/domain/playlist",
+      "subsystem": "domain.playlist",
+      "symbols": []
+    },
+    "src/domain/playlist/PlaylistSerializer.cpp": {
+      "blob": "6fac5b9fe0fc7e1a",
+      "includes": [
+        "aurora/domain/playlist/PlaylistSerializer.hpp"
+      ],
+      "kind": "source",
+      "purpose": "Defines JsonValue, JsonParser",
+      "subsystem": "domain.playlist",
+      "symbols": [
+        "JsonValue",
+        "JsonParser"
+      ]
+    },
+    "src/domain/queue/PlaybackQueue.cpp": {
+      "blob": "e77fad28207baa1d",
+      "includes": [
+        "aurora/domain/queue/PlaybackQueue.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/domain/queue",
+      "subsystem": "domain.queue",
+      "symbols": []
+    },
+    "src/domain/settings/Settings.cpp": {
+      "blob": "ef272591aa0f675a",
+      "includes": [
+        "aurora/domain/settings/Settings.hpp"
+      ],
+      "kind": "source",
+      "purpose": "Defines JsonVal, MiniJsonParser",
+      "subsystem": "domain.settings",
+      "symbols": [
+        "JsonVal",
+        "MiniJsonParser"
+      ]
+    },
+    "src/persistence/README.md": {
+      "blob": "99af68ca339e5346",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "src/persistence/",
+      "subsystem": "persistence.README.md",
+      "symbols": []
+    },
+    "src/platform/AndroidAudioFocus.cpp": {
+      "blob": "0c9e68300018da5c",
+      "includes": [
+        "aurora/platform/AndroidAudioFocus.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/platform",
+      "subsystem": "platform",
+      "symbols": []
+    },
+    "src/platform/AndroidIntentSanitizer.cpp": {
+      "blob": "8d85bf51993ea51b",
+      "includes": [
+        "aurora/platform/AndroidIntentSanitizer.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/platform",
+      "subsystem": "platform",
+      "symbols": []
+    },
+    "src/platform/AndroidLifecycle.cpp": {
+      "blob": "5897ff42b82695f3",
+      "includes": [
+        "aurora/platform/AndroidLifecycle.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/platform",
+      "subsystem": "platform",
+      "symbols": []
+    },
+    "src/platform/AndroidMediaSession.cpp": {
+      "blob": "bc08e28766ff37aa",
+      "includes": [
+        "aurora/platform/AndroidMediaSession.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/platform",
+      "subsystem": "platform",
+      "symbols": []
+    },
+    "src/platform/AndroidPipController.cpp": {
+      "blob": "1edc469add3258aa",
+      "includes": [
+        "aurora/platform/AndroidPipController.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/platform",
+      "subsystem": "platform",
+      "symbols": []
+    },
+    "src/platform/AndroidSaf.cpp": {
+      "blob": "7175d48fdac23e2e",
+      "includes": [
+        "aurora/platform/AndroidSaf.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/platform",
+      "subsystem": "platform",
+      "symbols": []
+    },
+    "src/platform/AndroidSurfaceController.cpp": {
+      "blob": "e024795266b49f92",
+      "includes": [
+        "aurora/platform/AndroidSurfaceController.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/platform",
+      "subsystem": "platform",
+      "symbols": []
+    },
+    "src/platform/LinuxPortalAdapter.cpp": {
+      "blob": "ecdb1a8204aac216",
+      "includes": [
+        "aurora/platform/LinuxPortalAdapter.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/platform",
+      "subsystem": "platform",
+      "symbols": []
+    },
+    "src/platform/MacosBookmarks.cpp": {
+      "blob": "5b2bc69678337c4d",
+      "includes": [
+        "aurora/platform/MacosBookmarks.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/platform",
+      "subsystem": "platform",
+      "symbols": []
+    },
+    "src/platform/QtFileOpener.cpp": {
+      "blob": "d59b2bcaa8230037",
+      "includes": [
+        "aurora/platform/QtFileOpener.hpp",
+        "aurora/app/playback/MediaFileFilters.hpp",
+        "aurora/domain/errors/Error.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/platform",
+      "subsystem": "platform",
+      "symbols": []
+    },
+    "src/platform/README.md": {
+      "blob": "9f1b0bc182b99b9b",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "src/platform/",
+      "subsystem": "platform.README.md",
+      "symbols": []
+    },
+    "src/platform/WindowsShellIntegration.cpp": {
+      "blob": "663efd9be787e2b3",
+      "includes": [
+        "aurora/platform/WindowsShellIntegration.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/platform",
+      "subsystem": "platform",
+      "symbols": []
+    },
+    "src/platform/include/aurora/platform/AndroidAudioFocus.hpp": {
+      "blob": "d34c47e256666809",
+      "includes": [],
+      "kind": "header",
+      "purpose": "Defines AudioFocusEvent, AudioFocusDecision, AudioFocusMapper",
+      "subsystem": "platform",
+      "symbols": [
+        "AudioFocusEvent",
+        "AudioFocusDecision",
+        "AudioFocusMapper"
+      ]
+    },
+    "src/platform/include/aurora/platform/AndroidIntentSanitizer.hpp": {
+      "blob": "d76b2dcc32a36e8d",
+      "includes": [],
+      "kind": "header",
+      "purpose": "Defines AndroidIntentAction, IncomingIntentInput, SanitizedIntentResult, AndroidIntentSanitizer",
+      "subsystem": "platform",
+      "symbols": [
+        "AndroidIntentAction",
+        "IncomingIntentInput",
+        "SanitizedIntentResult",
+        "AndroidIntentSanitizer"
+      ]
+    },
+    "src/platform/include/aurora/platform/AndroidLifecycle.hpp": {
+      "blob": "aed2f44cbf90605e",
+      "includes": [],
+      "kind": "header",
+      "purpose": "Defines AndroidLifecycleEvent, OrientationPolicy, BackgroundVideoPolicy, SystemInsets...",
+      "subsystem": "platform",
+      "symbols": [
+        "AndroidLifecycleEvent",
+        "OrientationPolicy",
+        "BackgroundVideoPolicy",
+        "SystemInsets",
+        "AndroidLifecycleActions",
+        "AndroidLifecycleMapper"
+      ]
+    },
+    "src/platform/include/aurora/platform/AndroidMediaSession.hpp": {
+      "blob": "336d126576377678",
+      "includes": [],
+      "kind": "header",
+      "purpose": "Defines MediaSessionMetadata, BackgroundAudioPolicy, MediaServiceDecision, MediaSessionPolicy",
+      "subsystem": "platform",
+      "symbols": [
+        "MediaSessionMetadata",
+        "BackgroundAudioPolicy",
+        "MediaServiceDecision",
+        "MediaSessionPolicy"
+      ]
+    },
+    "src/platform/include/aurora/platform/AndroidPipController.hpp": {
+      "blob": "88f659775770f7d9",
+      "includes": [],
+      "kind": "header",
+      "purpose": "Defines PipRequestState, PipDecision, AndroidPipController",
+      "subsystem": "platform",
+      "symbols": [
+        "PipRequestState",
+        "PipDecision",
+        "AndroidPipController"
+      ]
+    },
+    "src/platform/include/aurora/platform/AndroidSaf.hpp": {
+      "blob": "ab64badf13a87c08",
+      "includes": [],
+      "kind": "header",
+      "purpose": "Defines SafDocumentMetadata, SafUriStatus, SafResolutionResult, SafUriValidator",
+      "subsystem": "platform",
+      "symbols": [
+        "SafDocumentMetadata",
+        "SafUriStatus",
+        "SafResolutionResult",
+        "SafUriValidator"
+      ]
+    },
+    "src/platform/include/aurora/platform/AndroidSurfaceController.hpp": {
+      "blob": "24fd871b2e049a4c",
+      "includes": [],
+      "kind": "header",
+      "purpose": "Defines AndroidSurfaceMetrics, AndroidSurfaceDecision, AndroidSurfaceController",
+      "subsystem": "platform",
+      "symbols": [
+        "AndroidSurfaceMetrics",
+        "AndroidSurfaceDecision",
+        "AndroidSurfaceController"
+      ]
+    },
+    "src/platform/include/aurora/platform/LinuxPortalAdapter.hpp": {
+      "blob": "a40ba446c24c4145",
+      "includes": [],
+      "kind": "header",
+      "purpose": "Defines LinuxPortalPathPolicy, LinuxPortalInhibitor",
+      "subsystem": "platform",
+      "symbols": [
+        "LinuxPortalPathPolicy",
+        "LinuxPortalInhibitor"
+      ]
+    },
+    "src/platform/include/aurora/platform/MacosBookmarks.hpp": {
+      "blob": "eb89b17d0d1bcee6",
+      "includes": [],
+      "kind": "header",
+      "purpose": "Defines BookmarkResolveStatus, BookmarkResolveResult, IMacosBookmarkBackend, ScopedBookmarkAccess...",
+      "subsystem": "platform",
+      "symbols": [
+        "BookmarkResolveStatus",
+        "BookmarkResolveResult",
+        "IMacosBookmarkBackend",
+        "ScopedBookmarkAccess",
+        "MacosBookmarkManager"
+      ]
+    },
+    "src/platform/include/aurora/platform/QtFileOpener.hpp": {
+      "blob": "0f1ca72a6e483078",
+      "includes": [
+        "aurora/app/IFileOpener.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines QtFileOpener",
+      "subsystem": "platform",
+      "symbols": [
+        "QtFileOpener"
+      ]
+    },
+    "src/platform/include/aurora/platform/WindowsShellIntegration.hpp": {
+      "blob": "51fc048f6f9c4fd9",
+      "includes": [],
+      "kind": "header",
+      "purpose": "Defines WinRegistryEntry, MediaMetadataSummary, ISystemMediaControls, NullSystemMediaControls...",
+      "subsystem": "platform",
+      "symbols": [
+        "WinRegistryEntry",
+        "MediaMetadataSummary",
+        "ISystemMediaControls",
+        "NullSystemMediaControls",
+        "WinPathNormalizer",
+        "WindowsAssociationBuilder",
+        "WindowsJumpListPolicy",
+        "WindowsSleepInhibitor"
+      ]
+    },
+    "src/platform/macos/MacosSecurityBookmarkBridge.mm": {
+      "blob": "f1a14d84a76ebd85",
+      "includes": [
+        "aurora/platform/MacosBookmarks.hpp"
+      ],
+      "kind": "source",
+      "purpose": "Defines MacosSecurityBookmarkBridge",
+      "subsystem": "platform.macos",
+      "symbols": [
+        "MacosSecurityBookmarkBridge"
+      ]
+    },
+    "src/playback/interface/include/aurora/playback/EngineEvents.hpp": {
+      "blob": "6a77a407094d6a7e",
+      "includes": [
+        "aurora/domain/playback/PlaybackError.hpp",
+        "aurora/domain/playback/PlaybackPosition.hpp",
+        "aurora/domain/playback/PlaybackState.hpp",
+        "aurora/domain/playback/TrackInfo.hpp",
+        "aurora/playback/EngineTypes.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines EndOfFileReason, StateChanged, PositionChanged, DurationChanged...",
+      "subsystem": "playback.interface",
+      "symbols": [
+        "EndOfFileReason",
+        "StateChanged",
+        "PositionChanged",
+        "DurationChanged",
+        "TracksChanged",
+        "EndOfFile",
+        "Error",
+        "PropertyChanged",
+        "BufferingChanged",
+        "IEngineEventListener"
+      ]
+    },
+    "src/playback/interface/include/aurora/playback/EngineTypes.hpp": {
+      "blob": "6e549f697a8b5e55",
+      "includes": [],
+      "kind": "header",
+      "purpose": "Defines LoadOptions, SeekMode, SeekPrecision, SeekRequest",
+      "subsystem": "playback.interface",
+      "symbols": [
+        "LoadOptions",
+        "SeekMode",
+        "SeekPrecision",
+        "SeekRequest"
+      ]
+    },
+    "src/playback/interface/include/aurora/playback/IPlaybackEngine.hpp": {
+      "blob": "dcd7c1e53c35ad14",
+      "includes": [
+        "aurora/domain/errors/Result.hpp",
+        "aurora/domain/media/MediaLocator.hpp",
+        "aurora/domain/playback/PlaybackCapabilities.hpp",
+        "aurora/domain/playback/TrackInfo.hpp",
+        "aurora/playback/EngineEvents.hpp",
+        "aurora/playback/EngineTypes.hpp",
+        "aurora/playback/IVideoRenderer.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines IPlaybackEngine",
+      "subsystem": "playback.interface",
+      "symbols": [
+        "IPlaybackEngine"
+      ]
+    },
+    "src/playback/interface/include/aurora/playback/IVideoRenderer.hpp": {
+      "blob": "b24133f7d1f5b878",
+      "includes": [
+        "aurora/domain/errors/Result.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines OpenGLInitParams, RenderTargetFbo, RenderResourceCounters, IVideoRenderer",
+      "subsystem": "playback.interface",
+      "symbols": [
+        "OpenGLInitParams",
+        "RenderTargetFbo",
+        "RenderResourceCounters",
+        "IVideoRenderer"
+      ]
+    },
+    "src/playback/mpv/CMakeLists.txt": {
+      "blob": "e15220e85481c6d0",
+      "includes": [],
+      "kind": "build",
+      "purpose": "CMake build definitions (aurora_mpv, mpv_link_test, playback.mpv_link, aurora_mpv_tests)",
+      "subsystem": "playback.mpv",
+      "symbols": [
+        "aurora_mpv",
+        "mpv_link_test",
+        "playback.mpv_link",
+        "aurora_mpv_tests",
+        "playback.mpv_lifecycle",
+        "playback.mpv_contract",
+        "playback.mpv_contract_fault_injection",
+        "aurora_mpv_integration_tests",
+        "playback.mpv_integration",
+        "playback.mpv_wait_fault_injection"
+      ]
+    },
+    "src/playback/mpv/MpvEngine.cpp": {
+      "blob": "e84da837f3352f1a",
+      "includes": [
+        "aurora/playback/mpv/MpvEngine.hpp",
+        "aurora/domain/logging/LogSinks.hpp"
+      ],
+      "kind": "source",
+      "purpose": "Defines LibMpvPropertyBackend, MpvEngine, ListenerState",
+      "subsystem": "playback.mpv",
+      "symbols": [
+        "LibMpvPropertyBackend",
+        "MpvEngine",
+        "ListenerState"
+      ]
+    },
+    "src/playback/mpv/MpvError.cpp": {
+      "blob": "5676734ff029bf2c",
+      "includes": [
+        "aurora/domain/errors/Redaction.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/playback/mpv",
+      "subsystem": "playback.mpv",
+      "symbols": []
+    },
+    "src/playback/mpv/MpvError.hpp": {
+      "blob": "482676c946b35330",
+      "includes": [
+        "aurora/domain/errors/Error.hpp"
+      ],
+      "kind": "header",
+      "purpose": "C++ header in src/playback/mpv",
+      "subsystem": "playback.mpv",
+      "symbols": []
+    },
+    "src/playback/mpv/MpvEventMapper.cpp": {
+      "blob": "b039153f989ad0e7",
+      "includes": [
+        "aurora/domain/errors/Redaction.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/playback/mpv",
+      "subsystem": "playback.mpv",
+      "symbols": []
+    },
+    "src/playback/mpv/MpvEventMapper.hpp": {
+      "blob": "126901f394997424",
+      "includes": [
+        "aurora/domain/logging/ILogger.hpp",
+        "aurora/playback/EngineEvents.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines MpvRawEventType, MpvEndFileReason, MpvEndFileErrorKind, MpvEventSnapshot...",
+      "subsystem": "playback.mpv",
+      "symbols": [
+        "MpvRawEventType",
+        "MpvEndFileReason",
+        "MpvEndFileErrorKind",
+        "MpvEventSnapshot",
+        "MpvMapperContext"
+      ]
+    },
+    "src/playback/mpv/MpvEventPump.cpp": {
+      "blob": "a215674d615b330b",
+      "includes": [],
+      "kind": "source",
+      "purpose": "C++ source in src/playback/mpv",
+      "subsystem": "playback.mpv",
+      "symbols": []
+    },
+    "src/playback/mpv/MpvEventPump.hpp": {
+      "blob": "ea2d33d739f98145",
+      "includes": [],
+      "kind": "header",
+      "purpose": "Defines RawEventKind, RawMpvEvent, CoalescingEventQueue, MpvEventPump",
+      "subsystem": "playback.mpv",
+      "symbols": [
+        "RawEventKind",
+        "RawMpvEvent",
+        "CoalescingEventQueue",
+        "MpvEventPump"
+      ]
+    },
+    "src/playback/mpv/MpvHandle.hpp": {
+      "blob": "f53a9affe701c23f",
+      "includes": [],
+      "kind": "header",
+      "purpose": "Defines MpvHandle",
+      "subsystem": "playback.mpv",
+      "symbols": [
+        "MpvHandle"
+      ]
+    },
+    "src/playback/mpv/MpvPropertyTable.cpp": {
+      "blob": "21b649cd711240f4",
+      "includes": [],
+      "kind": "source",
+      "purpose": "C++ source in src/playback/mpv",
+      "subsystem": "playback.mpv",
+      "symbols": []
+    },
+    "src/playback/mpv/MpvPropertyTable.hpp": {
+      "blob": "955bab05e4bb5872",
+      "includes": [
+        "aurora/domain/logging/ILogger.hpp",
+        "aurora/domain/playback/PlaybackCapabilities.hpp",
+        "aurora/domain/playback/TrackInfo.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines MpvPropertyFormat, MpvCoalescingPolicy, ObservedPropertySpec, IMpvPropertyBackend...",
+      "subsystem": "playback.mpv",
+      "symbols": [
+        "MpvPropertyFormat",
+        "MpvCoalescingPolicy",
+        "ObservedPropertySpec",
+        "IMpvPropertyBackend",
+        "MpvNodeTrack",
+        "MpvObservationSession",
+        "MpvTrackPropertyAssignment"
+      ]
+    },
+    "src/playback/mpv/MpvVideoRenderer.cpp": {
+      "blob": "6511423bd548997a",
+      "includes": [],
+      "kind": "source",
+      "purpose": "C++ source in src/playback/mpv",
+      "subsystem": "playback.mpv",
+      "symbols": []
+    },
+    "src/playback/mpv/MpvVideoRenderer.hpp": {
+      "blob": "2fe917da73e5f9af",
+      "includes": [
+        "aurora/playback/IVideoRenderer.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines MpvVideoRenderer",
+      "subsystem": "playback.mpv",
+      "symbols": [
+        "MpvVideoRenderer"
+      ]
+    },
+    "src/playback/mpv/README.md": {
+      "blob": "5deff7a80d51d160",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "src/playback/mpv/",
+      "subsystem": "playback.mpv",
+      "symbols": []
+    },
+    "src/playback/mpv/include/aurora/playback/mpv/MpvEngine.hpp": {
+      "blob": "57388afe1618d59f",
+      "includes": [
+        "aurora/playback/IPlaybackEngine.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines MpvEngineConfig, MpvEngine",
+      "subsystem": "playback.mpv",
+      "symbols": [
+        "MpvEngineConfig",
+        "MpvEngine"
+      ]
+    },
+    "src/playback/mpv/mpv_link_test.cpp": {
+      "blob": "2f61138b3c9112e9",
+      "includes": [],
+      "kind": "source",
+      "purpose": "C++ source in src/playback/mpv",
+      "subsystem": "playback.mpv",
+      "symbols": []
+    },
+    "src/ui/README.md": {
+      "blob": "1339586ec81c5508",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "src/ui/",
+      "subsystem": "ui.README.md",
+      "symbols": []
+    },
+    "src/ui/bridge/AppViewModel.cpp": {
+      "blob": "58fe0f32247a3832",
+      "includes": [
+        "aurora/ui/bridge/AppViewModel.hpp",
+        "aurora/domain/BuildInfo.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/ui/bridge",
+      "subsystem": "ui.bridge",
+      "symbols": []
+    },
+    "src/ui/bridge/ErrorFeedback.cpp": {
+      "blob": "e1e709e77b59a469",
+      "includes": [
+        "aurora/ui/bridge/ErrorFeedback.hpp"
+      ],
+      "kind": "source",
+      "purpose": "Defines MappingEntry",
+      "subsystem": "ui.bridge",
+      "symbols": [
+        "MappingEntry"
+      ]
+    },
+    "src/ui/bridge/GestureArbiter.cpp": {
+      "blob": "57946a34a2298d43",
+      "includes": [
+        "aurora/ui/bridge/GestureArbiter.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/ui/bridge",
+      "subsystem": "ui.bridge",
+      "symbols": []
+    },
+    "src/ui/bridge/PlaybackViewModel.cpp": {
+      "blob": "9c0f12244266fdcb",
+      "includes": [
+        "aurora/ui/bridge/PlaybackViewModel.hpp",
+        "aurora/app/playback/MediaFileFilters.hpp",
+        "aurora/domain/media/MediaItem.hpp",
+        "aurora/domain/media/MediaLocator.hpp"
+      ],
+      "kind": "source",
+      "purpose": "Defines SteadySystemClock",
+      "subsystem": "ui.bridge",
+      "symbols": [
+        "SteadySystemClock"
+      ]
+    },
+    "src/ui/bridge/PreferencesViewModel.cpp": {
+      "blob": "0015780afa85a37a",
+      "includes": [
+        "aurora/ui/bridge/PreferencesViewModel.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/ui/bridge",
+      "subsystem": "ui.bridge",
+      "symbols": []
+    },
+    "src/ui/bridge/QueueListModel.cpp": {
+      "blob": "04c5445b8562f38e",
+      "includes": [
+        "aurora/ui/bridge/QueueListModel.hpp",
+        "aurora/app/playback/SeekBarModel.hpp",
+        "aurora/domain/media/MediaLocator.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/ui/bridge",
+      "subsystem": "ui.bridge",
+      "symbols": []
+    },
+    "src/ui/bridge/ShortcutController.cpp": {
+      "blob": "66279f7941c53690",
+      "includes": [
+        "aurora/ui/bridge/ShortcutController.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/ui/bridge",
+      "subsystem": "ui.bridge",
+      "symbols": []
+    },
+    "src/ui/bridge/Theme.cpp": {
+      "blob": "0125fd464970295c",
+      "includes": [
+        "aurora/ui/bridge/Theme.hpp",
+        "aurora/ui/bridge/DesignTokensData.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/ui/bridge",
+      "subsystem": "ui.bridge",
+      "symbols": []
+    },
+    "src/ui/bridge/VideoSurface.cpp": {
+      "blob": "d064c21a43e40c66",
+      "includes": [
+        "aurora/ui/bridge/VideoSurface.hpp"
+      ],
+      "kind": "source",
+      "purpose": "Defines VideoSurfaceRenderer",
+      "subsystem": "ui.bridge",
+      "symbols": [
+        "VideoSurfaceRenderer"
+      ]
+    },
+    "src/ui/bridge/WindowGeometry.cpp": {
+      "blob": "fbfa085476bf8ea5",
+      "includes": [
+        "aurora/ui/bridge/WindowGeometry.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/ui/bridge",
+      "subsystem": "ui.bridge",
+      "symbols": []
+    },
+    "src/ui/bridge/include/aurora/ui/bridge/AppViewModel.hpp": {
+      "blob": "e64f6930e1e41ab2",
+      "includes": [
+        "aurora/app/concurrency/ThreadAffinity.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines AppViewModel",
+      "subsystem": "ui.bridge",
+      "symbols": [
+        "AppViewModel"
+      ]
+    },
+    "src/ui/bridge/include/aurora/ui/bridge/ErrorFeedback.hpp": {
+      "blob": "9e48ac684337a7f3",
+      "includes": [
+        "aurora/app/ISystemServices.hpp",
+        "aurora/domain/errors/Error.hpp",
+        "aurora/domain/errors/ErrorCode.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines FeedbackSeverity, RecoveryAction, ErrorPresentation, ErrorFeedbackMapper...",
+      "subsystem": "ui.bridge",
+      "symbols": [
+        "FeedbackSeverity",
+        "RecoveryAction",
+        "ErrorPresentation",
+        "ErrorFeedbackMapper",
+        "ErrorFeedbackController"
+      ]
+    },
+    "src/ui/bridge/include/aurora/ui/bridge/GestureArbiter.hpp": {
+      "blob": "6950f2a03bff15b3",
+      "includes": [],
+      "kind": "header",
+      "purpose": "Defines GestureArbiter",
+      "subsystem": "ui.bridge",
+      "symbols": [
+        "GestureArbiter"
+      ]
+    },
+    "src/ui/bridge/include/aurora/ui/bridge/PlaybackViewModel.hpp": {
+      "blob": "377963a39d417fcf",
+      "includes": [
+        "aurora/app/IFileOpener.hpp",
+        "aurora/app/IPlaybackService.hpp",
+        "aurora/app/ISettingsStore.hpp",
+        "aurora/app/concurrency/IDispatcher.hpp",
+        "aurora/app/concurrency/ThreadAffinity.hpp",
+        "aurora/app/playback/DropProcessor.hpp",
+        "aurora/app/playback/SeekBarModel.hpp",
+        "aurora/domain/logging/LogSinks.hpp",
+        "aurora/playback/IVideoRenderer.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines PlaybackViewModel",
+      "subsystem": "ui.bridge",
+      "symbols": [
+        "PlaybackViewModel"
+      ]
+    },
+    "src/ui/bridge/include/aurora/ui/bridge/PreferencesViewModel.hpp": {
+      "blob": "33a3858501abdb2d",
+      "includes": [
+        "aurora/app/IRecentMediaStore.hpp",
+        "aurora/app/ISettingsStore.hpp",
+        "aurora/domain/settings/Settings.hpp",
+        "aurora/ui/bridge/PlaybackViewModel.hpp",
+        "aurora/ui/bridge/Theme.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines PreferenceDescriptor, PreferencesViewModel",
+      "subsystem": "ui.bridge",
+      "symbols": [
+        "PreferenceDescriptor",
+        "PreferencesViewModel"
+      ]
+    },
+    "src/ui/bridge/include/aurora/ui/bridge/QueueListModel.hpp": {
+      "blob": "37d224b147efde6d",
+      "includes": [
+        "aurora/app/playback/M3uPlaylistCodec.hpp",
+        "aurora/domain/media/MediaItem.hpp",
+        "aurora/domain/queue/PlaybackQueue.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines QueueListModel, Roles",
+      "subsystem": "ui.bridge",
+      "symbols": [
+        "QueueListModel",
+        "Roles"
+      ]
+    },
+    "src/ui/bridge/include/aurora/ui/bridge/ShortcutController.hpp": {
+      "blob": "31835010acdee4cc",
+      "includes": [
+        "aurora/app/ISettingsStore.hpp",
+        "aurora/app/playback/ActionRegistry.hpp",
+        "aurora/ui/bridge/PlaybackViewModel.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines ShortcutController",
+      "subsystem": "ui.bridge",
+      "symbols": [
+        "ShortcutController"
+      ]
+    },
+    "src/ui/bridge/include/aurora/ui/bridge/Theme.hpp": {
+      "blob": "4a873ac9d3c48f9f",
+      "includes": [],
+      "kind": "header",
+      "purpose": "Defines Theme",
+      "subsystem": "ui.bridge",
+      "symbols": [
+        "Theme"
+      ]
+    },
+    "src/ui/bridge/include/aurora/ui/bridge/VideoSurface.hpp": {
+      "blob": "d8d059bfeed0360c",
+      "includes": [
+        "aurora/ui/bridge/PlaybackViewModel.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines VideoSurface",
+      "subsystem": "ui.bridge",
+      "symbols": [
+        "VideoSurface"
+      ]
+    },
+    "src/ui/bridge/include/aurora/ui/bridge/WindowGeometry.hpp": {
+      "blob": "76784b9af12facf7",
+      "includes": [
+        "aurora/app/ISettingsStore.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines WindowGeometryState, WindowGeometryManager",
+      "subsystem": "ui.bridge",
+      "symbols": [
+        "WindowGeometryState",
+        "WindowGeometryManager"
+      ]
+    },
+    "src/ui/qml/ComponentGalleryScreen.qml": {
+      "blob": "799f2bdd6ada4554",
+      "includes": [],
+      "kind": "qml",
+      "purpose": "QML component ComponentGalleryScreen",
+      "subsystem": "ui.qml",
+      "symbols": []
+    },
+    "src/ui/qml/LibraryScreen.qml": {
+      "blob": "4e54e2df61ce0da1",
+      "includes": [],
+      "kind": "qml",
+      "purpose": "QML component LibraryScreen",
+      "subsystem": "ui.qml",
+      "symbols": []
+    },
+    "src/ui/qml/Main.qml": {
+      "blob": "6105dd37d0d25e59",
+      "includes": [],
+      "kind": "qml",
+      "purpose": "QML component Main (playbackViewModel, shortcutController, preferencesViewModel, savedX)",
+      "subsystem": "ui.qml",
+      "symbols": [
+        "playbackViewModel",
+        "shortcutController",
+        "preferencesViewModel",
+        "savedX",
+        "savedY",
+        "savedWidth",
+        "savedHeight",
+        "savedVisibility",
+        "savedScreen",
+        "wasFullscreen",
+        "onFullscreenChanged"
+      ]
+    },
+    "src/ui/qml/Placeholder.qml": {
+      "blob": "e22b3645916e0ed1",
+      "includes": [],
+      "kind": "qml",
+      "purpose": "QML component Placeholder",
+      "subsystem": "ui.qml",
+      "symbols": []
+    },
+    "src/ui/qml/PlayerScreen.qml": {
+      "blob": "d9ac6baac9b8a015",
+      "includes": [],
+      "kind": "qml",
+      "purpose": "QML component PlayerScreen (viewModel, shortcutController, platformOpenerActive, sidePanelOpen)",
+      "subsystem": "ui.qml",
+      "symbols": [
+        "viewModel",
+        "shortcutController",
+        "platformOpenerActive",
+        "sidePanelOpen",
+        "platformSelectionAccepted",
+        "platformSelectionCancelled",
+        "customSpeedError",
+        "trackedFocusItem",
+        "isDescendantOf",
+        "syncOverlayInteractionState",
+        "syncSubtitleMargin",
+        "isCompact",
+        "isMedium",
+        "isExpanded",
+        "breakpointName",
+        "formatTime",
+        "applyCustomSpeedText",
+        "openPlatformDialog",
+        "onOpenFileDialogRequested",
+        "onOpenFolderDialogRequested",
+        "onFullscreenChanged",
+        "onOverlayStateChanged",
+        "onUserMarginPxChanged"
+      ]
+    },
+    "src/ui/qml/SettingsScreen.qml": {
+      "blob": "76997370128f0c98",
+      "includes": [],
+      "kind": "qml",
+      "purpose": "QML component SettingsScreen (viewModel, sections)",
+      "subsystem": "ui.qml",
+      "symbols": [
+        "viewModel",
+        "sections"
+      ]
+    },
+    "src/ui/qml/assets/icons/check.svg": {
+      "blob": "fd685ab18aa177e7",
+      "includes": [],
+      "kind": "asset",
+      "purpose": "Asset file (check.svg)",
+      "subsystem": "ui.qml",
+      "symbols": []
+    },
+    "src/ui/qml/assets/icons/chevron-right.svg": {
+      "blob": "261703f7b5cfb461",
+      "includes": [],
+      "kind": "asset",
+      "purpose": "Asset file (chevron-right.svg)",
+      "subsystem": "ui.qml",
+      "symbols": []
+    },
+    "src/ui/qml/assets/icons/close.svg": {
+      "blob": "9b2990230b8926db",
+      "includes": [],
+      "kind": "asset",
+      "purpose": "Asset file (close.svg)",
+      "subsystem": "ui.qml",
+      "symbols": []
+    },
+    "src/ui/qml/assets/icons/folder.svg": {
+      "blob": "fc90e27cbee4679d",
+      "includes": [],
+      "kind": "asset",
+      "purpose": "Asset file (folder.svg)",
+      "subsystem": "ui.qml",
+      "symbols": []
+    },
+    "src/ui/qml/assets/icons/info.svg": {
+      "blob": "953b5807062b3cf6",
+      "includes": [],
+      "kind": "asset",
+      "purpose": "Asset file (info.svg)",
+      "subsystem": "ui.qml",
+      "symbols": []
+    },
+    "src/ui/qml/assets/icons/mute.svg": {
+      "blob": "5903e9337b5aa968",
+      "includes": [],
+      "kind": "asset",
+      "purpose": "Asset file (mute.svg)",
+      "subsystem": "ui.qml",
+      "symbols": []
+    },
+    "src/ui/qml/assets/icons/next.svg": {
+      "blob": "2915d298b421006d",
+      "includes": [],
+      "kind": "asset",
+      "purpose": "Asset file (next.svg)",
+      "subsystem": "ui.qml",
+      "symbols": []
+    },
+    "src/ui/qml/assets/icons/pause.svg": {
+      "blob": "6e10491d790724ba",
+      "includes": [],
+      "kind": "asset",
+      "purpose": "Asset file (pause.svg)",
+      "subsystem": "ui.qml",
+      "symbols": []
+    },
+    "src/ui/qml/assets/icons/play.svg": {
+      "blob": "b9a12d6dec369a6a",
+      "includes": [],
+      "kind": "asset",
+      "purpose": "Asset file (play.svg)",
+      "subsystem": "ui.qml",
+      "symbols": []
+    },
+    "src/ui/qml/assets/icons/previous.svg": {
+      "blob": "8ba09dc9566363cd",
+      "includes": [],
+      "kind": "asset",
+      "purpose": "Asset file (previous.svg)",
+      "subsystem": "ui.qml",
+      "symbols": []
+    },
+    "src/ui/qml/assets/icons/skip-back.svg": {
+      "blob": "d8bc8fe77e8523c1",
+      "includes": [],
+      "kind": "asset",
+      "purpose": "Asset file (skip-back.svg)",
+      "subsystem": "ui.qml",
+      "symbols": []
+    },
+    "src/ui/qml/assets/icons/skip-forward.svg": {
+      "blob": "c58799c2b3838148",
+      "includes": [],
+      "kind": "asset",
+      "purpose": "Asset file (skip-forward.svg)",
+      "subsystem": "ui.qml",
+      "symbols": []
+    },
+    "src/ui/qml/assets/icons/volume.svg": {
+      "blob": "37a00a5fee47179b",
+      "includes": [],
+      "kind": "asset",
+      "purpose": "Asset file (volume.svg)",
+      "subsystem": "ui.qml",
+      "symbols": []
+    },
+    "src/ui/qml/assets/icons/warning.svg": {
+      "blob": "b072c36bc6eb93f6",
+      "includes": [],
+      "kind": "asset",
+      "purpose": "Asset file (warning.svg)",
+      "subsystem": "ui.qml",
+      "symbols": []
+    },
+    "src/ui/qml/components/AuroraBanner.qml": {
+      "blob": "0df1742206902449",
+      "includes": [],
+      "kind": "qml",
+      "purpose": "QML component AuroraBanner (text, tone, dismissible, actionLabel)",
+      "subsystem": "ui.qml",
+      "symbols": [
+        "text",
+        "tone",
+        "dismissible",
+        "actionLabel",
+        "detailsText",
+        "detailsExpanded",
+        "accessibleName",
+        "accessibleDescription",
+        "dismissed",
+        "actionTriggered",
+        "copyDetailsRequested"
+      ]
+    },
+    "src/ui/qml/components/AuroraButton.qml": {
+      "blob": "5e279f203b0f1079",
+      "includes": [],
+      "kind": "qml",
+      "purpose": "QML component AuroraButton (text, iconSource, accessibleName, accessibleDescription)",
+      "subsystem": "ui.qml",
+      "symbols": [
+        "text",
+        "iconSource",
+        "accessibleName",
+        "accessibleDescription",
+        "primary",
+        "keyPressed",
+        "tooltipText",
+        "clicked"
+      ]
+    },
+    "src/ui/qml/components/AuroraDialog.qml": {
+      "blob": "c2fdb441d429ef15",
+      "includes": [],
+      "kind": "qml",
+      "purpose": "QML component AuroraDialog (title, message, confirmText, cancelText)",
+      "subsystem": "ui.qml",
+      "symbols": [
+        "title",
+        "message",
+        "confirmText",
+        "cancelText",
+        "open",
+        "previousFocusItem",
+        "accessibleName",
+        "accessibleDescription",
+        "accepted",
+        "rejected",
+        "openDialog",
+        "rejectDialog",
+        "acceptDialog"
+      ]
+    },
+    "src/ui/qml/components/AuroraIcon.qml": {
+      "blob": "fd3cb9b0a0f976ff",
+      "includes": [],
+      "kind": "qml",
+      "purpose": "QML component AuroraIcon (source, color, size)",
+      "subsystem": "ui.qml",
+      "symbols": [
+        "source",
+        "color",
+        "size"
+      ]
+    },
+    "src/ui/qml/components/AuroraIconButton.qml": {
+      "blob": "5c48a2056b7332ad",
+      "includes": [],
+      "kind": "qml",
+      "purpose": "QML component AuroraIconButton (iconSource, iconSize, accessibleName, accessibleDescription)",
+      "subsystem": "ui.qml",
+      "symbols": [
+        "iconSource",
+        "iconSize",
+        "accessibleName",
+        "accessibleDescription",
+        "primary",
+        "keyPressed",
+        "tooltipText",
+        "clicked"
+      ]
+    },
+    "src/ui/qml/components/AuroraListRow.qml": {
+      "blob": "bb2f303e6a33256d",
+      "includes": [],
+      "kind": "qml",
+      "purpose": "QML component AuroraListRow (title, subtitle, leadingIcon, trailingIcon)",
+      "subsystem": "ui.qml",
+      "symbols": [
+        "title",
+        "subtitle",
+        "leadingIcon",
+        "trailingIcon",
+        "accessibleName",
+        "accessibleDescription",
+        "keyPressed",
+        "activated"
+      ]
+    },
+    "src/ui/qml/components/AuroraMenu.qml": {
+      "blob": "803bd03bd89912dd",
+      "includes": [],
+      "kind": "qml",
+      "purpose": "QML component AuroraMenu (open, accessibleName, accessibleDescription, closed)",
+      "subsystem": "ui.qml",
+      "symbols": [
+        "open",
+        "accessibleName",
+        "accessibleDescription",
+        "closed",
+        "showMenu",
+        "closeMenu",
+        "moveFocus"
+      ]
+    },
+    "src/ui/qml/components/AuroraMenuItem.qml": {
+      "blob": "d0adeec770fb8a8e",
+      "includes": [],
+      "kind": "qml",
+      "purpose": "QML component AuroraMenuItem (text, iconSource, accessibleName, accessibleDescription)",
+      "subsystem": "ui.qml",
+      "symbols": [
+        "text",
+        "iconSource",
+        "accessibleName",
+        "accessibleDescription",
+        "keyPressed",
+        "triggered"
+      ]
+    },
+    "src/ui/qml/components/AuroraQueuePanel.qml": {
+      "blob": "b1207b2690f419de",
+      "includes": [],
+      "kind": "qml",
+      "purpose": "QML component AuroraQueuePanel (queueModel)",
+      "subsystem": "ui.qml",
+      "symbols": [
+        "queueModel"
+      ]
+    },
+    "src/ui/qml/components/AuroraSlider.qml": {
+      "blob": "5a5a7b0edf02e8fd",
+      "includes": [],
+      "kind": "qml",
+      "purpose": "QML component AuroraSlider (variant, from, to, value)",
+      "subsystem": "ui.qml",
+      "symbols": [
+        "variant",
+        "from",
+        "to",
+        "value",
+        "stepSize",
+        "bufferedProgress",
+        "chapterMarkers",
+        "hoverPreviewText",
+        "hoverRatio",
+        "accessibleName",
+        "accessibleDescription",
+        "pressed",
+        "moved",
+        "beginScrub",
+        "scrubMoved",
+        "endScrub",
+        "hoverPositionChanged",
+        "clamped",
+        "ratio",
+        "ratioFromX",
+        "setFromX",
+        "markerRatio",
+        "visualRatio",
+        "visualHoverRatio"
+      ]
+    },
+    "src/ui/qml/components/AuroraToast.qml": {
+      "blob": "af529e6ba9a697ad",
+      "includes": [],
+      "kind": "qml",
+      "purpose": "QML component AuroraToast (text, open, durationMs, accessibleName)",
+      "subsystem": "ui.qml",
+      "symbols": [
+        "text",
+        "open",
+        "durationMs",
+        "accessibleName",
+        "accessibleDescription",
+        "dismissed",
+        "show",
+        "hide"
+      ]
+    },
+    "src/ui/qml/components/AuroraToggle.qml": {
+      "blob": "5361f968b40a0e76",
+      "includes": [],
+      "kind": "qml",
+      "purpose": "QML component AuroraToggle (checked, text, accessibleName, accessibleDescription)",
+      "subsystem": "ui.qml",
+      "symbols": [
+        "checked",
+        "text",
+        "accessibleName",
+        "accessibleDescription",
+        "toggled",
+        "activate"
+      ]
+    },
+    "src/ui/qml/components/AuroraTooltip.qml": {
+      "blob": "5f4553b6d4458ad3",
+      "includes": [],
+      "kind": "qml",
+      "purpose": "QML component AuroraTooltip (text, shown, accessibleName, accessibleDescription)",
+      "subsystem": "ui.qml",
+      "symbols": [
+        "text",
+        "shown",
+        "accessibleName",
+        "accessibleDescription"
+      ]
+    },
+    "src/ui/qml/components/AuroraTouchOverlay.qml": {
+      "blob": "a66e0c3ab2aa1bba",
+      "includes": [],
+      "kind": "qml",
+      "purpose": "QML component AuroraTouchOverlay (firstRunHintVisible, helpSheetVisible, hudText, hudVisible)",
+      "subsystem": "ui.qml",
+      "symbols": [
+        "firstRunHintVisible",
+        "helpSheetVisible",
+        "hudText",
+        "hudVisible",
+        "helpDismissed",
+        "hintDismissed",
+        "nonGestureSkipBack",
+        "nonGestureSkipForward",
+        "nonGestureToggleControls"
+      ]
+    },
+    "src/ui/qml/theme/tokens.json": {
+      "blob": "b6a771da92b46d89",
+      "includes": [],
+      "kind": "config",
+      "purpose": "Config file tokens.json",
+      "subsystem": "ui.qml",
+      "symbols": []
+    },
+    "tests/README.md": {
+      "blob": "94d4da6541b7b529",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "tests/",
+      "subsystem": "tests.README.md",
+      "symbols": []
+    },
+    "tests/app/fakes/InMemoryAppFakes.hpp": {
+      "blob": "453536e7e24895c6",
+      "includes": [
+        "aurora/app/IFileOpener.hpp",
+        "aurora/app/IPlaybackService.hpp",
+        "aurora/app/IPlaylistStore.hpp",
+        "aurora/app/IRecentMediaStore.hpp",
+        "aurora/app/ISettingsStore.hpp",
+        "aurora/app/ISystemServices.hpp",
+        "aurora/domain/queue/PlaybackQueue.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines FakePlaybackService, FakeRecentMediaStore, FakeSettingsStore, FakePlaylistStore...",
+      "subsystem": "tests.app",
+      "symbols": [
+        "FakePlaybackService",
+        "FakeRecentMediaStore",
+        "FakeSettingsStore",
+        "FakePlaylistStore",
+        "FakeFileOpener",
+        "FakeAppClock",
+        "FakeIdGenerator",
+        "FakePlatformInfo"
+      ]
+    },
+    "tests/app/test_app_interfaces.cpp": {
+      "blob": "2c2ae47bb3ba1114",
+      "includes": [],
+      "kind": "test",
+      "purpose": "Defines FakePlaybackService and stores satisfy application interface contracts",
+      "subsystem": "tests.app",
+      "symbols": [
+        "FakePlaybackService and stores satisfy application interface contracts"
+      ]
+    },
+    "tests/app/test_audio_controls.cpp": {
+      "blob": "dcf7e654ff35d7ff",
+      "includes": [
+        "aurora/app/concurrency/ManualDispatcher.hpp",
+        "aurora/app/playback/AudioControlsModel.hpp",
+        "aurora/app/playback/PlaybackService.hpp",
+        "aurora/domain/logging/LogSinks.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines AlwaysExistsFs, PlaybackService rejects NaN, Inf, and out-of-range volume and speed, Soft-boost is off by default and sets clipping warning when active, Mute restores exact prior volume and volume-while-muted does not unmute...",
+      "subsystem": "tests.app",
+      "symbols": [
+        "AlwaysExistsFs",
+        "PlaybackService rejects NaN, Inf, and out-of-range volume and speed",
+        "Soft-boost is off by default and sets clipping warning when active",
+        "Mute restores exact prior volume and volume-while-muted does not unmute",
+        "Discrete speed presets step cleanly within [0.25, 4.0]",
+        "Audio settings persist throttled via ISettingsStore and restore on start",
+        "Round-trip UI -> service -> engine -> PropertyChanged -> UI has zero feedback loop",
+        "Rapid slider moves debounce with test clock and final value always wins",
+        "Pitch correction is capability-gated and disabled in UI model when unsupported",
+        "Stop or reopen during in-flight volume/speed set does not deadlock or corrupt state",
+        "ReentrantStopEngine"
+      ]
+    },
+    "tests/app/test_cli.cpp": {
+      "blob": "e4bb71dfb03dd02f",
+      "includes": [
+        "aurora/app/CliParser.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines Slice 079: help and version actions, Slice 079: spaces, Unicode, and relative paths, Slice 079: end-of-options prevents option injection, Slice 079: start time parsing and validation...",
+      "subsystem": "tests.app",
+      "symbols": [
+        "Slice 079: help and version actions",
+        "Slice 079: spaces, Unicode, and relative paths",
+        "Slice 079: end-of-options prevents option injection",
+        "Slice 079: start time parsing and validation",
+        "Slice 079: scheme validation and length limits"
+      ]
+    },
+    "tests/app/test_composition.cpp": {
+      "blob": "063a818678ea4e46",
+      "includes": [
+        "aurora/app/composition/AppComposition.hpp",
+        "aurora/app/concurrency/ManualDispatcher.hpp",
+        "aurora/domain/logging/LogSinks.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines LifecycleTracker, TrackedWrapper, TestRig, TrackedSettingsStore...",
+      "subsystem": "tests.app",
+      "symbols": [
+        "LifecycleTracker",
+        "TrackedWrapper",
+        "TestRig",
+        "TrackedSettingsStore",
+        "TrackedLogger",
+        "TrackedMockEngine",
+        "NullFs",
+        "AppComposition::createDefault constructs and shuts down cleanly"
+      ]
+    },
+    "tests/app/test_delays.cpp": {
+      "blob": "9ffb1445dc0ca94e",
+      "includes": [
+        "aurora/app/concurrency/ManualDispatcher.hpp",
+        "aurora/app/playback/PlaybackService.hpp",
+        "aurora/domain/logging/LogSinks.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines AlwaysExistsFs, RecordingDelayObserver, Audio and subtitle delays enforce +/-60s bounds and reject NaN/Inf/overflow, Rapid repeated 50ms/100ms delay steps accumulate and reset cleanly...",
+      "subsystem": "tests.app",
+      "symbols": [
+        "AlwaysExistsFs",
+        "RecordingDelayObserver",
+        "Audio and subtitle delays enforce +/-60s bounds and reject NaN/Inf/overflow",
+        "Rapid repeated 50ms/100ms delay steps accumulate and reset cleanly",
+        "StopDuringDelayEngine"
+      ]
+    },
+    "tests/app/test_dispatch.cpp": {
+      "blob": "56a1f2d6c389f7a2",
+      "includes": [
+        "aurora/app/concurrency/IDispatcher.hpp",
+        "aurora/app/concurrency/ManualDispatcher.hpp",
+        "aurora/app/concurrency/ThreadAffinity.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines ManualDispatcher orders immediate and delayed tasks deterministically, SerialQueue delivers cross-thread events in strict FIFO order, ThreadAffinityChecker passes on owning thread and triggers on wrong thread",
+      "subsystem": "tests.app",
+      "symbols": [
+        "ManualDispatcher orders immediate and delayed tasks deterministically",
+        "SerialQueue delivers cross-thread events in strict FIFO order",
+        "ThreadAffinityChecker passes on owning thread and triggers on wrong thread"
+      ]
+    },
+    "tests/app/test_ext_subs.cpp": {
+      "blob": "fb01a2044e315d98",
+      "includes": [
+        "aurora/app/concurrency/ManualDispatcher.hpp",
+        "aurora/app/playback/PlaybackService.hpp",
+        "aurora/app/playback/SubtitleLoader.hpp",
+        "aurora/domain/logging/LogSinks.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines InMemorySubFs, detectSubtitleEncoding handles BOMs, poor decode warning, binary, and empty buffers, addExternalSubtitle validates size cap, extension, readability, and preserves selection , Sibling-file auto-discovery is off by default and obeys policy caps...",
+      "subsystem": "tests.app",
+      "symbols": [
+        "InMemorySubFs",
+        "detectSubtitleEncoding handles BOMs, poor decode warning, binary, and empty buffers",
+        "addExternalSubtitle validates size cap, extension, readability, and preserves selection ",
+        "Sibling-file auto-discovery is off by default and obeys policy caps",
+        "In-flight addExternalSubtitle discards stale result on stop or reopen",
+        "StopDuringSubAddEngine"
+      ]
+    },
+    "tests/app/test_m3u.cpp": {
+      "blob": "4bf2b1b2afd8b9c2",
+      "includes": [
+        "aurora/app/playback/M3uPlaylistCodec.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines Slice 059: M3U/M3U8 round-trip with Unicode paths, CRLF/LF, BOM, and relative export, Slice 059: M3U rejects traversal, NUL, file:///etc/passwd, unsupported schemes, and ",
+      "subsystem": "tests.app",
+      "symbols": [
+        "Slice 059: M3U/M3U8 round-trip with Unicode paths, CRLF/LF, BOM, and relative export",
+        "Slice 059: M3U rejects traversal, NUL, file:///etc/passwd, unsupported schemes, and "
+      ]
+    },
+    "tests/app/test_playback_transport.cpp": {
+      "blob": "70040ebedd188151",
+      "includes": [
+        "aurora/app/concurrency/ManualDispatcher.hpp",
+        "aurora/app/playback/PlaybackService.hpp",
+        "aurora/app/storage/StdFileSystem.hpp",
+        "aurora/domain/logging/LogSinks.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines RecordingUiMirror, AlwaysExistsFs, PlaybackService drives open, play, pause, toggle, and stop with UI state parity, PlaybackService handles missing, corrupt, and truncated fixtures with typed errors...",
+      "subsystem": "tests.app",
+      "symbols": [
+        "RecordingUiMirror",
+        "AlwaysExistsFs",
+        "PlaybackService drives open, play, pause, toggle, and stop with UI state parity",
+        "PlaybackService handles missing, corrupt, and truncated fixtures with typed errors",
+        "PlaybackService ignores stale events from superseded rapid reopens",
+        "ReentrantStubEngine",
+        "PlaybackService rejects re-entrant engine event delivery"
+      ]
+    },
+    "tests/app/test_queue_playback.cpp": {
+      "blob": "78960abcf1b4553d",
+      "includes": [
+        "aurora/app/concurrency/ManualDispatcher.hpp",
+        "aurora/app/playback/PlaybackService.hpp",
+        "aurora/domain/logging/LogSinks.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines SelectiveFs, RecordingQueueObs, Three-item queue plays through and obeys Repeat Off/One/All and non-EOF guards, Queue error policy skips single failed item and terminates all-error queue...",
+      "subsystem": "tests.app",
+      "symbols": [
+        "SelectiveFs",
+        "RecordingQueueObs",
+        "Three-item queue plays through and obeys Repeat Off/One/All and non-EOF guards",
+        "Queue error policy skips single failed item and terminates all-error queue",
+        "Queue mutations during playback and stale EndOfFile are handled safely"
+      ]
+    },
+    "tests/app/test_recents.cpp": {
+      "blob": "1ab6e11c712aac1b",
+      "includes": [
+        "aurora/app/playback/ResumePolicy.hpp",
+        "aurora/app/storage/IFileSystem.hpp",
+        "aurora/app/storage/RecentMediaStore.hpp",
+        "aurora/domain/logging/LogSinks.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines RecentsMemoryFs, Slice 058: Recent media store cap, dedupe, persistence, missing check, and privacy wipe, Slice 058: ResumePolicy >5% and <95% thresholds and mode behavior",
+      "subsystem": "tests.app",
+      "symbols": [
+        "RecentsMemoryFs",
+        "Slice 058: Recent media store cap, dedupe, persistence, missing check, and privacy wipe",
+        "Slice 058: ResumePolicy >5% and <95% thresholds and mode behavior"
+      ]
+    },
+    "tests/app/test_seek.cpp": {
+      "blob": "578bf82f1b27487e",
+      "includes": [
+        "aurora/app/concurrency/ManualDispatcher.hpp",
+        "aurora/app/playback/PlaybackService.hpp",
+        "aurora/app/playback/SeekBarModel.hpp",
+        "aurora/domain/logging/LogSinks.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines AlwaysExistsFs, formatMediaTime handles hours rollover, negative values, and NaN/Inf safely, SeekBarModel suppresses engine updates while scrubbing and throttles seeks, PlaybackService clears queued and in-flight seeks on stop and reopen...",
+      "subsystem": "tests.app",
+      "symbols": [
+        "AlwaysExistsFs",
+        "formatMediaTime handles hours rollover, negative values, and NaN/Inf safely",
+        "SeekBarModel suppresses engine updates while scrubbing and throttles seeks",
+        "PlaybackService clears queued and in-flight seeks on stop and reopen",
+        "PlaybackService::seek leaves state unchanged in Ended when engine seek fails",
+        "FailingSeekEngine",
+        "StateTracker"
+      ]
+    },
+    "tests/app/test_settings_store.cpp": {
+      "blob": "142f7b0edf0f6b4d",
+      "includes": [
+        "aurora/app/storage/IFileSystem.hpp",
+        "aurora/app/storage/JsonSettingsStore.hpp",
+        "aurora/domain/logging/LogSinks.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines InMemoryFileSystem, NamedPlatform, JsonSettingsStore persists across restart and stores no absolute user paths, JsonSettingsStore recovers from truncated, garbage, and power-loss temp files...",
+      "subsystem": "tests.app",
+      "symbols": [
+        "InMemoryFileSystem",
+        "NamedPlatform",
+        "JsonSettingsStore persists across restart and stores no absolute user paths",
+        "JsonSettingsStore recovers from truncated, garbage, and power-loss temp files",
+        "JsonSettingsStore handles read-only dir, concurrent writes, reset, and deleteAllAppData",
+        "resolveSettingsConfigDirectory resolves per-platform paths"
+      ]
+    },
+    "tests/app/test_single_instance.cpp": {
+      "blob": "4a53096f1c23d987",
+      "includes": [
+        "aurora/app/SingleInstanceGuard.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines MockIpcBus, Entry, MockLocalIpcChannel, Slice 080: two launches forward arguments to primary...",
+      "subsystem": "tests.app",
+      "symbols": [
+        "MockIpcBus",
+        "Entry",
+        "MockLocalIpcChannel",
+        "Slice 080: two launches forward arguments to primary",
+        "Slice 080: --new-instance bypasses single-instance forwarding",
+        "Slice 080: stale lock and hung primary recovery",
+        "Slice 080: malformed or oversized forwarded messages are rejected"
+      ]
+    },
+    "tests/app/test_tracks.cpp": {
+      "blob": "eded89613f1fb711",
+      "includes": [
+        "aurora/app/concurrency/ManualDispatcher.hpp",
+        "aurora/app/playback/PlaybackService.hpp",
+        "aurora/domain/logging/LogSinks.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines AlwaysExistsFs, RecordingTrackObserver, TrackInfo displayName sanitizes control characters and caps length safely, PlaybackService validates selectTrack against current track list...",
+      "subsystem": "tests.app",
+      "symbols": [
+        "AlwaysExistsFs",
+        "RecordingTrackObserver",
+        "TrackInfo displayName sanitizes control characters and caps length safely",
+        "PlaybackService validates selectTrack against current track list",
+        "Default-selection policy applies user language, forced subtitle, container default, and ",
+        "Mid-playback track list change keeps surviving selections and invalidates stale ones",
+        "Per-item track preference persists only when privacy.recordHistory is enabled",
+        "Track list changing while selectTrack is in flight invalidates stale selection safely",
+        "TrackChangeDuringSelectEngine"
+      ]
+    },
+    "tests/domain/test_build_info.cpp": {
+      "blob": "32e478a8f189f042",
+      "includes": [
+        "aurora/domain/BuildInfo.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines BuildInfo exposes non-empty version and telemetry disabled by default",
+      "subsystem": "tests.domain",
+      "symbols": [
+        "BuildInfo exposes non-empty version and telemetry disabled by default"
+      ]
+    },
+    "tests/domain/test_errors.cpp": {
+      "blob": "59571beec0b56db2",
+      "includes": [
+        "aurora/domain/errors/Error.hpp",
+        "aurora/domain/errors/ErrorCode.hpp",
+        "aurora/domain/errors/Redaction.hpp",
+        "aurora/domain/errors/Result.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines ErrorCode maps deterministically to all 7 ErrorCategories, Result supports ok, err, map, andThen, mapError, and valueOr, Error supports cause chaining and retryable semantics, Default Error::format never leaks raw paths or URLs...",
+      "subsystem": "tests.domain",
+      "symbols": [
+        "ErrorCode maps deterministically to all 7 ErrorCategories",
+        "Result supports ok, err, map, andThen, mapError, and valueOr",
+        "Error supports cause chaining and retryable semantics",
+        "Default Error::format never leaks raw paths or URLs",
+        "redactSensitiveText handles home, forward-slash drive, and non-path tokens"
+      ]
+    },
+    "tests/domain/test_logger.cpp": {
+      "blob": "04e71d2294c5d935",
+      "includes": [
+        "aurora/domain/logging/ILogger.hpp",
+        "aurora/domain/logging/LogSinks.hpp",
+        "aurora/domain/logging/Sensitive.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines NullLogger drops all messages and reports Off, InMemoryLogger filters by level and avoids disabled argument evaluation, Sensitive<T> never leaks via operator<<, makeField, or ConsoleLogger",
+      "subsystem": "tests.domain",
+      "symbols": [
+        "NullLogger drops all messages and reports Off",
+        "InMemoryLogger filters by level and avoids disabled argument evaluation",
+        "Sensitive<T> never leaks via operator<<, makeField, or ConsoleLogger"
+      ]
+    },
+    "tests/domain/test_media_item.cpp": {
+      "blob": "1ccdb4fe4ffc7d6a",
+      "includes": [
+        "aurora/domain/media/MediaItem.hpp",
+        "aurora/domain/media/MediaLocator.hpp",
+        "aurora/domain/media/MediaMetadata.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines MediaLocator enforces tagged union and rejects invalid inputs, MediaItem enforces invariants and value equality, MediaMetadata supports empty, Unicode UTF-8, and very long strings",
+      "subsystem": "tests.domain",
+      "symbols": [
+        "MediaLocator enforces tagged union and rejects invalid inputs",
+        "MediaItem enforces invariants and value equality",
+        "MediaMetadata supports empty, Unicode UTF-8, and very long strings"
+      ]
+    },
+    "tests/domain/test_playback_models.cpp": {
+      "blob": "0b2321fa92d25f91",
+      "includes": [
+        "aurora/domain/playback/PlaybackCapabilities.hpp",
+        "aurora/domain/playback/PlaybackError.hpp",
+        "aurora/domain/playback/PlaybackPosition.hpp",
+        "aurora/domain/playback/PlaybackState.hpp",
+        "aurora/domain/playback/TrackInfo.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines PlaybackState exposes expected values, PlaybackPosition handles unknown duration and zero-length safely, TrackInfo displayName formats metadata and flags safely, PlaybackError preserves Error redaction and adds media context...",
+      "subsystem": "tests.domain",
+      "symbols": [
+        "PlaybackState exposes expected values",
+        "PlaybackPosition handles unknown duration and zero-length safely",
+        "TrackInfo displayName formats metadata and flags safely",
+        "PlaybackError preserves Error redaction and adds media context",
+        "PlaybackCapabilities supports flag combinations"
+      ]
+    },
+    "tests/domain/test_playlist.cpp": {
+      "blob": "cdf0e17475742228",
+      "includes": [
+        "aurora/domain/media/MediaItem.hpp",
+        "aurora/domain/media/MediaLocator.hpp",
+        "aurora/domain/playlist/Playlist.hpp",
+        "aurora/domain/playlist/PlaylistSerializer.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines Playlist round-trip preserves LocalPath, ContentUri, NetworkUrl, and Unicode, Playlist tolerates unknown fields and rejects unknown future schemaVersion, Playlist rejects malformed JSON, embedded NUL, path traversal, and oversize inputs",
+      "subsystem": "tests.domain",
+      "symbols": [
+        "Playlist round-trip preserves LocalPath, ContentUri, NetworkUrl, and Unicode",
+        "Playlist tolerates unknown fields and rejects unknown future schemaVersion",
+        "Playlist rejects malformed JSON, embedded NUL, path traversal, and oversize inputs"
+      ]
+    },
+    "tests/domain/test_queue.cpp": {
+      "blob": "d33ecf215959202e",
+      "includes": [
+        "aurora/domain/media/MediaItem.hpp",
+        "aurora/domain/media/MediaLocator.hpp",
+        "aurora/domain/queue/PlaybackQueue.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines RecordingObserver, PlaybackQueue handles empty and single-item boundaries, PlaybackQueue repeat modes Off, One, and All behave deterministically, PlaybackQueue seeded shuffle is reproducible and preserves played history...",
+      "subsystem": "tests.domain",
+      "symbols": [
+        "RecordingObserver",
+        "PlaybackQueue handles empty and single-item boundaries",
+        "PlaybackQueue repeat modes Off, One, and All behave deterministically",
+        "PlaybackQueue seeded shuffle is reproducible and preserves played history",
+        "PlaybackQueue remove-current, move-while-playing, and observer notifications"
+      ]
+    },
+    "tests/domain/test_settings_model.cpp": {
+      "blob": "859e6a435a56eac2",
+      "includes": [
+        "aurora/domain/settings/Settings.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines Settings defaults enforce protective privacy and disabled library, Settings::fromJson falls back safely on invalid, missing, out-of-range, wrong-type, and , Settings::fromJson invokes migration hook for legacy v0 payloads, Settings::fromJson validates HighContrast theme and migrates hyphenated legacy value...",
+      "subsystem": "tests.domain",
+      "symbols": [
+        "Settings defaults enforce protective privacy and disabled library",
+        "Settings::fromJson falls back safely on invalid, missing, out-of-range, wrong-type, and ",
+        "Settings::fromJson invokes migration hook for legacy v0 payloads",
+        "Settings::fromJson validates HighContrast theme and migrates hyphenated legacy value",
+        "Settings::fromJson validates skip intervals and exactSeek"
+      ]
+    },
+    "tests/domain/test_state_machine.cpp": {
+      "blob": "c6a05962cdcdc768",
+      "includes": [
+        "aurora/domain/playback/PlaybackStateMachine.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines PlaybackStateMachine enumerates all 7x10 state-event pairs deterministically, ExpectedCell, PlaybackStateMachine Error recovery and Ended replay-vs-next rules",
+      "subsystem": "tests.domain",
+      "symbols": [
+        "PlaybackStateMachine enumerates all 7x10 state-event pairs deterministically",
+        "ExpectedCell",
+        "PlaybackStateMachine Error recovery and Ended replay-vs-next rules"
+      ]
+    },
+    "tests/fixtures/README.md": {
+      "blob": "49eeeec741751490",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "tests/fixtures/",
+      "subsystem": "tests.fixtures",
+      "symbols": []
+    },
+    "tests/fixtures/m3u_fuzz/hostile_traversal.m3u": {
+      "blob": "2e4ef2804d68cf4a",
+      "includes": [],
+      "kind": "other",
+      "purpose": "Other file hostile_traversal.m3u",
+      "subsystem": "tests.fixtures",
+      "symbols": []
+    },
+    "tests/fixtures/manifest.json": {
+      "blob": "68088a047603c10e",
+      "includes": [],
+      "kind": "config",
+      "purpose": "Config file manifest.json",
+      "subsystem": "tests.fixtures",
+      "symbols": []
+    },
+    "tests/fixtures/playlists/bad_json_syntax.json": {
+      "blob": "8e14537088786066",
+      "includes": [],
+      "kind": "config",
+      "purpose": "Config file bad_json_syntax.json",
+      "subsystem": "tests.fixtures",
+      "symbols": []
+    },
+    "tests/fixtures/playlists/deep_nesting.json": {
+      "blob": "f56604eaa441877e",
+      "includes": [],
+      "kind": "config",
+      "purpose": "Config file deep_nesting.json",
+      "subsystem": "tests.fixtures",
+      "symbols": []
+    },
+    "tests/fixtures/playlists/embedded_nul.json": {
+      "blob": "a75d03e9f579d240",
+      "includes": [],
+      "kind": "config",
+      "purpose": "Config file embedded_nul.json",
+      "subsystem": "tests.fixtures",
+      "symbols": []
+    },
+    "tests/fixtures/playlists/future_schema_version.json": {
+      "blob": "1790125aea70882d",
+      "includes": [],
+      "kind": "config",
+      "purpose": "Config file future_schema_version.json",
+      "subsystem": "tests.fixtures",
+      "symbols": []
+    },
+    "tests/fixtures/playlists/missing_locator_kind.json": {
+      "blob": "b50b7b5c1223f22c",
+      "includes": [],
+      "kind": "config",
+      "purpose": "Config file missing_locator_kind.json",
+      "subsystem": "tests.fixtures",
+      "symbols": []
+    },
+    "tests/fixtures/playlists/path_traversal.json": {
+      "blob": "444271e794415a96",
+      "includes": [],
+      "kind": "config",
+      "purpose": "Config file path_traversal.json",
+      "subsystem": "tests.fixtures",
+      "symbols": []
+    },
+    "tests/platform/test_android_intents.cpp": {
+      "blob": "d2f61176bb1643f1",
+      "includes": [
+        "aurora/platform/AndroidIntentSanitizer.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines Slice 072: AndroidIntentSanitizer accepts valid VIEW/SEND and rejects malformed intents",
+      "subsystem": "tests.platform",
+      "symbols": [
+        "Slice 072: AndroidIntentSanitizer accepts valid VIEW/SEND and rejects malformed intents"
+      ]
+    },
+    "tests/platform/test_android_platform.cpp": {
+      "blob": "5a498e8c784cd045",
+      "includes": [
+        "aurora/platform/AndroidAudioFocus.hpp",
+        "aurora/platform/AndroidLifecycle.hpp",
+        "aurora/platform/AndroidMediaSession.hpp",
+        "aurora/platform/AndroidPipController.hpp",
+        "aurora/platform/AndroidSaf.hpp",
+        "aurora/platform/AndroidSurfaceController.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines Slice 064: AndroidLifecycleMapper pauses video on background and resumes, Slice 065: SafUriValidator handles content URIs, history, timeout, and revocation, Slice 066: AudioFocusMapper handles loss, transient, duck, noisy, and manual pause, Slice 067: MediaSessionPolicy gates foreground service and lock-screen privacy...",
+      "subsystem": "tests.platform",
+      "symbols": [
+        "Slice 064: AndroidLifecycleMapper pauses video on background and resumes",
+        "Slice 065: SafUriValidator handles content URIs, history, timeout, and revocation",
+        "Slice 066: AudioFocusMapper handles loss, transient, duck, noisy, and manual pause",
+        "Slice 067: MediaSessionPolicy gates foreground service and lock-screen privacy",
+        "Slice 069: AndroidSurfaceController tracks attach/detach cycles and frame rate hint"
+      ]
+    },
+    "tests/platform/test_linux_portals.cpp": {
+      "blob": "c60fbf881cd48d80",
+      "includes": [
+        "aurora/platform/LinuxPortalAdapter.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines Slice 078: LinuxPortalPathPolicy detects document portal paths and sidecar limits",
+      "subsystem": "tests.platform",
+      "symbols": [
+        "Slice 078: LinuxPortalPathPolicy detects document portal paths and sidecar limits"
+      ]
+    },
+    "tests/platform/test_macos_bookmarks.cpp": {
+      "blob": "fd6af79c3cc26d41",
+      "includes": [
+        "aurora/platform/MacosBookmarks.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines FakeBookmarkBackend, Slice 076: MacosBookmarkManager create, resolve, stale, revoked, and access balance",
+      "subsystem": "tests.platform",
+      "symbols": [
+        "FakeBookmarkBackend",
+        "Slice 076: MacosBookmarkManager create, resolve, stale, revoked, and access balance"
+      ]
+    },
+    "tests/platform/test_win_paths.cpp": {
+      "blob": "54e4e59f4f2e7b7e",
+      "includes": [
+        "aurora/platform/WindowsShellIntegration.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines Slice 074: WinPathNormalizer handles long, UNC, and non-ASCII paths, Slice 074: Windows Open-With ProgID, jump-list history, and sleep inhibitor",
+      "subsystem": "tests.platform",
+      "symbols": [
+        "Slice 074: WinPathNormalizer handles long, UNC, and non-ASCII paths",
+        "Slice 074: Windows Open-With ProgID, jump-list history, and sleep inhibitor"
+      ]
+    },
+    "tests/playback/contract/EngineContractTests.hpp": {
+      "blob": "01857e4abf6875e8",
+      "includes": [
+        "aurora/playback/IPlaybackEngine.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines PropertyProbe, EngineContractConfig, RecordingEventListener",
+      "subsystem": "tests.playback",
+      "symbols": [
+        "PropertyProbe",
+        "EngineContractConfig",
+        "RecordingEventListener"
+      ]
+    },
+    "tests/playback/support/MockEngine.cpp": {
+      "blob": "60b26c78e8aff80f",
+      "includes": [],
+      "kind": "test",
+      "purpose": "C++ test in tests/playback/support",
+      "subsystem": "tests.playback",
+      "symbols": []
+    },
+    "tests/playback/support/MockEngine.hpp": {
+      "blob": "777b10bf29b941e4",
+      "includes": [
+        "aurora/app/concurrency/ManualDispatcher.hpp",
+        "aurora/playback/IPlaybackEngine.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines MockEngine, ListenerState",
+      "subsystem": "tests.playback",
+      "symbols": [
+        "MockEngine",
+        "ListenerState"
+      ]
+    },
+    "tests/playback/support/PlaybackScenario.hpp": {
+      "blob": "60d42640a1dd9c20",
+      "includes": [
+        "aurora/app/concurrency/ManualDispatcher.hpp",
+        "aurora/playback/mpv/MpvEngine.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines ScenarioTimingRecord, ScenarioTimingLog, ScenarioContext, PlaybackScenario",
+      "subsystem": "tests.playback",
+      "symbols": [
+        "ScenarioTimingRecord",
+        "ScenarioTimingLog",
+        "ScenarioContext",
+        "PlaybackScenario"
+      ]
+    },
+    "tests/playback/support/TestClock.hpp": {
+      "blob": "ed8e1aca4af3bf84",
+      "includes": [],
+      "kind": "test",
+      "purpose": "Defines ITestClock, FakeClock",
+      "subsystem": "tests.playback",
+      "symbols": [
+        "ITestClock",
+        "FakeClock"
+      ]
+    },
+    "tests/playback/test_engine_contract.cpp": {
+      "blob": "b5e8e03aa940c370",
+      "includes": [],
+      "kind": "test",
+      "purpose": "Defines EngineContractTests pass for MockEngine, MockEngine deterministic timeline uses FakeClock without sleeps, MockEngine fault-injection hooks behave deterministically",
+      "subsystem": "tests.playback",
+      "symbols": [
+        "EngineContractTests pass for MockEngine",
+        "MockEngine deterministic timeline uses FakeClock without sleeps",
+        "MockEngine fault-injection hooks behave deterministically"
+      ]
+    },
+    "tests/playback/test_engine_interface.cpp": {
+      "blob": "e08e43ec7789c749",
+      "includes": [
+        "aurora/playback/IPlaybackEngine.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines StubMockEngine, IPlaybackEngine is abstract, mockable, and exposes closed EngineEvent variant",
+      "subsystem": "tests.playback",
+      "symbols": [
+        "StubMockEngine",
+        "IPlaybackEngine is abstract, mockable, and exposes closed EngineEvent variant"
+      ]
+    },
+    "tests/playback/test_header_leak.cpp": {
+      "blob": "11e8675383271e99",
+      "includes": [
+        "aurora/playback/EngineEvents.hpp",
+        "aurora/playback/EngineTypes.hpp",
+        "aurora/playback/IPlaybackEngine.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines Public playback interface compiles without libmpv headers",
+      "subsystem": "tests.playback",
+      "symbols": [
+        "Public playback interface compiles without libmpv headers"
+      ]
+    },
+    "tests/playback/test_mpv_contract.cpp": {
+      "blob": "c0b318cf89a4f08e",
+      "includes": [
+        "aurora/playback/mpv/MpvEngine.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines EngineContractTests pass for MpvEngine with synthetic fixture, MpvEngine getProperty returns typed bool, int64, double, and string values, MpvEngine emits live TracksChanged from multi_track.mkv, MpvEngine delivers events outside mutex without deadlocking on re-entrant engine calls...",
+      "subsystem": "tests.playback",
+      "symbols": [
+        "EngineContractTests pass for MpvEngine with synthetic fixture",
+        "MpvEngine getProperty returns typed bool, int64, double, and string values",
+        "MpvEngine emits live TracksChanged from multi_track.mkv",
+        "MpvEngine delivers events outside mutex without deadlocking on re-entrant engine calls",
+        "ReentrantProbeListener",
+        "MpvEngine waitForState(Playing) fault-injection fast-fail bound"
+      ]
+    },
+    "tests/playback/test_mpv_events.cpp": {
+      "blob": "83d82a7f5bd30fae",
+      "includes": [],
+      "kind": "test",
+      "purpose": "Defines CoalescingEventQueue bounds time-pos flood and never drops state-changing events",
+      "subsystem": "tests.playback",
+      "symbols": [
+        "CoalescingEventQueue bounds time-pos flood and never drops state-changing events"
+      ]
+    },
+    "tests/playback/test_mpv_integration.cpp": {
+      "blob": "ca00e29ea520eccf",
+      "includes": [
+        "aurora/app/concurrency/ManualDispatcher.hpp",
+        "aurora/app/playback/PlaybackService.hpp",
+        "aurora/app/storage/IFileSystem.hpp",
+        "aurora/domain/logging/LogSinks.hpp",
+        "aurora/playback/mpv/MpvEngine.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines RealFixtureFs, RecordingServiceObserver, CapturingLogger, IntegrationHarness...",
+      "subsystem": "tests.playback",
+      "symbols": [
+        "RealFixtureFs",
+        "RecordingServiceObserver",
+        "CapturingLogger",
+        "IntegrationHarness",
+        "Slice 044: PlaybackService + MpvEngine open, transport, and real EndOfFile(Natural)",
+        "Slice 044: PlaybackService + MpvEngine real-media seeks (MP4, MKV, audio-only, ",
+        "Slice 044: PlaybackService + MpvEngine volume, mute, speed, and pitch correction",
+        "Slice 044: PlaybackService + MpvEngine multi-track MKV enumeration and live aid/sid/vid ",
+        "Slice 044: PlaybackService + MpvEngine external subtitle loading (SRT, ASS) and removal",
+        "Slice 044: PlaybackService + MpvEngine audio/subtitle delays and pre-load reapplication",
+        "Slice 044: PlaybackService + MpvEngine real-media queue auto-advance, repeat, and ",
+        "PlaybackScenario waitUntil fault-injection fast-fail bound"
+      ]
+    },
+    "tests/playback/test_mpv_lifecycle.cpp": {
+      "blob": "6ecb8497037daff5",
+      "includes": [
+        "aurora/playback/mpv/MpvEngine.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines MpvEngine initializes and shuts down cleanly across 200 cycles, MpvEngine event pump, listener delivery, and shutdown are race-free without media, CountingListener",
+      "subsystem": "tests.playback",
+      "symbols": [
+        "MpvEngine initializes and shuts down cleanly across 200 cycles",
+        "MpvEngine event pump, listener delivery, and shutdown are race-free without media",
+        "CountingListener"
+      ]
+    },
+    "tests/playback/test_mpv_mapper.cpp": {
+      "blob": "0c0b471e39808870",
+      "includes": [
+        "aurora/domain/logging/LogSinks.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines MpvEventMapper translates lifecycle, property, and EOF events, MpvEventMapper maps EndFile error reasons with redacted diagnostics, Case, MpvEventMapper ignores unknown/malformed events safely with debug log",
+      "subsystem": "tests.playback",
+      "symbols": [
+        "MpvEventMapper translates lifecycle, property, and EOF events",
+        "MpvEventMapper maps EndFile error reasons with redacted diagnostics",
+        "Case",
+        "MpvEventMapper ignores unknown/malformed events safely with debug log"
+      ]
+    },
+    "tests/playback/test_mpv_props.cpp": {
+      "blob": "b79daf97cf0a3ded",
+      "includes": [
+        "aurora/domain/logging/LogSinks.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines FakePropertyBackend, MpvObservationSession probes properties, derives capabilities, and tears down cleanly, parseTrackListNodes handles valid, malformed, missing-key, and oversized lists safely, Track selection maps to mpv aid/sid/vid properties via fake property backend...",
+      "subsystem": "tests.playback",
+      "symbols": [
+        "FakePropertyBackend",
+        "MpvObservationSession probes properties, derives capabilities, and tears down cleanly",
+        "parseTrackListNodes handles valid, malformed, missing-key, and oversized lists safely",
+        "Track selection maps to mpv aid/sid/vid properties via fake property backend",
+        "External subtitle maps to discrete mpv sub-add argv command"
+      ]
+    },
+    "tests/ui/CMakeLists.txt": {
+      "blob": "6c4ef861444584ce",
+      "includes": [],
+      "kind": "build",
+      "purpose": "CMake build definitions (aurora_qml_components_tests, ui.qml_components)",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "aurora_qml_components_tests",
+        "ui.qml_components"
+      ]
+    },
+    "tests/ui/a11y/CMakeLists.txt": {
+      "blob": "b14ca23259a4efc3",
+      "includes": [],
+      "kind": "build",
+      "purpose": "CMake build definitions (aurora_a11y_tests, ui.a11y)",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "aurora_a11y_tests",
+        "ui.a11y"
+      ]
+    },
+    "tests/ui/dragdrop/CMakeLists.txt": {
+      "blob": "28c30ee48c7cc302",
+      "includes": [],
+      "kind": "build",
+      "purpose": "CMake build definitions (aurora_dragdrop_tests, ui.dragdrop)",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "aurora_dragdrop_tests",
+        "ui.dragdrop"
+      ]
+    },
+    "tests/ui/error_ui/CMakeLists.txt": {
+      "blob": "fedb8f4becb0c594",
+      "includes": [],
+      "kind": "build",
+      "purpose": "CMake build definitions (aurora_error_ui_tests, ui.error_ui)",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "aurora_error_ui_tests",
+        "ui.error_ui"
+      ]
+    },
+    "tests/ui/fullscreen/CMakeLists.txt": {
+      "blob": "0b3fe43ddc9ed52d",
+      "includes": [],
+      "kind": "build",
+      "purpose": "CMake build definitions (aurora_fullscreen_tests, ui.fullscreen)",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "aurora_fullscreen_tests",
+        "ui.fullscreen"
+      ]
+    },
+    "tests/ui/gesture_arbiter/CMakeLists.txt": {
+      "blob": "29944359e314f96d",
+      "includes": [],
+      "kind": "build",
+      "purpose": "CMake build definitions (aurora_gesture_arbiter_tests, ui.gesture_arbiter)",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "aurora_gesture_arbiter_tests",
+        "ui.gesture_arbiter"
+      ]
+    },
+    "tests/ui/layout/CMakeLists.txt": {
+      "blob": "66e0505dfa1d4376",
+      "includes": [],
+      "kind": "build",
+      "purpose": "CMake build definitions (aurora_player_layout_tests, ui.player_layout)",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "aurora_player_layout_tests",
+        "ui.player_layout"
+      ]
+    },
+    "tests/ui/menus/CMakeLists.txt": {
+      "blob": "5b8dbe0eb1564647",
+      "includes": [],
+      "kind": "build",
+      "purpose": "CMake build definitions (aurora_menus_tests, ui.menus)",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "aurora_menus_tests",
+        "ui.menus"
+      ]
+    },
+    "tests/ui/open_file/CMakeLists.txt": {
+      "blob": "99f23e210b4a2105",
+      "includes": [],
+      "kind": "build",
+      "purpose": "CMake build definitions (aurora_open_file_tests, ui.open_file)",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "aurora_open_file_tests",
+        "ui.open_file"
+      ]
+    },
+    "tests/ui/preferences/CMakeLists.txt": {
+      "blob": "3c54c811eb633a04",
+      "includes": [],
+      "kind": "build",
+      "purpose": "CMake build definitions (aurora_preferences_tests, ui.preferences)",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "aurora_preferences_tests",
+        "ui.preferences"
+      ]
+    },
+    "tests/ui/queue_ui/CMakeLists.txt": {
+      "blob": "b45b53e566d6a236",
+      "includes": [],
+      "kind": "build",
+      "purpose": "CMake build definitions (aurora_queue_ui_tests, ui.queue_ui)",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "aurora_queue_ui_tests",
+        "ui.queue_ui"
+      ]
+    },
+    "tests/ui/shortcuts/CMakeLists.txt": {
+      "blob": "c6a264007b2bde3b",
+      "includes": [],
+      "kind": "build",
+      "purpose": "CMake build definitions (aurora_shortcuts_tests, ui.shortcuts)",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "aurora_shortcuts_tests",
+        "ui.shortcuts"
+      ]
+    },
+    "tests/ui/test_a11y.cpp": {
+      "blob": "10c9e455b1807453",
+      "includes": [
+        "aurora/app/IPlaybackService.hpp",
+        "aurora/app/concurrency/ManualDispatcher.hpp",
+        "aurora/ui/bridge/PlaybackViewModel.hpp",
+        "aurora/ui/bridge/ShortcutController.hpp",
+        "aurora/ui/bridge/Theme.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines A11yMockPlaybackService, A11yTests",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "A11yMockPlaybackService",
+        "A11yTests"
+      ]
+    },
+    "tests/ui/test_dragdrop.cpp": {
+      "blob": "6490922842a300e5",
+      "includes": [
+        "aurora/app/IPlaybackService.hpp",
+        "aurora/app/concurrency/ManualDispatcher.hpp",
+        "aurora/app/playback/DropProcessor.hpp",
+        "aurora/domain/logging/LogSinks.hpp",
+        "aurora/ui/bridge/PlaybackViewModel.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines SpyLogger, MockPlaybackService, DragDropTest",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "SpyLogger",
+        "MockPlaybackService",
+        "DragDropTest"
+      ]
+    },
+    "tests/ui/test_error_ui.cpp": {
+      "blob": "9c582febeaf0bc6c",
+      "includes": [
+        "aurora/app/ISystemServices.hpp",
+        "aurora/domain/errors/Error.hpp",
+        "aurora/domain/errors/ErrorCode.hpp",
+        "aurora/ui/bridge/ErrorFeedback.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines FakeFeedbackClock, ErrorUiTests",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "FakeFeedbackClock",
+        "ErrorUiTests"
+      ]
+    },
+    "tests/ui/test_fullscreen.cpp": {
+      "blob": "1ce638265322b710",
+      "includes": [
+        "aurora/app/IPlaybackService.hpp",
+        "aurora/app/ISystemServices.hpp",
+        "aurora/app/concurrency/ManualDispatcher.hpp",
+        "aurora/ui/bridge/PlaybackViewModel.hpp",
+        "aurora/ui/bridge/ShortcutController.hpp",
+        "aurora/ui/bridge/Theme.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines FakeOverlayClock, FullscreenMockPlaybackService, PlayerScreenHarness, FullscreenTests",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "FakeOverlayClock",
+        "FullscreenMockPlaybackService",
+        "PlayerScreenHarness",
+        "FullscreenTests"
+      ]
+    },
+    "tests/ui/test_gesture_arbiter.cpp": {
+      "blob": "3111c184eb9e835e",
+      "includes": [
+        "aurora/ui/bridge/GestureArbiter.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines GestureArbiterTest",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "GestureArbiterTest"
+      ]
+    },
+    "tests/ui/test_menus.cpp": {
+      "blob": "31efcc7fe8e52deb",
+      "includes": [
+        "aurora/app/IPlaybackService.hpp",
+        "aurora/app/concurrency/ManualDispatcher.hpp",
+        "aurora/ui/bridge/PlaybackViewModel.hpp",
+        "aurora/ui/bridge/ShortcutController.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines MenusMockPlaybackService, MenusTests",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "MenusMockPlaybackService",
+        "MenusTests"
+      ]
+    },
+    "tests/ui/test_open_file.cpp": {
+      "blob": "34f5e9a1408e6ce4",
+      "includes": [
+        "aurora/app/IFileOpener.hpp",
+        "aurora/app/IPlaybackService.hpp",
+        "aurora/app/ISettingsStore.hpp",
+        "aurora/app/concurrency/ManualDispatcher.hpp",
+        "aurora/app/playback/MediaFileFilters.hpp",
+        "aurora/domain/logging/LogSinks.hpp",
+        "aurora/platform/QtFileOpener.hpp",
+        "aurora/ui/bridge/PlaybackViewModel.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines SpyLogger, InMemorySettingsStore, FakeFileOpener, MockPlaybackService...",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "SpyLogger",
+        "InMemorySettingsStore",
+        "FakeFileOpener",
+        "MockPlaybackService",
+        "OpenFileTest"
+      ]
+    },
+    "tests/ui/test_player_layout.cpp": {
+      "blob": "6321f8af534344e1",
+      "includes": [
+        "aurora/app/concurrency/ManualDispatcher.hpp",
+        "aurora/ui/bridge/PlaybackViewModel.hpp",
+        "aurora/ui/bridge/Theme.hpp",
+        "aurora/ui/bridge/VideoSurface.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines PlayerLayoutTest",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "PlayerLayoutTest"
+      ]
+    },
+    "tests/ui/test_preferences.cpp": {
+      "blob": "d15692490eaf4c6b",
+      "includes": [
+        "aurora/app/ISettingsStore.hpp",
+        "aurora/ui/bridge/PreferencesViewModel.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines PrefsMemoryStore, PreferencesTests",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "PrefsMemoryStore",
+        "PreferencesTests"
+      ]
+    },
+    "tests/ui/test_qml_components.cpp": {
+      "blob": "78846889afa88c3f",
+      "includes": [],
+      "kind": "test",
+      "purpose": "Defines QmlComponentsSetup",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "QmlComponentsSetup"
+      ]
+    },
+    "tests/ui/test_queue_ui.cpp": {
+      "blob": "8f8dd10495adc290",
+      "includes": [
+        "aurora/domain/media/MediaItem.hpp",
+        "aurora/domain/media/MediaLocator.hpp",
+        "aurora/ui/bridge/QueueListModel.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines QueueUiTests",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "QueueUiTests"
+      ]
+    },
+    "tests/ui/test_render_lifecycle.cpp": {
+      "blob": "2e382efeab5f2d2a",
+      "includes": [
+        "aurora/app/concurrency/ManualDispatcher.hpp",
+        "aurora/app/playback/PlaybackService.hpp",
+        "aurora/app/storage/IFileSystem.hpp",
+        "aurora/domain/logging/LogSinks.hpp",
+        "aurora/playback/IVideoRenderer.hpp",
+        "aurora/playback/mpv/MpvEngine.hpp",
+        "aurora/ui/bridge/PlaybackViewModel.hpp",
+        "aurora/ui/bridge/VideoSurface.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines FakeNullFs, FakeVideoRenderer, RenderLifecycleTests",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "FakeNullFs",
+        "FakeVideoRenderer",
+        "RenderLifecycleTests"
+      ]
+    },
+    "tests/ui/test_render_smoke.cpp": {
+      "blob": "90f9837fc520537f",
+      "includes": [
+        "aurora/app/concurrency/ManualDispatcher.hpp",
+        "aurora/app/playback/PlaybackService.hpp",
+        "aurora/app/storage/IFileSystem.hpp",
+        "aurora/domain/logging/LogSinks.hpp",
+        "aurora/playback/mpv/MpvEngine.hpp",
+        "aurora/ui/bridge/PlaybackViewModel.hpp",
+        "aurora/ui/bridge/VideoSurface.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines LocalSmokeFs, FrameStats",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "LocalSmokeFs",
+        "FrameStats"
+      ]
+    },
+    "tests/ui/test_render_stress.cpp": {
+      "blob": "9bf61c171d6e3a91",
+      "includes": [
+        "aurora/app/concurrency/ManualDispatcher.hpp",
+        "aurora/app/playback/PlaybackService.hpp",
+        "aurora/app/storage/IFileSystem.hpp",
+        "aurora/domain/logging/LogSinks.hpp",
+        "aurora/playback/mpv/MpvEngine.hpp",
+        "aurora/ui/bridge/PlaybackViewModel.hpp",
+        "aurora/ui/bridge/VideoSurface.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines LocalStressFs",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "LocalStressFs"
+      ]
+    },
+    "tests/ui/test_shortcuts.cpp": {
+      "blob": "26cdc4f23fe1c1b0",
+      "includes": [
+        "aurora/app/IPlaybackService.hpp",
+        "aurora/app/ISettingsStore.hpp",
+        "aurora/app/concurrency/ManualDispatcher.hpp",
+        "aurora/app/playback/ActionRegistry.hpp",
+        "aurora/ui/bridge/PlaybackViewModel.hpp",
+        "aurora/ui/bridge/ShortcutController.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines InMemorySettingsStore, MockPlaybackService, ShortcutsTest",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "InMemorySettingsStore",
+        "MockPlaybackService",
+        "ShortcutsTest"
+      ]
+    },
+    "tests/ui/test_theme.cpp": {
+      "blob": "4725c233657a8366",
+      "includes": [
+        "aurora/ui/bridge/Theme.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines ThemeTest",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "ThemeTest"
+      ]
+    },
+    "tests/ui/test_transport_ui.cpp": {
+      "blob": "86c66063c1f45351",
+      "includes": [
+        "aurora/app/IPlaybackService.hpp",
+        "aurora/app/concurrency/ManualDispatcher.hpp",
+        "aurora/ui/bridge/PlaybackViewModel.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines MockPlaybackService, ScreenHarness, TransportUiTest",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "MockPlaybackService",
+        "ScreenHarness",
+        "TransportUiTest"
+      ]
+    },
+    "tests/ui/test_viewmodel.cpp": {
+      "blob": "b7cba26bf0f759d3",
+      "includes": [
+        "aurora/app/concurrency/ManualDispatcher.hpp",
+        "aurora/ui/bridge/AppViewModel.hpp",
+        "aurora/ui/bridge/PlaybackViewModel.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines EngineToVmListener, ViewModelBridgeTest",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "EngineToVmListener",
+        "ViewModelBridgeTest"
+      ]
+    },
+    "tests/ui/test_window_geometry.cpp": {
+      "blob": "a1d1ccf8e4c05a34",
+      "includes": [
+        "aurora/app/IPlaybackService.hpp",
+        "aurora/app/ISettingsStore.hpp",
+        "aurora/app/concurrency/ManualDispatcher.hpp",
+        "aurora/ui/bridge/PlaybackViewModel.hpp",
+        "aurora/ui/bridge/VideoSurface.hpp",
+        "aurora/ui/bridge/WindowGeometry.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines InMemorySettingsStore, DisplayMockPlaybackService, WindowGeometryTests",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "InMemorySettingsStore",
+        "DisplayMockPlaybackService",
+        "WindowGeometryTests"
+      ]
+    },
+    "tests/ui/transport/CMakeLists.txt": {
+      "blob": "d448ffe37546c1fb",
+      "includes": [],
+      "kind": "build",
+      "purpose": "CMake build definitions (aurora_transport_ui_tests, ui.transport_ui)",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "aurora_transport_ui_tests",
+        "ui.transport_ui"
+      ]
+    },
+    "tests/ui/tst_qml_components.qml": {
+      "blob": "a68ee51e559a5a15",
+      "includes": [],
+      "kind": "test",
+      "purpose": "QML component tst_qml_components (iconClicks, buttonClicks, menuTriggers, bannerDismissals)",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "iconClicks",
+        "buttonClicks",
+        "menuTriggers",
+        "bannerDismissals",
+        "toastDismissals",
+        "dialogAccepts",
+        "dialogRejects",
+        "listRowActivations",
+        "test_minimum_target_sizes_and_accessible_names",
+        "test_keyboard_activation_and_tab_traversal",
+        "test_menu_tooltip_toast_and_dialog_keyboard",
+        "test_missing_accessible_name_warns"
+      ]
+    },
+    "tests/ui/window_geometry/CMakeLists.txt": {
+      "blob": "3d4e361ab205d9b5",
+      "includes": [],
+      "kind": "build",
+      "purpose": "CMake build definitions (aurora_window_geometry_tests, ui.window_geometry)",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "aurora_window_geometry_tests",
+        "ui.window_geometry"
+      ]
+    },
+    "tools/README.md": {
+      "blob": "08804a67a6652e8d",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "tools/",
+      "subsystem": "tools.README.md",
+      "symbols": []
+    },
+    "tools/benchmarks/android/run.sh": {
+      "blob": "97971996606b79bd",
+      "includes": [],
+      "kind": "script",
+      "purpose": "Script file run.sh",
+      "subsystem": "tools.benchmarks",
+      "symbols": []
+    },
+    "tools/fixtures/generate.py": {
+      "blob": "cc11db813fa64130",
+      "includes": [],
+      "kind": "script",
+      "purpose": "Deterministic synthetic test-fixture generator (never commits to source tree).",
+      "subsystem": "tools.fixtures",
+      "symbols": [
+        "sha256_bytes",
+        "main"
+      ]
+    },
+    "tools/fixtures/verify.py": {
+      "blob": "e75f267a99699f0c",
+      "includes": [],
+      "kind": "script",
+      "purpose": "Validate tests/fixtures/manifest.json and verify generated fixtures.",
+      "subsystem": "tools.fixtures",
+      "symbols": [
+        "main"
+      ]
+    },
+    "tools/sanitizers/lsan.supp": {
+      "blob": "5c3136749f550078",
+      "includes": [],
+      "kind": "other",
+      "purpose": "Other file lsan.supp",
+      "subsystem": "tools.sanitizers",
+      "symbols": []
+    },
+    "tools/sanitizers/tsan.supp": {
+      "blob": "8229ed2d4a7c1c5c",
+      "includes": [],
+      "kind": "other",
+      "purpose": "Other file tsan.supp",
+      "subsystem": "tools.sanitizers",
+      "symbols": []
+    },
+    "tools/scripts/android-intent-test.sh": {
+      "blob": "268e8b56df2d5604",
+      "includes": [],
+      "kind": "script",
+      "purpose": "Script file android-intent-test.sh",
+      "subsystem": "tools.scripts",
+      "symbols": []
+    },
+    "tools/scripts/android-stress.sh": {
+      "blob": "06fd00bcfa690631",
+      "includes": [],
+      "kind": "script",
+      "purpose": "Script file android-stress.sh",
+      "subsystem": "tools.scripts",
+      "symbols": []
+    },
+    "tools/scripts/build-android-deps.sh": {
+      "blob": "829ea13903768491",
+      "includes": [],
+      "kind": "script",
+      "purpose": "Script file build-android-deps.sh",
+      "subsystem": "tools.scripts",
+      "symbols": []
+    },
+    "tools/scripts/build-linux-deps.sh": {
+      "blob": "cd545fa7a666b435",
+      "includes": [],
+      "kind": "script",
+      "purpose": "Script file build-linux-deps.sh",
+      "subsystem": "tools.scripts",
+      "symbols": []
+    },
+    "tools/scripts/check-contrast.py": {
+      "blob": "6db1a839e2c4325b",
+      "includes": [],
+      "kind": "script",
+      "purpose": "WCAG 2.1 contrast checker for Aurora Player design tokens (stdlib only).",
+      "subsystem": "tools.scripts",
+      "symbols": [
+        "parse_hex_color",
+        "linearize",
+        "relative_luminance",
+        "composite_over",
+        "contrast_ratio",
+        "main"
+      ]
+    },
+    "tools/scripts/check-pins.py": {
+      "blob": "227231f9108a72ed",
+      "includes": [],
+      "kind": "script",
+      "purpose": "Verify that all dependency manifests and CMake fetch declarations are strictly pinned.",
+      "subsystem": "tools.scripts",
+      "symbols": [
+        "check_cmake_text",
+        "check_vcpkg_text",
+        "check_cargo_text",
+        "check_workflow_text",
+        "check_shell_commits_text",
+        "scan_repo",
+        "run_self_test",
+        "main"
+      ]
+    },
+    "tools/scripts/check_boundaries.ps1": {
+      "blob": "2cbfc1cd699d7979",
+      "includes": [],
+      "kind": "script",
+      "purpose": "Script file check_boundaries.ps1",
+      "subsystem": "tools.scripts",
+      "symbols": []
+    },
+    "tools/scripts/check_boundaries.py": {
+      "blob": "276ead99870fab4c",
+      "includes": [],
+      "kind": "script",
+      "purpose": "Cross-platform architectural boundary checker for Aurora Player.",
+      "subsystem": "tools.scripts",
+      "symbols": [
+        "iter_code_files",
+        "scan_repo",
+        "main"
+      ]
+    },
+    "tools/scripts/e2e-smoke.ps1": {
+      "blob": "d6263c567ab78d12",
+      "includes": [],
+      "kind": "script",
+      "purpose": "Script file e2e-smoke.ps1",
+      "subsystem": "tools.scripts",
+      "symbols": []
+    },
+    "tools/scripts/export-playback-states.py": {
+      "blob": "b0780ad1acfbc720",
+      "includes": [],
+      "kind": "script",
+      "purpose": "Generate docs/architecture/PLAYBACK_STATES.md directly from PlaybackStateMachine.cpp.",
+      "subsystem": "tools.scripts",
+      "symbols": [
+        "render_markdown",
+        "main"
+      ]
+    },
+    "tools/scripts/format-check.ps1": {
+      "blob": "7c787ffcd91de6ad",
+      "includes": [],
+      "kind": "script",
+      "purpose": "Script file format-check.ps1",
+      "subsystem": "tools.scripts",
+      "symbols": []
+    },
+    "tools/scripts/format-check.sh": {
+      "blob": "67b6f211c1746a91",
+      "includes": [],
+      "kind": "script",
+      "purpose": "Script file format-check.sh",
+      "subsystem": "tools.scripts",
+      "symbols": []
+    },
+    "tools/scripts/generate-tokens.py": {
+      "blob": "eee5b1b1aa87a9ae",
+      "includes": [],
+      "kind": "script",
+      "purpose": "Generate C++ DesignTokensData.hpp from src/ui/qml/theme/tokens.json.",
+      "subsystem": "tools.scripts",
+      "symbols": [
+        "cpp_str",
+        "emit_palette",
+        "main"
+      ]
+    },
+    "tools/scripts/lint-qml-tokens.py": {
+      "blob": "8fdc0a4912da1813",
+      "includes": [],
+      "kind": "script",
+      "purpose": "Lint QML files outside src/ui/qml/theme/ for raw visual literals instead of Theme tokens.",
+      "subsystem": "tools.scripts",
+      "symbols": [
+        "main"
+      ]
+    },
+    "tools/scripts/lint.ps1": {
+      "blob": "d5ff7a0f4664756a",
+      "includes": [],
+      "kind": "script",
+      "purpose": "Script file lint.ps1",
+      "subsystem": "tools.scripts",
+      "symbols": []
+    },
+    "tools/scripts/lint.sh": {
+      "blob": "47da5df9a8f648e2",
+      "includes": [],
+      "kind": "script",
+      "purpose": "Script file lint.sh",
+      "subsystem": "tools.scripts",
+      "symbols": []
+    },
+    "tools/scripts/manual_open_dialog_test.ps1": {
+      "blob": "a17b9e65a6fd85f7",
+      "includes": [],
+      "kind": "script",
+      "purpose": "Script file manual_open_dialog_test.ps1",
+      "subsystem": "tools.scripts",
+      "symbols": []
+    },
+    "tools/scripts/package-windows.ps1": {
+      "blob": "5ba8057bc4f34880",
+      "includes": [],
+      "kind": "script",
+      "purpose": "Script file package-windows.ps1",
+      "subsystem": "tools.scripts",
+      "symbols": []
+    },
+    "tools/scripts/patch-android-deploy-json.py": {
+      "blob": "72eb61786534a465",
+      "includes": [],
+      "kind": "script",
+      "purpose": "path = Path(sys.argv[1])",
+      "subsystem": "tools.scripts",
+      "symbols": []
+    },
+    "tools/scripts/verify-action-pins.py": {
+      "blob": "88ec95caf7e37241",
+      "includes": [],
+      "kind": "script",
+      "purpose": "Verify every GitHub Actions `uses:` pin in .github/workflows/*.yml resolves.",
+      "subsystem": "tools.scripts",
+      "symbols": [
+        "main"
+      ]
+    },
+    "tools/scripts/verify-linux-configure.sh": {
+      "blob": "eebc0d663c1996b9",
+      "includes": [],
+      "kind": "script",
+      "purpose": "Script file verify-linux-configure.sh",
+      "subsystem": "tools.scripts",
+      "symbols": []
+    },
+    "tools/scripts/verify-mpv-hash.py": {
+      "blob": "cabeb16093f098b6",
+      "includes": [],
+      "kind": "script",
+      "purpose": "Verify cmake/mpv-pins.json policy and optional downloaded archive SHA-256.",
+      "subsystem": "tools.scripts",
+      "symbols": [
+        "verify_manifest",
+        "verify_archive_hash",
+        "main"
+      ]
+    },
+    "ui/README.md": {
+      "blob": "d3193802b5622e78",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "ui/",
+      "subsystem": "root",
+      "symbols": []
+    }
+  },
+  "version": 1
+}

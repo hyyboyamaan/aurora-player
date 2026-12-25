@@ -49,6 +49,7 @@
 | **SQLite** | TBD (pinned in persistence slice) | Public Domain / `blessing` *(verify exact source)* | TBD (Static or Dynamic) | TBD | PENDING |
 | **Fonts & Icons** | TBD (see `docs/ASSETS.md`) | TBD (per asset) | Bundled resource | No *(attribution/license text as required)* | PENDING |
 | **Catch2** *(test-only)* | `3.7.1` | `BSL-1.0` | Static (`AURORA_BUILD_TESTS=ON` only) | No | AUDITED *(not shipped)* |
+| **Android `libmpv` + `FFmpeg`** *(Slice 063)* | `v0.42.0` / `n7.1` | `LGPL-2.1-or-later` (`--disable-gpl` / `-Dgpl=false`) or `GPL-2.0-or-later` | Dynamic (`.so` in `jniLibs/arm64-v8a`) | Yes *(APK binary distribution)* | PENDING on-device Go/No-Go (ADR-0012) |
 
 ## 5. SPDX Header Policy & Future CI Task
 

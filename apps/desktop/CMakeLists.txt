@@ -56,6 +56,7 @@ set(AURORA_UI_COMPONENT_QML_FILES
     ${CMAKE_SOURCE_DIR}/src/ui/qml/components/AuroraDialog.qml
     ${CMAKE_SOURCE_DIR}/src/ui/qml/components/AuroraListRow.qml
     ${CMAKE_SOURCE_DIR}/src/ui/qml/components/AuroraQueuePanel.qml
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/components/AuroraTouchOverlay.qml
 )
 foreach(_qml_file IN LISTS AURORA_UI_COMPONENT_QML_FILES)
     get_filename_component(_qml_name "${_qml_file}" NAME)
@@ -101,6 +102,8 @@ qt_add_qml_module(aurora_desktop
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/AppViewModel.cpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/ErrorFeedback.hpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/ErrorFeedback.cpp
+        ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/GestureArbiter.hpp
+        ${CMAKE_SOURCE_DIR}/src/ui/bridge/GestureArbiter.cpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/PlaybackViewModel.hpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/PlaybackViewModel.cpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/PreferencesViewModel.hpp

@@ -2,12 +2,14 @@
 
 #include "aurora/ui/bridge/DesignTokensData.hpp"
 
+#include <QtGlobal>
+#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
 #include <QAccessibilityHints>
+#endif
 #include <QGuiApplication>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QStyleHints>
-#include <QtGlobal>
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -36,6 +38,7 @@ Theme::Theme(QObject* parent) : QObject(parent) {
                 emit densityChanged();
             }
         });
+#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
         if (const auto* a11y = hints->accessibility()) {
             connect(a11y, &QAccessibilityHints::contrastPreferenceChanged, this, [this]() {
                 if (themeMode_ == QLatin1String("system")) {
@@ -46,6 +49,7 @@ Theme::Theme(QObject* parent) : QObject(parent) {
             connect(a11y, &QAccessibilityHints::motionPreferenceChanged, this,
                     [this]() { emit motionChanged(); });
         }
+#endif
     }
 }
 
@@ -71,11 +75,13 @@ QString Theme::effectiveTheme() const noexcept {
         return themeMode_;
     }
     if (const auto* hints = QGuiApplication::styleHints()) {
+#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
         if (const auto* a11y = hints->accessibility()) {
             if (a11y->contrastPreference() == Qt::ContrastPreference::HighContrast) {
                 return QStringLiteral("highContrast");
             }
         }
+#endif
         if (hints->colorScheme() == Qt::ColorScheme::Light) {
             return QStringLiteral("light");
         }
@@ -94,11 +100,13 @@ bool Theme::motionReduced() const noexcept {
     if (reducedMotionSetting_) {
         return true;
     }
+#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
     if (const auto* hints = QGuiApplication::styleHints()) {
         if (const auto* a11y = hints->accessibility()) {
             return a11y->motionPreference() == Qt::MotionPreference::ReducedMotion;
         }
     }
+#endif
     return false;
 }
 

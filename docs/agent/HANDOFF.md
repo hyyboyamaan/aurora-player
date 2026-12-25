@@ -2,89 +2,57 @@
 
 ## 1. Handoff Metadata
 
-- **Last Updated**: `2026-12-23`
+- **Last Updated**: `2026-12-25`
 - **Current Branch**: `main`
-- **Latest Verified Commit**: `801acb4` (`2026-12-23`, `feat: implement slices 055-061 and agent memory`)
-- **Current Milestone**: Phase 3 Complete (`046`–`061`); Phase 4 Android (`062`–`070`) prerequisites installed and ready
+- **Latest Verified Commit**: `fdfa80c` *(base before batch `062`–`070` consolidated commit)*
+- **Current Milestone**: Phase 4 Android (`062`–`070` host-verified; `071`–`072` pending)
 - **Current Phase**: `P4` (Phase 4 — Android adaptation)
-- **Current Slice**: `null` (Slice `062` is `pending` and ready; awaiting remote CI verification on `801acb4`)
+- **Current Slice**: `null` (no slice `in_progress`)
 
 ## 2. Overall Progress
 
 Source of truth: `docs/agent/states.json`
 
 - **Total Slices**: `179` (`162` core + `17` addendum)
-- **Completed (`done`)**: `61` (`34.1%`) — Slices `001`–`061` (Phases 0, 1, 2, 3)
-- **Blocked (`blocked`)**: `0`
-- **Pending (`pending`)**: `118` — Slices `062`–`179`
+- **Completed (`done`)**: `70` (`39.1%`) — Slices `001`–`070` (on-device Android checks marked `BLOCKED` in `docs/qa/`)
+- **Pending (`pending`)**: `109` — Slices `071`–`179`
 - **In Progress (`in_progress`)**: `0`
+- **Blocked (`blocked`)**: `0`
 
 ## 3. Recently Completed Work
 
-Completed in the **Slices 055–061** batch (completing all of Phase 3 Desktop UX):
-
-- **Slice 055 — Accessibility baseline (`ui.a11y`, `0.20s`–`1.30s`)**:
-  - Updated `src/ui/qml/components/AuroraDialog.qml` (`FocusScope`, `previousFocusItem` capture/restore, `KeyNavigation.tab`/`backtab` modal focus trap) and `src/ui/qml/PlayerScreen.qml` (`pragma ComponentBehavior: Bound`, fallback `accessibleName` on `errorBanner`, `Accessible.StaticText` on `titleLabel`/`statusLabel`, `a11yLiveRegion` `Accessible.AlertMessage`).
-  - Added `docs/qa/A11Y_AUDIT_1.md` (real screen-reader checks NVDA/Narrator, VoiceOver, Orca marked `BLOCKED` per setup note) and `tests/ui/test_a11y.cpp` (`ui.a11y` passed).
-- **Slice 056 — Error UI (`ui.error_ui`)**:
-  - Added `src/ui/bridge/include/aurora/ui/bridge/ErrorFeedback.hpp` and `src/ui/bridge/ErrorFeedback.cpp` (`ErrorFeedbackMapper` covering all 26 `ErrorCode`s; `ErrorFeedbackController` with 5s dedupe, 1.5s toast rate-limit, >400 ms delayed loading + cancel, and `err.format(false)` redacted details).
-  - Updated `src/ui/qml/components/AuroraBanner.qml` with recovery action button, expandable details, and copy button; added `tests/ui/test_error_ui.cpp` (`ui.error_ui` passed).
-- **Slice 057 — Preferences UI (`ui.preferences`)**:
-  - Added `src/ui/bridge/include/aurora/ui/bridge/PreferencesViewModel.{hpp,cpp}` (metadata-driven descriptors for `Playback`, `Appearance`, `Shortcuts`, `Privacy`, `Library` disabled, `Advanced` incl. `streamCacheMb`/`streamCacheSeconds`; validation errors; `resetSection`/`resetAll`; `clearHistory`/`clearRecent`/`deleteAllAppData`; search filter).
-  - Updated `src/ui/qml/SettingsScreen.qml` and `src/ui/qml/Main.qml`; added `tests/ui/test_preferences.cpp` (`ui.preferences` passed).
-- **Slice 058 — Recents & resume (`app.recents`)**:
-  - Added `src/app/include/aurora/app/storage/RecentMediaStore.hpp` and `src/app/storage/RecentMediaStore.cpp` (`JsonRecentMediaStore` with atomic temp/rename writes, cap `maxEntries`, locator deduplication, privacy `historyEnabled` disable+wipe, off-UI-thread `isEntryAvailable`, redacted `safeDisplayLabel`).
-  - Added `src/app/playback/include/aurora/app/playback/ResumePolicy.{hpp,cpp}` (`ResumeMode::Ask|Always|Never`, strictly `>5%` and `<95%` window); added `tests/app/test_recents.cpp` (`app.recents` passed).
-- **Slice 059 — M3U / M3U8 import & export (`app.m3u`)**:
-  - Added `src/app/playback/include/aurora/app/playback/M3uPlaylistCodec.{hpp,cpp}` (UTF-8/UTF-16 BOM detection, CRLF/LF, relative/absolute export, untrusted path-traversal & `file://` & unsupported-scheme rejection, `NetworkUrl` never auto-fetched, `M3uImportSummary` per-entry skipped reasons, max entries/line cap).
-  - Added fuzz seed `tests/fixtures/m3u_fuzz/hostile_traversal.m3u` and `tests/app/test_m3u.cpp` (`app.m3u` passed).
-- **Slice 060 — Queue UI (`ui.queue_ui`)**:
-  - Added `src/ui/bridge/include/aurora/ui/bridge/QueueListModel.{hpp,cpp}` (granular `beginInsertRows`/`beginRemoveRows`/`beginMoveRows`, shuffle/repeat toggles, M3U import/export, 10k-item batch append).
-  - Added `src/ui/qml/components/AuroraQueuePanel.qml` (`ListView` + `AuroraListRow` + `Alt+Up`/`Alt+Down`/`Delete` keyboard reorder/remove) embedded in `PlayerScreen.qml` `sidePanelSlot`; added `tests/ui/test_queue_ui.cpp` (`ui.queue_ui` passed).
-- **Slice 061 — Menus & track selection (`ui.menus`)**:
-  - Added `audioTracks`, `subtitleTracks`, `selectAudioTrack`, `selectSubtitleTrack`, `resetSubDelay` to `PlaybackViewModel.{hpp,cpp}`.
-  - Added `audioTracksButton`, `subtitleTracksButton`, `audioTrackMenu`, `subtitleTrackMenu` ("Off", track list with `check.svg`, "Load subtitle file...", +/-100 ms delay & reset), and right-click `videoContextMenu` in `src/ui/qml/PlayerScreen.qml`; added `tests/ui/test_menus.cpp` (`ui.menus` passed).
+Completed in the **Slices 062–070** batch:
+- **Slice 062 — Android build target**: `apps/android/{CMakeLists.txt,main.cpp,android-package/*}`, `CMakePresets.json` (`android-arm64-debug`, `android-x86_64-debug`), `tools/scripts/patch-android-deploy-json.py`, `docs/contributor/BUILD_ANDROID.md`, `docs/decisions/0013-android-abi-policy.md`, `docs/qa/ANDROID_SMOKE.md`, `.github/workflows/ci.yml` (`android-debug-apk` job). Also fixed Android API 26 `std::from_chars(..., double)` portability in `PlaylistSerializer.cpp` / `Settings.cpp` (`std::strtod`) and guarded Qt 6.8 `QAccessibilityHints` in `Theme.cpp` for Qt 6.6.3. Local `android-build-debug.apk` built cleanly (`exit 0`).
+- **Slice 063 — libmpv on Android**: `tools/scripts/build-android-deps.sh`, `docs/decisions/0012-android-libmpv-vs-media3.md`, `docs/LICENSING.md`, `docs/qa/ANDROID_LIBMPV.md`.
+- **Slices 064–067, 069–070 — Android Platform Adapters**: `src/platform/Android{Lifecycle,Saf,AudioFocus,MediaSession,SurfaceController,PipController}.{hpp,cpp}`, `apps/android/android-package/src/org/example/aurora/{AuroraActivity,AudioFocusHelper,AuroraMediaService}.java`, `tests/platform/test_android_platform.cpp` (`6` `platform.*` CTest targets passed), `tools/scripts/android-stress.sh`, and `docs/{architecture,qa}/ANDROID_*.md` / `SAF_MATRIX.md`.
+- **Slice 068 — Touch Gestures**: `src/ui/bridge/GestureArbiter.{hpp,cpp}`, `src/ui/qml/components/AuroraTouchOverlay.qml`, `tests/ui/test_gesture_arbiter.cpp` (`ui.gesture_arbiter` passed).
 
 ## 4. Current Work
 
-No slice is currently in progress (`current_slice: null`). On `2026-12-23`, Android prerequisites for **Slice 062** were installed and configured on the Windows host (`JAVA_HOME`, `ANDROID_HOME`, `ANDROID_SDK_ROOT`, `ANDROID_NDK_ROOT`, `QT_ANDROID_ARM64_DIR`, `QT_HOST_PATH`).
+No slice is currently in progress (`current_slice: null`).
 
 ## 5. Next Action
 
-1. **Wait for operator CI verification** on `801acb4` (`feat: implement slices 055-061 and agent memory`).
-2. **Execute Slice 062 — Android build target** (`docs/AI_AGENT_SLICES.md:1490`), now unblocked.
+1. **Wait for operator CI verification** on the consolidated `062`–`070` batch push (including the new `android-debug-apk` CI job).
+2. **Next eligible slices**:
+   - **Slice 071 / 072** (remaining Phase 4 Android profiling & intents; note Slice `071` requires a physical ARM64 device), or
+   - **Slice 073 — Windows packaging & installer** (`docs/AI_AGENT_SLICES.md:1712`, Phase 5 Desktop).
 
 ## 6. Outstanding Issues
 
-- **Manual QA Pending**:
-  - `docs/qa/DISPLAY_MATRIX.md` (multi-DPI / dual-monitor / display-sleep hardware rows).
-  - `docs/qa/A11Y_AUDIT_1.md` (NVDA/Narrator, VoiceOver, Orca screen-reader verification marked `BLOCKED`).
-- **Application License Decision**: Still `PENDING` (`docs/LICENSING.md`).
+- **On-device Android QA (`BLOCKED`)**: No physical ARM64 Android device attached (`adb devices -l` empty); device checks in `docs/qa/{ANDROID_SMOKE,ANDROID_LIBMPV,ANDROID_LIFECYCLE,SAF_MATRIX,ANDROID_RENDER_MATRIX,ANDROID_PIP}.md` await operator device/logcat.
 - **Remote CI Status**: Awaiting operator verification after consolidated batch push.
 
 ## 7. Verification and CI Status
 
-All local checks below ran **after the final code edit** on `2026-12-23`:
-
-- **Build (`cmake --build --preset dev-debug -j 2`)**: **PASSED (`exit 0`)**
-- **Full Test Suite (`ctest --preset dev-debug --output-on-failure`)**: **PASSED (`58/58`, `57.98 sec`)** — includes `ui.a11y`, `ui.error_ui`, `ui.preferences`, `app.recents`, `app.m3u`, `ui.queue_ui`, `ui.menus`
-- **QML Lint (`powershell -NoProfile -File tools/scripts/lint.ps1 -QmlOnly -BuildDir build/dev-debug`)**: **PASSED (`exit 0`, `0` warnings)**
-- **Boundary Check (`powershell -NoProfile -File tools/scripts/check_boundaries.ps1`)**: **PASSED (`exit 0`)**
-- **QML Token Lint (`python tools/scripts/lint-qml-tokens.py`)**: **PASSED (`exit 0`, `19` QML files)**
-- **Contrast Check (`python tools/scripts/check-contrast.py`)**: **PASSED (`exit 0`, `30` pairs)**
-- **Format Check (`powershell -NoProfile -File tools/scripts/format-check.ps1`)**: **PASSED (`exit 0`)**
-- **Dependency Pins (`python tools/scripts/check-pins.py`)**: **PASSED (`exit 0`)**
-- **Action Pins (`python tools/scripts/verify-action-pins.py`)**: **PASSED (`exit 0`, `11` pins)**
-- **Actionlint (`actionlint.exe`)**: **PASSED (`exit 0`)**
+All local checks below ran **after the final code edit** on `2026-12-25`:
+- **Desktop Build & Full CTest (`ctest --preset dev-debug --output-on-failure`)**: **PASSED (`65/65`, `68.22 sec`)**
+- **Android APK Build (`cmake --build --preset android-arm64-debug --target apk -j 2`)**: **PASSED (`exit 0`, `android-build-debug.apk`)**
+- **QML Lint (`lint.ps1 -QmlOnly -BuildDir build/dev-debug`)**: **PASSED (`exit 0`, `0` warnings)**
+- **Boundary / Format / Token / Contrast / Pins / Action Pins / Actionlint / clang-tidy**: **ALL PASSED (`exit 0`)**
 - **Remote GitHub Actions CI**: **Awaiting operator verification** after push.
 
 ## 8. Git Status
 
 - **Branch**: `main`
-- **Pending Consolidated Commit**: `feat: implement slices 055-061 and agent memory` (ready to commit and push to `origin/main`).
-
-## 9. Instructions for the Next Agent
-
-1. Read `docs/agent/GENERAL.md`, `CONTEXT.md`, `FAILED.md`, `HANDOFF.md`, and `states.json`.
-2. Confirm remote CI status for the `055`–`061` batch with the operator.
-3. Do NOT attempt Slice `062` until Android SDK/NDK/JDK and Qt-for-Android prerequisites are present on the host (`ANDROID_HOME`, `ANDROID_NDK_ROOT`, `JAVA_HOME`).
+- **Pending Consolidated Commit**: `feat: implement slices 062-070` (ready to commit and push to `origin/main`).

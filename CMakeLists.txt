@@ -144,7 +144,11 @@ endif()
 if(AURORA_BUILD_UI)
     find_package(Qt6 6.5 REQUIRED COMPONENTS Core Gui Qml Quick QuickControls2 OpenGL)
     qt_standard_project_setup()
-    add_subdirectory(apps/desktop)
+    if(AURORA_ENABLE_ANDROID AND ANDROID)
+        add_subdirectory(apps/android)
+    else()
+        add_subdirectory(apps/desktop)
+    endif()
 endif()
 
 if(AURORA_BUILD_MPV)
@@ -187,9 +191,17 @@ if(AURORA_BUILD_TESTS)
         tests/app/test_seek.cpp
         tests/app/test_settings_store.cpp
         tests/app/test_tracks.cpp
+        src/platform/AndroidAudioFocus.cpp
+        src/platform/AndroidLifecycle.cpp
+        src/platform/AndroidMediaSession.cpp
+        src/platform/AndroidPipController.cpp
+        src/platform/AndroidSaf.cpp
+        src/platform/AndroidSurfaceController.cpp
+        tests/platform/test_android_platform.cpp
     )
     target_include_directories(aurora_core_tests
         PRIVATE
+            "${CMAKE_CURRENT_SOURCE_DIR}/src/platform/include"
             "${CMAKE_CURRENT_SOURCE_DIR}/src/playback/mpv"
             "${CMAKE_CURRENT_SOURCE_DIR}/tests/playback"
             "${CMAKE_CURRENT_SOURCE_DIR}/tests/app"
@@ -232,6 +244,12 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME app.seek COMMAND aurora_core_tests "[seek]")
     add_test(NAME app.settings_store COMMAND aurora_core_tests "[settings_store]")
     add_test(NAME app.tracks COMMAND aurora_core_tests "[tracks]")
+    add_test(NAME platform.android_lifecycle COMMAND aurora_core_tests "[android_lifecycle]")
+    add_test(NAME platform.android_saf COMMAND aurora_core_tests "[android_saf]")
+    add_test(NAME platform.audio_focus COMMAND aurora_core_tests "[audio_focus]")
+    add_test(NAME platform.media_session COMMAND aurora_core_tests "[media_session]")
+    add_test(NAME platform.android_surface COMMAND aurora_core_tests "[android_surface]")
+    add_test(NAME platform.android_pip COMMAND aurora_core_tests "[android_pip]")
 
     find_package(Python3 COMPONENTS Interpreter QUIET)
     if(Python3_Interpreter_FOUND)

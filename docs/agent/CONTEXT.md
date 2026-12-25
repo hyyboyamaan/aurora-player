@@ -154,9 +154,9 @@ python tools/scripts/verify-action-pins.py
 
 ## 9. Current Project State
 
-- **Completed Phases**: Phase 0 (`001`–`012`), Phase 1 (`013`–`028`), Phase 2 (`029`–`045`, tagged `milestone/first-playable`), Phase 3 (`046`–`061`, Core user experience — desktop).
-- **Current Phase**: Phase 4 (Android adaptation — `062`–`070`). Slice `062` is `blocked` on this Windows host (missing Android SDK/NDK/JDK and Qt for Android kit), and `063`–`070` are `pending` (transitively waiting on `062`).
-- **Overall Progress**: `61 / 179` slices `done` (`34.1%`), `1` `blocked` (`062`), `117` `pending`, `0` `in_progress` (authoritative tracker: `docs/agent/states.json`).
+- **Completed Phases**: Phase 0 (`001`–`012`), Phase 1 (`013`–`028`), Phase 2 (`029`–`045`, tagged `milestone/first-playable`), Phase 3 (`046`–`061`).
+- **Current Phase**: Phase 4 (Android adaptation — `062`–`070` host-verified `done` with on-device checks `BLOCKED` in `docs/qa/`; `071`–`072` `pending`).
+- **Overall Progress**: `70 / 179` slices `done` (`39.1%`), `109` `pending`, `0` `in_progress`, `0` `blocked` (authoritative tracker: `docs/agent/states.json`).
 - **Documentation Discrepancy Found**: `docs/AI_AGENT_SLICES.md:9` and its Phase Index table (`:31`) still say *"Slices 001–045 complete... Phase 3 not started"*, which is stale relative to `git log` (Phases 0–3 `001`–`061` are complete). `docs/contributor/HANDOFF.md` also stops at Slice 045 notes. `docs/agent/` is now the authoritative up-to-date operational tracker.
 
 ## 10. Known Risks and Constraints

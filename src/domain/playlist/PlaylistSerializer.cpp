@@ -1,8 +1,11 @@
 #include "aurora/domain/playlist/PlaylistSerializer.hpp"
 
 #include <cctype>
+#include <cerrno>
 #include <charconv>
+#include <cmath>
 #include <cstdint>
+#include <cstdlib>
 #include <map>
 #include <optional>
 #include <sstream>
@@ -285,9 +288,12 @@ class JsonParser {
                 return errors::Result<JsonValue>::ok(JsonValue{val});
             }
         }
-        double dval = 0.0;
-        const auto [ptr, ec] = std::from_chars(token.data(), token.data() + token.size(), dval);
-        if (ec != std::errc{} || ptr != token.data() + token.size()) {
+        const std::string tokenStr(token);
+        errno = 0;
+        char* endPtr = nullptr;
+        const double dval = std::strtod(tokenStr.c_str(), &endPtr);
+        if (errno == ERANGE || endPtr != tokenStr.c_str() + tokenStr.size() ||
+            !std::isfinite(dval)) {
             return err("number out of range");
         }
         return errors::Result<JsonValue>::ok(JsonValue{dval});

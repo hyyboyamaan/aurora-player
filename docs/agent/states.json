@@ -3,11 +3,11 @@
   "project": "Aurora Player (Provisional Codename)",
   "max_attempts_per_slice": 3,
   "current_slice": null,
-  "last_updated": "2026-12-23",
+  "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 61,
-    "pending": 118,
+    "done": 70,
+    "pending": 109,
     "in_progress": 0,
     "blocked": 0
   },
@@ -846,10 +846,10 @@
         "045",
         "010"
       ],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": "Unblocked: Microsoft OpenJDK 17.0.21, Android SDK (platform-tools 37.0.3, platforms;android-35, build-tools;35.0.0), NDK 27.2.12479018, and Qt 6.6.3 (android_arm64_v8a + mingw_64 host) installed and configured on Windows host."
+      "notes": "Host-verified in batch 062-070: apps/android/, CMakePresets android-{arm64,x86_64}-debug, BUILD_ANDROID.md, ADR-0013, CI android-debug-apk job, and android-build-debug.apk built cleanly; on-device launch BLOCKED (docs/qa/ANDROID_SMOKE.md)."
     },
     {
       "id": "063",
@@ -860,10 +860,10 @@
         "062",
         "030"
       ],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": "Pending (Phase 4 Android)."
+      "notes": "Host-verified in batch 062-070: build-android-deps.sh, ADR-0012 (libmpv vs Media3 fallback), LICENSING.md, ANDROID_LIBMPV.md; on-device MediaCodec verification BLOCKED."
     },
     {
       "id": "064",
@@ -873,10 +873,10 @@
       "depends_on": [
         "063"
       ],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": "Pending (Phase 4 Android)."
+      "notes": "Host-verified in batch 062-070: AndroidLifecycle.{hpp,cpp}, AuroraActivity.java, platform.android_lifecycle passed; on-device checks BLOCKED (docs/qa/ANDROID_LIFECYCLE.md)."
     },
     {
       "id": "065",
@@ -887,10 +887,10 @@
         "064",
         "015"
       ],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": "Pending (Phase 4 Android)."
+      "notes": "Host-verified in batch 062-070: AndroidSaf.{hpp,cpp}, AuroraActivity SAF picker, platform.android_saf passed; on-device provider matrix BLOCKED (docs/qa/SAF_MATRIX.md)."
     },
     {
       "id": "066",
@@ -900,10 +900,10 @@
       "depends_on": [
         "064"
       ],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": "Pending (Phase 4 Android)."
+      "notes": "Host-verified in batch 062-070: AndroidAudioFocus.{hpp,cpp}, AudioFocusHelper.java, ANDROID_AUDIO_FOCUS.md, platform.audio_focus passed."
     },
     {
       "id": "067",
@@ -913,10 +913,10 @@
       "depends_on": [
         "066"
       ],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": "Pending (Phase 4 Android)."
+      "notes": "Host-verified in batch 062-070: AndroidMediaSession.{hpp,cpp}, AuroraMediaService.java, ANDROID_MEDIA_SESSION.md, platform.media_session passed."
     },
     {
       "id": "068",
@@ -927,10 +927,10 @@
         "064",
         "049"
       ],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": "Pending (Phase 4 Android)."
+      "notes": "Host-verified in batch 062-070: GestureArbiter.{hpp,cpp}, AuroraTouchOverlay.qml, ui.gesture_arbiter passed."
     },
     {
       "id": "069",
@@ -941,10 +941,10 @@
         "063",
         "064"
       ],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": "Pending (Phase 4 Android)."
+      "notes": "Host-verified in batch 062-070: AndroidSurfaceController.{hpp,cpp}, android-stress.sh, platform.android_surface passed; on-device stress BLOCKED (docs/qa/ANDROID_RENDER_MATRIX.md)."
     },
     {
       "id": "070",
@@ -955,10 +955,10 @@
         "067",
         "069"
       ],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": "Pending (Phase 4 Android)."
+      "notes": "Host-verified in batch 062-070: AndroidPipController.{hpp,cpp}, AuroraActivity PiP, platform.android_pip passed; on-device PiP matrix BLOCKED (docs/qa/ANDROID_PIP.md)."
     },
     {
       "id": "071",

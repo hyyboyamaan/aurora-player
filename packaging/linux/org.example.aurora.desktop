@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Aurora Player
+GenericName=Media Player
+Comment=Offline-first media player powered by Qt 6 and libmpv
+Exec=aurora_desktop %U
+Icon=org.example.aurora
+Terminal=false
+Categories=AudioVideo;Video;Player;Qt;
+MimeType=video/mp4;video/x-matroska;video/webm;video/x-msvideo;video/quicktime;audio/mpeg;audio/flac;audio/ogg;audio/mp4;audio/x-mpegurl;application/vnd.apple.mpegurl;
+Keywords=video;audio;player;media;
+StartupNotify=true

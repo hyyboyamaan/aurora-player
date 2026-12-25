@@ -58,8 +58,10 @@ BookmarkResolveResult MacosBookmarkManager::resolveAndAccess(std::string_view pa
                                                              ScopedBookmarkAccess& outAccess) {
     const auto it = bookmarks_.find(std::string(path));
     if (it == bookmarks_.end()) {
-        return BookmarkResolveResult{.status = BookmarkResolveStatus::RevokedOrMissing,
-                                     .promptRepick = true};
+        BookmarkResolveResult missing;
+        missing.status = BookmarkResolveStatus::RevokedOrMissing;
+        missing.promptRepick = true;
+        return missing;
     }
     auto res = backend_.resolveBookmarkBase64(it->second);
     if (res.status == BookmarkResolveStatus::RevokedOrMissing) {

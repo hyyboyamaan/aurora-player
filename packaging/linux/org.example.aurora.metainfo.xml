@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.example.aurora</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LGPL-3.0-only</project_license>
+  <name>Aurora Player</name>
+  <summary>Offline-first media player</summary>
+  <description>
+    <p>Aurora Player is an offline-first, telemetry-free media player built with Qt 6 and libmpv.</p>
+  </description>
+  <launchable type="desktop-id">org.example.aurora.desktop</launchable>
+  <url type="homepage">https://github.com/hyyboyamaan/aurora-player</url>
+  <provides>
+    <binary>aurora_desktop</binary>
+  </provides>
+  <releases>
+    <release version="0.1.0" date="2026-12-25" />
+  </releases>
+  <content_rating type="oars-1.1" />
+</component>

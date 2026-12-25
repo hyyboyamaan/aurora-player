@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 76,
-    "pending": 103,
+    "done": 77,
+    "pending": 102,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1046,10 +1046,10 @@
       "depends_on": [
         "045"
       ],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": "Pending."
+      "notes": "Host-verified: packaging/linux/{org.example.aurora.desktop,org.example.aurora.metainfo.xml,org.example.aurora.svg,org.example.aurora.yml}, ADR-0017, BUILD_LINUX_PACKAGES.md, and CI desktop-file-validate/appstreamcli step added; live X11/Wayland distro checks BLOCKED in docs/qa/LINUX_PACKAGING.md."
     },
     {
       "id": "078",

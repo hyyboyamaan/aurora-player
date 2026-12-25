@@ -21,17 +21,24 @@ class FakeBookmarkBackend final : public IMacosBookmarkBackend {
 
     BookmarkResolveResult resolveBookmarkBase64(std::string_view bookmarkBase64) override {
         if (failRevoked) {
-            return BookmarkResolveResult{.status = BookmarkResolveStatus::RevokedOrMissing,
-                                         .promptRepick = true};
+            BookmarkResolveResult rev;
+            rev.status = BookmarkResolveStatus::RevokedOrMissing;
+            rev.promptRepick = true;
+            return rev;
         }
         const std::string raw(bookmarkBase64);
         const std::string path = raw.starts_with("b64:") ? raw.substr(4) : raw;
         if (markStale) {
-            return BookmarkResolveResult{.status = BookmarkResolveStatus::StaleRefreshed,
-                                         .resolvedPath = path,
-                                         .refreshedBookmarkBase64 = "b64:" + path + "#v2"};
+            BookmarkResolveResult stale;
+            stale.status = BookmarkResolveStatus::StaleRefreshed;
+            stale.resolvedPath = path;
+            stale.refreshedBookmarkBase64 = "b64:" + path + "#v2";
+            return stale;
         }
-        return BookmarkResolveResult{.status = BookmarkResolveStatus::Ok, .resolvedPath = path};
+        BookmarkResolveResult ok;
+        ok.status = BookmarkResolveStatus::Ok;
+        ok.resolvedPath = path;
+        return ok;
     }
 
     bool startAccessing(std::string_view) override {

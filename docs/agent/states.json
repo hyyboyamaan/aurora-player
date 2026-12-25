@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 74,
-    "pending": 105,
+    "done": 75,
+    "pending": 104,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1020,10 +1020,10 @@
       "depends_on": [
         "045"
       ],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": "Pending."
+      "notes": "Host-verified: packaging/macos/{Info.plist.in,Aurora.entitlements,bundle-macos.sh}, ADR-0015, MACOS_NOTARIZATION.md, QFileOpenEvent routing in main.cpp, and macos-bundle CI job added; on-Mac Gatekeeper/Finder checks BLOCKED in docs/qa/MACOS_BUNDLE.md."
     },
     {
       "id": "076",

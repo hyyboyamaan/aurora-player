@@ -163,6 +163,13 @@ if(AURORA_ENABLE_DEV_GALLERY)
     target_compile_definitions(aurora_desktop PRIVATE AURORA_HAS_DEV_GALLERY=1)
 endif()
 
+if(APPLE)
+    set_target_properties(aurora_desktop PROPERTIES
+        MACOSX_BUNDLE TRUE
+        MACOSX_BUNDLE_INFO_PLIST "${CMAKE_SOURCE_DIR}/packaging/macos/Info.plist.in"
+    )
+endif()
+
 aurora_set_compiler_warnings(aurora_desktop)
 
 if(AURORA_BUILD_TESTS)

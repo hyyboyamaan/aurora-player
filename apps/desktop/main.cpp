@@ -15,6 +15,7 @@
 
 #include <QCoreApplication>
 #include <QElapsedTimer>
+#include <QFileOpenEvent>
 #include <QGuiApplication>
 #include <QMetaObject>
 #include <QQmlApplicationEngine>
@@ -104,6 +105,30 @@ class PlaybackObserverBridge final : public aurora::app::playback::IPlaybackServ
     }
     void onPlaybackSubDelayChanged(std::int64_t delayMs) override {
         vm_.postSubDelayUpdate(delayMs);
+    }
+
+  private:
+    aurora::ui::bridge::PlaybackViewModel& vm_;
+};
+
+class FileOpenEventFilter final : public QObject {
+  public:
+    explicit FileOpenEventFilter(aurora::ui::bridge::PlaybackViewModel& vm,
+                                 QObject* parent = nullptr)
+        : QObject(parent), vm_(vm) {}
+
+  protected:
+    bool eventFilter(QObject* watched, QEvent* event) override {
+        if (event->type() == QEvent::FileOpen) {
+            const auto* openEv = static_cast<const QFileOpenEvent*>(event);
+            const QString target =
+                openEv->file().isEmpty() ? openEv->url().toString() : openEv->file();
+            if (!target.isEmpty()) {
+                vm_.openLocalFile(target);
+            }
+            return true;
+        }
+        return QObject::eventFilter(watched, event);
     }
 
   private:
@@ -219,6 +244,9 @@ int main(int argc, char* argv[]) {
     viewModel->setFileOpener(&fileOpener);
     viewModel->setSettingsStore(&composition->settingsStore());
     viewModel->setLogger(&composition->logger());
+
+    FileOpenEventFilter fileOpenFilter(*viewModel, &app);
+    app.installEventFilter(&fileOpenFilter);
 
     aurora::ui::bridge::ShortcutController shortcutController(viewModel.get(),
                                                               &composition->settingsStore());

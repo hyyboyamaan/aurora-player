@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 73,
-    "pending": 106,
+    "done": 74,
+    "pending": 105,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1007,10 +1007,10 @@
       "depends_on": [
         "073"
       ],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": "Pending."
+      "notes": "Verified locally: WindowsShellIntegration.{hpp,cpp}, platform.win_paths passed, Inno Setup HKCU OpenWithProgids + uninsdeletekey added, clang-tidy clean; clean-VM uninstall check BLOCKED in docs/qa/WINDOWS_INSTALL.md."
     },
     {
       "id": "075",

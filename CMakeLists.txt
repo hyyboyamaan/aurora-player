@@ -198,8 +198,10 @@ if(AURORA_BUILD_TESTS)
         src/platform/AndroidPipController.cpp
         src/platform/AndroidSaf.cpp
         src/platform/AndroidSurfaceController.cpp
+        src/platform/WindowsShellIntegration.cpp
         tests/platform/test_android_intents.cpp
         tests/platform/test_android_platform.cpp
+        tests/platform/test_win_paths.cpp
     )
     target_include_directories(aurora_core_tests
         PRIVATE
@@ -253,6 +255,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME platform.media_session COMMAND aurora_core_tests "[media_session]")
     add_test(NAME platform.android_surface COMMAND aurora_core_tests "[android_surface]")
     add_test(NAME platform.android_pip COMMAND aurora_core_tests "[android_pip]")
+    add_test(NAME platform.win_paths COMMAND aurora_core_tests "[win_paths]")
 
     find_package(Python3 COMPONENTS Interpreter QUIET)
     if(Python3_Interpreter_FOUND)

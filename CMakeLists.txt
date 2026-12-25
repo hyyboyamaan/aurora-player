@@ -198,10 +198,12 @@ if(AURORA_BUILD_TESTS)
         src/platform/AndroidPipController.cpp
         src/platform/AndroidSaf.cpp
         src/platform/AndroidSurfaceController.cpp
+        src/platform/LinuxPortalAdapter.cpp
         src/platform/MacosBookmarks.cpp
         src/platform/WindowsShellIntegration.cpp
         tests/platform/test_android_intents.cpp
         tests/platform/test_android_platform.cpp
+        tests/platform/test_linux_portals.cpp
         tests/platform/test_macos_bookmarks.cpp
         tests/platform/test_win_paths.cpp
     )
@@ -259,6 +261,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME platform.android_pip COMMAND aurora_core_tests "[android_pip]")
     add_test(NAME platform.win_paths COMMAND aurora_core_tests "[win_paths]")
     add_test(NAME platform.macos_bookmarks COMMAND aurora_core_tests "[macos_bookmarks]")
+    add_test(NAME platform.linux_portals COMMAND aurora_core_tests "[linux_portals]")
 
     find_package(Python3 COMPONENTS Interpreter QUIET)
     if(Python3_Interpreter_FOUND)

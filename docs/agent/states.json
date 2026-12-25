@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 77,
-    "pending": 102,
+    "done": 78,
+    "pending": 101,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1059,10 +1059,10 @@
       "depends_on": [
         "077"
       ],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": "Pending."
+      "notes": "Host-verified: LinuxPortalAdapter.{hpp,cpp}, platform.linux_portals passed, clang-tidy clean; live flatpak run desktop checks BLOCKED in docs/qa/LINUX_SANDBOX.md."
     },
     {
       "id": "079",

@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 78,
-    "pending": 101,
+    "done": 79,
+    "pending": 100,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1073,10 +1073,10 @@
         "051",
         "045"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending",
+      "notes": "Implemented CliParser (--help, --version, --enqueue, --fullscreen, --paused, --start, --new-instance, --e2e-smoke, --gallery, --), scheme & length validation, docs/user/CLI.md, and apps/desktop/main.cpp wiring. Verified app.cli & ui.shell_smoke locally."
     },
     {
       "id": "080",

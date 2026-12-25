@@ -1,3 +1,4 @@
+#include "aurora/app/CliParser.hpp"
 #include "aurora/app/composition/AppComposition.hpp"
 #include "aurora/app/concurrency/IDispatcher.hpp"
 #include "aurora/app/playback/PlaybackService.hpp"
@@ -158,23 +159,26 @@ int main(int argc, char* argv[]) {
                           static_cast<qsizetype>(aurora::domain::BuildInfo::version().size())));
 
     const bool smokeExit = qEnvironmentVariableIsSet("AURORA_SMOKE_TEST_EXIT");
-    bool e2eSmoke = qEnvironmentVariableIsSet("AURORA_E2E_SMOKE");
-    bool openGallery = false;
-    QString initialFilePath;
-    const QStringList args = QCoreApplication::arguments();
-    for (int i = 1; i < args.size(); ++i) {
-        if (args[i] == QStringLiteral("--e2e-smoke")) {
-            e2eSmoke = true;
-            continue;
-        }
-        if (args[i] == QStringLiteral("--gallery")) {
-            openGallery = true;
-            continue;
-        }
-        if (!args[i].startsWith(QLatin1Char('-')) && initialFilePath.isEmpty()) {
-            initialFilePath = args[i];
-        }
+    std::vector<std::string> rawArgs;
+    const QStringList qtArgs = QCoreApplication::arguments();
+    rawArgs.reserve(static_cast<std::size_t>(qtArgs.size()));
+    for (const QString& a : qtArgs) {
+        rawArgs.push_back(a.toUtf8().toStdString());
     }
+    const auto cliResult = aurora::app::CliParser::parse(rawArgs);
+    if (!cliResult.ok) {
+        std::cerr << cliResult.error << '\n';
+        return 2;
+    }
+    if (cliResult.action == aurora::app::CliAction::ShowHelp ||
+        cliResult.action == aurora::app::CliAction::ShowVersion) {
+        std::cout << cliResult.output;
+        return 0;
+    }
+
+    bool e2eSmoke = qEnvironmentVariableIsSet("AURORA_E2E_SMOKE") || cliResult.options.e2eSmoke;
+    const bool openGallery = cliResult.options.openGallery;
+    const auto& cliOptions = cliResult.options;
     (void)openGallery;
 
     auto composition = aurora::app::composition::AppComposition::createDefault();
@@ -414,19 +418,49 @@ int main(int argc, char* argv[]) {
                 });
         }
 
-        if (!initialFilePath.isEmpty() && !smokeExit) {
+        const auto applyStartupCli = [vm = viewModel.get(), cliOptions]() {
+            if (cliOptions.fullscreen) {
+                vm->setFullscreen(true);
+            }
+            if (!cliOptions.targets.empty()) {
+                QStringList batch;
+                for (std::size_t i = 0; i < cliOptions.targets.size(); ++i) {
+                    const auto& t = cliOptions.targets[i];
+                    const QString qTarget = QString::fromUtf8(
+                        t.resolved.data(), static_cast<qsizetype>(t.resolved.size()));
+                    if (t.kind == aurora::app::CliTargetKind::LocalDirectory) {
+                        vm->openFolder(qTarget);
+                    } else if (i == 0 && !cliOptions.enqueue) {
+                        vm->openLocalFile(qTarget);
+                    } else {
+                        batch.push_back(qTarget);
+                    }
+                }
+                if (!batch.isEmpty()) {
+                    vm->openLocalFiles(batch);
+                }
+                if (cliOptions.startSeconds.has_value()) {
+                    vm->seekAbsoluteMs(static_cast<qint64>(*cliOptions.startSeconds * 1000.0));
+                }
+                if (cliOptions.paused) {
+                    vm->pause();
+                }
+            }
+        };
+
+        if (!smokeExit && (!cliOptions.targets.empty() || cliOptions.fullscreen)) {
             if (videoSurface != nullptr && videoSurface->videoReady()) {
-                viewModel->openLocalFile(initialFilePath);
+                applyStartupCli();
             } else if (videoSurface != nullptr) {
                 auto conn = std::make_shared<QMetaObject::Connection>();
-                *conn = QObject::connect(
-                    videoSurface, &aurora::ui::bridge::VideoSurface::videoReadyChanged, &app,
-                    [videoSurface, vm = viewModel.get(), initialFilePath, conn]() {
-                        if (videoSurface->videoReady()) {
-                            QObject::disconnect(*conn);
-                            vm->openLocalFile(initialFilePath);
-                        }
-                    });
+                *conn = QObject::connect(videoSurface,
+                                         &aurora::ui::bridge::VideoSurface::videoReadyChanged, &app,
+                                         [videoSurface, applyStartupCli, conn]() {
+                                             if (videoSurface->videoReady()) {
+                                                 QObject::disconnect(*conn);
+                                                 applyStartupCli();
+                                             }
+                                         });
             }
         }
 

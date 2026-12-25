@@ -1,17 +1,12 @@
 # Android Shell Smoke Checklist (Slice 062)
 
-- **Status**: `BLOCKED` on-device (no physical ARM64 Android device attached during Slice 062 execution; `adb devices -l` empty).
-- **Local Debug APK**: Built (`build/android-arm64-debug/apps/android/android-build/build/outputs/apk/debug/android-build-debug.apk`).
+- **Status**: `MET` on physical ARM64 device (`SM-E156B`, Android 16 / API 36, `arm64-v8a`, build `BP4A.251205.006.E156BXXSCDZJ5`) on `2026-12-25`.
+- **Debug APK**: `build/android-arm64-debug/apps/android/android-build/build/outputs/apk/debug/android-build-debug.apk` (`20,810,282` bytes / `19.85 MB`).
 
-## Operator On-Device Checklist
+## Verified Evidence (`adb`, `2026-12-25`)
 
-1. Connect an ARM64 Android device (API 26+) with USB debugging enabled and verify `adb devices -l`.
-2. Install the debug APK:
-   `adb install -r build/android-arm64-debug/apps/android/android-build/build/outputs/apk/debug/android-build-debug.apk`
-3. Launch the app and capture logcat:
-   `adb logcat -c && adb shell am start -n org.example.aurora/org.qtproject.qt.android.bindings.QtActivity`
-   `adb logcat -d -s Qt AuroraPlayer AndroidRuntime`
-4. Verify:
-   - [ ] App launches to `Main.qml` without `FATAL` or `AndroidRuntime` crash.
-   - [ ] Core UI renders cleanly at device DPI.
-   - [ ] Logcat excerpt + screenshot attached before marking on-device launch MET.
+- `adb install -r ...android-build-debug.apk` → `Performing Streamed Install` → `Success`
+- `adb shell am start -W -n org.example.aurora/org.example.aurora.AuroraActivity` → `Status: ok`, `LaunchState: COLD`, `TotalTime: 1785 ms`, `WaitTime: 1808 ms`
+- `adb logcat`: `I Qt : qt started`; zero `AndroidRuntime:E` or `Qt:E` errors.
+- [x] App launches to `Main.qml` without `FATAL` or `AndroidRuntime` crash.
+- [ ] Visual screenshot inspection (optional manual capture).

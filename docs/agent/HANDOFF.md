@@ -14,8 +14,8 @@
 Source of truth: `docs/agent/states.json`
 
 - **Total Slices**: `179` (`162` core + `17` addendum)
-- **Completed (`done`)**: `70` (`39.1%`) — Slices `001`–`070` (on-device Android checks marked `BLOCKED` in `docs/qa/`)
-- **Pending (`pending`)**: `109` — Slices `071`–`179`
+- **Completed (`done`)**: `71` (`39.7%`) — Slices `001`–`071` (`SM-E156B` shell/lifecycle/stress/benchmark measured; video codec playback checks marked `BLOCKED` in `docs/qa/`)
+- **Pending (`pending`)**: `108` — Slices `072`–`179`
 - **In Progress (`in_progress`)**: `0`
 - **Blocked (`blocked`)**: `0`
 
@@ -27,6 +27,8 @@ Completed in the **Slices 062–070** batch:
 - **Slices 064–067, 069–070 — Android Platform Adapters**: `src/platform/Android{Lifecycle,Saf,AudioFocus,MediaSession,SurfaceController,PipController}.{hpp,cpp}`, `apps/android/android-package/src/org/example/aurora/{AuroraActivity,AudioFocusHelper,AuroraMediaService}.java`, `tests/platform/test_android_platform.cpp` (`6` `platform.*` CTest targets passed), `tools/scripts/android-stress.sh`, and `docs/{architecture,qa}/ANDROID_*.md` / `SAF_MATRIX.md`.
 - **Slice 068 — Touch Gestures**: `src/ui/bridge/GestureArbiter.{hpp,cpp}`, `src/ui/qml/components/AuroraTouchOverlay.qml`, `tests/ui/test_gesture_arbiter.cpp` (`ui.gesture_arbiter` passed).
 
+- **Slice 071 — Android profiling & ABI policy**: Profiled on physical Samsung `SM-E156B` (`arm64-v8a`, Android 16 / API 36): `19.85 MB` debug APK, `1785 ms` cold start, `254,391 KB` initial PSS / `536,182 KB` post-stress PSS (15 BG/FG + 16 rotations, PID `29006` survived with 0 crashes); recorded in `docs/qa/ANDROID_BENCHMARK_071.md`, `tools/benchmarks/android/run.sh`, and `docs/decisions/0013-android-abi-policy.md`. (`1080p`/`4K` MediaCodec playback remains `BLOCKED` pending `libmpv.so`.)
+
 ## 4. Current Work
 
 No slice is currently in progress (`current_slice: null`).
@@ -35,7 +37,7 @@ No slice is currently in progress (`current_slice: null`).
 
 1. **Wait for operator CI verification** on the consolidated `062`–`070` batch push (including the new `android-debug-apk` CI job).
 2. **Next eligible slices**:
-   - **Slice 071 / 072** (remaining Phase 4 Android profiling & intents; note Slice `071` requires a physical ARM64 device), or
+   - **Slice 072** (Android intents & sharing), or
    - **Slice 073 — Windows packaging & installer** (`docs/AI_AGENT_SLICES.md:1712`, Phase 5 Desktop).
 
 ## 6. Outstanding Issues

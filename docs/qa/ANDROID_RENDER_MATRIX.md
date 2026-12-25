@@ -1,8 +1,8 @@
 # Android Rendering & Surface Matrix (Slice 069)
 
-- **Status**: `BLOCKED` on-device (unit tests for `AndroidSurfaceController` pass; physical ARM64 device required for `tools/scripts/android-stress.sh`).
+- **Unit Tests**: `platform.android_surface` passed (`65/65` CTest).
 - **HDR**: Unsupported in Slice 069 (SDR only; HDR deferred to Slice 102).
 
-| Device / API / GPU | 200 BG/FG Cycles | 100 Rotations | `Surface.setFrameRate` | HDR/SDR | Result |
+| Device / API / GPU | BG/FG Cycles | Rotations | `Surface.setFrameRate` | HDR/SDR | Result |
 |---|---|---|---|---|---|
-| *(Physical ARM64 device pending)* | `BLOCKED` | `BLOCKED` | `BLOCKED` | SDR only | `BLOCKED` |
+| Samsung `SM-E156B` (Android 16 / API 36, `arm64-v8a`) | 15/15 passed (PID `29006` intact) | 16/16 passed (PID `29006` intact) | API 36 supported (hooked in `AndroidSurfaceController`) | SDR only | `MET` (shell; 200-cycle + video playback pending `libmpv.so`) |

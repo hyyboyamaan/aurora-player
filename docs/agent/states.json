@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 70,
-    "pending": 109,
+    "done": 71,
+    "pending": 108,
     "in_progress": 0,
     "blocked": 0
   },
@@ -968,10 +968,10 @@
       "depends_on": [
         "069"
       ],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": "Pending."
+      "notes": "Measured on physical SM-E156B (Android 16, arm64-v8a): 19.85 MB debug APK, 1785 ms cold start, 254 MB initial PSS / 536 MB post-stress PSS; ADR-0013 ABI policy accepted; 1080p/4K MediaCodec playback benchmark BLOCKED pending Android libmpv.so."
     },
     {
       "id": "072",

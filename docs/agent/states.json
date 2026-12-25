@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 75,
-    "pending": 104,
+    "done": 76,
+    "pending": 103,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1033,10 +1033,10 @@
       "depends_on": [
         "075"
       ],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": "Pending."
+      "notes": "Host-verified: MacosBookmarks.{hpp,cpp}, MacosSecurityBookmarkBridge.mm, ADR-0016, platform.macos_bookmarks passed, clang-tidy clean; on-Mac NSURL bookmark verification BLOCKED in docs/qa/MACOS_BOOKMARKS.md."
     },
     {
       "id": "077",

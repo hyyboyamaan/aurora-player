@@ -1,0 +1,14 @@
+Aurora Player — Third-Party Notices & Licenses
+================================================
+
+1. Qt 6 (Core, Gui, Qml, Quick, QuickControls2, OpenGL, Svg)
+   License: LGPL-3.0-only (dynamically linked)
+
+2. libmpv
+   License: LGPL-2.1-or-later (when built with -Dgpl=false) or GPL-2.0-or-later
+
+3. FFmpeg (bundled via libmpv)
+   License: LGPL-2.1-or-later or GPL-2.0-or-later (depending on build flags)
+
+4. libplacebo / Vulkan / ANGLE / MinGW-w64 UCRT64 runtime libraries
+   Refer to upstream notices in docs/LICENSING.md.

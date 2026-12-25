@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 72,
-    "pending": 107,
+    "done": 73,
+    "pending": 106,
     "in_progress": 0,
     "blocked": 0
   },
@@ -994,10 +994,10 @@
       "depends_on": [
         "045"
       ],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": "Pending."
+      "notes": "Verified locally: package-windows.ps1 (windeployqt6 + qt.conf + DLLs + portable zip) and staged aurora_desktop.exe smoke-exit=0; Inno Setup script + CI job added; clean-VM install/uninstall BLOCKED in docs/qa/WINDOWS_INSTALL.md."
     },
     {
       "id": "074",

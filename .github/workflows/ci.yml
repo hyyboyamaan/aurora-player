@@ -406,6 +406,38 @@ jobs:
           path: build/android-arm64-debug/apps/android/android-build/build/outputs/apk/debug/android-build-debug.apk
           if-no-files-found: error
 
+  windows-package:
+    name: Windows Portable & Unsigned Installer
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Configure and build Windows Release via MSYS2 UCRT64
+        shell: msys2 {0}
+        run: |
+          pacman -S --noconfirm --needed mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja \
+            mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-qt6-base mingw-w64-ucrt-x86_64-qt6-declarative \
+            mingw-w64-ucrt-x86_64-qt6-svg mingw-w64-ucrt-x86_64-mpv mingw-w64-ucrt-x86_64-python-jinja
+          export PATH="/ucrt64/bin:$PATH"
+          cmake --preset ci-windows
+          cmake --build --preset ci-windows -j 2
+
+      - name: Stage Windows runtime, portable zip, and Inno Setup installer
+        shell: pwsh
+        run: |
+          $env:Path = "C:\msys64\ucrt64\bin;" + $env:Path
+          powershell -NoProfile -File tools/scripts/package-windows.ps1 -BuildDir build/ci-windows
+
+      - name: Upload Windows Portable Zip & Installer
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: aurora-windows-x64-packages
+          path: |
+            build/aurora-player-windows-x64-portable.zip
+            build/windows-installer/*.exe
+          if-no-files-found: warn
+
   ci-gate:
     name: Required CI Gate
     needs:

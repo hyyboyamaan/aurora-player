@@ -6,6 +6,7 @@ import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 import android.util.Rational;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
@@ -25,6 +26,41 @@ public class AuroraActivity extends QtActivity {
                 WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
             getWindow().setAttributes(lp);
         }
+        handleIncomingIntent(getIntent());
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleIncomingIntent(intent);
+    }
+
+    private void handleIncomingIntent(Intent intent) {
+        if (intent == null) {
+            return;
+        }
+        String action = intent.getAction();
+        Uri target = null;
+        if (Intent.ACTION_VIEW.equals(action)) {
+            target = intent.getData();
+        } else if (Intent.ACTION_SEND.equals(action)) {
+            target = intent.getParcelableExtra(Intent.EXTRA_STREAM);
+        } else {
+            return;
+        }
+        if (target == null) {
+            Log.w("AuroraActivity", "Rejected incoming intent with missing URI");
+            return;
+        }
+        String raw = target.toString();
+        String scheme = target.getScheme();
+        if (scheme == null || (!"content".equalsIgnoreCase(scheme) && !"file".equalsIgnoreCase(scheme)) ||
+            raw.length() > 4096 || raw.contains("..") || raw.indexOf('\n') >= 0 || raw.indexOf('\r') >= 0) {
+            Log.w("AuroraActivity", "Rejected untrusted/malformed incoming URI");
+            return;
+        }
+        Log.i("AuroraActivity", "Accepted incoming media intent (" + action + ")");
     }
 
     public void setImmersiveFullscreen(final boolean enabled) {

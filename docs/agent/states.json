@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 71,
-    "pending": 108,
+    "done": 72,
+    "pending": 107,
     "in_progress": 0,
     "blocked": 0
   },
@@ -981,10 +981,10 @@
       "depends_on": [
         "065"
       ],
-      "status": "pending",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "commit": null,
-      "notes": "Pending."
+      "notes": "Verified: AndroidIntentSanitizer.{hpp,cpp}, AndroidManifest.xml ACTION_VIEW/ACTION_SEND filters, AuroraActivity.java onNewIntent + sanitization, platform.android_intents passed, gradlew lintDebug passed, and live adb intent + malformed-URI rejection verified on SM-E156B."
     },
     {
       "id": "073",

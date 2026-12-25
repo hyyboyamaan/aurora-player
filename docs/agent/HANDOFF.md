@@ -4,9 +4,9 @@
 
 - **Last Updated**: `2026-12-25`
 - **Current Branch**: `main`
-- **Latest Verified Commit**: `fdfa80c` *(base before batch `062`–`070` consolidated commit)*
-- **Current Milestone**: Phase 4 Android (`062`–`070` host-verified; `071`–`072` pending)
-- **Current Phase**: `P4` (Phase 4 — Android adaptation)
+- **Latest Verified Commit**: `665173a` *(base before Slice `072` commit)*
+- **Current Milestone**: Phase 4 Complete (`062`–`072` host + shell-device verified); ready for Phase 5 Desktop (`073`+)
+- **Current Phase**: `P5` (Phase 5 — Desktop platform integration)
 - **Current Slice**: `null` (no slice `in_progress`)
 
 ## 2. Overall Progress
@@ -14,8 +14,8 @@
 Source of truth: `docs/agent/states.json`
 
 - **Total Slices**: `179` (`162` core + `17` addendum)
-- **Completed (`done`)**: `71` (`39.7%`) — Slices `001`–`071` (`SM-E156B` shell/lifecycle/stress/benchmark measured; video codec playback checks marked `BLOCKED` in `docs/qa/`)
-- **Pending (`pending`)**: `108` — Slices `072`–`179`
+- **Completed (`done`)**: `72` (`40.2%`) — Slices `001`–`072` (`SM-E156B` shell/lifecycle/stress/intent/benchmark measured; video codec playback checks marked `BLOCKED` in `docs/qa/`)
+- **Pending (`pending`)**: `107` — Slices `073`–`179`
 - **In Progress (`in_progress`)**: `0`
 - **Blocked (`blocked`)**: `0`
 
@@ -29,16 +29,16 @@ Completed in the **Slices 062–070** batch:
 
 - **Slice 071 — Android profiling & ABI policy**: Profiled on physical Samsung `SM-E156B` (`arm64-v8a`, Android 16 / API 36): `19.85 MB` debug APK, `1785 ms` cold start, `254,391 KB` initial PSS / `536,182 KB` post-stress PSS (15 BG/FG + 16 rotations, PID `29006` survived with 0 crashes); recorded in `docs/qa/ANDROID_BENCHMARK_071.md`, `tools/benchmarks/android/run.sh`, and `docs/decisions/0013-android-abi-policy.md`. (`1080p`/`4K` MediaCodec playback remains `BLOCKED` pending `libmpv.so`.)
 
+- **Slice 072 — Android intents & sharing**: Added `AndroidIntentSanitizer.{hpp,cpp}`, `ACTION_VIEW`/`ACTION_SEND` manifest filters, `AuroraActivity.java` `onNewIntent` + URI sanitization, `tools/scripts/android-intent-test.sh`, and `tests/platform/test_android_intents.cpp` (`platform.android_intents`). Verified `gradlew lintDebug` (`BUILD SUCCESSFUL`) and live `adb` `ACTION_VIEW` + `javascript:` rejection on `SM-E156B`.
+
 ## 4. Current Work
 
 No slice is currently in progress (`current_slice: null`).
 
 ## 5. Next Action
 
-1. **Wait for operator CI verification** on the consolidated `062`–`070` batch push (including the new `android-debug-apk` CI job).
-2. **Next eligible slices**:
-   - **Slice 072** (Android intents & sharing), or
-   - **Slice 073 — Windows packaging & installer** (`docs/AI_AGENT_SLICES.md:1712`, Phase 5 Desktop).
+1. **Wait for operator CI verification** on `665173a` + Slice `072` push.
+2. **Next eligible slice**: **Slice 073 — Windows packaging & installer** (`docs/AI_AGENT_SLICES.md:1712`, Phase 5 Desktop).
 
 ## 6. Outstanding Issues
 

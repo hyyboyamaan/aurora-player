@@ -192,11 +192,13 @@ if(AURORA_BUILD_TESTS)
         tests/app/test_settings_store.cpp
         tests/app/test_tracks.cpp
         src/platform/AndroidAudioFocus.cpp
+        src/platform/AndroidIntentSanitizer.cpp
         src/platform/AndroidLifecycle.cpp
         src/platform/AndroidMediaSession.cpp
         src/platform/AndroidPipController.cpp
         src/platform/AndroidSaf.cpp
         src/platform/AndroidSurfaceController.cpp
+        tests/platform/test_android_intents.cpp
         tests/platform/test_android_platform.cpp
     )
     target_include_directories(aurora_core_tests
@@ -245,6 +247,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME app.settings_store COMMAND aurora_core_tests "[settings_store]")
     add_test(NAME app.tracks COMMAND aurora_core_tests "[tracks]")
     add_test(NAME platform.android_lifecycle COMMAND aurora_core_tests "[android_lifecycle]")
+    add_test(NAME platform.android_intents COMMAND aurora_core_tests "[android_intents]")
     add_test(NAME platform.android_saf COMMAND aurora_core_tests "[android_saf]")
     add_test(NAME platform.audio_focus COMMAND aurora_core_tests "[audio_focus]")
     add_test(NAME platform.media_session COMMAND aurora_core_tests "[media_session]")

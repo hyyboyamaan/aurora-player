@@ -162,8 +162,14 @@ set_target_properties(aurora_android PROPERTIES
 aurora_set_compiler_warnings(aurora_android)
 qt_finalize_executable(aurora_android)
 
-add_custom_command(TARGET aurora_android POST_BUILD
+add_custom_target(aurora_patch_android_json
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tools/scripts/patch-android-deploy-json.py"
             "${CMAKE_CURRENT_BINARY_DIR}/android-aurora_android-deployment-settings.json"
     COMMENT "Stripping app-internal QML import paths for Qt 6.6 androiddeployqt"
 )
+if(TARGET apk)
+    add_dependencies(apk aurora_patch_android_json)
+endif()
+if(TARGET aab)
+    add_dependencies(aab aurora_patch_android_json)
+endif()

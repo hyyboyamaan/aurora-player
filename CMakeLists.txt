@@ -73,6 +73,7 @@ target_link_libraries(aurora_app_interface INTERFACE aurora_core)
 
 add_library(aurora_app_core STATIC
     src/app/CliParser.cpp
+    src/app/SingleInstanceGuard.cpp
     src/app/composition/AppComposition.cpp
     src/app/concurrency/ManualDispatcher.cpp
     src/app/playback/ActionRegistry.cpp
@@ -114,7 +115,7 @@ aurora_set_compiler_warnings(aurora_player)
 
 if(AURORA_AUTO_ENABLE_BACKENDS)
     if(NOT AURORA_BUILD_UI)
-        find_package(Qt6 6.5 QUIET COMPONENTS Core Gui Qml Quick QuickControls2 OpenGL)
+        find_package(Qt6 6.5 QUIET COMPONENTS Core Gui Network Qml Quick QuickControls2 OpenGL)
         if(Qt6_FOUND)
             set(AURORA_BUILD_UI ON)
         endif()
@@ -144,7 +145,7 @@ if(AURORA_BUILD_TESTS)
 endif()
 
 if(AURORA_BUILD_UI)
-    find_package(Qt6 6.5 REQUIRED COMPONENTS Core Gui Qml Quick QuickControls2 OpenGL)
+    find_package(Qt6 6.5 REQUIRED COMPONENTS Core Gui Network Qml Quick QuickControls2 OpenGL)
     qt_standard_project_setup()
     if(AURORA_ENABLE_ANDROID AND ANDROID)
         add_subdirectory(apps/android)
@@ -209,6 +210,7 @@ if(AURORA_BUILD_TESTS)
         tests/platform/test_macos_bookmarks.cpp
         tests/platform/test_win_paths.cpp
         tests/app/test_cli.cpp
+        tests/app/test_single_instance.cpp
     )
     target_include_directories(aurora_core_tests
         PRIVATE
@@ -244,6 +246,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME playback.mpv_props COMMAND aurora_core_tests "[mpv_props]")
     add_test(NAME app.interfaces COMMAND aurora_core_tests "[app_interfaces]")
     add_test(NAME app.cli COMMAND aurora_core_tests "[cli]")
+    add_test(NAME app.single_instance COMMAND aurora_core_tests "[single_instance]")
     add_test(NAME app.audio_controls COMMAND aurora_core_tests "[audio_controls]")
     add_test(NAME app.composition COMMAND aurora_core_tests "[composition]")
     add_test(NAME app.delays COMMAND aurora_core_tests "[delays]")

@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 79,
-    "pending": 100,
+    "done": 80,
+    "pending": 99,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1086,10 +1086,10 @@
       "depends_on": [
         "079"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending",
+      "notes": "Implemented SingleInstanceGuard over ILocalIpcChannel with versioned <=64KB wire protocol, stale-lock & hung-primary recovery, --new-instance opt-out, QtSingleInstanceChannel (QLockFile + QLocalServer UserAccessOption + QLocalSocket), and apps/desktop/main.cpp wiring. Verified app.single_instance & ui.shell_smoke locally."
     },
     {
       "id": "081",

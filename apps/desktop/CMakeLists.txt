@@ -23,6 +23,8 @@ qt_add_executable(aurora_desktop
     main.cpp
     ${CMAKE_SOURCE_DIR}/src/platform/include/aurora/platform/QtFileOpener.hpp
     ${CMAKE_SOURCE_DIR}/src/platform/QtFileOpener.cpp
+    ${CMAKE_SOURCE_DIR}/src/app/qt/include/aurora/app/qt/QtSingleInstanceChannel.hpp
+    ${CMAKE_SOURCE_DIR}/src/app/qt/QtSingleInstanceChannel.cpp
 )
 
 set_source_files_properties(
@@ -132,6 +134,7 @@ qt_add_qml_module(aurora_desktop
 target_include_directories(aurora_desktop
     PRIVATE
         ${CMAKE_SOURCE_DIR}/src/platform/include
+        ${CMAKE_SOURCE_DIR}/src/app/qt/include
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/include
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge
         ${AURORA_TOKENS_GEN_DIR}
@@ -142,6 +145,7 @@ target_link_libraries(aurora_desktop
         aurora_app_core
         Qt6::Core
         Qt6::Gui
+        Qt6::Network
         Qt6::Qml
         Qt6::Quick
         Qt6::QuickControls2

@@ -1,7 +1,9 @@
 #include "aurora/app/CliParser.hpp"
+#include "aurora/app/SingleInstanceGuard.hpp"
 #include "aurora/app/composition/AppComposition.hpp"
 #include "aurora/app/concurrency/IDispatcher.hpp"
 #include "aurora/app/playback/PlaybackService.hpp"
+#include "aurora/app/qt/QtSingleInstanceChannel.hpp"
 #include "aurora/domain/BuildInfo.hpp"
 #include "aurora/platform/QtFileOpener.hpp"
 #include "aurora/ui/bridge/PlaybackViewModel.hpp"
@@ -180,6 +182,29 @@ int main(int argc, char* argv[]) {
     const bool openGallery = cliResult.options.openGallery;
     const auto& cliOptions = cliResult.options;
     (void)openGallery;
+
+    std::function<void(const aurora::app::ForwardedLaunchRequest&)> onForwardedReady;
+    std::vector<aurora::app::ForwardedLaunchRequest> pendingForwarded;
+    std::unique_ptr<aurora::app::SingleInstanceGuard> singleInstanceGuard;
+    if (!smokeExit && !e2eSmoke && !cliOptions.newInstance) {
+        singleInstanceGuard = std::make_unique<aurora::app::SingleInstanceGuard>(
+            std::string("aurora-player-single-instance"),
+            std::make_unique<aurora::app::qt::QtSingleInstanceChannel>());
+        bool staleRecovered = false;
+        const auto outcome = singleInstanceGuard->acquireOrForward(
+            cliOptions,
+            [&onForwardedReady, &pendingForwarded](aurora::app::ForwardedLaunchRequest req) {
+                if (onForwardedReady) {
+                    onForwardedReady(req);
+                } else {
+                    pendingForwarded.push_back(std::move(req));
+                }
+            },
+            staleRecovered);
+        if (outcome == aurora::app::SingleInstanceOutcome::ForwardedToPrimary) {
+            return 0;
+        }
+    }
 
     auto composition = aurora::app::composition::AppComposition::createDefault();
     QtMainThreadDispatcher uiDispatcher(&app);
@@ -463,6 +488,44 @@ int main(int argc, char* argv[]) {
                                          });
             }
         }
+
+        auto* mainWinPtr = qobject_cast<QQuickWindow*>(engine.rootObjects().first());
+        onForwardedReady = [vm = viewModel.get(),
+                            mainWinPtr](const aurora::app::ForwardedLaunchRequest& req) {
+            if (mainWinPtr != nullptr) {
+                mainWinPtr->show();
+                mainWinPtr->raise();
+                mainWinPtr->requestActivate();
+            }
+            if (req.fullscreen) {
+                vm->setFullscreen(true);
+            }
+            if (!req.targets.empty()) {
+                QStringList batch;
+                for (std::size_t i = 0; i < req.targets.size(); ++i) {
+                    const QString qTarget = QString::fromUtf8(
+                        req.targets[i].data(), static_cast<qsizetype>(req.targets[i].size()));
+                    if (i == 0 && !req.enqueue) {
+                        vm->openLocalFile(qTarget);
+                    } else {
+                        batch.push_back(qTarget);
+                    }
+                }
+                if (!batch.isEmpty()) {
+                    vm->openLocalFiles(batch);
+                }
+                if (req.startSeconds.has_value()) {
+                    vm->seekAbsoluteMs(static_cast<qint64>(*req.startSeconds * 1000.0));
+                }
+                if (req.paused) {
+                    vm->pause();
+                }
+            }
+        };
+        for (const auto& queued : pendingForwarded) {
+            onForwardedReady(queued);
+        }
+        pendingForwarded.clear();
 
 #ifdef AURORA_HAS_MPV
         QTimer pumpTimer(&app);

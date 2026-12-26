@@ -428,7 +428,7 @@
       "symbols": []
     },
     "docs/agent/HANDOFF.md": {
-      "blob": "fb200ad79ce69cfc",
+      "blob": "c0c3ae0c760bb680",
       "includes": [],
       "kind": "docs",
       "purpose": "HANDOFF.md \u2014 Current Operational State & Continuity",
@@ -2215,7 +2215,7 @@
       ]
     },
     "src/platform/include/aurora/platform/AndroidIntentSanitizer.hpp": {
-      "blob": "d76b2dcc32a36e8d",
+      "blob": "2b922712d1d59c04",
       "includes": [],
       "kind": "header",
       "purpose": "Defines AndroidIntentAction, IncomingIntentInput, SanitizedIntentResult, AndroidIntentSanitizer",

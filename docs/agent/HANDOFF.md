@@ -4,8 +4,8 @@
 
 - **Last Updated**: `2026-12-25`
 - **Current Branch**: `main`
-- **Latest Verified Commit**: `2d05184` *(Slice 080; memory sync commit follows)*
-- **Current Milestone**: Phase 5 Batch `073`–`080` Complete (locally verified; awaiting operator CI check)
+- **Latest Verified Commit**: `68943a8` *(followed by local `AndroidIntentSanitizer.hpp` GCC `-Werror` fix + WSL2 `ci-linux`/`asan`/`tsan` verification)*
+- **Current Milestone**: Phase 5 Batch `073`–`080` Complete (`ci-linux`, `asan`, `tsan` all `67/67` verified in WSL2)
 - **Current Phase**: `P5` (Phase 5 — Desktop platform integration)
 - **Current Slice**: `null` (no slice `in_progress`)
 
@@ -34,11 +34,12 @@ Completed in the **Slices 073–080** Phase 5 batch (each slice committed indivi
 ## 4. Current Work
 
 No slice is currently in progress (`current_slice: null`).
+- **WSL2 Ubuntu 24.04 Linux CI Environment**: Installed Ubuntu 24.04 build/media/lint packages and built pinned `Qt 6.12.1 + libplacebo v7.387.0 + libmpv v0.42.0` in `/home/administrator/aurora-deps` (source synced in `/home/administrator/aurora-src`).
+- **Linux `ci-linux`, `asan`, and `tsan` All Green**: Fixed `-Werror=missing-field-initializers` in `src/platform/include/aurora/platform/AndroidIntentSanitizer.hpp`; all three Linux CI presets (`ci-linux` 67/67, `asan` 67/67, `tsan` 67/67 with `setarch x86_64 -R`), `qmllint`, `desktop-file-validate`, and `appstreamcli validate` passed.
 
 ## 5. Next Action
 
-1. **Await operator GitHub Actions CI verification** for the pushed `073`–`080` commits on `main`.
-2. **Next eligible slice**: **Slice 081 — Desktop audio device handling** (`docs/AI_AGENT_SLICES.md`, Phase 5 Desktop).
+1. **Next eligible slice**: **Slice 081 — Desktop audio device handling** (`docs/AI_AGENT_SLICES.md`, Phase 5 Desktop).
 
 ## 6. Outstanding Issues
 
@@ -49,6 +50,9 @@ No slice is currently in progress (`current_slice: null`).
 
 All local checks below ran **after the final code edit** on `2026-12-25`:
 - **Desktop Build (`cmake --build --preset dev-debug -j 2`)**: **PASSED (`exit 0`)**
-- **Full CTest (`ctest --preset dev-debug --output-on-failure`)**: **PASSED (`71/71`, `100%`)**
-- **Boundary / Format / QML Lint / Token Lint / Contrast / Dependency Pins / Action Pins**: **ALL PASSED (`exit 0`; `17/17` GitHub Action pins verified)**
-- **Remote GitHub Actions CI**: **Awaiting operator verification**.
+- **Full Windows CTest (`ctest --preset dev-debug --output-on-failure`)**: **PASSED (`71/71`, `100%`)**
+- **WSL2 Linux `ci-linux` (`ctest --preset ci-linux -LE needs-hw`)**: **PASSED (`67/67`, `100%`, `13.93 sec`)** + `qmllint` (`0` warnings) + `desktop-file-validate` + `appstreamcli validate`
+- **WSL2 Linux `asan` (`ctest --preset asan -LE needs-hw`)**: **PASSED (`67/67`, `100%`, `25.67 sec`)**
+- **WSL2 Linux `tsan` (`setarch x86_64 -R ctest --preset tsan -LE needs-hw`)**: **PASSED (`67/67`, `100%`, `28.37 sec`)**
+- **Boundary / Format / QML Lint / Token Lint / Contrast / Dependency Pins / Action Pins**: **ALL PASSED (`exit 0`; `18/18` GitHub Action pins verified)**
+- **Remote GitHub Actions CI**: Blocked by GitHub private-repo monthly quota; `windows-package` & `macos-bundle` gated to `workflow_dispatch`/tags in `68943a8`.

@@ -10,10 +10,10 @@ namespace aurora::platform {
 enum class AndroidIntentAction : std::uint8_t { Unknown = 0, View = 1, Send = 2 };
 
 struct IncomingIntentInput {
-    std::string_view action;
-    std::string_view dataUri;
-    std::string_view streamUri;
-    std::string_view mimeType;
+    std::string_view action{};
+    std::string_view dataUri{};
+    std::string_view streamUri{};
+    std::string_view mimeType{};
     bool historyEnabled{false};
 };
 

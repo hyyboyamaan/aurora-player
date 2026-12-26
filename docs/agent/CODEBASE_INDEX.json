@@ -1,5 +1,5 @@
 {
-  "file_count": 422,
+  "file_count": 426,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -98,7 +98,7 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "61cfb4bdd97c4379",
+      "blob": "d0f6d36a99b789ba",
       "includes": [],
       "kind": "build",
       "purpose": "CMake build definitions (aurora_core, aurora_playback_interface, aurora_app_interface, aurora_app_core)",
@@ -128,7 +128,7 @@
         "app.cli",
         "app.single_instance",
         "app.audio_controls",
-        "app.composition"
+        "app.audio_devices"
       ]
     },
     "CMakePresets.json": {
@@ -464,7 +464,7 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "2a8ef9a181103daa",
+      "blob": "b04cde49ae1ca0ca",
       "includes": [],
       "kind": "config",
       "purpose": "Config file states.json",
@@ -892,6 +892,14 @@
       "includes": [],
       "kind": "docs",
       "purpose": "Android Shell Smoke Checklist (Slice 062)",
+      "subsystem": "docs.qa",
+      "symbols": []
+    },
+    "docs/qa/AUDIO_DEVICES.md": {
+      "blob": "389f2966f50a2ccc",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Manual Audio Device QA Matrix (Slice 081)",
       "subsystem": "docs.qa",
       "symbols": []
     },
@@ -1376,6 +1384,16 @@
       "subsystem": "app.playback",
       "symbols": []
     },
+    "src/app/playback/AudioDeviceManager.cpp": {
+      "blob": "e7f01b870d7932c7",
+      "includes": [
+        "aurora/app/playback/AudioDeviceManager.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/app/playback",
+      "subsystem": "app.playback",
+      "symbols": []
+    },
     "src/app/playback/DropProcessor.cpp": {
       "blob": "085606d4d51e7b47",
       "includes": [
@@ -1480,6 +1498,22 @@
       "subsystem": "app.playback",
       "symbols": [
         "AudioControlsModel"
+      ]
+    },
+    "src/app/playback/include/aurora/app/playback/AudioDeviceManager.hpp": {
+      "blob": "67ad4a06b3fd52fc",
+      "includes": [
+        "aurora/app/ISettingsStore.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines AudioDeviceInfo, AudioDisconnectPolicy, AudioAccessMode, IAudioDeviceBackend...",
+      "subsystem": "app.playback",
+      "symbols": [
+        "AudioDeviceInfo",
+        "AudioDisconnectPolicy",
+        "AudioAccessMode",
+        "IAudioDeviceBackend",
+        "AudioDeviceManager"
       ]
     },
     "src/app/playback/include/aurora/app/playback/DropProcessor.hpp": {
@@ -3395,6 +3429,21 @@
         "Pitch correction is capability-gated and disabled in UI model when unsupported",
         "Stop or reopen during in-flight volume/speed set does not deadlock or corrupt state",
         "ReentrantStopEngine"
+      ]
+    },
+    "tests/app/test_audio_devices.cpp": {
+      "blob": "6ff7c63fb18ae1ee",
+      "includes": [
+        "aurora/app/playback/AudioDeviceManager.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines MockAudioDeviceBackend, Slice 081: device enumeration, selection persistence, and fallback, Slice 081: hot-unplug recovery and sample-rate change handling, Slice 081: no-audio-device and exclusive mode capability gating",
+      "subsystem": "tests.app",
+      "symbols": [
+        "MockAudioDeviceBackend",
+        "Slice 081: device enumeration, selection persistence, and fallback",
+        "Slice 081: hot-unplug recovery and sample-rate change handling",
+        "Slice 081: no-audio-device and exclusive mode capability gating"
       ]
     },
     "tests/app/test_cli.cpp": {

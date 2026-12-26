@@ -78,6 +78,7 @@ add_library(aurora_app_core STATIC
     src/app/concurrency/ManualDispatcher.cpp
     src/app/playback/ActionRegistry.cpp
     src/app/playback/AudioControlsModel.cpp
+    src/app/playback/AudioDeviceManager.cpp
     src/app/playback/DropProcessor.cpp
     src/app/playback/MediaFileFilters.cpp
     src/app/playback/M3uPlaylistCodec.cpp
@@ -211,6 +212,7 @@ if(AURORA_BUILD_TESTS)
         tests/platform/test_win_paths.cpp
         tests/app/test_cli.cpp
         tests/app/test_single_instance.cpp
+        tests/app/test_audio_devices.cpp
     )
     target_include_directories(aurora_core_tests
         PRIVATE
@@ -248,6 +250,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME app.cli COMMAND aurora_core_tests "[cli]")
     add_test(NAME app.single_instance COMMAND aurora_core_tests "[single_instance]")
     add_test(NAME app.audio_controls COMMAND aurora_core_tests "[audio_controls]")
+    add_test(NAME app.audio_devices COMMAND aurora_core_tests "[audio_devices]")
     add_test(NAME app.composition COMMAND aurora_core_tests "[composition]")
     add_test(NAME app.delays COMMAND aurora_core_tests "[delays]")
     add_test(NAME app.dispatch COMMAND aurora_core_tests "[dispatch]")

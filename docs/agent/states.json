@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 82,
-    "pending": 97,
+    "done": 83,
+    "pending": 96,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1127,10 +1127,10 @@
       "depends_on": [
         "082"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending",
+      "notes": "Implemented IPowerInhibitor (Windows SetThreadExecutionState + fallback) and PowerInhibitionController with ref-counting, RAII destructor release + debug assert, video-only default, policy disable toggle, failure-resilient acquire, and platform.power_inhibit."
     },
     {
       "id": "084",

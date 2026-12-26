@@ -1,5 +1,5 @@
 {
-  "file_count": 431,
+  "file_count": 434,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -98,7 +98,7 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "858b048d774e1c67",
+      "blob": "0bb1e15555a822d8",
       "includes": [],
       "kind": "build",
       "purpose": "CMake build definitions (aurora_core, aurora_playback_interface, aurora_app_interface, aurora_app_core)",
@@ -464,7 +464,7 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "7043c14ee6bea4ec",
+      "blob": "1009d545e0d19a49",
       "includes": [],
       "kind": "config",
       "purpose": "Config file states.json",
@@ -2226,6 +2226,19 @@
       "subsystem": "platform",
       "symbols": []
     },
+    "src/platform/PowerInhibitor.cpp": {
+      "blob": "f7b012bc8d43b96f",
+      "includes": [
+        "aurora/platform/PowerInhibitor.hpp"
+      ],
+      "kind": "source",
+      "purpose": "Defines WindowsPowerInhibitor, FallbackPowerInhibitor",
+      "subsystem": "platform",
+      "symbols": [
+        "WindowsPowerInhibitor",
+        "FallbackPowerInhibitor"
+      ]
+    },
     "src/platform/QtFileOpener.cpp": {
       "blob": "d59b2bcaa8230037",
       "includes": [
@@ -2384,6 +2397,19 @@
         "IMacosBookmarkBackend",
         "ScopedBookmarkAccess",
         "MacosBookmarkManager"
+      ]
+    },
+    "src/platform/include/aurora/platform/PowerInhibitor.hpp": {
+      "blob": "d1f02d8c2ff48785",
+      "includes": [],
+      "kind": "header",
+      "purpose": "Defines PowerPlaybackState, PowerInhibitPolicy, IPowerInhibitor, PowerInhibitionController",
+      "subsystem": "platform",
+      "symbols": [
+        "PowerPlaybackState",
+        "PowerInhibitPolicy",
+        "IPowerInhibitor",
+        "PowerInhibitionController"
       ]
     },
     "src/platform/include/aurora/platform/QtFileOpener.hpp": {
@@ -4019,6 +4045,20 @@
         "FakeMediaSessionAdapter",
         "Slice 082: desktop media session publishes only on state change and clears on stop",
         "Slice 082: desktop media session honors privacy metadata toggle"
+      ]
+    },
+    "tests/platform/test_power_inhibit.cpp": {
+      "blob": "a70e18e7405b8619",
+      "includes": [
+        "aurora/platform/PowerInhibitor.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines FakePowerInhibitor, Slice 083: inhibits during active video playback and releases on every exit state, Slice 083: ref-counting, destructor release, disable policy, and acquire failure",
+      "subsystem": "tests.platform",
+      "symbols": [
+        "FakePowerInhibitor",
+        "Slice 083: inhibits during active video playback and releases on every exit state",
+        "Slice 083: ref-counting, destructor release, disable policy, and acquire failure"
       ]
     },
     "tests/platform/test_win_paths.cpp": {

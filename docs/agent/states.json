@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 81,
-    "pending": 98,
+    "done": 82,
+    "pending": 97,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1114,10 +1114,10 @@
         "076",
         "077"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending",
+      "notes": "Implemented DesktopMediaSessionController over IMediaSessionAdapter with state-change-only updates, Stop metadata clearing, privacy-first default (exposeMetadata=false), MacosNowPlayingBridge.mm, docs/qa/MEDIA_SESSION.md, and platform.desktop_media_session."
     },
     {
       "id": "083",

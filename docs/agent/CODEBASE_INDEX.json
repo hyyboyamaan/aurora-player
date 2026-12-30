@@ -1,5 +1,5 @@
 {
-  "file_count": 652,
+  "file_count": 654,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -587,12 +587,12 @@
       "symbols": []
     },
     "docs/agent/HANDOFF.md": {
-      "blob": "f517c1210f083e43",
+      "blob": "1901552053c503d6",
       "includes": [],
       "kind": "docs",
-      "mtime_ns": 1798613299486072300,
+      "mtime_ns": 1798635005162093900,
       "purpose": "HANDOFF.md \u2014 Current Operational State & Continuity",
-      "size": 3328,
+      "size": 3463,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -631,12 +631,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "8aa0ca4c665022a6",
+      "blob": "c843ae5b22d2325c",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798634976268915800,
+      "mtime_ns": 1798635005043343300,
       "purpose": "Config file states.json",
-      "size": 76339,
+      "size": 76583,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1548,6 +1548,16 @@
       "purpose": "Windows Packaging & Clean-VM Install Checklist (Slice 073)",
       "size": 706,
       "subsystem": "docs.qa",
+      "symbols": []
+    },
+    "docs/release/MVP_RELEASE_CHECKLIST.md": {
+      "blob": "05f4620e1e195750",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798635004819097200,
+      "purpose": "Aurora Player MVP Release Checklist (Slice 157)",
+      "size": 1609,
+      "subsystem": "docs.release",
       "symbols": []
     },
     "docs/release/RC_GATE.md": {
@@ -8445,6 +8455,16 @@
       "mtime_ns": 1798634822974021300,
       "purpose": "Script file repro-check.sh",
       "size": 858,
+      "subsystem": "tools.release",
+      "symbols": []
+    },
+    "tools/release/verify-published.sh": {
+      "blob": "6a748d943de2dc8d",
+      "includes": [],
+      "kind": "script",
+      "mtime_ns": 1798635004922717200,
+      "purpose": "Script file verify-published.sh",
+      "size": 464,
       "subsystem": "tools.release",
       "symbols": []
     },

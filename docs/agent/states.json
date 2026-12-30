@@ -7,9 +7,9 @@
   "stats": {
     "total": 179,
     "done": 156,
-    "pending": 23,
+    "pending": 22,
     "in_progress": 0,
-    "blocked": 0
+    "blocked": 1
   },
   "slices": [
     {
@@ -2134,7 +2134,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "5a58677",
       "notes": "Added .github/ISSUE_TEMPLATE/{bug_report,playback_compatibility,feature_request,translation_issue,config}.yml, PULL_REQUEST_TEMPLATE.md, and tools/release/draft-release-notes.py."
     },
     {
@@ -2146,10 +2146,10 @@
         "155",
         "156"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "blocked",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Prepared docs/release/MVP_RELEASE_CHECKLIST.md and tools/release/verify-published.sh; actual tag/sign/publish BLOCKED on maintainer signing certificates (Authenticode/Apple/Play), trademark sign-off, and shipped MSYS2/FFmpeg LGPL/GPL binary audit."
     },
     {
       "id": "158",

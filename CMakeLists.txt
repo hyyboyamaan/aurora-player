@@ -102,6 +102,7 @@ add_library(aurora_plugins STATIC
     src/plugins/PluginManifest.cpp
     src/plugins/PluginHost.cpp
     src/plugins/CapabilityBroker.cpp
+    src/plugins/PluginManagerModel.cpp
 )
 target_include_directories(aurora_plugins
     PUBLIC
@@ -351,6 +352,7 @@ if(AURORA_BUILD_TESTS)
         tests/plugins/test_plugin_manifest.cpp
         tests/plugins/test_plugin_host.cpp
         tests/plugins/test_plugin_broker.cpp
+        tests/ui/test_plugin_ui.cpp
     )
     target_include_directories(aurora_core_tests
         PRIVATE
@@ -450,6 +452,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME plugins.plugin_manifest COMMAND aurora_core_tests "[plugin_manifest]")
     add_test(NAME plugins.plugin_host COMMAND aurora_core_tests "[plugin_host]")
     add_test(NAME plugins.plugin_broker COMMAND aurora_core_tests "[plugin_broker]")
+    add_test(NAME ui.plugin_ui COMMAND aurora_core_tests "[plugin_ui]")
 
     find_package(Python3 COMPONENTS Interpreter QUIET)
     if(Python3_Interpreter_FOUND)

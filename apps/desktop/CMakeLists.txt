@@ -47,6 +47,10 @@ set_source_files_properties(
     ${CMAKE_SOURCE_DIR}/src/ui/qml/TvPlayerShell.qml
     PROPERTIES QT_RESOURCE_ALIAS TvPlayerShell.qml
 )
+set_source_files_properties(
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/PluginsSettingsPage.qml
+    PROPERTIES QT_RESOURCE_ALIAS PluginsSettingsPage.qml
+)
 
 set(AURORA_UI_COMPONENT_QML_FILES
     ${CMAKE_SOURCE_DIR}/src/ui/qml/components/AuroraIcon.qml
@@ -132,6 +136,7 @@ qt_add_qml_module(aurora_desktop
         ${CMAKE_SOURCE_DIR}/src/ui/qml/LibraryScreen.qml
         ${CMAKE_SOURCE_DIR}/src/ui/qml/SettingsScreen.qml
         ${CMAKE_SOURCE_DIR}/src/ui/qml/TvPlayerShell.qml
+        ${CMAKE_SOURCE_DIR}/src/ui/qml/PluginsSettingsPage.qml
         ${AURORA_UI_COMPONENT_QML_FILES}
         ${AURORA_UI_EXTRA_QML_FILES}
     RESOURCES

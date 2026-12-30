@@ -1,5 +1,5 @@
 {
-  "file_count": 565,
+  "file_count": 569,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -122,12 +122,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "14bd299b4b50580e",
+      "blob": "e96d1e814ede7dbd",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798611877611081300,
+      "mtime_ns": 1798611965214960000,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_plugins)",
-      "size": 20503,
+      "size": 20650,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -323,12 +323,12 @@
       ]
     },
     "apps/desktop/CMakeLists.txt": {
-      "blob": "d5d60a4c6e5dd477",
+      "blob": "8fcfb0d828249beb",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798610890603206600,
+      "mtime_ns": 1798611965254059600,
       "purpose": "CMake build definitions (aurora_desktop, ui.shell_smoke, aurora_viewmodel_tests, ui.viewmodel)",
-      "size": 14593,
+      "size": 14803,
       "subsystem": "apps.desktop",
       "symbols": [
         "aurora_desktop",
@@ -560,12 +560,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "f5034828272c8548",
+      "blob": "d0eacebc7f9f9fce",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798611886014347600,
+      "mtime_ns": 1798611971620830900,
       "purpose": "Config file states.json",
-      "size": 71185,
+      "size": 71404,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -4484,6 +4484,19 @@
       "subsystem": "src.plugins",
       "symbols": []
     },
+    "src/plugins/PluginManagerModel.cpp": {
+      "blob": "c2b5377927a60e8f",
+      "includes": [
+        "aurora/plugins/PluginManagerModel.hpp",
+        "aurora/domain/errors/Error.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798611973429089800,
+      "purpose": "C++ source in src/plugins",
+      "size": 7795,
+      "subsystem": "src.plugins",
+      "symbols": []
+    },
     "src/plugins/PluginManifest.cpp": {
       "blob": "7714f762cfffc94e",
       "includes": [
@@ -4536,6 +4549,23 @@
         "SandboxBehavior",
         "ScriptedSandboxRuntime",
         "PluginHost"
+      ]
+    },
+    "src/plugins/include/aurora/plugins/PluginManagerModel.hpp": {
+      "blob": "467af5d9753a3384",
+      "includes": [
+        "aurora/domain/errors/Result.hpp",
+        "aurora/plugins/CapabilityBroker.hpp",
+        "aurora/plugins/PluginManifest.hpp"
+      ],
+      "kind": "header",
+      "mtime_ns": 1798611973412450200,
+      "purpose": "Defines ManagedPluginEntry, PluginManagerModel",
+      "size": 2699,
+      "subsystem": "src.plugins",
+      "symbols": [
+        "ManagedPluginEntry",
+        "PluginManagerModel"
       ]
     },
     "src/plugins/include/aurora/plugins/PluginManifest.hpp": {
@@ -4979,6 +5009,24 @@
         "onFullscreenChanged",
         "onOverlayStateChanged",
         "onUserMarginPxChanged"
+      ]
+    },
+    "src/ui/qml/PluginsSettingsPage.qml": {
+      "blob": "1250ddc6bf599d77",
+      "includes": [],
+      "kind": "qml",
+      "mtime_ns": 1798611958121431500,
+      "purpose": "QML component PluginsSettingsPage (consentDialogOpen, pendingPluginName, pendingCapabilitiesSummary, pluginsEnabled)",
+      "size": 2854,
+      "subsystem": "ui.qml",
+      "symbols": [
+        "consentDialogOpen",
+        "pendingPluginName",
+        "pendingCapabilitiesSummary",
+        "pluginsEnabled",
+        "pluginRemoveRequested",
+        "pluginToggleRequested",
+        "pluginsEnabledToggled"
       ]
     },
     "src/ui/qml/SettingsScreen.qml": {
@@ -7247,6 +7295,20 @@
       "subsystem": "tests.ui",
       "symbols": [
         "PlayerLayoutTest"
+      ]
+    },
+    "tests/ui/test_plugin_ui.cpp": {
+      "blob": "a1fac00ceaab9377",
+      "includes": [
+        "aurora/plugins/PluginManagerModel.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798611973441205700,
+      "purpose": "Defines Slice 122: Plugin management and consent UI model",
+      "size": 3460,
+      "subsystem": "tests.ui",
+      "symbols": [
+        "Slice 122: Plugin management and consent UI model"
       ]
     },
     "tests/ui/test_preferences.cpp": {

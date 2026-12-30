@@ -1,5 +1,5 @@
 {
-  "file_count": 504,
+  "file_count": 507,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -122,12 +122,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "cc3c534edddd806a",
+      "blob": "1b5574ceb69765d7",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798609405679162000,
+      "mtime_ns": 1798609459780811900,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_core)",
-      "size": 17668,
+      "size": 17851,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -560,12 +560,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "117311479569f168",
+      "blob": "0988026210ab56cf",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798609425483104300,
+      "mtime_ns": 1798609475222279000,
       "purpose": "Config file states.json",
-      "size": 67470,
+      "size": 67659,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -2796,6 +2796,20 @@
         "EqualizerModel"
       ]
     },
+    "src/domain/include/aurora/domain/playback/HwdecFallbackPolicy.hpp": {
+      "blob": "36796a49669f4a6e",
+      "includes": [],
+      "kind": "header",
+      "mtime_ns": 1798609461972147700,
+      "purpose": "Defines HwdecFailureKind, HwdecFallbackDecision, HwdecFallbackPolicy",
+      "size": 1819,
+      "subsystem": "domain",
+      "symbols": [
+        "HwdecFailureKind",
+        "HwdecFallbackDecision",
+        "HwdecFallbackPolicy"
+      ]
+    },
     "src/domain/include/aurora/domain/playback/PlaybackCapabilities.hpp": {
       "blob": "c7e0da9257f11982",
       "includes": [],
@@ -3079,6 +3093,18 @@
       "mtime_ns": 1798609177767042000,
       "purpose": "C++ source in src/domain/playback",
       "size": 7073,
+      "subsystem": "domain.playback",
+      "symbols": []
+    },
+    "src/domain/playback/HwdecFallbackPolicy.cpp": {
+      "blob": "277362645155714f",
+      "includes": [
+        "aurora/domain/playback/HwdecFallbackPolicy.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798609459356838000,
+      "purpose": "C++ source in src/domain/playback",
+      "size": 1586,
       "subsystem": "domain.playback",
       "symbols": []
     },
@@ -5942,6 +5968,20 @@
       "subsystem": "tests.playback",
       "symbols": [
         "Public playback interface compiles without libmpv headers"
+      ]
+    },
+    "tests/playback/test_hwdec_fallback.cpp": {
+      "blob": "084203d05a43a6c5",
+      "includes": [
+        "aurora/domain/playback/HwdecFallbackPolicy.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798609459626116600,
+      "purpose": "Defines Slice 104: HwdecFallbackPolicy handles init/mid-stream failures and prevents flip-flop",
+      "size": 1550,
+      "subsystem": "tests.playback",
+      "symbols": [
+        "Slice 104: HwdecFallbackPolicy handles init/mid-stream failures and prevents flip-flop"
       ]
     },
     "tests/playback/test_hwdec_info.cpp": {

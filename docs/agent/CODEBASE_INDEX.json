@@ -1,5 +1,5 @@
 {
-  "file_count": 609,
+  "file_count": 615,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -132,12 +132,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "e2b9ed4f94e7a10e",
+      "blob": "58777426032d6717",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798613299157042000,
+      "mtime_ns": 1798634346736094600,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_plugins)",
-      "size": 21894,
+      "size": 22025,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -570,12 +570,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "bfee0a92621208a8",
+      "blob": "02366903d75f282d",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798613299374761000,
+      "mtime_ns": 1798634346841100600,
       "purpose": "Config file states.json",
-      "size": 74207,
+      "size": 74444,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1694,6 +1694,18 @@
       "subsystem": "app",
       "symbols": []
     },
+    "src/app/LocalizationManager.cpp": {
+      "blob": "2d7f57f19d4ea352",
+      "includes": [
+        "aurora/app/LocalizationManager.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798634394945041700,
+      "purpose": "C++ source in src/app",
+      "size": 6752,
+      "subsystem": "app",
+      "symbols": []
+    },
     "src/app/SingleInstanceGuard.cpp": {
       "blob": "3b63145fc7624147",
       "includes": [
@@ -1906,6 +1918,20 @@
         "IClock",
         "IIdGenerator",
         "IPlatformInfo"
+      ]
+    },
+    "src/app/include/aurora/app/LocalizationManager.hpp": {
+      "blob": "73107aa52c99c468",
+      "includes": [],
+      "kind": "header",
+      "mtime_ns": 1798634366533814900,
+      "purpose": "Defines LayoutDirection, LocaleDescriptor, LocalizationManager",
+      "size": 1539,
+      "subsystem": "app",
+      "symbols": [
+        "LayoutDirection",
+        "LocaleDescriptor",
+        "LocalizationManager"
       ]
     },
     "src/app/include/aurora/app/SingleInstanceGuard.hpp": {
@@ -5251,12 +5277,12 @@
       "symbols": []
     },
     "src/ui/qml/PlayerScreen.qml": {
-      "blob": "d9ac6baac9b8a015",
+      "blob": "c2dad1560b578fc5",
       "includes": [],
       "kind": "qml",
-      "mtime_ns": 1798037131303682100,
+      "mtime_ns": 1798634364819957100,
       "purpose": "QML component PlayerScreen (viewModel, shortcutController, platformOpenerActive, sidePanelOpen)",
-      "size": 52708,
+      "size": 52732,
       "subsystem": "ui.qml",
       "symbols": [
         "viewModel",
@@ -5974,6 +6000,20 @@
       "subsystem": "tests.app",
       "symbols": [
         "Slice 135: Engine supervision, fault injection, and crash-safe local reporting"
+      ]
+    },
+    "tests/app/test_i18n.cpp": {
+      "blob": "1d54daecfc3caf37",
+      "includes": [
+        "aurora/app/LocalizationManager.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798634366563921800,
+      "purpose": "Defines Slice 143: Localization infrastructure, error routing, and 3-locale formatting",
+      "size": 1504,
+      "subsystem": "tests.app",
+      "symbols": [
+        "Slice 143: Localization infrastructure, error routing, and 3-locale formatting"
       ]
     },
     "tests/app/test_input_mapping.cpp": {
@@ -8161,6 +8201,28 @@
         "main"
       ]
     },
+    "tools/scripts/check-hardcoded-strings.py": {
+      "blob": "87b38a7006027155",
+      "includes": [],
+      "kind": "script",
+      "mtime_ns": 1798634338978050700,
+      "purpose": "Check QML files for un-wrapped user-visible text literals (Slice 143).",
+      "size": 1267,
+      "subsystem": "tools.scripts",
+      "symbols": [
+        "main"
+      ]
+    },
+    "tools/scripts/check-hardcoded-strings.sh": {
+      "blob": "941909e4721d1691",
+      "includes": [],
+      "kind": "script",
+      "mtime_ns": 1798634339106206500,
+      "purpose": "Script file check-hardcoded-strings.sh",
+      "size": 168,
+      "subsystem": "tools.scripts",
+      "symbols": []
+    },
     "tools/scripts/check-pins.py": {
       "blob": "227231f9108a72ed",
       "includes": [],
@@ -8402,6 +8464,16 @@
       "purpose": "Config file cve-waivers.json",
       "size": 43,
       "subsystem": "tools.security",
+      "symbols": []
+    },
+    "translations/aurora_en.ts": {
+      "blob": "acc1ce7fc9b3a917",
+      "includes": [],
+      "kind": "other",
+      "mtime_ns": 1798634338753274500,
+      "purpose": "Other file aurora_en.ts",
+      "size": 767,
+      "subsystem": "root",
       "symbols": []
     },
     "ui/README.md": {

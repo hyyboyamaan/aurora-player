@@ -175,6 +175,7 @@ add_library(aurora_app_core STATIC
     src/app/CliParser.cpp
     src/app/SingleInstanceGuard.cpp
     src/app/AppActivityPolicy.cpp
+    src/app/LocalizationManager.cpp
     src/app/composition/AppComposition.cpp
     src/app/concurrency/ManualDispatcher.cpp
     src/app/playback/ActionRegistry.cpp
@@ -322,6 +323,7 @@ if(AURORA_BUILD_TESTS)
         tests/app/test_input_mapping.cpp
         tests/app/test_fault_injection.cpp
         tests/app/test_activity_policy.cpp
+        tests/app/test_i18n.cpp
         src/platform/AndroidAudioFocus.cpp
         src/platform/AndroidIntentSanitizer.cpp
         src/platform/AndroidLifecycle.cpp
@@ -440,6 +442,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME app.input_mapping COMMAND aurora_core_tests "[input_mapping]")
     add_test(NAME app.fault_injection COMMAND aurora_core_tests "[fault_injection]")
     add_test(NAME app.activity_policy COMMAND aurora_core_tests "[activity_policy]")
+    add_test(NAME app.i18n COMMAND aurora_core_tests "[i18n]")
     add_test(NAME platform.android_lifecycle COMMAND aurora_core_tests "[android_lifecycle]")
     add_test(NAME platform.android_intents COMMAND aurora_core_tests "[android_intents]")
     add_test(NAME platform.android_saf COMMAND aurora_core_tests "[android_saf]")

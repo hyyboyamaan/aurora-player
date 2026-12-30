@@ -941,7 +941,7 @@ Item {
 
         AuroraMenuItem {
             enabled: root.viewModel.speedSupported
-            text: "0.5x"
+            text: qsTr("0.5x")
 
             onTriggered: {
                 root.viewModel.setSpeed(0.5)
@@ -951,7 +951,7 @@ Item {
 
         AuroraMenuItem {
             enabled: root.viewModel.speedSupported
-            text: "1.0x"
+            text: qsTr("1.0x")
 
             onTriggered: {
                 root.viewModel.setSpeed(1.0)
@@ -961,7 +961,7 @@ Item {
 
         AuroraMenuItem {
             enabled: root.viewModel.speedSupported
-            text: "1.5x"
+            text: qsTr("1.5x")
 
             onTriggered: {
                 root.viewModel.setSpeed(1.5)
@@ -971,7 +971,7 @@ Item {
 
         AuroraMenuItem {
             enabled: root.viewModel.speedSupported
-            text: "2.0x"
+            text: qsTr("2.0x")
 
             onTriggered: {
                 root.viewModel.setSpeed(2.0)

@@ -1,5 +1,5 @@
 {
-  "file_count": 719,
+  "file_count": 722,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -202,12 +202,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "a641e41a5cc21015",
+      "blob": "9620b303d7460a74",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798636853324019800,
+      "mtime_ns": 1798636904445787700,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_plugins)",
-      "size": 25010,
+      "size": 25192,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -641,12 +641,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "3c1eb168d9b6c8e1",
+      "blob": "daa27541a0a7aed1",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798636853362744100,
+      "mtime_ns": 1798636904479690200,
       "purpose": "Config file states.json",
-      "size": 78925,
+      "size": 79049,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -2749,6 +2749,16 @@
       "subsystem": "app.playback",
       "symbols": []
     },
+    "src/app/playback/StreamQualitySelector.cpp": {
+      "blob": "7961afccdabe2723",
+      "includes": [],
+      "kind": "source",
+      "mtime_ns": 1798636913645934000,
+      "purpose": "C++ source in src/app/playback",
+      "size": 4768,
+      "subsystem": "app.playback",
+      "symbols": []
+    },
     "src/app/playback/SubtitleLoader.cpp": {
       "blob": "ee7bc290c13079a2",
       "includes": [
@@ -2996,6 +3006,22 @@
       "subsystem": "app.playback",
       "symbols": [
         "SeekBarModel"
+      ]
+    },
+    "src/app/playback/include/aurora/app/playback/StreamQualitySelector.hpp": {
+      "blob": "116220097e21c24e",
+      "includes": [],
+      "kind": "header",
+      "mtime_ns": 1798636913637101900,
+      "purpose": "Defines StreamVariant, StreamSelectionMode, StreamQualityPolicy, StreamSwitchResult...",
+      "size": 1821,
+      "subsystem": "app.playback",
+      "symbols": [
+        "StreamVariant",
+        "StreamSelectionMode",
+        "StreamQualityPolicy",
+        "StreamSwitchResult",
+        "StreamQualitySelector"
       ]
     },
     "src/app/playback/include/aurora/app/playback/SubtitleLoader.hpp": {
@@ -8358,6 +8384,18 @@
       "subsystem": "tests.playback",
       "symbols": [
         "Slice 105: ReplayGainModel gain math, clipping prevention, and missing-tag fallback"
+      ]
+    },
+    "tests/playback/test_stream_quality.cpp": {
+      "blob": "7bece60f36f3a243",
+      "includes": [],
+      "kind": "test",
+      "mtime_ns": 1798636913658222800,
+      "purpose": "Defines Slice 178: StreamQualitySelector handles local hiding, caps, fixed, and rate limit",
+      "size": 2024,
+      "subsystem": "tests.playback",
+      "symbols": [
+        "Slice 178: StreamQualitySelector handles local hiding, caps, fixed, and rate limit"
       ]
     },
     "tests/playback/test_sub_style.cpp": {

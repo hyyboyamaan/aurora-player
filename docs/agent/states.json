@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 175,
-    "pending": 3,
+    "done": 176,
+    "pending": 2,
     "in_progress": 0,
     "blocked": 1
   },
@@ -2272,7 +2272,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "7c86bf7",
       "notes": "Added IFrameExporter, FrameExportRequest validation, sanitizeExportTitle (rejects traversal and Windows reserved names), buildExportFileName, and playback.frame_export tests. Android SAF/MediaStore documented as BLOCKED."
     },
     {
@@ -2443,10 +2443,10 @@
         "107",
         "112"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending (Addendum; insert after Slice 112)."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added StreamQualitySelector (StreamVariant, Auto/Fixed/MaxResolution/MaxBitrate caps, rate-limited switch, hidden for local files) and playback.stream_quality tests."
     },
     {
       "id": "179",

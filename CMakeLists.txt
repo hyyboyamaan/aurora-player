@@ -98,6 +98,19 @@ target_link_libraries(aurora_catalog
 )
 aurora_set_compiler_warnings(aurora_catalog)
 
+add_library(aurora_plugins STATIC
+    src/plugins/PluginManifest.cpp
+)
+target_include_directories(aurora_plugins
+    PUBLIC
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/plugins/include"
+)
+target_link_libraries(aurora_plugins
+    PUBLIC
+        aurora_core
+)
+aurora_set_compiler_warnings(aurora_plugins)
+
 add_library(aurora_core STATIC
     src/domain/BuildInfo.cpp
     src/domain/errors/Error.cpp
@@ -333,6 +346,7 @@ if(AURORA_BUILD_TESTS)
         tests/catalog/test_bookmarks.cpp
         tests/catalog/test_net_locations.cpp
         tests/catalog/test_upnp.cpp
+        tests/plugins/test_plugin_manifest.cpp
     )
     target_include_directories(aurora_core_tests
         PRIVATE
@@ -349,6 +363,7 @@ if(AURORA_BUILD_TESTS)
             aurora_app_core
             aurora_persistence
             aurora_catalog
+            aurora_plugins
             $<$<TARGET_EXISTS:Qt6::Network>:Qt6::Network>
             Catch2::Catch2WithMain
     )
@@ -428,6 +443,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME catalog.bookmarks COMMAND aurora_core_tests "[bookmarks]")
     add_test(NAME catalog.net_locations COMMAND aurora_core_tests "[net_locations]")
     add_test(NAME catalog.upnp COMMAND aurora_core_tests "[upnp]")
+    add_test(NAME plugins.plugin_manifest COMMAND aurora_core_tests "[plugin_manifest]")
 
     find_package(Python3 COMPONENTS Interpreter QUIET)
     if(Python3_Interpreter_FOUND)

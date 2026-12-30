@@ -1,5 +1,5 @@
 {
-  "file_count": 555,
+  "file_count": 558,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -122,17 +122,18 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "fd4b13ef4f1d71f7",
+      "blob": "8a403a819e8c7345",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798610890803274300,
-      "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_core)",
-      "size": 19718,
+      "mtime_ns": 1798611623363851200,
+      "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_plugins)",
+      "size": 20181,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
         "aurora_persistence",
         "aurora_catalog",
+        "aurora_plugins",
         "aurora_core",
         "aurora_playback_interface",
         "aurora_app_interface",
@@ -153,8 +154,7 @@
         "playback.abloop",
         "playback.equalizer",
         "playback.video_adjust",
-        "playback.visualization",
-        "playback.hdr_color"
+        "playback.visualization"
       ]
     },
     "CMakePresets.json": {
@@ -560,12 +560,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "6356afa9071f2567",
+      "blob": "3029bab265e0fd0a",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798611529481780000,
+      "mtime_ns": 1798611746940570000,
       "purpose": "Config file states.json",
-      "size": 70499,
+      "size": 70719,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -4447,6 +4447,42 @@
       "subsystem": "playback.mpv",
       "symbols": []
     },
+    "src/plugins/PluginManifest.cpp": {
+      "blob": "7714f762cfffc94e",
+      "includes": [
+        "aurora/plugins/PluginManifest.hpp",
+        "aurora/domain/errors/Error.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798611746899150300,
+      "purpose": "Defines JsonCursor",
+      "size": 33351,
+      "subsystem": "src.plugins",
+      "symbols": [
+        "JsonCursor"
+      ]
+    },
+    "src/plugins/include/aurora/plugins/PluginManifest.hpp": {
+      "blob": "545724a5908971ae",
+      "includes": [
+        "aurora/domain/errors/Result.hpp"
+      ],
+      "kind": "header",
+      "mtime_ns": 1798611628579580000,
+      "purpose": "Defines SemVer, PluginManifest, PluginSignature, PackageEntry...",
+      "size": 4025,
+      "subsystem": "src.plugins",
+      "symbols": [
+        "SemVer",
+        "PluginManifest",
+        "PluginSignature",
+        "PackageEntry",
+        "TrustedPublisherStore",
+        "PublisherRecord",
+        "IPluginSignatureVerifier",
+        "CanonicalPluginSignatureVerifier"
+      ]
+    },
     "src/ui/README.md": {
       "blob": "1339586ec81c5508",
       "includes": [],
@@ -6756,6 +6792,20 @@
       "subsystem": "tests.playback",
       "symbols": [
         "Slice 101: AudioVisualizer defaults Off, drops without blocking, and stops when hidden"
+      ]
+    },
+    "tests/plugins/test_plugin_manifest.cpp": {
+      "blob": "28cb3020461d9752",
+      "includes": [
+        "aurora/plugins/PluginManifest.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798611628644765400,
+      "purpose": "Defines Slice 119: Plugin manifest parsing and validation",
+      "size": 5256,
+      "subsystem": "tests.plugins",
+      "symbols": [
+        "Slice 119: Plugin manifest parsing and validation"
       ]
     },
     "tests/ui/CMakeLists.txt": {

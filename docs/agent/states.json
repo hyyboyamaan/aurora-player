@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 171,
-    "pending": 7,
+    "done": 172,
+    "pending": 6,
     "in_progress": 0,
     "blocked": 1
   },
@@ -2301,7 +2301,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "2d75058",
       "notes": "Added SeekPreviewModel (edge clamping, chapter lookup, timestamp-only fallback), SeekPreviewPopup.qml (Token-only + qmllint clean), and ui.seek_preview tests."
     },
     {
@@ -2401,10 +2401,10 @@
         "038",
         "048"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending (Addendum; insert after Slice 098)."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added AudioOnlyController (vid=no/auto, auto-trigger on audio-only or background, zero-frame-decode benchmark & docs/perf/AUDIO_ONLY.md) and playback.audio_only tests."
     },
     {
       "id": "176",

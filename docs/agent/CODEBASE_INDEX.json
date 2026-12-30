@@ -1,5 +1,5 @@
 {
-  "file_count": 705,
+  "file_count": 709,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -202,12 +202,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "469e1f2d313acdde",
+      "blob": "64ed1b0b0b947750",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798636509132761400,
+      "mtime_ns": 1798636643123785000,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_plugins)",
-      "size": 24328,
+      "size": 24496,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -641,12 +641,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "780e036318074032",
+      "blob": "0b93d2c264386a20",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798636509432360200,
+      "mtime_ns": 1798636675936466400,
       "purpose": "Config file states.json",
-      "size": 78393,
+      "size": 78519,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1328,6 +1328,16 @@
       "purpose": "Architecture Decision Records (ADRs)",
       "size": 1691,
       "subsystem": "docs.decisions",
+      "symbols": []
+    },
+    "docs/perf/AUDIO_ONLY.md": {
+      "blob": "706f71374319ec55",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798636619790565900,
+      "purpose": "Audio-Only Mode (Slice 175)",
+      "size": 513,
+      "subsystem": "docs.perf",
       "symbols": []
     },
     "docs/perf/BUDGETS.md": {
@@ -2602,6 +2612,18 @@
       "subsystem": "app.playback",
       "symbols": []
     },
+    "src/app/playback/AudioOnlyController.cpp": {
+      "blob": "2253324e836391d3",
+      "includes": [
+        "aurora/app/playback/AudioOnlyController.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798636651281859900,
+      "purpose": "C++ source in src/app/playback",
+      "size": 1558,
+      "subsystem": "app.playback",
+      "symbols": []
+    },
     "src/app/playback/DropProcessor.cpp": {
       "blob": "085606d4d51e7b47",
       "includes": [
@@ -2782,6 +2804,19 @@
         "AudioAccessMode",
         "IAudioDeviceBackend",
         "AudioDeviceManager"
+      ]
+    },
+    "src/app/playback/include/aurora/app/playback/AudioOnlyController.hpp": {
+      "blob": "2f93a5ec4785749a",
+      "includes": [],
+      "kind": "header",
+      "mtime_ns": 1798636651269011500,
+      "purpose": "Defines AudioOnlyState, AudioOnlyController",
+      "size": 817,
+      "subsystem": "app.playback",
+      "symbols": [
+        "AudioOnlyState",
+        "AudioOnlyController"
       ]
     },
     "src/app/playback/include/aurora/app/playback/DropProcessor.hpp": {
@@ -7893,6 +7928,20 @@
       "symbols": [
         "Slice 098: AbLoopModel validates order, min length, duration clamping, and wrap",
         "Slice 098: ActionRegistry registers frame step (, .) and A-B loop (L)"
+      ]
+    },
+    "tests/playback/test_audio_only.cpp": {
+      "blob": "09fa753b231cd658",
+      "includes": [
+        "aurora/app/playback/AudioOnlyController.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798636651292339400,
+      "purpose": "Defines Slice 175: Audio-only mode disables video decode and preserves position",
+      "size": 1490,
+      "subsystem": "tests.playback",
+      "symbols": [
+        "Slice 175: Audio-only mode disables video decode and preserves position"
       ]
     },
     "tests/playback/test_audio_output.cpp": {

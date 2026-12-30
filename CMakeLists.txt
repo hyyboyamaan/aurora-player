@@ -188,6 +188,7 @@ add_library(aurora_app_core STATIC
     src/app/UserThemeLoader.cpp
     src/app/SleepTimer.cpp
     src/app/SeekPreviewModel.cpp
+    src/app/playback/AudioOnlyController.cpp
     src/app/composition/AppComposition.cpp
     src/app/concurrency/ManualDispatcher.cpp
     src/app/playback/ActionRegistry.cpp
@@ -393,6 +394,7 @@ if(AURORA_BUILD_TESTS)
         tests/ui/test_window_modes.cpp
         tests/ui/test_user_themes.cpp
         tests/ui/test_seek_preview.cpp
+        tests/playback/test_audio_only.cpp
     )
     target_include_directories(aurora_core_tests
         PRIVATE
@@ -515,6 +517,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME ui.window_modes COMMAND aurora_core_tests "[window_modes]")
     add_test(NAME ui.user_themes COMMAND aurora_core_tests "[user_themes]")
     add_test(NAME ui.seek_preview COMMAND aurora_core_tests "[seek_preview]")
+    add_test(NAME playback.audio_only COMMAND aurora_core_tests "[audio_only]")
 
     find_package(Python3 COMPONENTS Interpreter QUIET)
     if(Python3_Interpreter_FOUND)

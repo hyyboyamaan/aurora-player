@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 109,
-    "pending": 70,
+    "done": 110,
+    "pending": 69,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1502,10 +1502,10 @@
         "039",
         "108"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Published ADR-0019 (provider abstraction, legal/privacy checklist, explicit consent model, user-supplied key policy, downloaded-subtitle trust caps) and ISubtitleProvider.hpp."
     },
     {
       "id": "111",

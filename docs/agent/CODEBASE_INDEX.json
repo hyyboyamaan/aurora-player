@@ -1,5 +1,5 @@
 {
-  "file_count": 524,
+  "file_count": 526,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -560,12 +560,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "78ef13294a0b1b28",
+      "blob": "173a6817c42c6afc",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798610324011850900,
+      "mtime_ns": 1798610393140133500,
       "purpose": "Config file states.json",
-      "size": 68735,
+      "size": 68911,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1046,6 +1046,16 @@
       "mtime_ns": 1798606277205565500,
       "purpose": "ADR-0018: Pinned SQLite 3.55.0 Amalgamation with FTS5",
       "size": 1265,
+      "subsystem": "docs.decisions",
+      "symbols": []
+    },
+    "docs/decisions/0019-subtitle-provider-abstraction.md": {
+      "blob": "e0b66c0769c2c2d5",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798610392721726900,
+      "purpose": "ADR-0019: Subtitle Provider Abstraction & Consent Design (`Slice 110`)",
+      "size": 2142,
       "subsystem": "docs.decisions",
       "symbols": []
     },
@@ -1587,6 +1597,25 @@
       "subsystem": "app",
       "symbols": [
         "ISettingsStore"
+      ]
+    },
+    "src/app/include/aurora/app/ISubtitleProvider.hpp": {
+      "blob": "2fbadcfe4586986c",
+      "includes": [
+        "aurora/domain/errors/Result.hpp",
+        "aurora/platform/CredentialStore.hpp"
+      ],
+      "kind": "header",
+      "mtime_ns": 1798610392989892200,
+      "purpose": "Defines SubtitleSearchQuery, SubtitleSearchResult, SubtitleRateLimitHint, SubtitleDownloadPayload...",
+      "size": 1622,
+      "subsystem": "app",
+      "symbols": [
+        "SubtitleSearchQuery",
+        "SubtitleSearchResult",
+        "SubtitleRateLimitHint",
+        "SubtitleDownloadPayload",
+        "ISubtitleProvider"
       ]
     },
     "src/app/include/aurora/app/ISystemServices.hpp": {

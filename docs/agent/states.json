@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 167,
-    "pending": 11,
+    "done": 168,
+    "pending": 10,
     "in_progress": 0,
     "blocked": 1
   },
@@ -2286,7 +2286,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "a80048c",
       "notes": "Added ADR-0025, PreviewThumbnailProvider (coalesced scrubbing, bounded LRU, privacy disk-cache toggle, negative cache, network exclusion), and catalog.preview_thumbs tests."
     },
     {
@@ -2314,10 +2314,10 @@
         "040",
         "092"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending (Addendum; insert after Slice 092)."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added PerFilePreferencesStore (sparse prefs, defaults < show < per-file precedence, language/title track heuristics, history-off guard, clearItem/Folder/All) and catalog.per_file_prefs tests."
     },
     {
       "id": "170",

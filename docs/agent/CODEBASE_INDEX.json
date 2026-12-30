@@ -1,5 +1,5 @@
 {
-  "file_count": 690,
+  "file_count": 693,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -202,12 +202,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "9f3bc120ef292317",
+      "blob": "d459ecf17840237b",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798636202962546900,
+      "mtime_ns": 1798636258377961900,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_plugins)",
-      "size": 23721,
+      "size": 23893,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -641,12 +641,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "5b21e353519a751c",
+      "blob": "4b19b1d87b78ade2",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798636203096235600,
+      "mtime_ns": 1798636265272247600,
       "purpose": "Config file states.json",
-      "size": 77889,
+      "size": 78039,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -3139,6 +3139,18 @@
       "subsystem": "src.catalog",
       "symbols": []
     },
+    "src/catalog/PerFilePreferences.cpp": {
+      "blob": "a108aaaf9a9597ee",
+      "includes": [
+        "aurora/catalog/PerFilePreferences.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798636266796842600,
+      "purpose": "C++ source in src/catalog",
+      "size": 3221,
+      "subsystem": "src.catalog",
+      "symbols": []
+    },
     "src/catalog/PreviewThumbnailProvider.cpp": {
       "blob": "2c658ad34d89b158",
       "includes": [
@@ -3417,6 +3429,22 @@
         "NetworkLocation",
         "NetworkDirectoryEntry",
         "NetworkLocationsManager"
+      ]
+    },
+    "src/catalog/include/aurora/catalog/PerFilePreferences.hpp": {
+      "blob": "e6e4c72e2f22777c",
+      "includes": [],
+      "kind": "header",
+      "mtime_ns": 1798636266793618800,
+      "purpose": "Defines TrackDescriptor, TrackMatcher, PlaybackPreferences, PerFilePreferencesStore...",
+      "size": 2302,
+      "subsystem": "src.catalog",
+      "symbols": [
+        "TrackDescriptor",
+        "TrackMatcher",
+        "PlaybackPreferences",
+        "PerFilePreferencesStore",
+        "Record"
       ]
     },
     "src/catalog/include/aurora/catalog/PreviewThumbnailProvider.hpp": {
@@ -6999,6 +7027,20 @@
       "subsystem": "tests.catalog",
       "symbols": [
         "Slice 113: NetworkLocationsManager opt-in, TLS/TOFU, credentials, and traversal guards"
+      ]
+    },
+    "tests/catalog/test_per_file_prefs.cpp": {
+      "blob": "72c9ae3d632a28e8",
+      "includes": [
+        "aurora/catalog/PerFilePreferences.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798636266810679700,
+      "purpose": "Defines Slice 169: Per-file playback memory precedence, track heuristics, and privacy",
+      "size": 1793,
+      "subsystem": "tests.catalog",
+      "symbols": [
+        "Slice 169: Per-file playback memory precedence, track heuristics, and privacy"
       ]
     },
     "tests/catalog/test_playlist_store.cpp": {

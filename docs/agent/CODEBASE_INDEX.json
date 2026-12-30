@@ -1,5 +1,5 @@
 {
-  "file_count": 674,
+  "file_count": 678,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -202,12 +202,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "1496e0e7fc24a61b",
+      "blob": "240325d7ae5ae02c",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798635869331087700,
+      "mtime_ns": 1798635930605451200,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_plugins)",
-      "size": 23070,
+      "size": 23225,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -641,12 +641,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "a8ed5864689e702d",
+      "blob": "7065afbbfa50e1fc",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798635869470402100,
+      "mtime_ns": 1798635938013020100,
       "purpose": "Config file states.json",
-      "size": 77357,
+      "size": 77493,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1757,6 +1757,16 @@
       "mtime_ns": 1798635438990631700,
       "purpose": "Platform Support & Parity Matrix (Slice 161)",
       "size": 1310,
+      "subsystem": "docs.user",
+      "symbols": []
+    },
+    "docs/user/PORTABLE.md": {
+      "blob": "74571f7fb8167760",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798635924400830600,
+      "purpose": "Aurora Player Portable Mode (Slice 172)",
+      "size": 796,
       "subsystem": "docs.user",
       "symbols": []
     },
@@ -4563,6 +4573,19 @@
       "subsystem": "platform",
       "symbols": []
     },
+    "src/platform/PortableMode.cpp": {
+      "blob": "2c2d33af825f229f",
+      "includes": [
+        "aurora/platform/PortableMode.hpp",
+        "aurora/domain/errors/Error.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798635939483615100,
+      "purpose": "C++ source in src/platform",
+      "size": 1905,
+      "subsystem": "platform",
+      "symbols": []
+    },
     "src/platform/PowerInhibitor.cpp": {
       "blob": "f7b012bc8d43b96f",
       "includes": [
@@ -4779,6 +4802,21 @@
         "IMacosBookmarkBackend",
         "ScopedBookmarkAccess",
         "MacosBookmarkManager"
+      ]
+    },
+    "src/platform/include/aurora/platform/PortableMode.hpp": {
+      "blob": "3ca743b57363b421",
+      "includes": [
+        "aurora/domain/errors/Result.hpp"
+      ],
+      "kind": "header",
+      "mtime_ns": 1798635939476103900,
+      "purpose": "Defines PortablePaths, PortableModeResolver",
+      "size": 1234,
+      "subsystem": "platform",
+      "symbols": [
+        "PortablePaths",
+        "PortableModeResolver"
       ]
     },
     "src/platform/include/aurora/platform/PowerInhibitor.hpp": {
@@ -7369,6 +7407,20 @@
         "FakeMediaSessionAdapter",
         "Slice 082: desktop media session publishes only on state change and clears on stop",
         "Slice 082: desktop media session honors privacy metadata toggle"
+      ]
+    },
+    "tests/platform/test_portable.cpp": {
+      "blob": "beac1293dfa5cddb",
+      "includes": [
+        "aurora/platform/PortableMode.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798635939491787000,
+      "purpose": "Defines Slice 172: Portable mode isolates data and blocks system writes",
+      "size": 2214,
+      "subsystem": "tests.platform",
+      "symbols": [
+        "Slice 172: Portable mode isolates data and blocks system writes"
       ]
     },
     "tests/platform/test_power_inhibit.cpp": {

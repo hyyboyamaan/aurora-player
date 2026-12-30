@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 163,
-    "pending": 15,
+    "done": 164,
+    "pending": 14,
     "in_progress": 0,
     "blocked": 1
   },
@@ -2357,10 +2357,10 @@
         "025",
         "073"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending (Addendum; insert after Slice 073)."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added PortableModeResolver (portable.marker/--portable, read-only guard, no system registrations, removable root resolution), docs/user/PORTABLE.md, and platform.portable tests."
     },
     {
       "id": "173",
@@ -2417,7 +2417,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "d5d1918",
       "notes": "Added UserThemeLoader (data-only JSON parser, WCAG AA contrast gate, High-Contrast lock, density multipliers), docs/user/THEMES.md, and ui.user_themes tests."
     },
     {

@@ -177,6 +177,7 @@ add_library(aurora_app_core STATIC
     src/app/AppActivityPolicy.cpp
     src/app/LocalizationManager.cpp
     src/app/OnboardingModel.cpp
+    src/app/UpdateMetadataVerifier.cpp
     src/app/composition/AppComposition.cpp
     src/app/concurrency/ManualDispatcher.cpp
     src/app/playback/ActionRegistry.cpp
@@ -326,6 +327,7 @@ if(AURORA_BUILD_TESTS)
         tests/app/test_activity_policy.cpp
         tests/app/test_i18n.cpp
         tests/app/test_locale.cpp
+        tests/app/test_update_metadata.cpp
         src/platform/AndroidAudioFocus.cpp
         src/platform/AndroidIntentSanitizer.cpp
         src/platform/AndroidLifecycle.cpp
@@ -447,6 +449,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME app.activity_policy COMMAND aurora_core_tests "[activity_policy]")
     add_test(NAME app.i18n COMMAND aurora_core_tests "[i18n]")
     add_test(NAME app.locale COMMAND aurora_core_tests "[locale]")
+    add_test(NAME app.update_metadata COMMAND aurora_core_tests "[update_metadata]")
     add_test(NAME platform.android_lifecycle COMMAND aurora_core_tests "[android_lifecycle]")
     add_test(NAME platform.android_intents COMMAND aurora_core_tests "[android_intents]")
     add_test(NAME platform.android_saf COMMAND aurora_core_tests "[android_saf]")

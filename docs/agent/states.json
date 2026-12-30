@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 153,
-    "pending": 26,
+    "done": 154,
+    "pending": 25,
     "in_progress": 0,
     "blocked": 0
   },
@@ -2090,7 +2090,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "c550e78",
       "notes": "Added docs/qa/INSTALL_MATRIX.md with user-data retention policy, atomic migration rollback policy, and clean-VM install/upgrade/uninstall sign-off matrix."
     },
     {
@@ -2102,10 +2102,10 @@
         "152",
         "129"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added UpdateCheckPolicy (off by default), UpdateMetadataVerifier (pinned key, freeze/rollback/HTTPS checks), ADR-0024, and app.update_metadata tests."
     },
     {
       "id": "155",

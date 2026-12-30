@@ -1,5 +1,5 @@
 {
-  "file_count": 639,
+  "file_count": 643,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -132,12 +132,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "b222ab3366b56dd9",
+      "blob": "a1d0aa651d84d8ec",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798634516693784800,
+      "mtime_ns": 1798634893560421400,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_plugins)",
-      "size": 22450,
+      "size": 22617,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -571,12 +571,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "c360fe47d3ee5fc0",
+      "blob": "c3c5187320a9a62d",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798634858488141100,
+      "mtime_ns": 1798634893670952400,
       "purpose": "Config file states.json",
-      "size": 75902,
+      "size": 76045,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1187,6 +1187,16 @@
       "mtime_ns": 1798612340751391100,
       "purpose": "ADR-0023: Skip Optional Rust Services (Phase 10)",
       "size": 1491,
+      "subsystem": "docs.decisions",
+      "symbols": []
+    },
+    "docs/decisions/0024-opt-in-update-check.md": {
+      "blob": "389cd8fdb3bcac2e",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798634885249975800,
+      "purpose": "ADR-0024: Opt-In Signed Update Notification (Slice 154)",
+      "size": 1141,
       "subsystem": "docs.decisions",
       "symbols": []
     },
@@ -1821,6 +1831,20 @@
       "subsystem": "app",
       "symbols": []
     },
+    "src/app/UpdateMetadataVerifier.cpp": {
+      "blob": "0457ec0a0810b08b",
+      "includes": [
+        "aurora/app/UpdateMetadataVerifier.hpp",
+        "aurora/domain/errors/Error.hpp",
+        "aurora/domain/security/InputValidators.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798634895347509100,
+      "purpose": "C++ source in src/app",
+      "size": 7004,
+      "subsystem": "app",
+      "symbols": []
+    },
     "src/app/composition/AppComposition.cpp": {
       "blob": "9b38de7149e2c470",
       "includes": [
@@ -2066,6 +2090,23 @@
         "ILocalIpcChannel",
         "SingleInstanceOutcome",
         "SingleInstanceGuard"
+      ]
+    },
+    "src/app/include/aurora/app/UpdateMetadataVerifier.hpp": {
+      "blob": "7cad339ca77fbbff",
+      "includes": [
+        "aurora/domain/errors/Result.hpp"
+      ],
+      "kind": "header",
+      "mtime_ns": 1798634895324021700,
+      "purpose": "Defines AppSemVer, UpdateMetadata, UpdateCheckPolicy, UpdateMetadataVerifier",
+      "size": 1648,
+      "subsystem": "app",
+      "symbols": [
+        "AppSemVer",
+        "UpdateMetadata",
+        "UpdateCheckPolicy",
+        "UpdateMetadataVerifier"
       ]
     },
     "src/app/include/aurora/app/concurrency/IDispatcher.hpp": {
@@ -6362,6 +6403,20 @@
         "Mid-playback track list change keeps surviving selections and invalidates stale ones",
         "Per-item track preference persists only when privacy.recordHistory is enabled",
         "Track list changing while selectTrack is in flight invalidates stale selection safely"
+      ]
+    },
+    "tests/app/test_update_metadata.cpp": {
+      "blob": "a5f3dc5e5360e351",
+      "includes": [
+        "aurora/app/UpdateMetadataVerifier.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798634895358237900,
+      "purpose": "Defines Slice 154: Opt-in signed update metadata verification",
+      "size": 2308,
+      "subsystem": "tests.app",
+      "symbols": [
+        "Slice 154: Opt-in signed update metadata verification"
       ]
     },
     "tests/catalog/test_bookmarks.cpp": {

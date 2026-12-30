@@ -1,5 +1,5 @@
 {
-  "file_count": 599,
+  "file_count": 603,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -132,12 +132,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "2175af3895754608",
+      "blob": "a5229379a7f249ad",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798613054760435200,
+      "mtime_ns": 1798613110545722400,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_plugins)",
-      "size": 21423,
+      "size": 21585,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -570,12 +570,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "c49ac10090ac0306",
+      "blob": "e59b15613f4babf7",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798613054825239100,
+      "mtime_ns": 1798613110624658500,
       "purpose": "Config file states.json",
-      "size": 73723,
+      "size": 73883,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1189,6 +1189,16 @@
       "subsystem": "docs.perf",
       "symbols": []
     },
+    "docs/perf/POWER.md": {
+      "blob": "5abd3bea362677b5",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798613103973021300,
+      "purpose": "Background & Battery Policy (Slice 140)",
+      "size": 1229,
+      "subsystem": "docs.perf",
+      "symbols": []
+    },
     "docs/perf/UI_PROFILE.md": {
       "blob": "969f40f00f762d6b",
       "includes": [],
@@ -1639,6 +1649,18 @@
       "subsystem": "src.README.md",
       "symbols": []
     },
+    "src/app/AppActivityPolicy.cpp": {
+      "blob": "d9e7375428a20209",
+      "includes": [
+        "aurora/app/AppActivityPolicy.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798613120068340400,
+      "purpose": "C++ source in src/app",
+      "size": 2568,
+      "subsystem": "app",
+      "symbols": []
+    },
     "src/app/CliParser.cpp": {
       "blob": "31354d4b78e0e37e",
       "includes": [
@@ -1715,6 +1737,20 @@
       "size": 2339,
       "subsystem": "app.concurrency",
       "symbols": []
+    },
+    "src/app/include/aurora/app/AppActivityPolicy.hpp": {
+      "blob": "5e046de8a6269603",
+      "includes": [],
+      "kind": "header",
+      "mtime_ns": 1798613120060343000,
+      "purpose": "Defines AppActivityState, ActivityWorkloadPolicy, AppActivityController",
+      "size": 1785,
+      "subsystem": "app",
+      "symbols": [
+        "AppActivityState",
+        "ActivityWorkloadPolicy",
+        "AppActivityController"
+      ]
     },
     "src/app/include/aurora/app/CliParser.hpp": {
       "blob": "751268c0a36d3b78",
@@ -5730,6 +5766,20 @@
         "FakeAppClock",
         "FakeIdGenerator",
         "FakePlatformInfo"
+      ]
+    },
+    "tests/app/test_activity_policy.cpp": {
+      "blob": "904792bb42746986",
+      "includes": [
+        "aurora/app/AppActivityPolicy.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798613120075006500,
+      "purpose": "Defines Slice 140: Battery and background activity policy gates workloads",
+      "size": 1898,
+      "subsystem": "tests.app",
+      "symbols": [
+        "Slice 140: Battery and background activity policy gates workloads"
       ]
     },
     "tests/app/test_app_interfaces.cpp": {

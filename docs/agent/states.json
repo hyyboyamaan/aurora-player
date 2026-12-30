@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 139,
-    "pending": 40,
+    "done": 140,
+    "pending": 39,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1896,7 +1896,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "6807e97",
       "notes": "Added PlatformMemoryBudgets, MemoryBudgetManager (onTrimMemory), BoundedLruByteCache, and docs/perf/BUDGETS.md (domain.memory_budget 20k-step session passed)."
     },
     {
@@ -1909,10 +1909,10 @@
         "083",
         "139"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added AppActivityController (ForegroundPlaying/ForegroundIdle/BackgroundAudio/BackgroundIdle + batterySaver gating), docs/perf/POWER.md, and app.activity_policy test."
     },
     {
       "id": "141",

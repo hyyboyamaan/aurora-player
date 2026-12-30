@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 161,
-    "pending": 17,
+    "done": 162,
+    "pending": 16,
     "in_progress": 0,
     "blocked": 1
   },
@@ -2215,7 +2215,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "c8c9031",
       "notes": "Published evidence-based strategic roadmap review in docs/roadmap/ROADMAP_REVIEW.md (committed vs exploratory vs non-goals, ADR triggers, claims audit)."
     },
     {
@@ -2242,10 +2242,10 @@
         "053",
         "054"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending (Addendum; insert after Slice 054)."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added WindowModeModel (normal/borderless/mini-player/always-on-top, per-mode geometry, render counter leak check), MiniPlayerBar.qml, docs/architecture/WINDOWING.md, and ui.window_modes tests."
     },
     {
       "id": "165",

@@ -6,9 +6,12 @@ import Aurora.Ui 1.0
 
 ApplicationWindow {
     id: root
+
     property PlaybackViewModel playbackViewModel: PlaybackViewModel {}
     property ShortcutController shortcutController: ShortcutController {}
     property PreferencesViewModel preferencesViewModel: PreferencesViewModel {}
+    property string activeTab: "player"
+    property bool devGalleryOpen: false
     property int savedX: 100
     property int savedY: 100
     property int savedWidth: 1024
@@ -16,6 +19,19 @@ ApplicationWindow {
     property int savedVisibility: Window.Windowed
     property var savedScreen: null
     property bool wasFullscreen: false
+
+    function selectTab(tabId: string): void {
+        if (!root.devGalleryOpen && root.activeTab === tabId) {
+            return
+        }
+        root.devGalleryOpen = false
+        root.activeTab = tabId
+    }
+
+    function openDevGallery(): void {
+        root.devGalleryOpen = true
+    }
+
     visible: true
     visibility: Window.Windowed
     width: 1024
@@ -59,16 +75,22 @@ ApplicationWindow {
         RowLayout {
             anchors.fill: parent
             ToolButton {
+                checked: !root.devGalleryOpen && root.activeTab === "player"
+                objectName: "navPlayerButton"
                 text: qsTr("Player")
-                onClicked: stackView.replace(playerComponent)
+                onClicked: root.selectTab("player")
             }
             ToolButton {
+                checked: !root.devGalleryOpen && root.activeTab === "library"
+                objectName: "navLibraryButton"
                 text: qsTr("Library")
-                onClicked: stackView.replace(libraryComponent)
+                onClicked: root.selectTab("library")
             }
             ToolButton {
+                checked: !root.devGalleryOpen && root.activeTab === "settings"
+                objectName: "navSettingsButton"
                 text: qsTr("Settings")
-                onClicked: stackView.replace(settingsComponent)
+                onClicked: root.selectTab("settings")
             }
             Item {
                 Layout.fillWidth: true
@@ -76,31 +98,37 @@ ApplicationWindow {
         }
     }
 
-    StackView {
-        id: stackView
+    StackLayout {
+        id: mainStackView
         objectName: "mainStackView"
         anchors.fill: parent
-        initialItem: playerComponent
-    }
+        currentIndex: root.devGalleryOpen
+                      ? 3
+                      : (root.activeTab === "player"
+                         ? 0
+                         : (root.activeTab === "library" ? 1 : 2))
 
-    Component {
-        id: playerComponent
         PlayerScreen {
+            id: playerScreen
             objectName: "playerScreen"
             shortcutController: root.shortcutController
             viewModel: root.playbackViewModel
         }
-    }
 
-    Component {
-        id: libraryComponent
-        LibraryScreen {}
-    }
+        LibraryScreen {
+            id: libraryScreen
+            objectName: "libraryScreen"
+        }
 
-    Component {
-        id: settingsComponent
         SettingsScreen {
+            id: settingsScreen
+            objectName: "settingsScreen"
             viewModel: root.preferencesViewModel
+        }
+
+        Loader {
+            active: root.devGalleryOpen
+            source: "qrc:/qt/qml/Aurora/Ui/ComponentGalleryScreen.qml"
         }
     }
 }

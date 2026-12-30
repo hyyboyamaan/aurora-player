@@ -375,7 +375,7 @@ Omit `--ao` (or pass empty string `""`) when automatic OS audio-output probing i
 **Related slice:** `181` (Post-implementation audit)
 **Category:** Architecture / UI
 **Severity:** High
-**Status:** Open (pending Slice `181`)
+**Status:** Resolved (Slice `181`)
 
 **Problem:**
 `Main.qml` used `StackView.replace(...)` on every tab click without an active-tab guard, destroying `PlayerScreen` and its `VideoSurfaceRenderer` OpenGL context when switching to `SettingsScreen`, and re-running slide animations when clicking the active tab.

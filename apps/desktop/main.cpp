@@ -357,13 +357,7 @@ int main(int argc, char* argv[]) {
 
 #ifdef AURORA_HAS_DEV_GALLERY
         if (openGallery) {
-            if (auto* stackView = engine.rootObjects().first()->findChild<QObject*>(
-                    QStringLiteral("mainStackView"))) {
-                QMetaObject::invokeMethod(
-                    stackView, "replace",
-                    Q_ARG(QVariant, QUrl(QStringLiteral(
-                                        "qrc:/qt/qml/Aurora/Ui/ComponentGalleryScreen.qml"))));
-            }
+            QMetaObject::invokeMethod(engine.rootObjects().first(), "openDevGallery");
         }
 #endif
 

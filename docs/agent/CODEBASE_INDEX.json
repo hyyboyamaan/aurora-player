@@ -428,7 +428,7 @@
       ]
     },
     "apps/desktop/main.cpp": {
-      "blob": "108ea4d034eb578f",
+      "blob": "b8f6ce74894a3b8a",
       "includes": [
         "aurora/app/CliParser.hpp",
         "aurora/app/SingleInstanceGuard.hpp",
@@ -446,9 +446,9 @@
         "aurora/playback/mpv/MpvEngine.hpp"
       ],
       "kind": "source",
-      "mtime_ns": 1798638727467576700,
+      "mtime_ns": 1798638815399023800,
       "purpose": "Defines QtMainThreadDispatcher, PlaybackObserverBridge, FileOpenEventFilter",
-      "size": 26675,
+      "size": 26369,
       "subsystem": "apps.desktop",
       "symbols": [
         "QtMainThreadDispatcher",
@@ -577,12 +577,12 @@
       "symbols": []
     },
     "docs/agent/FAILED.md": {
-      "blob": "c68a311a91719338",
+      "blob": "f9b3760a62426800",
       "includes": [],
       "kind": "docs",
-      "mtime_ns": 1798638786115155700,
+      "mtime_ns": 1798638858255374400,
       "purpose": "FAILED.md \u2014 Permanent Failure Database & Anti-Regression Memory",
-      "size": 15234,
+      "size": 15230,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -597,12 +597,12 @@
       "symbols": []
     },
     "docs/agent/HANDOFF.md": {
-      "blob": "479b6b0498125280",
+      "blob": "269af38f7dee779f",
       "includes": [],
       "kind": "docs",
-      "mtime_ns": 1798638786173333700,
+      "mtime_ns": 1798638858312744400,
       "purpose": "HANDOFF.md \u2014 Current Operational State & Continuity",
-      "size": 3460,
+      "size": 3457,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -641,12 +641,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "a3bb9a070538fbed",
+      "blob": "cee080a10ec1e23a",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798638786059268600,
+      "mtime_ns": 1798638858199411900,
       "purpose": "Config file states.json",
-      "size": 84028,
+      "size": 84185,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -6114,17 +6114,19 @@
       ]
     },
     "src/ui/qml/Main.qml": {
-      "blob": "6105dd37d0d25e59",
+      "blob": "2cf051b281e60dab",
       "includes": [],
       "kind": "qml",
-      "mtime_ns": 1798034323983516800,
-      "purpose": "QML component Main (playbackViewModel, shortcutController, preferencesViewModel, savedX)",
-      "size": 3303,
+      "mtime_ns": 1798638815328175600,
+      "purpose": "QML component Main (playbackViewModel, shortcutController, preferencesViewModel, activeTab)",
+      "size": 4375,
       "subsystem": "ui.qml",
       "symbols": [
         "playbackViewModel",
         "shortcutController",
         "preferencesViewModel",
+        "activeTab",
+        "devGalleryOpen",
         "savedX",
         "savedY",
         "savedWidth",
@@ -6132,6 +6134,8 @@
         "savedVisibility",
         "savedScreen",
         "wasFullscreen",
+        "selectTab",
+        "openDevGallery",
         "onFullscreenChanged"
       ]
     },

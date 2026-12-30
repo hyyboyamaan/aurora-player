@@ -6,8 +6,8 @@
   "last_updated": "2026-12-30",
   "stats": {
     "total": 192,
-    "done": 179,
-    "pending": 12,
+    "done": 180,
+    "pending": 11,
     "in_progress": 0,
     "blocked": 1
   },
@@ -2470,7 +2470,7 @@
       "depends_on": [],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "a154c5e",
       "notes": "Omitted ao='auto' in MpvEngine.cpp and passed '' in apps/desktop/main.cpp so libmpv probes native OS audio backend; verified with playback.mpv_{lifecycle,contract,integration}."
     },
     {
@@ -2479,10 +2479,10 @@
       "title": "Preserve PlayerScreen/VideoSurface across tab switches and suppress repeat-tab animations",
       "file": "docs/agent/HANDOFF.md",
       "depends_on": [],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending (test/fix)"
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Replaced StackView.replace with persistent StackLayout and selectTab activeTab guard in Main.qml; verified with ui.shell_smoke, ui.render_lifecycle, qmllint, and token lint."
     },
     {
       "id": "182",

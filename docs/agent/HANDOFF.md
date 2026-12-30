@@ -7,7 +7,7 @@
 - **Latest Verified Commit**: `e748f0d` *(Slice 157 MSYS2 binary audit & RC gate)*
 - **Current Milestone**: **Post-Implementation Audit `test/fix` Batch (`180`–`192`)**
 - **Current Phase**: `test/fix`
-- **Current Slice**: `181` — Persistent navigation & no-op active-tab guard *(Slice `180` complete)*
+- **Current Slice**: `182` — Qt 6.12.1 pointer vs keyboard focus hygiene *(Slice `181` complete)*
 
 ## 2. Overall Progress
 

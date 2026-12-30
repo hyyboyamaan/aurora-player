@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 104,
-    "pending": 75,
+    "done": 105,
+    "pending": 74,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1433,10 +1433,10 @@
         "099",
         "086"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Implemented ReplayGainModel (Off default, Track/Album modes, preamp + peak clip-prevention math, missing-tag fallback, optional dynaudnorm loudnorm filter, diagnostics line)."
     },
     {
       "id": "106",

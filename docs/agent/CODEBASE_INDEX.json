@@ -1,5 +1,5 @@
 {
-  "file_count": 507,
+  "file_count": 510,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -122,12 +122,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "1b5574ceb69765d7",
+      "blob": "602db9a47cefdf32",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798609459780811900,
+      "mtime_ns": 1798609525596308100,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_core)",
-      "size": 17851,
+      "size": 18018,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -560,12 +560,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "0988026210ab56cf",
+      "blob": "9ef65d01f75dea2d",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798609475222279000,
+      "mtime_ns": 1798609546607134400,
       "purpose": "Config file states.json",
-      "size": 67659,
+      "size": 67834,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -2880,6 +2880,22 @@
         "PlaybackStateMachine"
       ]
     },
+    "src/domain/include/aurora/domain/playback/ReplayGainModel.hpp": {
+      "blob": "40e353048df9859b",
+      "includes": [],
+      "kind": "header",
+      "mtime_ns": 1798609527341763400,
+      "purpose": "Defines ReplayGainMode, ReplayGainTags, ReplayGainConfig, ReplayGainEvaluation...",
+      "size": 1449,
+      "subsystem": "domain",
+      "symbols": [
+        "ReplayGainMode",
+        "ReplayGainTags",
+        "ReplayGainConfig",
+        "ReplayGainEvaluation",
+        "ReplayGainModel"
+      ]
+    },
     "src/domain/include/aurora/domain/playback/TrackInfo.hpp": {
       "blob": "de5a527b314373ec",
       "includes": [],
@@ -3129,6 +3145,18 @@
       "mtime_ns": 1796535080113675400,
       "purpose": "C++ source in src/domain/playback",
       "size": 5207,
+      "subsystem": "domain.playback",
+      "symbols": []
+    },
+    "src/domain/playback/ReplayGainModel.cpp": {
+      "blob": "cc2f7854ce896248",
+      "includes": [
+        "aurora/domain/playback/ReplayGainModel.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798609525376146300,
+      "purpose": "C++ source in src/domain/playback",
+      "size": 2689,
       "subsystem": "domain.playback",
       "symbols": []
     },
@@ -6109,6 +6137,20 @@
         "parseTrackListNodes handles valid, malformed, missing-key, and oversized lists safely",
         "Track selection maps to mpv aid/sid/vid properties via fake property backend",
         "External subtitle maps to discrete mpv sub-add argv command"
+      ]
+    },
+    "tests/playback/test_replaygain.cpp": {
+      "blob": "d002a312beb61f19",
+      "includes": [
+        "aurora/domain/playback/ReplayGainModel.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798609525487447200,
+      "purpose": "Defines Slice 105: ReplayGainModel gain math, clipping prevention, and missing-tag fallback",
+      "size": 1567,
+      "subsystem": "tests.playback",
+      "symbols": [
+        "Slice 105: ReplayGainModel gain math, clipping prevention, and missing-tag fallback"
       ]
     },
     "tests/playback/test_video_adjust.cpp": {

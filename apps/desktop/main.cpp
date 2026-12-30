@@ -221,7 +221,7 @@ int main(int argc, char* argv[]) {
         mpvEngine = std::make_unique<aurora::playback::mpv::MpvEngine>(
             aurora::playback::mpv::MpvEngineConfig{
                 .vo = "libmpv",
-                .ao = e2eSmoke ? "null" : "auto",
+                .ao = e2eSmoke ? "null" : "",
                 .allowNetwork = false,
                 .dispatchFn =
                     [&app](std::function<void()> fn) {

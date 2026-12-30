@@ -428,7 +428,7 @@
       ]
     },
     "apps/desktop/main.cpp": {
-      "blob": "866f63c8c1975177",
+      "blob": "108ea4d034eb578f",
       "includes": [
         "aurora/app/CliParser.hpp",
         "aurora/app/SingleInstanceGuard.hpp",
@@ -446,9 +446,9 @@
         "aurora/playback/mpv/MpvEngine.hpp"
       ],
       "kind": "source",
-      "mtime_ns": 1798178788562599200,
+      "mtime_ns": 1798638727467576700,
       "purpose": "Defines QtMainThreadDispatcher, PlaybackObserverBridge, FileOpenEventFilter",
-      "size": 26679,
+      "size": 26675,
       "subsystem": "apps.desktop",
       "symbols": [
         "QtMainThreadDispatcher",
@@ -577,12 +577,12 @@
       "symbols": []
     },
     "docs/agent/FAILED.md": {
-      "blob": "33dee0af2ffc23c6",
+      "blob": "c68a311a91719338",
       "includes": [],
       "kind": "docs",
-      "mtime_ns": 1798033722506817000,
+      "mtime_ns": 1798638786115155700,
       "purpose": "FAILED.md \u2014 Permanent Failure Database & Anti-Regression Memory",
-      "size": 12904,
+      "size": 15234,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -597,12 +597,12 @@
       "symbols": []
     },
     "docs/agent/HANDOFF.md": {
-      "blob": "00754e0a7f6e681e",
+      "blob": "479b6b0498125280",
       "includes": [],
       "kind": "docs",
-      "mtime_ns": 1798637045284877400,
+      "mtime_ns": 1798638786173333700,
       "purpose": "HANDOFF.md \u2014 Current Operational State & Continuity",
-      "size": 3484,
+      "size": 3460,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -641,12 +641,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "770e5106e146e226",
+      "blob": "a3bb9a070538fbed",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798637039703862400,
+      "mtime_ns": 1798638786059268600,
       "purpose": "Config file states.json",
-      "size": 79353,
+      "size": 84028,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -5408,15 +5408,15 @@
       ]
     },
     "src/playback/mpv/MpvEngine.cpp": {
-      "blob": "78f55cb09e527343",
+      "blob": "c1dde8ac0667fa37",
       "includes": [
         "aurora/playback/mpv/MpvEngine.hpp",
         "aurora/domain/logging/LogSinks.hpp"
       ],
       "kind": "source",
-      "mtime_ns": 1798610949041745200,
+      "mtime_ns": 1798638727399407100,
       "purpose": "Defines LibMpvPropertyBackend, MpvEngine, ListenerState",
-      "size": 44424,
+      "size": 44767,
       "subsystem": "playback.mpv",
       "symbols": [
         "LibMpvPropertyBackend",
@@ -8326,19 +8326,20 @@
       ]
     },
     "tests/playback/test_mpv_lifecycle.cpp": {
-      "blob": "6ecb8497037daff5",
+      "blob": "e2afe4f44f1bbc38",
       "includes": [
         "aurora/playback/mpv/MpvEngine.hpp"
       ],
       "kind": "test",
-      "mtime_ns": 1796561067119176100,
-      "purpose": "Defines CountingListener, MpvEngine initializes and shuts down cleanly across 200 cycles, MpvEngine event pump, listener delivery, and shutdown are race-free without media",
-      "size": 2214,
+      "mtime_ns": 1798638732401115400,
+      "purpose": "Defines CountingListener, MpvEngine initializes and shuts down cleanly across 200 cycles, MpvEngine event pump, listener delivery, and shutdown are race-free without media, Slice 180: MpvEngine initializes cleanly with empty and auto audio-output config",
+      "size": 2621,
       "subsystem": "tests.playback",
       "symbols": [
         "CountingListener",
         "MpvEngine initializes and shuts down cleanly across 200 cycles",
-        "MpvEngine event pump, listener delivery, and shutdown are race-free without media"
+        "MpvEngine event pump, listener delivery, and shutdown are race-free without media",
+        "Slice 180: MpvEngine initializes cleanly with empty and auto audio-output config"
       ]
     },
     "tests/playback/test_mpv_mapper.cpp": {

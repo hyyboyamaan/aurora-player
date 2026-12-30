@@ -55,3 +55,13 @@ TEST_CASE("MpvEngine event pump, listener delivery, and shutdown are race-free w
     engine.shutdown();
     REQUIRE_FALSE(engine.isInitialized());
 }
+
+TEST_CASE("Slice 180: MpvEngine initializes cleanly with empty and auto audio-output config",
+          "[playback][mpv_lifecycle]") {
+    for (const char* aoMode : {"", "auto"}) {
+        MpvEngine engine(MpvEngineConfig{.vo = "null", .ao = aoMode, .allowNetwork = false});
+        REQUIRE(engine.isInitialized());
+        REQUIRE_FALSE(engine.initError().has_value());
+        engine.shutdown();
+    }
+}

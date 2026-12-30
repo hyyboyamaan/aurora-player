@@ -349,3 +349,51 @@ Always run `format-check.ps1` and `lint.ps1 -QmlOnly` locally before committing/
 **Verification:**
 
 `ui.e2e_smoke` (`51/51` CTest) and `format-check.ps1` (`exit 0`) passed on `2026-12-23`.
+
+
+---
+
+### F-009 — `mpv 0.42` Rejects `ao="auto"` as Unknown Driver (Silent Video Playback)
+
+**Date:** `2026-12-30`
+**Related slice:** `180` (Post-implementation audit)
+**Category:** Runtime / Audio
+**Severity:** High
+**Status:** Resolved (Slice `180`)
+
+**Problem:**
+`apps/desktop/main.cpp` passed `.ao = "auto"` to `MpvEngineConfig`, and `MpvEngine.cpp` forwarded `mpv_set_option_string(..., "ao", "auto")`. On mpv 0.42, `"auto"` is not a valid AO driver (`mpv --ao=help` lists `wasapi`, `null`, `pcm` on Windows); mpv logged `Audio output auto not found!` and fell back to `Audio: no audio`.
+
+**Prevention Rule:**
+Omit `--ao` (or pass empty string `""`) when automatic OS audio-output probing is desired; only pass explicit driver names (`"null"`, `"wasapi"`, `"audiotrack,opensles,null"`).
+
+---
+
+### F-010 — `StackView.replace()` Destroys `VideoSurface` & Re-Triggers Tab Animations
+
+**Date:** `2026-12-30`
+**Related slice:** `181` (Post-implementation audit)
+**Category:** Architecture / UI
+**Severity:** High
+**Status:** Open (pending Slice `181`)
+
+**Problem:**
+`Main.qml` used `StackView.replace(...)` on every tab click without an active-tab guard, destroying `PlayerScreen` and its `VideoSurfaceRenderer` OpenGL context when switching to `SettingsScreen`, and re-running slide animations when clicking the active tab.
+
+**Prevention Rule:**
+Keep `PlayerScreen` and `VideoSurface` alive in a persistent `StackLayout` and short-circuit repeated clicks on the currently active tab.
+
+---
+
+### F-011 — Unwired Desktop Models (`LibraryListModel`, `ShortcutController`, `SeekPreviewModel`) & Sticky Button Focus
+
+**Date:** `2026-12-30`
+**Related slice:** `182`, `184`, `185`, `186`, `187` (Post-implementation audit)
+**Category:** Integration / UI
+**Severity:** High
+**Status:** Open (pending Slices `182`–`187`)
+
+**Problem:**
+1. `AuroraButton` / `AuroraIconButton` called `forceActiveFocus()` on mouse click and painted `Theme.focusRing` on `activeFocus`, leaving sticky borders.
+2. `AuroraMenu` opened without closing sibling menus or dismissing on outside click.
+3. `apps/desktop/main.cpp` and `Main.qml` did not wire `LibraryListModel`, `ShortcutController` -> `SettingsScreen`, `SeekPreviewPopup` -> `SeekPreviewModel` + `PreviewThumbnailProvider`, or `AbLoopModel` -> `MpvEngine`/`PlaybackViewModel`/`PlayerScreen`.

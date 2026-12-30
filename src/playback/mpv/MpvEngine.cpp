@@ -224,7 +224,13 @@ struct MpvEngine::Impl {
         if (!setOpt("config", "no") || !setOpt("load-scripts", "no") ||
             !setOpt("ytdl", "no", true) || !setOpt("terminal", "no") ||
             !setOpt("input-terminal", "no") || !setOpt("idle", "yes") ||
-            !setOpt("vo", config.vo.c_str()) || !setOpt("ao", config.ao.c_str())) {
+            !setOpt("vo", config.vo.c_str())) {
+            return;
+        }
+        // Only pass explicit audio output drivers; empty or "auto" lets libmpv probe the
+        // platform's native audio backend (WASAPI/Pulse/PipeWire/CoreAudio). Passing "auto"
+        // literally fails on mpv 0.42 ("Audio output auto not found!").
+        if (!config.ao.empty() && config.ao != "auto" && !setOpt("ao", config.ao.c_str())) {
             return;
         }
 

@@ -4,19 +4,19 @@
 
 - **Last Updated**: `2026-12-30`
 - **Current Branch**: `main`
-- **Latest Verified Commit**: `30c674a` *(Slice 173; Slice 179 follows)*
-- **Current Milestone**: **All 17 Addendum Slices (`163`–`179`) Complete** (only Slice `157` remains `blocked` on signing certs/legal audit)
-- **Current Phase**: `Addendum` Complete
-- **Current Slice**: `null` (Slice `157` `blocked` on maintainer signing credentials/legal audit)
+- **Latest Verified Commit**: `e748f0d` *(Slice 157 MSYS2 binary audit & RC gate)*
+- **Current Milestone**: **Post-Implementation Audit `test/fix` Batch (`180`–`192`)**
+- **Current Phase**: `test/fix`
+- **Current Slice**: `181` — Persistent navigation & no-op active-tab guard *(Slice `180` complete)*
 
 ## 2. Overall Progress
 
 Source of truth: `docs/agent/states.json`
 
-- **Total Slices**: `179` (`162` core + `17` addendum)
-- **Completed (`done`)**: `178` (`99.4%`) — Core `001`–`162` (`124`–`128` skipped via ADR-0023, `157` blocked) + Addendum `163`–`179`
-- **Pending (`pending`)**: `0`
-- **In Progress (`in_progress`)**: `0`
+- **Total Slices**: `192` (`162` core + `17` addendum + `13` `test/fix`)
+- **Completed (`done`)**: `178` — Core `001`–`162` (`157` blocked) + Addendum `163`–`179`
+- **Pending (`pending`)**: `12` — `test/fix` Slices `181`–`192`
+- **In Progress (`in_progress`)**: `1` — Slice `180`
 - **Blocked (`blocked`)**: `1` — Slice `157` (external signing certs & legal sign-off)
 
 ## 3. Recently Completed Work

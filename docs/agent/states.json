@@ -3,11 +3,11 @@
   "project": "Aurora Player (Provisional Codename)",
   "max_attempts_per_slice": 3,
   "current_slice": null,
-  "last_updated": "2026-12-25",
+  "last_updated": "2026-12-30",
   "stats": {
-    "total": 179,
-    "done": 178,
-    "pending": 0,
+    "total": 192,
+    "done": 179,
+    "pending": 12,
     "in_progress": 0,
     "blocked": 1
   },
@@ -2459,8 +2459,151 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "9ac0b39",
       "notes": "Wrote docs/decisions/0027-multiple-windows-design.md comparing options, listing conflicts/refactors, and deferring with measurable triggers (docs-only)."
+    },
+    {
+      "id": "180",
+      "phase": "test/fix",
+      "title": "Fix libmpv audio output (ao) initialization for audible desktop playback",
+      "file": "docs/agent/HANDOFF.md",
+      "depends_on": [],
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Omitted ao='auto' in MpvEngine.cpp and passed '' in apps/desktop/main.cpp so libmpv probes native OS audio backend; verified with playback.mpv_{lifecycle,contract,integration}."
+    },
+    {
+      "id": "181",
+      "phase": "test/fix",
+      "title": "Preserve PlayerScreen/VideoSurface across tab switches and suppress repeat-tab animations",
+      "file": "docs/agent/HANDOFF.md",
+      "depends_on": [],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending (test/fix)"
+    },
+    {
+      "id": "182",
+      "phase": "test/fix",
+      "title": "Qt 6.12.1 pointer vs keyboard focus hygiene and background tap dismissal",
+      "file": "docs/agent/HANDOFF.md",
+      "depends_on": ["181"],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending (test/fix)"
+    },
+    {
+      "id": "183",
+      "phase": "test/fix",
+      "title": "Enforce single active control menu and outside-click dismissal in PlayerScreen",
+      "file": "docs/agent/HANDOFF.md",
+      "depends_on": ["182"],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending (test/fix)"
+    },
+    {
+      "id": "184",
+      "phase": "test/fix",
+      "title": "Connect LibraryScreen Open Folder and item activation to QtFileOpener and PlaybackViewModel",
+      "file": "docs/agent/HANDOFF.md",
+      "depends_on": ["181"],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending (test/fix)"
+    },
+    {
+      "id": "185",
+      "phase": "test/fix",
+      "title": "Implement functional Shortcuts tab in SettingsScreen backed by ShortcutController",
+      "file": "docs/agent/HANDOFF.md",
+      "depends_on": ["181", "182"],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending (test/fix)"
+    },
+    {
+      "id": "186",
+      "phase": "test/fix",
+      "title": "Integrate SeekPreviewPopup, SeekPreviewModel, QQuickImageProvider, and async decoder",
+      "file": "docs/agent/HANDOFF.md",
+      "depends_on": ["181"],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending (test/fix)"
+    },
+    {
+      "id": "187",
+      "phase": "test/fix",
+      "title": "Implement libmpv-backed A-B loop controls, timestamps, and UI integration",
+      "file": "docs/agent/HANDOFF.md",
+      "depends_on": ["183"],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending (test/fix)"
+    },
+    {
+      "id": "188",
+      "phase": "test/fix",
+      "title": "Desktop Integration & Regression Gate for Slices 180-187",
+      "file": "docs/agent/HANDOFF.md",
+      "depends_on": ["180", "181", "182", "183", "184", "185", "186", "187"],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending (test/fix)"
+    },
+    {
+      "id": "189",
+      "phase": "test/fix",
+      "title": "Windows .exe installer (Authenticode-ready) and macOS .dmg (codesign/notarize-ready) packaging",
+      "file": "docs/agent/HANDOFF.md",
+      "depends_on": ["188"],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending (test/fix)"
+    },
+    {
+      "id": "190",
+      "phase": "test/fix",
+      "title": "Android Release APK build and secret-driven release signing",
+      "file": "docs/agent/HANDOFF.md",
+      "depends_on": ["188"],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending (test/fix)"
+    },
+    {
+      "id": "191",
+      "phase": "test/fix",
+      "title": "Tag-triggered GitHub Actions release workflow for Windows .exe, Android .apk, and macOS .dmg",
+      "file": "docs/agent/HANDOFF.md",
+      "depends_on": ["189", "190"],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending (test/fix)"
+    },
+    {
+      "id": "192",
+      "phase": "test/fix",
+      "title": "Final Release Verification Gate (checksums, install/launch smoke, dependency integrity)",
+      "file": "docs/agent/HANDOFF.md",
+      "depends_on": ["189", "190", "191"],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "notes": "Pending (test/fix)"
     }
   ]
 }

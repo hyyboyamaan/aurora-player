@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 114,
-    "pending": 65,
+    "done": 115,
+    "pending": 64,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1569,10 +1569,10 @@
       "depends_on": [
         "114"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Published ADR-0021 comparing Chromecast, AirPlay, DLNA Renderer Push, and Miracast with DEFER recommendation and revisit triggers; zero prototype code in release targets."
     },
     {
       "id": "116",

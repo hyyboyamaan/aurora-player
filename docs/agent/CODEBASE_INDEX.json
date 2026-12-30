@@ -1,5 +1,5 @@
 {
-  "file_count": 542,
+  "file_count": 543,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -560,12 +560,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "8ffd010409ba31e1",
+      "blob": "998827b80185a26a",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798610698548341300,
+      "mtime_ns": 1798610732472624700,
       "purpose": "Config file states.json",
-      "size": 69691,
+      "size": 69862,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1076,6 +1076,16 @@
       "mtime_ns": 1798610608452985300,
       "purpose": "ADR-0020: Network Locations Implementation Approach (`Slice 113`)",
       "size": 734,
+      "subsystem": "docs.decisions",
+      "symbols": []
+    },
+    "docs/decisions/0021-casting-feasibility.md": {
+      "blob": "09b5e5df50b64395",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798610732302417100,
+      "purpose": "ADR-0021: Casting Feasibility Spike & Decision (`Slice 115`)",
+      "size": 2339,
       "subsystem": "docs.decisions",
       "symbols": []
     },

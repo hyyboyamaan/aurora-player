@@ -1,5 +1,5 @@
 {
-  "file_count": 661,
+  "file_count": 664,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -641,12 +641,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "4e7902ac078964dc",
+      "blob": "612974e03cb29d9a",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798635412528067900,
+      "mtime_ns": 1798635431025605300,
       "purpose": "Config file states.json",
-      "size": 76959,
+      "size": 77063,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1727,6 +1727,16 @@
       "mtime_ns": 1798610767857011500,
       "purpose": "Remote, Media Key & Gamepad Input Mappings",
       "size": 1002,
+      "subsystem": "docs.user",
+      "symbols": []
+    },
+    "docs/user/PLATFORM_SUPPORT.md": {
+      "blob": "00670c7aa33fdb44",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798635438990631700,
+      "purpose": "Platform Support & Parity Matrix (Slice 161)",
+      "size": 1310,
       "subsystem": "docs.user",
       "symbols": []
     },
@@ -8517,6 +8527,28 @@
       "symbols": [
         "main"
       ]
+    },
+    "tools/release/generate-parity-doc.py": {
+      "blob": "4f9d0c1435438989",
+      "includes": [],
+      "kind": "script",
+      "mtime_ns": 1798635430906985700,
+      "purpose": "Generate docs/user/PLATFORM_SUPPORT.md from tools/release/platform-parity.json (Slice 161).",
+      "size": 1112,
+      "subsystem": "tools.release",
+      "symbols": [
+        "main"
+      ]
+    },
+    "tools/release/platform-parity.json": {
+      "blob": "aacd3c77fa4b24ea",
+      "includes": [],
+      "kind": "config",
+      "mtime_ns": 1798635430811109400,
+      "purpose": "Config file platform-parity.json",
+      "size": 1921,
+      "subsystem": "tools.release",
+      "symbols": []
     },
     "tools/release/rc-gate.py": {
       "blob": "4d39ff6727675a05",

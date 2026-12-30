@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "features": [
+    {"feature": "Local Playback (libmpv)", "windows": "full", "macos": "full", "linux": "full", "android": "full", "gap_type": "none", "owner": "playback"},
+    {"feature": "Hardware Decode", "windows": "full (d3d11va)", "macos": "full (videotoolbox)", "linux": "full (vaapi/vdpau)", "android": "full (mediacodec)", "gap_type": "platform-native", "owner": "playback"},
+    {"feature": "Subtitles & Styling", "windows": "full", "macos": "full", "linux": "full", "android": "full", "gap_type": "none", "owner": "playback"},
+    {"feature": "Library & SQLite Catalog", "windows": "full", "macos": "full", "linux": "full", "android": "full", "gap_type": "none", "owner": "catalog"},
+    {"feature": "Network Streams / UPnP", "windows": "full", "macos": "full", "linux": "full", "android": "partial", "gap_type": "platform-sandbox", "owner": "network"},
+    {"feature": "Picture-in-Picture (PiP)", "windows": "unsupported (see 164)", "macos": "unsupported", "linux": "unsupported", "android": "full (Slice 069)", "gap_type": "deliberate-roadmap", "owner": "ui"},
+    {"feature": "System Media Keys / MPRIS", "windows": "full (SMTC)", "macos": "full (NowPlaying)", "linux": "full (MPRIS)", "android": "full (MediaSession)", "gap_type": "platform-native", "owner": "platform"},
+    {"feature": "File Access & Permissions", "windows": "full (Win32)", "macos": "full (Bookmarks)", "linux": "full (XDG Portal)", "android": "full (SAF)", "gap_type": "platform-native", "owner": "platform"},
+    {"feature": "Signed Installers / Packages", "windows": "partial (Inno unsigned)", "macos": "partial (App unsigned)", "linux": "full (AppImage/.deb)", "android": "partial (Debug APK)", "gap_type": "release-certs", "owner": "release"},
+    {"feature": "Accessibility (WCAG 2.2 AA)", "windows": "full", "macos": "full", "linux": "full", "android": "full", "gap_type": "none", "owner": "a11y"}
+  ]
+}

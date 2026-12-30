@@ -1,5 +1,5 @@
 {
-  "file_count": 462,
+  "file_count": 465,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -98,7 +98,7 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "8f8832e5b413ad24",
+      "blob": "c01d62619c4f1e65",
       "includes": [],
       "kind": "build",
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_core)",
@@ -464,7 +464,7 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "d1ba49fc6c162876",
+      "blob": "b017c938222d9b06",
       "includes": [],
       "kind": "config",
       "purpose": "Config file states.json",
@@ -1782,6 +1782,16 @@
       "subsystem": "src.catalog",
       "symbols": []
     },
+    "src/catalog/ThumbnailCache.cpp": {
+      "blob": "425628c1e78e9075",
+      "includes": [
+        "aurora/catalog/ThumbnailCache.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/catalog",
+      "subsystem": "src.catalog",
+      "symbols": []
+    },
     "src/catalog/include/aurora/catalog/CatalogRepositories.hpp": {
       "blob": "41a0d1342fc229b7",
       "includes": [
@@ -1895,6 +1905,22 @@
         "IMetadataExtractor",
         "SafeMetadataExtractor",
         "CatalogMetadataSync"
+      ]
+    },
+    "src/catalog/include/aurora/catalog/ThumbnailCache.hpp": {
+      "blob": "09cc393a42026754",
+      "includes": [
+        "aurora/domain/errors/Result.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines ThumbnailVariant, ThumbnailCacheConfig, IThumbnailGenerator, ThumbnailCache...",
+      "subsystem": "src.catalog",
+      "symbols": [
+        "ThumbnailVariant",
+        "ThumbnailCacheConfig",
+        "IThumbnailGenerator",
+        "ThumbnailCache",
+        "CacheEntry"
       ]
     },
     "src/domain/BuildInfo.cpp": {
@@ -4111,6 +4137,20 @@
         "SyntheticLargeTreeWalker",
         "Slice 088: real filesystem walk honors .nomedia, hidden dirs, and depth limit",
         "Slice 088: 100k-entry scan cap, cooperative cancellation latency, and DB consistency"
+      ]
+    },
+    "tests/catalog/test_thumbnails.cpp": {
+      "blob": "0587a43fc91164d4",
+      "includes": [
+        "aurora/catalog/ThumbnailCache.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines FakeThumbnailGenerator, Slice 091: LRU eviction, size limits, mtime invalidation, and clear, Slice 091: disabled mode produces no files, cancellation, and negative cache",
+      "subsystem": "tests.catalog",
+      "symbols": [
+        "FakeThumbnailGenerator",
+        "Slice 091: LRU eviction, size limits, mtime invalidation, and clear",
+        "Slice 091: disabled mode produces no files, cancellation, and negative cache"
       ]
     },
     "tests/domain/test_build_info.cpp": {

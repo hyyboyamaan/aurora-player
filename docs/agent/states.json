@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 90,
-    "pending": 89,
+    "done": 91,
+    "pending": 88,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1240,10 +1240,10 @@
         "090",
         "086"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Implemented bounded LRU ThumbnailCache with content-addressed keys, mtime invalidation, negative cache TTL, cooperative cancellation, battery/inactive pause, and disabled mode."
     },
     {
       "id": "092",

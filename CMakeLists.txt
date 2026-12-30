@@ -78,6 +78,7 @@ add_library(aurora_catalog STATIC
     src/catalog/LibraryRoots.cpp
     src/catalog/MetadataExtractor.cpp
     src/catalog/SqliteCatalogRepositories.cpp
+    src/catalog/ThumbnailCache.cpp
 )
 target_include_directories(aurora_catalog
     PUBLIC
@@ -283,6 +284,7 @@ if(AURORA_BUILD_TESTS)
         tests/catalog/test_library_roots.cpp
         tests/catalog/test_scanner.cpp
         tests/catalog/test_rescan.cpp
+        tests/catalog/test_thumbnails.cpp
     )
     target_include_directories(aurora_core_tests
         PRIVATE
@@ -352,6 +354,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME catalog.library_roots COMMAND aurora_core_tests "[library_roots]")
     add_test(NAME catalog.scanner COMMAND aurora_core_tests "[scanner]")
     add_test(NAME catalog.rescan COMMAND aurora_core_tests "[rescan]")
+    add_test(NAME catalog.thumbnails COMMAND aurora_core_tests "[thumbnails]")
 
     find_package(Python3 COMPONENTS Interpreter QUIET)
     if(Python3_Interpreter_FOUND)

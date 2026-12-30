@@ -1,5 +1,5 @@
 {
-  "file_count": 558,
+  "file_count": 562,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -122,12 +122,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "8a403a819e8c7345",
+      "blob": "882555f40d93b150",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798611623363851200,
+      "mtime_ns": 1798611808176093100,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_plugins)",
-      "size": 20181,
+      "size": 20336,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -560,12 +560,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "3029bab265e0fd0a",
+      "blob": "f10a3ce26c3d2e2a",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798611746940570000,
+      "mtime_ns": 1798611808218023100,
       "purpose": "Config file states.json",
-      "size": 70719,
+      "size": 70960,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -696,6 +696,16 @@
       "mtime_ns": 1796451952238815500,
       "purpose": "Playback State Machine \u2014 Aurora Player *(Provisional Codename)*",
       "size": 1777,
+      "subsystem": "docs.architecture",
+      "symbols": []
+    },
+    "docs/architecture/PLUGIN_HOST.md": {
+      "blob": "833d759a3d0a1785",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798611801671497800,
+      "purpose": "Constrained Plugin Host Architecture (Slice 120)",
+      "size": 1432,
       "subsystem": "docs.architecture",
       "symbols": []
     },
@@ -4447,6 +4457,19 @@
       "subsystem": "playback.mpv",
       "symbols": []
     },
+    "src/plugins/PluginHost.cpp": {
+      "blob": "f830b3b9636e0cfa",
+      "includes": [
+        "aurora/plugins/PluginHost.hpp",
+        "aurora/domain/errors/Error.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798611816810207700,
+      "purpose": "C++ source in src/plugins",
+      "size": 9142,
+      "subsystem": "src.plugins",
+      "symbols": []
+    },
     "src/plugins/PluginManifest.cpp": {
       "blob": "7714f762cfffc94e",
       "includes": [
@@ -4460,6 +4483,28 @@
       "subsystem": "src.plugins",
       "symbols": [
         "JsonCursor"
+      ]
+    },
+    "src/plugins/include/aurora/plugins/PluginHost.hpp": {
+      "blob": "e8c4fe9e55aab3f0",
+      "includes": [
+        "aurora/domain/errors/Result.hpp",
+        "aurora/domain/logging/ILogger.hpp",
+        "aurora/plugins/PluginManifest.hpp"
+      ],
+      "kind": "header",
+      "mtime_ns": 1798611816796556700,
+      "purpose": "Defines PluginResourceLimits, PluginHostState, PluginInvocationResult, IPluginRuntime...",
+      "size": 4227,
+      "subsystem": "src.plugins",
+      "symbols": [
+        "PluginResourceLimits",
+        "PluginHostState",
+        "PluginInvocationResult",
+        "IPluginRuntime",
+        "SandboxBehavior",
+        "ScriptedSandboxRuntime",
+        "PluginHost"
       ]
     },
     "src/plugins/include/aurora/plugins/PluginManifest.hpp": {
@@ -6792,6 +6837,20 @@
       "subsystem": "tests.playback",
       "symbols": [
         "Slice 101: AudioVisualizer defaults Off, drops without blocking, and stops when hidden"
+      ]
+    },
+    "tests/plugins/test_plugin_host.cpp": {
+      "blob": "699915b5336bb6f9",
+      "includes": [
+        "aurora/plugins/PluginHost.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798611816810207700,
+      "purpose": "Defines Slice 120: Constrained plugin host isolates and supervises plugins",
+      "size": 4173,
+      "subsystem": "tests.plugins",
+      "symbols": [
+        "Slice 120: Constrained plugin host isolates and supervises plugins"
       ]
     },
     "tests/plugins/test_plugin_manifest.cpp": {

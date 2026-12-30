@@ -100,6 +100,7 @@ aurora_set_compiler_warnings(aurora_catalog)
 
 add_library(aurora_plugins STATIC
     src/plugins/PluginManifest.cpp
+    src/plugins/PluginHost.cpp
 )
 target_include_directories(aurora_plugins
     PUBLIC
@@ -347,6 +348,7 @@ if(AURORA_BUILD_TESTS)
         tests/catalog/test_net_locations.cpp
         tests/catalog/test_upnp.cpp
         tests/plugins/test_plugin_manifest.cpp
+        tests/plugins/test_plugin_host.cpp
     )
     target_include_directories(aurora_core_tests
         PRIVATE
@@ -444,6 +446,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME catalog.net_locations COMMAND aurora_core_tests "[net_locations]")
     add_test(NAME catalog.upnp COMMAND aurora_core_tests "[upnp]")
     add_test(NAME plugins.plugin_manifest COMMAND aurora_core_tests "[plugin_manifest]")
+    add_test(NAME plugins.plugin_host COMMAND aurora_core_tests "[plugin_host]")
 
     find_package(Python3 COMPONENTS Interpreter QUIET)
     if(Python3_Interpreter_FOUND)

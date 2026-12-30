@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 119,
-    "pending": 60,
+    "done": 120,
+    "pending": 59,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1625,7 +1625,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "c7bb9a0",
       "notes": "Implemented strict JSON manifest parser/validator, SemVer checks, SHA-256 content & canonical publisher signature verifier, duplicate/downgrade checks, and safe package archive entry validator (plugins.plugin_manifest passed)."
     },
     {
@@ -1636,10 +1636,10 @@
       "depends_on": [
         "119"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added docs/architecture/PLUGIN_HOST.md, IPluginRuntime, ScriptedSandboxRuntime, and PluginHost enforcing 16 MiB memory cap, 100k step / 50 ms budget, 60/s rate limit, 64 KiB output cap, and exponential restart backoff (plugins.plugin_host passed)."
     },
     {
       "id": "121",

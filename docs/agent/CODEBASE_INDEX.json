@@ -1,5 +1,5 @@
 {
-  "file_count": 584,
+  "file_count": 587,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -570,12 +570,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "a487dd47ae1e8287",
+      "blob": "db0ff9a1caac062b",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798612720141750500,
+      "mtime_ns": 1798612755700456600,
       "purpose": "Config file states.json",
-      "size": 72716,
+      "size": 72900,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -896,6 +896,16 @@
       "mtime_ns": 1796567549066646900,
       "purpose": "Aurora Player \u2014 Developer Quickstart",
       "size": 2046,
+      "subsystem": "docs.contributor",
+      "symbols": []
+    },
+    "docs/contributor/STATIC_ANALYSIS.md": {
+      "blob": "674c7c781a21706e",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798612755490767900,
+      "purpose": "Static Analysis & Warnings Policy (Slice 134)",
+      "size": 1370,
       "subsystem": "docs.contributor",
       "symbols": []
     },
@@ -7875,6 +7885,16 @@
       "subsystem": "tools.scripts",
       "symbols": []
     },
+    "tools/scripts/check-all.sh": {
+      "blob": "052ee2408f30d4f3",
+      "includes": [],
+      "kind": "script",
+      "mtime_ns": 1798612755352644300,
+      "purpose": "Script file check-all.sh",
+      "size": 587,
+      "subsystem": "tools.scripts",
+      "symbols": []
+    },
     "tools/scripts/check-contrast.py": {
       "blob": "6db1a839e2c4325b",
       "includes": [],
@@ -7908,6 +7928,18 @@
         "check_shell_commits_text",
         "scan_repo",
         "run_self_test",
+        "main"
+      ]
+    },
+    "tools/scripts/check-secrets-spdx.py": {
+      "blob": "1b296a6bdf901728",
+      "includes": [],
+      "kind": "script",
+      "mtime_ns": 1798612755293174300,
+      "purpose": "Lightweight secret-leakage and SPDX/license-header hygiene check.",
+      "size": 1439,
+      "subsystem": "tools.scripts",
+      "symbols": [
         "main"
       ]
     },

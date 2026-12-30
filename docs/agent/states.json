@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 173,
-    "pending": 5,
+    "done": 174,
+    "pending": 4,
     "in_progress": 0,
     "blocked": 1
   },
@@ -2230,7 +2230,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "bb709be",
       "notes": "Added VideoGeometry domain model, validators, clampPanAndZoom, composeOrientation, VideoGeometryCapabilities, and playback.geometry tests."
     },
     {
@@ -2429,10 +2429,10 @@
         "042",
         "102"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending (Addendum; insert after Slice 102)."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added RenderQualityProfile (Fast/Balanced/Quality, verified mpv 0.42 options, RenderCapabilities gating), docs/perf/RENDER_PROFILES.md, and playback.render_profiles tests."
     },
     {
       "id": "178",

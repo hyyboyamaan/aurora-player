@@ -1,5 +1,5 @@
 {
-  "file_count": 712,
+  "file_count": 716,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -202,12 +202,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "9dc39568475ed9ad",
+      "blob": "aba074ef699ffad5",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798636723074380100,
+      "mtime_ns": 1798636801693289500,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_plugins)",
-      "size": 24655,
+      "size": 24842,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -641,12 +641,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "ccbae6aaeb041780",
+      "blob": "07c1e3689eb2b5ae",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798636723115863900,
+      "mtime_ns": 1798636801722023100,
       "purpose": "Config file states.json",
-      "size": 78616,
+      "size": 78746,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1367,6 +1367,16 @@
       "mtime_ns": 1798613103973021300,
       "purpose": "Background & Battery Policy (Slice 140)",
       "size": 1229,
+      "subsystem": "docs.perf",
+      "symbols": []
+    },
+    "docs/perf/RENDER_PROFILES.md": {
+      "blob": "8085396d939a534a",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798636795992229400,
+      "purpose": "Render Quality Profiles (Slice 177)",
+      "size": 1396,
       "subsystem": "docs.perf",
       "symbols": []
     },
@@ -4103,6 +4113,21 @@
         "PlaybackStateMachine"
       ]
     },
+    "src/domain/include/aurora/domain/playback/RenderQualityProfile.hpp": {
+      "blob": "c84c5cfbbaf5951c",
+      "includes": [],
+      "kind": "header",
+      "mtime_ns": 1798636807285931200,
+      "purpose": "Defines RenderProfileId, RenderCapabilities, RenderOptionEntry, RenderProfileSpec",
+      "size": 1048,
+      "subsystem": "domain",
+      "symbols": [
+        "RenderProfileId",
+        "RenderCapabilities",
+        "RenderOptionEntry",
+        "RenderProfileSpec"
+      ]
+    },
     "src/domain/include/aurora/domain/playback/ReplayGainModel.hpp": {
       "blob": "40e353048df9859b",
       "includes": [],
@@ -4499,6 +4524,16 @@
       "mtime_ns": 1796535080113675400,
       "purpose": "C++ source in src/domain/playback",
       "size": 5207,
+      "subsystem": "domain.playback",
+      "symbols": []
+    },
+    "src/domain/playback/RenderQualityProfile.cpp": {
+      "blob": "566e6533c8400c64",
+      "includes": [],
+      "kind": "source",
+      "mtime_ns": 1798636807290894900,
+      "purpose": "C++ source in src/domain/playback",
+      "size": 1980,
       "subsystem": "domain.playback",
       "symbols": []
     },
@@ -8256,6 +8291,19 @@
       "subsystem": "tests.playback",
       "symbols": [
         "Slice 112: StreamingProtocolPolicy whitelist, RTSP opt-in, and HLS master/live parsing"
+      ]
+    },
+    "tests/playback/test_render_profiles.cpp": {
+      "blob": "f992aafac1edc78d",
+      "includes": [],
+      "kind": "test",
+      "mtime_ns": 1798636807307902000,
+      "purpose": "Defines Slice 177: Render quality profiles map verified mpv options, Slice 177: Capability gating omits unsupported render options",
+      "size": 2186,
+      "subsystem": "tests.playback",
+      "symbols": [
+        "Slice 177: Render quality profiles map verified mpv options",
+        "Slice 177: Capability gating omits unsupported render options"
       ]
     },
     "tests/playback/test_replaygain.cpp": {

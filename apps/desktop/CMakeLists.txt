@@ -246,6 +246,10 @@ if(AURORA_BUILD_TESTS)
         set_tests_properties(ui.theme PROPERTIES
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
         )
+        add_test(NAME ui.reduced_motion COMMAND aurora_theme_tests reducedMotionSettingZeroesDurations)
+        set_tests_properties(ui.reduced_motion PROPERTIES
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+        )
 
         add_subdirectory(${CMAKE_SOURCE_DIR}/tests/ui ${CMAKE_BINARY_DIR}/tests/ui)
     endif()

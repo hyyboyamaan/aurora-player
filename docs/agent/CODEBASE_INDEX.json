@@ -1,5 +1,5 @@
 {
-  "file_count": 630,
+  "file_count": 631,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -333,12 +333,12 @@
       ]
     },
     "apps/desktop/CMakeLists.txt": {
-      "blob": "8e1aac99e9a46118",
+      "blob": "28ffaba4d82e1374",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798634516817969100,
+      "mtime_ns": 1798634749067320200,
       "purpose": "CMake build definitions (aurora_desktop, ui.shell_smoke, aurora_viewmodel_tests, ui.viewmodel)",
-      "size": 15001,
+      "size": 15225,
       "subsystem": "apps.desktop",
       "symbols": [
         "aurora_desktop",
@@ -347,6 +347,7 @@
         "ui.viewmodel",
         "aurora_theme_tests",
         "ui.theme",
+        "ui.reduced_motion",
         "aurora_render_smoke_tests",
         "ui.render_smoke",
         "aurora_render_lifecycle_tests",
@@ -570,12 +571,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "d818e0a4c4f3f91f",
+      "blob": "d50fb10ed729bae6",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798634665599849100,
+      "mtime_ns": 1798634749163596600,
       "purpose": "Config file states.json",
-      "size": 75045,
+      "size": 75186,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1436,6 +1437,16 @@
       "mtime_ns": 1798610890190195700,
       "purpose": "Large-Screen / 10-Foot UI Test Matrix (`Slice 117`)",
       "size": 718,
+      "subsystem": "docs.qa",
+      "symbols": []
+    },
+    "docs/qa/UI_REVIEW.md": {
+      "blob": "9c74c6caba15b247",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798634748959702500,
+      "purpose": "UI Visual & Motion Review Checklist (Slice 148)",
+      "size": 1866,
       "subsystem": "docs.qa",
       "symbols": []
     },

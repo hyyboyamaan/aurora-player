@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 147,
-    "pending": 32,
+    "done": 148,
+    "pending": 31,
     "in_progress": 0,
     "blocked": 0
   },
@@ -2006,7 +2006,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "46b7bd7",
       "notes": "Added docs/contributor/README.md (build guides, architecture map, testing/debugging/profiling, contribution workflow) and tools/scripts/doctor.{py,sh}."
     },
     {
@@ -2018,10 +2018,10 @@
         "046",
         "055"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Completed UI & motion audit in docs/qa/UI_REVIEW.md and registered ui.reduced_motion CTest verifying zero animation durations under reduced-motion."
     },
     {
       "id": "149",

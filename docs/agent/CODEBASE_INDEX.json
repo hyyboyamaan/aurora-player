@@ -1,5 +1,5 @@
 {
-  "file_count": 452,
+  "file_count": 455,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -98,7 +98,7 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "761faea9f121171e",
+      "blob": "c69836932075e748",
       "includes": [],
       "kind": "build",
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_core)",
@@ -464,7 +464,7 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "9a1494297a091a3b",
+      "blob": "afcc2b044b5d1de0",
       "includes": [],
       "kind": "config",
       "purpose": "Config file states.json",
@@ -1719,6 +1719,16 @@
       "subsystem": "app.storage",
       "symbols": []
     },
+    "src/catalog/CatalogScanner.cpp": {
+      "blob": "fc227c6d9706d2b0",
+      "includes": [
+        "aurora/catalog/CatalogScanner.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/catalog",
+      "subsystem": "src.catalog",
+      "symbols": []
+    },
     "src/catalog/CatalogSchema.cpp": {
       "blob": "1ee1e75125765d45",
       "includes": [
@@ -1784,6 +1794,26 @@
         "SqliteMediaRepository",
         "SqliteWatchStateRepository",
         "SqliteBookmarkRepository"
+      ]
+    },
+    "src/catalog/include/aurora/catalog/CatalogScanner.hpp": {
+      "blob": "a1dc6840291fbe3d",
+      "includes": [
+        "aurora/catalog/CatalogRepositories.hpp",
+        "aurora/catalog/MetadataExtractor.hpp",
+        "aurora/persistence/SqliteDatabase.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines ScanStage, ScannerConfig, ScannedFileEntry, ScanProgress...",
+      "subsystem": "src.catalog",
+      "symbols": [
+        "ScanStage",
+        "ScannerConfig",
+        "ScannedFileEntry",
+        "ScanProgress",
+        "IDirectoryWalker",
+        "StdDirectoryWalker",
+        "CatalogScanner"
       ]
     },
     "src/catalog/include/aurora/catalog/CatalogSchema.hpp": {
@@ -3985,6 +4015,24 @@
         "FakeProbeBackend",
         "Slice 086: normalizes Unicode, strips control chars, caps tags and cover art",
         "Slice 086: enforces probe timeout and records typed error without re-probing"
+      ]
+    },
+    "tests/catalog/test_scanner.cpp": {
+      "blob": "2a5416557eaf2e94",
+      "includes": [
+        "aurora/catalog/CatalogScanner.hpp",
+        "aurora/catalog/CatalogSchema.hpp",
+        "aurora/catalog/LibraryRoots.hpp",
+        "aurora/persistence/MigrationRunner.hpp",
+        "aurora/persistence/SqliteDatabase.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines SyntheticLargeTreeWalker, Slice 088: real filesystem walk honors .nomedia, hidden dirs, and depth limit, Slice 088: 100k-entry scan cap, cooperative cancellation latency, and DB consistency",
+      "subsystem": "tests.catalog",
+      "symbols": [
+        "SyntheticLargeTreeWalker",
+        "Slice 088: real filesystem walk honors .nomedia, hidden dirs, and depth limit",
+        "Slice 088: 100k-entry scan cap, cooperative cancellation latency, and DB consistency"
       ]
     },
     "tests/domain/test_build_info.cpp": {

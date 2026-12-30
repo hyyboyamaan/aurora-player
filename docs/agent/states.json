@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 87,
-    "pending": 92,
+    "done": 88,
+    "pending": 91,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1198,10 +1198,10 @@
         "087",
         "023"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending",
+      "notes": "Implemented CatalogScanner & StdDirectoryWalker with depth/symlink/cap bounds, .nomedia & OS-junk filtering, batched SQLite commits, throttled progress, cooperative cancellation, 100k-entry benchmark, and catalog.scanner."
     },
     {
       "id": "089",

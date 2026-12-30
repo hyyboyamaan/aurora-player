@@ -146,6 +146,7 @@ add_library(aurora_core STATIC
     src/domain/playback/NetworkStream.cpp
     src/domain/playback/StreamingProtocolPolicy.cpp
     src/domain/playback/TvFocusModel.cpp
+    src/domain/playback/VideoGeometry.cpp
     src/domain/playlist/Playlist.cpp
     src/domain/playlist/PlaylistSerializer.cpp
     src/domain/queue/PlaybackQueue.cpp
@@ -395,6 +396,7 @@ if(AURORA_BUILD_TESTS)
         tests/ui/test_user_themes.cpp
         tests/ui/test_seek_preview.cpp
         tests/playback/test_audio_only.cpp
+        tests/playback/test_geometry.cpp
     )
     target_include_directories(aurora_core_tests
         PRIVATE
@@ -518,6 +520,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME ui.user_themes COMMAND aurora_core_tests "[user_themes]")
     add_test(NAME ui.seek_preview COMMAND aurora_core_tests "[seek_preview]")
     add_test(NAME playback.audio_only COMMAND aurora_core_tests "[audio_only]")
+    add_test(NAME playback.geometry COMMAND aurora_core_tests "[geometry]")
 
     find_package(Python3 COMPONENTS Interpreter QUIET)
     if(Python3_Interpreter_FOUND)

@@ -1,5 +1,5 @@
 {
-  "file_count": 709,
+  "file_count": 712,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -202,12 +202,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "64ed1b0b0b947750",
+      "blob": "9dc39568475ed9ad",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798636643123785000,
+      "mtime_ns": 1798636723074380100,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_plugins)",
-      "size": 24496,
+      "size": 24655,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -641,12 +641,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "0b93d2c264386a20",
+      "blob": "ccbae6aaeb041780",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798636675936466400,
+      "mtime_ns": 1798636723115863900,
       "purpose": "Config file states.json",
-      "size": 78519,
+      "size": 78616,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -4206,6 +4206,22 @@
         "VideoAdjustModel"
       ]
     },
+    "src/domain/include/aurora/domain/playback/VideoGeometry.hpp": {
+      "blob": "37532cecfd4641e4",
+      "includes": [],
+      "kind": "header",
+      "mtime_ns": 1798636728797165600,
+      "purpose": "Defines AspectMode, CropRect, VideoGeometry, VideoGeometryCapabilities...",
+      "size": 1938,
+      "subsystem": "domain",
+      "symbols": [
+        "AspectMode",
+        "CropRect",
+        "VideoGeometry",
+        "VideoGeometryCapabilities",
+        "ComposedOrientation"
+      ]
+    },
     "src/domain/include/aurora/domain/playlist/Playlist.hpp": {
       "blob": "29860fc102b8f4a9",
       "includes": [
@@ -4567,6 +4583,16 @@
       "mtime_ns": 1798609243614893100,
       "purpose": "C++ source in src/domain/playback",
       "size": 3374,
+      "subsystem": "domain.playback",
+      "symbols": []
+    },
+    "src/domain/playback/VideoGeometry.cpp": {
+      "blob": "ce7d0819d64cd807",
+      "includes": [],
+      "kind": "source",
+      "mtime_ns": 1798636760481704400,
+      "purpose": "C++ source in src/domain/playback",
+      "size": 3521,
       "subsystem": "domain.playback",
       "symbols": []
     },
@@ -8017,6 +8043,19 @@
       "subsystem": "tests.playback",
       "symbols": [
         "Slice 099: EqualizerModel bounds, presets, clipping safeguard, and filter generation"
+      ]
+    },
+    "tests/playback/test_geometry.cpp": {
+      "blob": "b73815b1d065fa6a",
+      "includes": [],
+      "kind": "test",
+      "mtime_ns": 1798636728821148500,
+      "purpose": "Defines Slice 163: VideoGeometry validates valid and invalid inputs, Slice 163: Orientation composition with render-path Y flip and capabilities",
+      "size": 3637,
+      "subsystem": "tests.playback",
+      "symbols": [
+        "Slice 163: VideoGeometry validates valid and invalid inputs",
+        "Slice 163: Orientation composition with render-path Y flip and capabilities"
       ]
     },
     "tests/playback/test_hdr_color.cpp": {

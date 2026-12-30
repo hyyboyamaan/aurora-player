@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 172,
-    "pending": 6,
+    "done": 173,
+    "pending": 5,
     "in_progress": 0,
     "blocked": 1
   },
@@ -2228,10 +2228,10 @@
         "061",
         "100"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending (Addendum; insert after Slice 100)."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added VideoGeometry domain model, validators, clampPanAndZoom, composeOrientation, VideoGeometryCapabilities, and playback.geometry tests."
     },
     {
       "id": "164",
@@ -2403,7 +2403,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "6b930c4",
       "notes": "Added AudioOnlyController (vid=no/auto, auto-trigger on audio-only or background, zero-frame-decode benchmark & docs/perf/AUDIO_ONLY.md) and playback.audio_only tests."
     },
     {

@@ -1,5 +1,5 @@
 {
-  "file_count": 530,
+  "file_count": 534,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -122,12 +122,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "1507e2da86caa5ff",
+      "blob": "7b31174d634f0af2",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798610425410446100,
+      "mtime_ns": 1798610542799737700,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_core)",
-      "size": 18931,
+      "size": 19103,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -560,12 +560,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "8b9fa5fd6dc08c42",
+      "blob": "1248ebbfb273503d",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798610441000398100,
+      "mtime_ns": 1798610563490175200,
       "purpose": "Config file states.json",
-      "size": 69135,
+      "size": 69306,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -696,6 +696,16 @@
       "mtime_ns": 1796451952238815500,
       "purpose": "Playback State Machine \u2014 Aurora Player *(Provisional Codename)*",
       "size": 1777,
+      "subsystem": "docs.architecture",
+      "symbols": []
+    },
+    "docs/architecture/PROTOCOLS.md": {
+      "blob": "b61bd7e98122cad8",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798610541963408600,
+      "purpose": "Streaming Protocols Architecture & Compatibility (`Slice 112`)",
+      "size": 1202,
       "subsystem": "docs.architecture",
       "symbols": []
     },
@@ -3019,6 +3029,20 @@
         "StatsOverlayModel"
       ]
     },
+    "src/domain/include/aurora/domain/playback/StreamingProtocolPolicy.hpp": {
+      "blob": "845dc4c0bd7b2a64",
+      "includes": [],
+      "kind": "header",
+      "mtime_ns": 1798610542077225600,
+      "purpose": "Defines StreamVariantInfo, StreamLiveState, StreamingProtocolPolicy",
+      "size": 1049,
+      "subsystem": "domain",
+      "symbols": [
+        "StreamVariantInfo",
+        "StreamLiveState",
+        "StreamingProtocolPolicy"
+      ]
+    },
     "src/domain/include/aurora/domain/playback/SubtitleStyle.hpp": {
       "blob": "398c0f55c362b924",
       "includes": [],
@@ -3319,6 +3343,18 @@
       "mtime_ns": 1798609646403604500,
       "purpose": "C++ source in src/domain/playback",
       "size": 2335,
+      "subsystem": "domain.playback",
+      "symbols": []
+    },
+    "src/domain/playback/StreamingProtocolPolicy.cpp": {
+      "blob": "894337cb76e70061",
+      "includes": [
+        "aurora/domain/playback/StreamingProtocolPolicy.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798610542269260900,
+      "purpose": "C++ source in src/domain/playback",
+      "size": 3099,
       "subsystem": "domain.playback",
       "symbols": []
     },
@@ -6390,6 +6426,20 @@
       "symbols": [
         "Slice 108: NetworkUrl allow-list, credential rejection, and host-only redaction",
         "Slice 108: NetworkStreamPolicy consent, safe mpv options, and local HTTP server"
+      ]
+    },
+    "tests/playback/test_protocols.cpp": {
+      "blob": "d52827590e6496db",
+      "includes": [
+        "aurora/domain/playback/StreamingProtocolPolicy.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798610544816326700,
+      "purpose": "Defines Slice 112: StreamingProtocolPolicy whitelist, RTSP opt-in, and HLS master/live parsing",
+      "size": 2519,
+      "subsystem": "tests.playback",
+      "symbols": [
+        "Slice 112: StreamingProtocolPolicy whitelist, RTSP opt-in, and HLS master/live parsing"
       ]
     },
     "tests/playback/test_replaygain.cpp": {

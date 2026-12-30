@@ -119,6 +119,7 @@ add_library(aurora_core STATIC
     src/domain/playback/SubtitleStyle.cpp
     src/domain/playback/StatsOverlayModel.cpp
     src/domain/playback/NetworkStream.cpp
+    src/domain/playback/StreamingProtocolPolicy.cpp
     src/domain/playlist/Playlist.cpp
     src/domain/playlist/PlaylistSerializer.cpp
     src/domain/queue/PlaybackQueue.cpp
@@ -269,6 +270,7 @@ if(AURORA_BUILD_TESTS)
         tests/playback/test_sub_style.cpp
         tests/ui/test_stats_overlay.cpp
         tests/playback/test_network_stream.cpp
+        tests/playback/test_protocols.cpp
         tests/playback/test_header_leak.cpp
         tests/playback/test_mpv_events.cpp
         tests/playback/test_mpv_mapper.cpp
@@ -367,6 +369,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME playback.sub_style COMMAND aurora_core_tests "[sub_style]")
     add_test(NAME ui.stats_overlay COMMAND aurora_core_tests "[stats_overlay]")
     add_test(NAME playback.network_stream COMMAND aurora_core_tests "[network_stream]")
+    add_test(NAME playback.protocols COMMAND aurora_core_tests "[protocols]")
     add_test(NAME playback.engine_contract COMMAND aurora_core_tests "[engine_contract]")
     add_test(NAME playback.mpv_events COMMAND aurora_core_tests "[mpv_events]")
     add_test(NAME playback.mpv_mapper COMMAND aurora_core_tests "[mpv_mapper]")

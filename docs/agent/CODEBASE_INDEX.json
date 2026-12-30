@@ -1,5 +1,5 @@
 {
-  "file_count": 579,
+  "file_count": 582,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -122,12 +122,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "2ef6dc0e8f1fbd12",
+      "blob": "d9a9899a81b1adc6",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798612563968081400,
+      "mtime_ns": 1798612654470022200,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_plugins)",
-      "size": 20971,
+      "size": 21087,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -145,6 +145,7 @@
         "domain.logger",
         "domain.logging_redaction",
         "domain.input_validation",
+        "security.fuzz_smoke",
         "domain.media_item",
         "domain.playback_models",
         "domain.playlist",
@@ -153,17 +154,16 @@
         "domain.state_machine",
         "playback.interface",
         "playback.chapters",
-        "playback.abloop",
-        "playback.equalizer"
+        "playback.abloop"
       ]
     },
     "CMakePresets.json": {
-      "blob": "0d3fd25a33953444",
+      "blob": "5780e06fc22cd2cb",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798130552211811900,
+      "mtime_ns": 1798612654266115300,
       "purpose": "Build file CMakePresets.json",
-      "size": 5648,
+      "size": 6293,
       "subsystem": "root",
       "symbols": []
     },
@@ -560,12 +560,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "f386790595377417",
+      "blob": "e940a3b7e7c4028c",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798612564079970700,
+      "mtime_ns": 1798612654655326800,
       "purpose": "Config file states.json",
-      "size": 72313,
+      "size": 72572,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -826,6 +826,16 @@
       "mtime_ns": 1796546931642801900,
       "purpose": "Dependency Pinning & Toolchain Policy",
       "size": 3608,
+      "subsystem": "docs.contributor",
+      "symbols": []
+    },
+    "docs/contributor/FUZZING.md": {
+      "blob": "7c1733a5808fc005",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798612654206498600,
+      "purpose": "Fuzzing App-Owned Parsers (Slice 132)",
+      "size": 1403,
       "subsystem": "docs.contributor",
       "symbols": []
     },
@@ -6478,6 +6488,35 @@
       "size": 217,
       "subsystem": "tests.fixtures",
       "symbols": []
+    },
+    "tests/fuzz/dictionaries/aurora.dict": {
+      "blob": "78b0df1b3f358168",
+      "includes": [],
+      "kind": "other",
+      "mtime_ns": 1798612654151157900,
+      "purpose": "Other file aurora.dict",
+      "size": 175,
+      "subsystem": "tests.fuzz",
+      "symbols": []
+    },
+    "tests/fuzz/fuzz_targets.cpp": {
+      "blob": "5ede02c65b891e45",
+      "includes": [
+        "aurora/app/playback/M3uPlaylistCodec.hpp",
+        "aurora/domain/errors/Redaction.hpp",
+        "aurora/domain/playlist/PlaylistSerializer.hpp",
+        "aurora/domain/security/InputValidators.hpp",
+        "aurora/plugins/CapabilityBroker.hpp",
+        "aurora/plugins/PluginManifest.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798612666196982100,
+      "purpose": "Defines Slice 132: Fuzz smoke corpus and mutated inputs never crash app-owned parsers",
+      "size": 2477,
+      "subsystem": "tests.fuzz",
+      "symbols": [
+        "Slice 132: Fuzz smoke corpus and mutated inputs never crash app-owned parsers"
+      ]
     },
     "tests/persistence/test_sqlite.cpp": {
       "blob": "8daba1c2d87e0342",

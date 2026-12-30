@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 131,
-    "pending": 48,
+    "done": 132,
+    "pending": 47,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1785,7 +1785,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "076bd63",
       "notes": "Added central InputValidators (path traversal/reserved names/symlinks, URL scheme/userinfo/SSRF/IDN, archive zip-slip/zip-bomb), docs/security/INPUT_AUDIT.md, and tools/scripts/banned-patterns.sh (domain.input_validation passed)."
     },
     {
@@ -1798,10 +1798,10 @@
         "059",
         "119"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added tests/fuzz/fuzz_targets.cpp (8 app-owned parser targets + 500-iter mutated smoke test), tests/fuzz/dictionaries/aurora.dict, docs/contributor/FUZZING.md, and fuzz preset in CMakePresets.json (security.fuzz_smoke passed; libFuzzer Clang run gated to Linux CI)."
     },
     {
       "id": "133",

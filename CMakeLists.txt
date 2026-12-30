@@ -82,6 +82,7 @@ add_library(aurora_catalog STATIC
     src/catalog/WatchHistoryService.cpp
     src/catalog/CatalogSearch.cpp
     src/catalog/SqlitePlaylistStore.cpp
+    src/catalog/DataPortability.cpp
 )
 target_include_directories(aurora_catalog
     PUBLIC
@@ -291,6 +292,7 @@ if(AURORA_BUILD_TESTS)
         tests/catalog/test_watch_history.cpp
         tests/catalog/test_library_search.cpp
         tests/catalog/test_playlist_store.cpp
+        tests/catalog/test_data_portability.cpp
     )
     target_include_directories(aurora_core_tests
         PRIVATE
@@ -364,6 +366,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME catalog.watch_history COMMAND aurora_core_tests "[watch_history]")
     add_test(NAME catalog.library_search COMMAND aurora_core_tests "[library_search]")
     add_test(NAME catalog.playlist_store COMMAND aurora_core_tests "[playlist_store]")
+    add_test(NAME catalog.data_portability COMMAND aurora_core_tests "[data_portability]")
 
     find_package(Python3 COMPONENTS Interpreter QUIET)
     if(Python3_Interpreter_FOUND)

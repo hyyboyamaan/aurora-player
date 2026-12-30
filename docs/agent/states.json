@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 94,
-    "pending": 85,
+    "done": 95,
+    "pending": 84,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1297,10 +1297,10 @@
         "092",
         "094"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Implemented DataPortabilityManager (versioned JSON export with absolute-path redaction default, strict import validation/preview/caps/transactional rollback, deleteAllLibraryData, resetApp, backup pruning) and docs/user/DATA_FORMAT.md."
     },
     {
       "id": "096",

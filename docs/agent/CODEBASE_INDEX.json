@@ -1,5 +1,5 @@
 {
-  "file_count": 474,
+  "file_count": 478,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -122,12 +122,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "b860316517ce2a05",
+      "blob": "9c6031391e05807d",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798608201013208600,
+      "mtime_ns": 1798608292486680400,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_core)",
-      "size": 16190,
+      "size": 16365,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -486,12 +486,12 @@
       "symbols": []
     },
     "docs/agent/CONTEXT.md": {
-      "blob": "6dd170c537b81e79",
+      "blob": "e2005ec3dcc10a50",
       "includes": [],
       "kind": "docs",
-      "mtime_ns": 1798607563181368400,
+      "mtime_ns": 1798608397227685600,
       "purpose": "CONTEXT.md \u2014 Permanent Project Knowledge & Architectural Context",
-      "size": 18556,
+      "size": 18596,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -516,12 +516,12 @@
       "symbols": []
     },
     "docs/agent/HANDOFF.md": {
-      "blob": "8ebfbd93e0fd636d",
+      "blob": "a89c795f57fe4e78",
       "includes": [],
       "kind": "docs",
-      "mtime_ns": 1798607563312724400,
+      "mtime_ns": 1798608374472356400,
       "purpose": "HANDOFF.md \u2014 Current Operational State & Continuity",
-      "size": 4412,
+      "size": 3550,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -560,12 +560,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "3c1f7a2ec7215386",
+      "blob": "d8a1814b1d8b210d",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798608235749297400,
+      "mtime_ns": 1798608374431640000,
       "purpose": "Config file states.json",
-      "size": 65534,
+      "size": 65770,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1216,6 +1216,16 @@
       "mtime_ns": 1798178415413252300,
       "purpose": "Aurora Player Command-Line Interface",
       "size": 1585,
+      "subsystem": "docs.user",
+      "symbols": []
+    },
+    "docs/user/DATA_FORMAT.md": {
+      "blob": "8b87f55c8d9cc64c",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798608292357951400,
+      "purpose": "Aurora Player User Data Export Format",
+      "size": 1921,
       "subsystem": "docs.user",
       "symbols": []
     },
@@ -2111,6 +2121,31 @@
         "BoundParam"
       ]
     },
+    "src/catalog/DataPortability.cpp": {
+      "blob": "3cd0cb9984babe33",
+      "includes": [
+        "aurora/catalog/DataPortability.hpp",
+        "aurora/catalog/CatalogRepositories.hpp",
+        "aurora/catalog/SqlitePlaylistStore.hpp",
+        "aurora/domain/errors/Error.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798608343693333100,
+      "purpose": "Defines JsonValue, JsonParser, ParsedPlaylistEntry, ParsedPlaylist...",
+      "size": 38841,
+      "subsystem": "src.catalog",
+      "symbols": [
+        "JsonValue",
+        "JsonParser",
+        "ParsedPlaylistEntry",
+        "ParsedPlaylist",
+        "ParsedWatchItem",
+        "ParsedBookmark",
+        "ParsedExportBundle",
+        "PlRow",
+        "BackupFile"
+      ]
+    },
     "src/catalog/IncrementalRescanner.cpp": {
       "blob": "bc99f469935c8c92",
       "includes": [
@@ -2283,6 +2318,24 @@
         "HighlightSpan",
         "SearchResultItem",
         "CatalogSearchEngine"
+      ]
+    },
+    "src/catalog/include/aurora/catalog/DataPortability.hpp": {
+      "blob": "d2a37925644200b3",
+      "includes": [
+        "aurora/domain/errors/Result.hpp",
+        "aurora/persistence/SqliteDatabase.hpp"
+      ],
+      "kind": "header",
+      "mtime_ns": 1798608292393289200,
+      "purpose": "Defines ExportOptions, ImportLimits, ImportPreview, DataPortabilityManager",
+      "size": 2312,
+      "subsystem": "src.catalog",
+      "symbols": [
+        "ExportOptions",
+        "ImportLimits",
+        "ImportPreview",
+        "DataPortabilityManager"
       ]
     },
     "src/catalog/include/aurora/catalog/IncrementalRescanner.hpp": {
@@ -4889,6 +4942,28 @@
       "symbols": [
         "Slice 085: schema v1 CRUD, cascade delete, Unicode, and history minimization",
         "Slice 085: EXPLAIN QUERY PLAN uses indexes and 100k-row insert/query benchmark"
+      ]
+    },
+    "tests/catalog/test_data_portability.cpp": {
+      "blob": "46bcda9fccff0617",
+      "includes": [
+        "aurora/catalog/CatalogRepositories.hpp",
+        "aurora/catalog/CatalogSchema.hpp",
+        "aurora/catalog/DataPortability.hpp",
+        "aurora/catalog/SqlitePlaylistStore.hpp",
+        "aurora/persistence/MigrationRunner.hpp",
+        "aurora/persistence/SqliteDatabase.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798608297601428400,
+      "purpose": "Defines TempDirGuard, Slice 095: Export redacts absolute paths by default and import roundtrips, Slice 095: Hostile import payloads and transactional rollback, Slice 095: Delete all library data, resetApp, and backup pruning",
+      "size": 6388,
+      "subsystem": "tests.catalog",
+      "symbols": [
+        "TempDirGuard",
+        "Slice 095: Export redacts absolute paths by default and import roundtrips",
+        "Slice 095: Hostile import payloads and transactional rollback",
+        "Slice 095: Delete all library data, resetApp, and backup pruning"
       ]
     },
     "tests/catalog/test_library_roots.cpp": {

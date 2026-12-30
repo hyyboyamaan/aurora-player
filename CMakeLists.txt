@@ -113,6 +113,7 @@ add_library(aurora_core STATIC
     src/domain/playback/VideoAdjustModel.cpp
     src/domain/playback/AudioVisualizer.cpp
     src/domain/playback/ColorPipeline.cpp
+    src/domain/playback/DecodePathInfo.cpp
     src/domain/playlist/Playlist.cpp
     src/domain/playlist/PlaylistSerializer.cpp
     src/domain/queue/PlaybackQueue.cpp
@@ -256,6 +257,7 @@ if(AURORA_BUILD_TESTS)
         tests/playback/test_video_adjust.cpp
         tests/playback/test_visualization.cpp
         tests/playback/test_hdr_color.cpp
+        tests/playback/test_hwdec_info.cpp
         tests/playback/test_header_leak.cpp
         tests/playback/test_mpv_events.cpp
         tests/playback/test_mpv_mapper.cpp
@@ -344,6 +346,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME playback.video_adjust COMMAND aurora_core_tests "[video_adjust]")
     add_test(NAME playback.visualization COMMAND aurora_core_tests "[visualization]")
     add_test(NAME playback.hdr_color COMMAND aurora_core_tests "[hdr_color]")
+    add_test(NAME playback.hwdec_info COMMAND aurora_core_tests "[hwdec_info]")
     add_test(NAME playback.engine_contract COMMAND aurora_core_tests "[engine_contract]")
     add_test(NAME playback.mpv_events COMMAND aurora_core_tests "[mpv_events]")
     add_test(NAME playback.mpv_mapper COMMAND aurora_core_tests "[mpv_mapper]")

@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 102,
-    "pending": 77,
+    "done": 103,
+    "pending": 76,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1406,10 +1406,10 @@
       "depends_on": [
         "034"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Implemented DecodePathInfo & HwdecDiagnostics (HwdecPolicy AutoSafe/PreferHardware/SoftwareOnly, probe-only HW/SW detection, compiled APIs list, redacted diagnostic summary)."
     },
     {
       "id": "104",

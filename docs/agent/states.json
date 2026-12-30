@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 145,
-    "pending": 34,
+    "done": 146,
+    "pending": 33,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1980,7 +1980,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "e8f211d",
       "notes": "Added OnboardingModel (skippable 3-step, non-blocking on media open, offline privacy summary & help sections), OnboardingSheet.qml, and ui.onboarding tests."
     },
     {
@@ -1991,10 +1991,10 @@
       "depends_on": [
         "145"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added docs/user/README.md (install, quick start, formats, controls, privacy, uninstall, troubleshooting decision tree) and tools/scripts/check-docs.{py,sh}."
     },
     {
       "id": "147",

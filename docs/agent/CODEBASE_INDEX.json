@@ -1,5 +1,5 @@
 {
-  "file_count": 624,
+  "file_count": 627,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -570,12 +570,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "865bc2cc92a41e50",
+      "blob": "0e1c4d6454018165",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798634516931572200,
+      "mtime_ns": 1798634651788364500,
       "purpose": "Config file states.json",
-      "size": 74750,
+      "size": 74900,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1526,6 +1526,16 @@
       "mtime_ns": 1798610767857011500,
       "purpose": "Remote, Media Key & Gamepad Input Mappings",
       "size": 1002,
+      "subsystem": "docs.user",
+      "symbols": []
+    },
+    "docs/user/README.md": {
+      "blob": "cff96e5c89971035",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798634643997170700,
+      "purpose": "Aurora Player User Manual (Slice 146)",
+      "size": 2962,
       "subsystem": "docs.user",
       "symbols": []
     },
@@ -8282,6 +8292,28 @@
         "contrast_ratio",
         "main"
       ]
+    },
+    "tools/scripts/check-docs.py": {
+      "blob": "b8f0dcb8aa6e8338",
+      "includes": [],
+      "kind": "script",
+      "mtime_ns": 1798634644163279200,
+      "purpose": "Verify internal markdown links in docs/user and docs/contributor (Slice 146).",
+      "size": 1253,
+      "subsystem": "tools.scripts",
+      "symbols": [
+        "main"
+      ]
+    },
+    "tools/scripts/check-docs.sh": {
+      "blob": "f2c6819539bd3413",
+      "includes": [],
+      "kind": "script",
+      "mtime_ns": 1798634644273603100,
+      "purpose": "Script file check-docs.sh",
+      "size": 155,
+      "subsystem": "tools.scripts",
+      "symbols": []
     },
     "tools/scripts/check-hardcoded-strings.py": {
       "blob": "87b38a7006027155",

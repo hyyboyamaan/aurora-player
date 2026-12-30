@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 176,
-    "pending": 2,
+    "done": 177,
+    "pending": 1,
     "in_progress": 0,
     "blocked": 1
   },
@@ -2373,10 +2373,10 @@
         "108",
         "131"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending (Addendum; insert after Slice 131)."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Updated docs/security/THREAT_MODEL.md; added AuroraUriHandler (opt-in disabled by default, forbidden in portable mode, strict aurora://open?url= allowlist using validateSafeUrl + inspectUrlDisplaySafety) and platform.uri_scheme tests."
     },
     {
       "id": "174",
@@ -2445,7 +2445,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "812a58f",
       "notes": "Added StreamQualitySelector (StreamVariant, Auto/Fixed/MaxResolution/MaxBitrate caps, rate-limited switch, hidden for local files) and playback.stream_quality tests."
     },
     {

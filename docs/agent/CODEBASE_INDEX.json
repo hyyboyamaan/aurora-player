@@ -1,5 +1,5 @@
 {
-  "file_count": 722,
+  "file_count": 725,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -202,12 +202,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "9620b303d7460a74",
+      "blob": "5e99b76ecd0745b5",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798636904445787700,
+      "mtime_ns": 1798636967874575300,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_plugins)",
-      "size": 25192,
+      "size": 25357,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -641,12 +641,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "daa27541a0a7aed1",
+      "blob": "2d26fed898da480e",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798636904479690200,
+      "mtime_ns": 1798636967929310000,
       "purpose": "Config file states.json",
-      "size": 79049,
+      "size": 79242,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1731,12 +1731,12 @@
       "symbols": []
     },
     "docs/security/THREAT_MODEL.md": {
-      "blob": "673a221469b83f5a",
+      "blob": "eb4af4d237272695",
       "includes": [],
       "kind": "docs",
-      "mtime_ns": 1798612372440075500,
+      "mtime_ns": 1798636961850805200,
       "purpose": "Aurora Player Threat Model (Slice 129)",
-      "size": 5297,
+      "size": 6062,
       "subsystem": "docs.security",
       "symbols": []
     },
@@ -4902,6 +4902,16 @@
       "subsystem": "platform",
       "symbols": []
     },
+    "src/platform/AuroraUriHandler.cpp": {
+      "blob": "3564eef6038dd702",
+      "includes": [],
+      "kind": "source",
+      "mtime_ns": 1798637011525307700,
+      "purpose": "C++ source in src/platform",
+      "size": 4775,
+      "subsystem": "platform",
+      "symbols": []
+    },
     "src/platform/CredentialStore.cpp": {
       "blob": "1a1c82501469227e",
       "includes": [
@@ -5119,6 +5129,19 @@
         "AndroidSurfaceMetrics",
         "AndroidSurfaceDecision",
         "AndroidSurfaceController"
+      ]
+    },
+    "src/platform/include/aurora/platform/AuroraUriHandler.hpp": {
+      "blob": "058dfdddd1a9cd71",
+      "includes": [],
+      "kind": "header",
+      "mtime_ns": 1798636976558106000,
+      "purpose": "Defines AuroraUriSettings, ParsedAuroraUri",
+      "size": 594,
+      "subsystem": "platform",
+      "symbols": [
+        "AuroraUriSettings",
+        "ParsedAuroraUri"
       ]
     },
     "src/platform/include/aurora/platform/CredentialStore.hpp": {
@@ -7937,6 +7960,19 @@
         "FakePowerInhibitor",
         "Slice 083: inhibits during active video playback and releases on every exit state",
         "Slice 083: ref-counting, destructor release, disable policy, and acquire failure"
+      ]
+    },
+    "tests/platform/test_uri_scheme.cpp": {
+      "blob": "1a0102be2913e2c6",
+      "includes": [],
+      "kind": "test",
+      "mtime_ns": 1798637011534160800,
+      "purpose": "Defines Slice 173: aurora:// registration is opt-in and forbidden in portable mode, Slice 173: parseAuroraOpenUri validates safe URLs and rejects hostile inputs",
+      "size": 2177,
+      "subsystem": "tests.platform",
+      "symbols": [
+        "Slice 173: aurora:// registration is opt-in and forbidden in portable mode",
+        "Slice 173: parseAuroraOpenUri validates safe URLs and rejects hostile inputs"
       ]
     },
     "tests/platform/test_win_paths.cpp": {

@@ -48,3 +48,10 @@ flowchart LR
   - **Critical / High:** Acknowledge within `48 hours`; patch or mitigation advisory within `7 days`.
   - **Medium / Low:** Acknowledge within `5 business days`; scheduled for next minor release.
 - **Backport Policy:** Security fixes for Critical/High issues are backported to the current supported release branch and shipped with updated dependency pins and regression tests.
+
+## 5. Custom URI Scheme (`aurora://`, Slice 173)
+
+- **Trust Boundary:** External OS/browser launches invoking `aurora://<action>` are treated as **untrusted input**.
+- **Opt-in & Portable Isolation:** Registration is **disabled by default** (`enabled = false`) and **forbidden in portable mode** (`PortableModeResolver::allowsSystemRegistrations() == false`).
+- **Strict Allowlist:** Only `aurora://open?url=<percent-encoded-url>` is accepted with no additional query parameters.
+- **Validation & Redaction:** Decoded target URLs must pass `aurora::domain::security::validateSafeUrl` (`http`/`https` only, no `file://`, no local filesystem paths, no `user:pass@` userinfo) and `inspectUrlDisplaySafety` for IDN/homograph risk surfacing. Raw URLs are never logged.

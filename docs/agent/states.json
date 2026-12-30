@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 138,
-    "pending": 41,
+    "done": 139,
+    "pending": 40,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1882,7 +1882,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "c309e1b",
       "notes": "Recorded playback baseline (191.21 ms playback_seek_and_open) and evidence-based libmpv tuning policy in docs/perf/PLAYBACK_PROFILE.md; verified playback.mpv_integration, app.seek, and app.playback_transport."
     },
     {
@@ -1894,10 +1894,10 @@
         "091",
         "138"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added PlatformMemoryBudgets, MemoryBudgetManager (onTrimMemory), BoundedLruByteCache, and docs/perf/BUDGETS.md (domain.memory_budget 20k-step session passed)."
     },
     {
       "id": "140",

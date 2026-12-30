@@ -1,5 +1,5 @@
 {
-  "file_count": 595,
+  "file_count": 599,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -132,12 +132,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "917f38aa82d0b910",
+      "blob": "2175af3895754608",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798612794468075500,
+      "mtime_ns": 1798613054760435200,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_plugins)",
-      "size": 21257,
+      "size": 21423,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -155,6 +155,7 @@
         "domain.logger",
         "domain.logging_redaction",
         "domain.input_validation",
+        "domain.memory_budget",
         "security.fuzz_smoke",
         "domain.media_item",
         "domain.playback_models",
@@ -163,8 +164,7 @@
         "domain.settings_model",
         "domain.state_machine",
         "playback.interface",
-        "playback.chapters",
-        "playback.abloop"
+        "playback.chapters"
       ]
     },
     "CMakePresets.json": {
@@ -570,12 +570,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "7989c0b3825c0bf3",
+      "blob": "c49ac10090ac0306",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798613019343978400,
+      "mtime_ns": 1798613054825239100,
       "purpose": "Config file states.json",
-      "size": 73571,
+      "size": 73723,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1167,6 +1167,16 @@
       "purpose": "Architecture Decision Records (ADRs)",
       "size": 1691,
       "subsystem": "docs.decisions",
+      "symbols": []
+    },
+    "docs/perf/BUDGETS.md": {
+      "blob": "177205f9a6e5aeee",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798613047669770800,
+      "purpose": "Memory and Cache Budgets (Slice 139)",
+      "size": 1079,
+      "subsystem": "docs.perf",
       "symbols": []
     },
     "docs/perf/PLAYBACK_PROFILE.md": {
@@ -3138,6 +3148,25 @@
         "MediaMetadata"
       ]
     },
+    "src/domain/include/aurora/domain/perf/MemoryBudgets.hpp": {
+      "blob": "34a8e381fa4b477f",
+      "includes": [],
+      "kind": "header",
+      "mtime_ns": 1798613061322515900,
+      "purpose": "Defines MemoryProfile, TrimLevel, PlatformMemoryBudgets, CacheBudgetSnapshot...",
+      "size": 4464,
+      "subsystem": "domain",
+      "symbols": [
+        "MemoryProfile",
+        "TrimLevel",
+        "PlatformMemoryBudgets",
+        "CacheBudgetSnapshot",
+        "MemoryBudgetManager",
+        "Entry",
+        "BoundedLruByteCache",
+        "Node"
+      ]
+    },
     "src/domain/include/aurora/domain/playback/AbLoopModel.hpp": {
       "blob": "90a6ea0b6c31cf39",
       "includes": [
@@ -3560,6 +3589,18 @@
       "purpose": "C++ source in src/domain/media",
       "size": 1537,
       "subsystem": "domain.media",
+      "symbols": []
+    },
+    "src/domain/perf/MemoryBudgets.cpp": {
+      "blob": "b7e9a4c09fceceed",
+      "includes": [
+        "aurora/domain/perf/MemoryBudgets.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798613061332027200,
+      "purpose": "C++ source in src/domain/perf",
+      "size": 2663,
+      "subsystem": "domain.perf",
       "symbols": []
     },
     "src/domain/playback/AbLoopModel.cpp": {
@@ -6398,6 +6439,20 @@
         "MediaLocator enforces tagged union and rejects invalid inputs",
         "MediaItem enforces invariants and value equality",
         "MediaMetadata supports empty, Unicode UTF-8, and very long strings"
+      ]
+    },
+    "tests/domain/test_memory_budget.cpp": {
+      "blob": "3ad1c20e7172ada6",
+      "includes": [
+        "aurora/domain/perf/MemoryBudgets.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798613061341251600,
+      "purpose": "Defines Slice 139: Cache budgets, LRU eviction, trim signals, and 8h simulated session",
+      "size": 1997,
+      "subsystem": "tests.domain",
+      "symbols": [
+        "Slice 139: Cache budgets, LRU eviction, trim signals, and 8h simulated session"
       ]
     },
     "tests/domain/test_playback_models.cpp": {

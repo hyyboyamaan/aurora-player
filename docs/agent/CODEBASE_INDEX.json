@@ -1,5 +1,5 @@
 {
-  "file_count": 603,
+  "file_count": 606,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -132,12 +132,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "a5229379a7f249ad",
+      "blob": "f12959ee7cccdb18",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798613110545722400,
+      "mtime_ns": 1798613166725653000,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_plugins)",
-      "size": 21585,
+      "size": 21715,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -157,14 +157,14 @@
         "domain.input_validation",
         "domain.memory_budget",
         "security.fuzz_smoke",
+        "reliability.soak_smoke",
         "domain.media_item",
         "domain.playback_models",
         "domain.playlist",
         "domain.queue",
         "domain.settings_model",
         "domain.state_machine",
-        "playback.interface",
-        "playback.chapters"
+        "playback.interface"
       ]
     },
     "CMakePresets.json": {
@@ -570,12 +570,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "e59b15613f4babf7",
+      "blob": "aa2e0456b591ab9b",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798613110624658500,
+      "mtime_ns": 1798613166825550700,
       "purpose": "Config file states.json",
-      "size": 73883,
+      "size": 74024,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1376,6 +1376,16 @@
       "mtime_ns": 1798612720031293200,
       "purpose": "Sanitizer Builds, Suppressions, and CI Policy (Slice 133)",
       "size": 1528,
+      "subsystem": "docs.qa",
+      "symbols": []
+    },
+    "docs/qa/SOAK.md": {
+      "blob": "a422e7345da82188",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798613160200468500,
+      "purpose": "Soak & Long-Running Reliability Testing (Slice 141)",
+      "size": 668,
       "subsystem": "docs.qa",
       "symbols": []
     },
@@ -7313,6 +7323,25 @@
         "Slice 119: Plugin manifest parsing and validation"
       ]
     },
+    "tests/reliability/test_soak_runner.cpp": {
+      "blob": "bc22bcfe37d33138",
+      "includes": [
+        "aurora/app/AppActivityPolicy.hpp",
+        "aurora/domain/media/MediaItem.hpp",
+        "aurora/domain/media/MediaLocator.hpp",
+        "aurora/domain/perf/MemoryBudgets.hpp",
+        "aurora/domain/playback/PlaybackStateMachine.hpp",
+        "aurora/domain/queue/PlaybackQueue.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798613263933790500,
+      "purpose": "Defines Slice 141: Seeded soak runner executes randomized action sequences cleanly",
+      "size": 3027,
+      "subsystem": "tests.reliability",
+      "symbols": [
+        "Slice 141: Seeded soak runner executes randomized action sequences cleanly"
+      ]
+    },
     "tests/ui/CMakeLists.txt": {
       "blob": "83fdf3d4fab757a4",
       "includes": [],
@@ -8293,6 +8322,16 @@
       "mtime_ns": 1798131592515858900,
       "purpose": "path = Path(sys.argv[1])",
       "size": 300,
+      "subsystem": "tools.scripts",
+      "symbols": []
+    },
+    "tools/scripts/soak.sh": {
+      "blob": "e1e880dca61126a7",
+      "includes": [],
+      "kind": "script",
+      "mtime_ns": 1798613160111914100,
+      "purpose": "Script file soak.sh",
+      "size": 521,
       "subsystem": "tools.scripts",
       "symbols": []
     },

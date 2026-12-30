@@ -277,6 +277,7 @@ if(AURORA_BUILD_TESTS)
         tests/domain/test_input_validation.cpp
         tests/domain/test_memory_budget.cpp
         tests/fuzz/fuzz_targets.cpp
+        tests/reliability/test_soak_runner.cpp
         tests/domain/test_media_item.cpp
         tests/domain/test_playback_models.cpp
         tests/domain/test_playlist.cpp
@@ -393,6 +394,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME domain.input_validation COMMAND aurora_core_tests "[input_validation]")
     add_test(NAME domain.memory_budget COMMAND aurora_core_tests "[memory_budget]")
     add_test(NAME security.fuzz_smoke COMMAND aurora_core_tests "[fuzz_smoke]")
+    add_test(NAME reliability.soak_smoke COMMAND aurora_core_tests "[soak_smoke]")
     add_test(NAME domain.media_item COMMAND aurora_core_tests "[media_item]")
     add_test(NAME domain.playback_models COMMAND aurora_core_tests "[playback_models]")
     add_test(NAME domain.playlist COMMAND aurora_core_tests "[playlist]")

@@ -191,6 +191,7 @@ add_library(aurora_app_core STATIC
     src/app/SleepTimer.cpp
     src/app/SeekPreviewModel.cpp
     src/app/playback/AudioOnlyController.cpp
+    src/app/playback/FrameExporter.cpp
     src/app/composition/AppComposition.cpp
     src/app/concurrency/ManualDispatcher.cpp
     src/app/playback/ActionRegistry.cpp
@@ -399,6 +400,7 @@ if(AURORA_BUILD_TESTS)
         tests/playback/test_audio_only.cpp
         tests/playback/test_geometry.cpp
         tests/playback/test_render_profiles.cpp
+        tests/playback/test_frame_export.cpp
     )
     target_include_directories(aurora_core_tests
         PRIVATE
@@ -524,6 +526,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME playback.audio_only COMMAND aurora_core_tests "[audio_only]")
     add_test(NAME playback.geometry COMMAND aurora_core_tests "[geometry]")
     add_test(NAME playback.render_profiles COMMAND aurora_core_tests "[render_profiles]")
+    add_test(NAME playback.frame_export COMMAND aurora_core_tests "[frame_export]")
 
     find_package(Python3 COMPONENTS Interpreter QUIET)
     if(Python3_Interpreter_FOUND)

@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 174,
-    "pending": 4,
+    "done": 175,
+    "pending": 3,
     "in_progress": 0,
     "blocked": 1
   },
@@ -2270,10 +2270,10 @@
         "043",
         "107"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending (Addendum; insert after Slice 107)."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added IFrameExporter, FrameExportRequest validation, sanitizeExportTitle (rejects traversal and Windows reserved names), buildExportFileName, and playback.frame_export tests. Android SAF/MediaStore documented as BLOCKED."
     },
     {
       "id": "167",
@@ -2431,7 +2431,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "f906c4d",
       "notes": "Added RenderQualityProfile (Fast/Balanced/Quality, verified mpv 0.42 options, RenderCapabilities gating), docs/perf/RENDER_PROFILES.md, and playback.render_profiles tests."
     },
     {

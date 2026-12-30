@@ -1,5 +1,5 @@
 {
-  "file_count": 716,
+  "file_count": 719,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -202,12 +202,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "aba074ef699ffad5",
+      "blob": "a641e41a5cc21015",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798636801693289500,
+      "mtime_ns": 1798636853324019800,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_plugins)",
-      "size": 24842,
+      "size": 25010,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -641,12 +641,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "07c1e3689eb2b5ae",
+      "blob": "3c1eb168d9b6c8e1",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798636801722023100,
+      "mtime_ns": 1798636853362744100,
       "purpose": "Config file states.json",
-      "size": 78746,
+      "size": 78925,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -2661,6 +2661,16 @@
       "subsystem": "app.playback",
       "symbols": []
     },
+    "src/app/playback/FrameExporter.cpp": {
+      "blob": "8ee454b1486288d6",
+      "includes": [],
+      "kind": "source",
+      "mtime_ns": 1798636858949756400,
+      "purpose": "C++ source in src/app/playback",
+      "size": 3954,
+      "subsystem": "app.playback",
+      "symbols": []
+    },
     "src/app/playback/M3uPlaylistCodec.cpp": {
       "blob": "9851f2131be26dc1",
       "includes": [
@@ -2858,6 +2868,22 @@
         "RecoveryEscalation",
         "EngineSupervisor",
         "LocalCrashReporter"
+      ]
+    },
+    "src/app/playback/include/aurora/app/playback/FrameExporter.hpp": {
+      "blob": "4f9b0fc3b33efc82",
+      "includes": [],
+      "kind": "header",
+      "mtime_ns": 1798636858935052200,
+      "purpose": "Defines FrameExportFormat, FrameExportMode, FrameExportRequest, FrameExportResult...",
+      "size": 1705,
+      "subsystem": "app.playback",
+      "symbols": [
+        "FrameExportFormat",
+        "FrameExportMode",
+        "FrameExportRequest",
+        "FrameExportResult",
+        "IFrameExporter"
       ]
     },
     "src/app/playback/include/aurora/app/playback/M3uPlaylistCodec.hpp": {
@@ -8078,6 +8104,20 @@
       "subsystem": "tests.playback",
       "symbols": [
         "Slice 099: EqualizerModel bounds, presets, clipping safeguard, and filter generation"
+      ]
+    },
+    "tests/playback/test_frame_export.cpp": {
+      "blob": "20fe41da108a01ec",
+      "includes": [],
+      "kind": "test",
+      "mtime_ns": 1798636858957318200,
+      "purpose": "Defines FakeFrameExporter, Slice 166: Filename sanitization rejects traversal and Windows reserved names, Slice 166: FrameExportRequest validation and FakeFrameExporter",
+      "size": 3962,
+      "subsystem": "tests.playback",
+      "symbols": [
+        "FakeFrameExporter",
+        "Slice 166: Filename sanitization rejects traversal and Windows reserved names",
+        "Slice 166: FrameExportRequest validation and FakeFrameExporter"
       ]
     },
     "tests/playback/test_geometry.cpp": {

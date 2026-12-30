@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 134,
-    "pending": 45,
+    "done": 135,
+    "pending": 44,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1827,7 +1827,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "74aebca",
       "notes": "Audited existing warnings-as-errors/clang-tidy/qmllint/boundary/pin CI checks; added tools/scripts/check-secrets-spdx.py, tools/scripts/check-all.sh, and docs/contributor/STATIC_ANALYSIS.md."
     },
     {
@@ -1839,10 +1839,10 @@
         "031",
         "092"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added EngineSupervisor (hang watchdog, bounded per-item/session retries, position restore, escalation) and atomic redacted LocalCrashReporter (app.fault_injection passed)."
     },
     {
       "id": "136",

@@ -1,5 +1,5 @@
 {
-  "file_count": 587,
+  "file_count": 590,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -132,12 +132,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "d9a9899a81b1adc6",
+      "blob": "917f38aa82d0b910",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798612654470022200,
+      "mtime_ns": 1798612794468075500,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_plugins)",
-      "size": 21087,
+      "size": 21257,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -570,12 +570,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "db0ff9a1caac062b",
+      "blob": "720532e097a40a14",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798612755700456600,
+      "mtime_ns": 1798612794531255700,
       "purpose": "Config file states.json",
-      "size": 72900,
+      "size": 73065,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -2006,6 +2006,20 @@
       "subsystem": "app.playback",
       "symbols": []
     },
+    "src/app/playback/EngineSupervisor.cpp": {
+      "blob": "ea6831eacb109448",
+      "includes": [
+        "aurora/app/playback/EngineSupervisor.hpp",
+        "aurora/domain/errors/Error.hpp",
+        "aurora/domain/errors/Redaction.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798612800848497500,
+      "purpose": "C++ source in src/app/playback",
+      "size": 5052,
+      "subsystem": "app.playback",
+      "symbols": []
+    },
     "src/app/playback/M3uPlaylistCodec.cpp": {
       "blob": "9851f2131be26dc1",
       "includes": [
@@ -2172,6 +2186,24 @@
       "symbols": [
         "DropLimits",
         "DropBatchResult"
+      ]
+    },
+    "src/app/playback/include/aurora/app/playback/EngineSupervisor.hpp": {
+      "blob": "bfd9102a8a0a2319",
+      "includes": [
+        "aurora/domain/errors/Result.hpp"
+      ],
+      "kind": "header",
+      "mtime_ns": 1798612800835334800,
+      "purpose": "Defines EngineSupervisorConfig, EngineHealthStatus, RecoveryEscalation, EngineSupervisor...",
+      "size": 2585,
+      "subsystem": "app.playback",
+      "symbols": [
+        "EngineSupervisorConfig",
+        "EngineHealthStatus",
+        "RecoveryEscalation",
+        "EngineSupervisor",
+        "LocalCrashReporter"
       ]
     },
     "src/app/playback/include/aurora/app/playback/M3uPlaylistCodec.hpp": {
@@ -5797,6 +5829,20 @@
         "addExternalSubtitle validates size cap, extension, readability, and preserves selection ",
         "Sibling-file auto-discovery is off by default and obeys policy caps",
         "In-flight addExternalSubtitle discards stale result on stop or reopen"
+      ]
+    },
+    "tests/app/test_fault_injection.cpp": {
+      "blob": "16881076972eeca2",
+      "includes": [
+        "aurora/app/playback/EngineSupervisor.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798612800860032000,
+      "purpose": "Defines Slice 135: Engine supervision, fault injection, and crash-safe local reporting",
+      "size": 3161,
+      "subsystem": "tests.app",
+      "symbols": [
+        "Slice 135: Engine supervision, fault injection, and crash-safe local reporting"
       ]
     },
     "tests/app/test_input_mapping.cpp": {

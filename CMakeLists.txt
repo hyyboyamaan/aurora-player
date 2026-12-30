@@ -181,6 +181,7 @@ add_library(aurora_app_core STATIC
     src/app/playback/AudioControlsModel.cpp
     src/app/playback/AudioDeviceManager.cpp
     src/app/playback/DropProcessor.cpp
+    src/app/playback/EngineSupervisor.cpp
     src/app/playback/MediaFileFilters.cpp
     src/app/playback/M3uPlaylistCodec.cpp
     src/app/playback/PlaybackService.cpp
@@ -315,6 +316,7 @@ if(AURORA_BUILD_TESTS)
         tests/app/test_tracks.cpp
         tests/app/test_subtitle_provider.cpp
         tests/app/test_input_mapping.cpp
+        tests/app/test_fault_injection.cpp
         src/platform/AndroidAudioFocus.cpp
         src/platform/AndroidIntentSanitizer.cpp
         src/platform/AndroidLifecycle.cpp
@@ -429,6 +431,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME app.tracks COMMAND aurora_core_tests "[tracks]")
     add_test(NAME app.subtitle_provider COMMAND aurora_core_tests "[subtitle_provider]")
     add_test(NAME app.input_mapping COMMAND aurora_core_tests "[input_mapping]")
+    add_test(NAME app.fault_injection COMMAND aurora_core_tests "[fault_injection]")
     add_test(NAME platform.android_lifecycle COMMAND aurora_core_tests "[android_lifecycle]")
     add_test(NAME platform.android_intents COMMAND aurora_core_tests "[android_intents]")
     add_test(NAME platform.android_saf COMMAND aurora_core_tests "[android_saf]")

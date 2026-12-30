@@ -1,5 +1,5 @@
 {
-  "file_count": 633,
+  "file_count": 635,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -218,12 +218,12 @@
       "symbols": []
     },
     "THIRD_PARTY_NOTICES.md": {
-      "blob": "133efd0a6e4b3144",
+      "blob": "22cd10340fc7e0b9",
       "includes": [],
       "kind": "docs",
-      "mtime_ns": 1796450158614918400,
+      "mtime_ns": 1798634812124985400,
       "purpose": "Third-Party Notices",
-      "size": 407,
+      "size": 754,
       "subsystem": "root",
       "symbols": []
     },
@@ -571,12 +571,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "1f85e442b97480d6",
+      "blob": "78a21238e33c78c4",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798634785727586300,
+      "mtime_ns": 1798634810359671600,
       "purpose": "Config file states.json",
-      "size": 75303,
+      "size": 75439,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -8236,6 +8236,28 @@
       "symbols": [
         "main"
       ]
+    },
+    "tools/license-audit/generate-sbom.py": {
+      "blob": "6746a2943738bce7",
+      "includes": [],
+      "kind": "script",
+      "mtime_ns": 1798634803803568400,
+      "purpose": "Generate CycloneDX SBOM and THIRD_PARTY_NOTICES.md from pinned inventory (Slice 150).",
+      "size": 2404,
+      "subsystem": "tools.license-audit",
+      "symbols": [
+        "main"
+      ]
+    },
+    "tools/license-audit/verify-artifacts.sh": {
+      "blob": "d34ac296b0a3d678",
+      "includes": [],
+      "kind": "script",
+      "mtime_ns": 1798634803885034100,
+      "purpose": "Script file verify-artifacts.sh",
+      "size": 379,
+      "subsystem": "tools.license-audit",
+      "symbols": []
     },
     "tools/sanitizers/lsan.supp": {
       "blob": "5c3136749f550078",

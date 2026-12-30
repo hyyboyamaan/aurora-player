@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 149,
-    "pending": 30,
+    "done": 150,
+    "pending": 29,
     "in_progress": 0,
     "blocked": 0
   },
@@ -2034,7 +2034,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "1fcc6c1",
       "notes": "Completed Round 2 accessibility audit (docs/qa/A11Y_AUDIT_2.md) and published docs/user/ACCESSIBILITY.md; verified ui.a11y."
     },
     {
@@ -2046,10 +2046,10 @@
         "142",
         "128"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added tools/license-audit/{generate-sbom.py,verify-artifacts.sh} and THIRD_PARTY_NOTICES.md (CycloneDX 1.5 SBOM + supply-chain gate verified)."
     },
     {
       "id": "151",

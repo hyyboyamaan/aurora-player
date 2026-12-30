@@ -1,5 +1,5 @@
 {
-  "file_count": 678,
+  "file_count": 682,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -202,12 +202,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "240325d7ae5ae02c",
+      "blob": "7887a606c1768a43",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798635930605451200,
+      "mtime_ns": 1798636008718306500,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_plugins)",
-      "size": 23225,
+      "size": 23400,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -641,12 +641,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "7065afbbfa50e1fc",
+      "blob": "6143aedc75431d9d",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798635938013020100,
+      "mtime_ns": 1798636008838392200,
       "purpose": "Config file states.json",
-      "size": 77493,
+      "size": 77651,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1437,6 +1437,16 @@
       "mtime_ns": 1798288944557166400,
       "purpose": "Manual Audio Device QA Matrix (Slice 081)",
       "size": 987,
+      "subsystem": "docs.qa",
+      "symbols": []
+    },
+    "docs/qa/AUDIO_PASSTHROUGH.md": {
+      "blob": "b141a07726f235e8",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798635992401126800,
+      "purpose": "Audio Passthrough Hardware Checklist (Slice 165)",
+      "size": 656,
       "subsystem": "docs.qa",
       "symbols": []
     },
@@ -3677,6 +3687,23 @@
         "AbLoopModel"
       ]
     },
+    "src/domain/include/aurora/domain/playback/AudioOutputConfig.hpp": {
+      "blob": "5eb0106df7bf4eb0",
+      "includes": [
+        "aurora/domain/errors/Result.hpp"
+      ],
+      "kind": "header",
+      "mtime_ns": 1798636010600912500,
+      "purpose": "Defines TargetChannelLayout, AudioOutputConfig, AudioConflictNotice, PassthroughAttemptResult",
+      "size": 1356,
+      "subsystem": "domain",
+      "symbols": [
+        "TargetChannelLayout",
+        "AudioOutputConfig",
+        "AudioConflictNotice",
+        "PassthroughAttemptResult"
+      ]
+    },
     "src/domain/include/aurora/domain/playback/AudioVisualizer.hpp": {
       "blob": "f1291ab9386e28e5",
       "includes": [],
@@ -4107,6 +4134,19 @@
       "mtime_ns": 1798608953875354600,
       "purpose": "C++ source in src/domain/playback",
       "size": 3252,
+      "subsystem": "domain.playback",
+      "symbols": []
+    },
+    "src/domain/playback/AudioOutputConfig.cpp": {
+      "blob": "a1ac369fd1c1ae58",
+      "includes": [
+        "aurora/domain/playback/AudioOutputConfig.hpp",
+        "aurora/domain/errors/Error.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798636010611756100,
+      "purpose": "C++ source in src/domain/playback",
+      "size": 3448,
       "subsystem": "domain.playback",
       "symbols": []
     },
@@ -7541,6 +7581,20 @@
       "symbols": [
         "Slice 098: AbLoopModel validates order, min length, duration clamping, and wrap",
         "Slice 098: ActionRegistry registers frame step (, .) and A-B loop (L)"
+      ]
+    },
+    "tests/playback/test_audio_output.cpp": {
+      "blob": "078027bbbbc4a71a",
+      "includes": [
+        "aurora/domain/playback/AudioOutputConfig.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798636010618735900,
+      "purpose": "Defines Slice 165: Audio downmix, passthrough conflicts, and PCM fallback",
+      "size": 1448,
+      "subsystem": "tests.playback",
+      "symbols": [
+        "Slice 165: Audio downmix, passthrough conflicts, and PCM fallback"
       ]
     },
     "tests/playback/test_chapters.cpp": {

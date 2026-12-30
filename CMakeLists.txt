@@ -126,6 +126,7 @@ add_library(aurora_core STATIC
     src/domain/media/MediaMetadata.cpp
     src/domain/playback/PlaybackPosition.cpp
     src/domain/playback/PlaybackStateMachine.cpp
+    src/domain/playback/AudioOutputConfig.cpp
     src/domain/playback/TrackInfo.cpp
     src/domain/playback/ChapterInfo.cpp
     src/domain/playback/AbLoopModel.cpp
@@ -295,6 +296,7 @@ if(AURORA_BUILD_TESTS)
         tests/playback/test_engine_interface.cpp
         tests/playback/test_chapters.cpp
         tests/playback/test_abloop.cpp
+        tests/playback/test_audio_output.cpp
         tests/playback/test_equalizer.cpp
         tests/playback/test_video_adjust.cpp
         tests/playback/test_visualization.cpp
@@ -419,6 +421,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME playback.interface COMMAND aurora_core_tests "[interface]")
     add_test(NAME playback.chapters COMMAND aurora_core_tests "[chapters]")
     add_test(NAME playback.abloop COMMAND aurora_core_tests "[abloop]")
+    add_test(NAME playback.audio_output COMMAND aurora_core_tests "[audio_output]")
     add_test(NAME playback.equalizer COMMAND aurora_core_tests "[equalizer]")
     add_test(NAME playback.video_adjust COMMAND aurora_core_tests "[video_adjust]")
     add_test(NAME playback.visualization COMMAND aurora_core_tests "[visualization]")

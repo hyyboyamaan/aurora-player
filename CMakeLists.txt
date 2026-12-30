@@ -84,6 +84,7 @@ add_library(aurora_catalog STATIC
     src/catalog/SqlitePlaylistStore.cpp
     src/catalog/DataPortability.cpp
     src/catalog/BookmarkService.cpp
+    src/catalog/NetworkLocations.cpp
 )
 target_include_directories(aurora_catalog
     PUBLIC
@@ -325,6 +326,7 @@ if(AURORA_BUILD_TESTS)
         tests/catalog/test_playlist_store.cpp
         tests/catalog/test_data_portability.cpp
         tests/catalog/test_bookmarks.cpp
+        tests/catalog/test_net_locations.cpp
     )
     target_include_directories(aurora_core_tests
         PRIVATE
@@ -416,6 +418,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME catalog.playlist_store COMMAND aurora_core_tests "[playlist_store]")
     add_test(NAME catalog.data_portability COMMAND aurora_core_tests "[data_portability]")
     add_test(NAME catalog.bookmarks COMMAND aurora_core_tests "[bookmarks]")
+    add_test(NAME catalog.net_locations COMMAND aurora_core_tests "[net_locations]")
 
     find_package(Python3 COMPONENTS Interpreter QUIET)
     if(Python3_Interpreter_FOUND)

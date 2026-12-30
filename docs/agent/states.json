@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 112,
-    "pending": 67,
+    "done": 113,
+    "pending": 66,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1543,10 +1543,10 @@
         "109",
         "088"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Published docs/security/NETWORK_LOCATIONS.md, ADR-0020, and NetworkLocationsManager (opt-in OFF by default, HTTPS+TOFU, ICredentialStore secrets, 5000-entry & traversal/symlink guards)."
     },
     {
       "id": "114",

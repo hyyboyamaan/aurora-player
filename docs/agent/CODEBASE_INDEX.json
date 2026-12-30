@@ -1,5 +1,5 @@
 {
-  "file_count": 534,
+  "file_count": 539,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -122,12 +122,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "7b31174d634f0af2",
+      "blob": "79ffad1bbd91350d",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798610542799737700,
+      "mtime_ns": 1798610609472515500,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_core)",
-      "size": 19103,
+      "size": 19270,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -560,12 +560,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "1248ebbfb273503d",
+      "blob": "a5b010949483e4ef",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798610563490175200,
+      "mtime_ns": 1798610625996675000,
       "purpose": "Config file states.json",
-      "size": 69306,
+      "size": 69492,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1069,6 +1069,16 @@
       "subsystem": "docs.decisions",
       "symbols": []
     },
+    "docs/decisions/0020-network-locations-approach.md": {
+      "blob": "776cfd85bd279ea3",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798610608452985300,
+      "purpose": "ADR-0020: Network Locations Implementation Approach (`Slice 113`)",
+      "size": 734,
+      "subsystem": "docs.decisions",
+      "symbols": []
+    },
     "docs/decisions/README.md": {
       "blob": "90f84104935bb215",
       "includes": [],
@@ -1266,6 +1276,16 @@
       "mtime_ns": 1798610287656831500,
       "purpose": "Credential Storage Threat Model (`Slice 109`)",
       "size": 1403,
+      "subsystem": "docs.security",
+      "symbols": []
+    },
+    "docs/security/NETWORK_LOCATIONS.md": {
+      "blob": "14a4743ea0bcda0f",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798610608347007400,
+      "purpose": "Network Locations Threat Model (`Slice 113`)",
+      "size": 1190,
       "subsystem": "docs.security",
       "symbols": []
     },
@@ -2309,6 +2329,19 @@
       "subsystem": "src.catalog",
       "symbols": []
     },
+    "src/catalog/NetworkLocations.cpp": {
+      "blob": "579437e84eb8b751",
+      "includes": [
+        "aurora/catalog/NetworkLocations.hpp",
+        "aurora/domain/errors/Error.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798610611362967700,
+      "purpose": "C++ source in src/catalog",
+      "size": 5140,
+      "subsystem": "src.catalog",
+      "symbols": []
+    },
     "src/catalog/SqliteCatalogRepositories.cpp": {
       "blob": "5aaa84961547f43e",
       "includes": [
@@ -2542,6 +2575,24 @@
         "IMetadataExtractor",
         "SafeMetadataExtractor",
         "CatalogMetadataSync"
+      ]
+    },
+    "src/catalog/include/aurora/catalog/NetworkLocations.hpp": {
+      "blob": "55d6a070ea710668",
+      "includes": [
+        "aurora/domain/errors/Result.hpp",
+        "aurora/domain/errors/SensitiveString.hpp"
+      ],
+      "kind": "header",
+      "mtime_ns": 1798610608647280400,
+      "purpose": "Defines NetworkLocationKind, NetworkLocation, NetworkDirectoryEntry, NetworkLocationsManager",
+      "size": 2444,
+      "subsystem": "src.catalog",
+      "symbols": [
+        "NetworkLocationKind",
+        "NetworkLocation",
+        "NetworkDirectoryEntry",
+        "NetworkLocationsManager"
       ]
     },
     "src/catalog/include/aurora/catalog/SqlitePlaylistStore.hpp": {
@@ -5595,6 +5646,21 @@
         "FakeProbeBackend",
         "Slice 086: normalizes Unicode, strips control chars, caps tags and cover art",
         "Slice 086: enforces probe timeout and records typed error without re-probing"
+      ]
+    },
+    "tests/catalog/test_net_locations.cpp": {
+      "blob": "2c76ca524f4e87d8",
+      "includes": [
+        "aurora/catalog/NetworkLocations.hpp",
+        "aurora/platform/CredentialStore.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798610611367433200,
+      "purpose": "Defines Slice 113: NetworkLocationsManager opt-in, TLS/TOFU, credentials, and traversal guards",
+      "size": 2444,
+      "subsystem": "tests.catalog",
+      "symbols": [
+        "Slice 113: NetworkLocationsManager opt-in, TLS/TOFU, credentials, and traversal guards"
       ]
     },
     "tests/catalog/test_playlist_store.cpp": {

@@ -1,5 +1,5 @@
 {
-  "file_count": 446,
+  "file_count": 449,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -98,7 +98,7 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "ac6d768d498fdb5d",
+      "blob": "df8d99987b4e7250",
       "includes": [],
       "kind": "build",
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_core)",
@@ -464,7 +464,7 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "9edb0c643c7d5812",
+      "blob": "0a6f2c767e8baa12",
       "includes": [],
       "kind": "config",
       "purpose": "Config file states.json",
@@ -1729,6 +1729,16 @@
       "subsystem": "src.catalog",
       "symbols": []
     },
+    "src/catalog/MetadataExtractor.cpp": {
+      "blob": "ce806655bdf84db2",
+      "includes": [
+        "aurora/catalog/MetadataExtractor.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/catalog",
+      "subsystem": "src.catalog",
+      "symbols": []
+    },
     "src/catalog/SqliteCatalogRepositories.cpp": {
       "blob": "5aaa84961547f43e",
       "includes": [
@@ -1774,6 +1784,27 @@
       "purpose": "C++ header in src/catalog/include/aurora/catalog",
       "subsystem": "src.catalog",
       "symbols": []
+    },
+    "src/catalog/include/aurora/catalog/MetadataExtractor.hpp": {
+      "blob": "a00960badfc92c55",
+      "includes": [
+        "aurora/catalog/CatalogRepositories.hpp",
+        "aurora/domain/errors/Result.hpp",
+        "aurora/domain/media/MediaLocator.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines MetadataExtractLimits, RawChapterProbe, RawProbeOutput, NormalizedMetadata...",
+      "subsystem": "src.catalog",
+      "symbols": [
+        "MetadataExtractLimits",
+        "RawChapterProbe",
+        "RawProbeOutput",
+        "NormalizedMetadata",
+        "IMetadataProbeBackend",
+        "IMetadataExtractor",
+        "SafeMetadataExtractor",
+        "CatalogMetadataSync"
+      ]
     },
     "src/domain/BuildInfo.cpp": {
       "blob": "814ebc9a46b9b709",
@@ -3891,6 +3922,23 @@
       "symbols": [
         "Slice 085: schema v1 CRUD, cascade delete, Unicode, and history minimization",
         "Slice 085: EXPLAIN QUERY PLAN uses indexes and 100k-row insert/query benchmark"
+      ]
+    },
+    "tests/catalog/test_metadata.cpp": {
+      "blob": "b1da15d2aade4c13",
+      "includes": [
+        "aurora/catalog/CatalogSchema.hpp",
+        "aurora/catalog/MetadataExtractor.hpp",
+        "aurora/persistence/MigrationRunner.hpp",
+        "aurora/persistence/SqliteDatabase.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines FakeProbeBackend, Slice 086: normalizes Unicode, strips control chars, caps tags and cover art, Slice 086: enforces probe timeout and records typed error without re-probing",
+      "subsystem": "tests.catalog",
+      "symbols": [
+        "FakeProbeBackend",
+        "Slice 086: normalizes Unicode, strips control chars, caps tags and cover art",
+        "Slice 086: enforces probe timeout and records typed error without re-probing"
       ]
     },
     "tests/domain/test_build_info.cpp": {

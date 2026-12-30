@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 85,
-    "pending": 94,
+    "done": 86,
+    "pending": 93,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1169,10 +1169,10 @@
         "085",
         "044"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending",
+      "notes": "Implemented IMetadataExtractor, SafeMetadataExtractor (UTF-8 & control-char sanitization, tag/string/chapter/cover-art caps, per-file async timeout), CatalogMetadataSync (typed extraction_error persistence to avoid re-probe loops), and catalog.metadata."
     },
     {
       "id": "087",

@@ -73,6 +73,7 @@ aurora_set_compiler_warnings(aurora_persistence)
 
 add_library(aurora_catalog STATIC
     src/catalog/CatalogSchema.cpp
+    src/catalog/MetadataExtractor.cpp
     src/catalog/SqliteCatalogRepositories.cpp
 )
 target_include_directories(aurora_catalog
@@ -275,6 +276,7 @@ if(AURORA_BUILD_TESTS)
         tests/app/test_audio_devices.cpp
         tests/persistence/test_sqlite.cpp
         tests/catalog/test_catalog_repo.cpp
+        tests/catalog/test_metadata.cpp
     )
     target_include_directories(aurora_core_tests
         PRIVATE
@@ -340,6 +342,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME platform.power_inhibit COMMAND aurora_core_tests "[power_inhibit]")
     add_test(NAME persistence.sqlite COMMAND aurora_core_tests "[sqlite]")
     add_test(NAME catalog.catalog_repo COMMAND aurora_core_tests "[catalog_repo]")
+    add_test(NAME catalog.metadata COMMAND aurora_core_tests "[metadata]")
 
     find_package(Python3 COMPONENTS Interpreter QUIET)
     if(Python3_Interpreter_FOUND)

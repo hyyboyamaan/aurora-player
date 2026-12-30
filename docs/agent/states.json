@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 116,
-    "pending": 63,
+    "done": 117,
+    "pending": 62,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1596,10 +1596,10 @@
         "116",
         "046"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Implemented TvLayoutProfile (5% overscan-safe margins, 10-foot scale), TvFocusNavigator (D-pad traversal, per-screen focus memory, no focus traps), TvPlayerShell.qml (Theme tokens only), and docs/qa/TV_FOCUS_MATRIX.md."
     },
     {
       "id": "118",

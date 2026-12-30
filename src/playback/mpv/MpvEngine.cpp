@@ -845,7 +845,7 @@ Result<void> MpvEngine::frameStepForward() {
     if (auto ready = impl_->checkReadyLocked(); ready.isErr()) {
         return ready;
     }
-    if (!impl_->capabilities.has(domain::playback::PlaybackCapability::FrameStep)) {
+    if (!impl_->derivedCapabilities.has(domain::playback::PlaybackCapability::FrameStep)) {
         return Result<void>::err(makeError(ErrorCode::InternalInvalidState,
                                            "error.playback.unsupported", "Frame step unsupported",
                                            false));
@@ -863,7 +863,7 @@ Result<void> MpvEngine::frameStepBackward() {
     if (auto ready = impl_->checkReadyLocked(); ready.isErr()) {
         return ready;
     }
-    if (!impl_->capabilities.has(domain::playback::PlaybackCapability::FrameStep)) {
+    if (!impl_->derivedCapabilities.has(domain::playback::PlaybackCapability::FrameStep)) {
         return Result<void>::err(makeError(ErrorCode::InternalInvalidState,
                                            "error.playback.unsupported", "Frame step unsupported",
                                            false));

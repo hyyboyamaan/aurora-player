@@ -1,5 +1,5 @@
 {
-  "file_count": 547,
+  "file_count": 552,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -122,12 +122,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "5ffcf8c6dd2635f7",
+      "blob": "fd4b13ef4f1d71f7",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798610768194373800,
+      "mtime_ns": 1798610890803274300,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_core)",
-      "size": 19572,
+      "size": 19718,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -323,12 +323,12 @@
       ]
     },
     "apps/desktop/CMakeLists.txt": {
-      "blob": "c865f300dbb56e08",
+      "blob": "d5d60a4c6e5dd477",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798607259042059700,
+      "mtime_ns": 1798610890603206600,
       "purpose": "CMake build definitions (aurora_desktop, ui.shell_smoke, aurora_viewmodel_tests, ui.viewmodel)",
-      "size": 14401,
+      "size": 14593,
       "subsystem": "apps.desktop",
       "symbols": [
         "aurora_desktop",
@@ -486,12 +486,12 @@
       "symbols": []
     },
     "docs/agent/CONTEXT.md": {
-      "blob": "7ff9903011f3e603",
+      "blob": "26df9a83f45a1322",
       "includes": [],
       "kind": "docs",
-      "mtime_ns": 1798609752420419600,
+      "mtime_ns": 1798610903464321000,
       "purpose": "CONTEXT.md \u2014 Permanent Project Knowledge & Architectural Context",
-      "size": 18668,
+      "size": 18734,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -516,12 +516,12 @@
       "symbols": []
     },
     "docs/agent/HANDOFF.md": {
-      "blob": "1452b33e57593130",
+      "blob": "7655e38248b3ef63",
       "includes": [],
       "kind": "docs",
-      "mtime_ns": 1798609751712475600,
+      "mtime_ns": 1798610903173518300,
       "purpose": "HANDOFF.md \u2014 Current Operational State & Continuity",
-      "size": 3727,
+      "size": 3561,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -560,12 +560,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "d0b17f2860ac1650",
+      "blob": "f17607d0a67b5eda",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798610791561183100,
+      "mtime_ns": 1798610903063104700,
       "purpose": "Config file states.json",
-      "size": 70087,
+      "size": 70306,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1266,6 +1266,16 @@
       "mtime_ns": 1798609588211796700,
       "purpose": "Subtitle Styling & Placement QA (`Slice 106`)",
       "size": 1331,
+      "subsystem": "docs.qa",
+      "symbols": []
+    },
+    "docs/qa/TV_FOCUS_MATRIX.md": {
+      "blob": "179787a58b96aba8",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798610890190195700,
+      "purpose": "Large-Screen / 10-Foot UI Test Matrix (`Slice 117`)",
+      "size": 718,
       "subsystem": "docs.qa",
       "symbols": []
     },
@@ -3203,6 +3213,22 @@
         "TrackInfo"
       ]
     },
+    "src/domain/include/aurora/domain/playback/TvFocusModel.hpp": {
+      "blob": "18480556f073972f",
+      "includes": [],
+      "kind": "header",
+      "mtime_ns": 1798610905051060500,
+      "purpose": "Defines DpadDirection, OverscanMargins, TvLayoutProfile, TvFocusNavigator...",
+      "size": 1871,
+      "subsystem": "domain",
+      "symbols": [
+        "DpadDirection",
+        "OverscanMargins",
+        "TvLayoutProfile",
+        "TvFocusNavigator",
+        "ScreenState"
+      ]
+    },
     "src/domain/include/aurora/domain/playback/VideoAdjustModel.hpp": {
       "blob": "638473d5955b0913",
       "includes": [],
@@ -3512,6 +3538,18 @@
       "mtime_ns": 1796528085456015400,
       "purpose": "C++ source in src/domain/playback",
       "size": 3952,
+      "subsystem": "domain.playback",
+      "symbols": []
+    },
+    "src/domain/playback/TvFocusModel.cpp": {
+      "blob": "e785278959474f96",
+      "includes": [
+        "aurora/domain/playback/TvFocusModel.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798610889741065200,
+      "purpose": "C++ source in src/domain/playback",
+      "size": 2987,
       "subsystem": "domain.playback",
       "symbols": []
     },
@@ -4178,15 +4216,15 @@
       ]
     },
     "src/playback/mpv/MpvEngine.cpp": {
-      "blob": "72e389a8ae69f6ea",
+      "blob": "78f55cb09e527343",
       "includes": [
         "aurora/playback/mpv/MpvEngine.hpp",
         "aurora/domain/logging/LogSinks.hpp"
       ],
       "kind": "source",
-      "mtime_ns": 1798609030799202300,
+      "mtime_ns": 1798610949041745200,
       "purpose": "Defines LibMpvPropertyBackend, MpvEngine, ListenerState",
-      "size": 44410,
+      "size": 44424,
       "subsystem": "playback.mpv",
       "symbols": [
         "LibMpvPropertyBackend",
@@ -4812,6 +4850,22 @@
       "symbols": [
         "viewModel",
         "sections"
+      ]
+    },
+    "src/ui/qml/TvPlayerShell.qml": {
+      "blob": "50c4938d66fbe498",
+      "includes": [],
+      "kind": "qml",
+      "mtime_ns": 1798611444876675600,
+      "purpose": "QML component TvPlayerShell (currentIndex, largeScreenMode, overscanHorizontalPx, overscanVerticalPx)",
+      "size": 2268,
+      "subsystem": "ui.qml",
+      "symbols": [
+        "currentIndex",
+        "largeScreenMode",
+        "overscanHorizontalPx",
+        "overscanVerticalPx",
+        "actionTriggered"
       ]
     },
     "src/ui/qml/assets/icons/check.svg": {
@@ -7185,6 +7239,20 @@
         "MockPlaybackService",
         "ScreenHarness",
         "TransportUiTest"
+      ]
+    },
+    "tests/ui/test_tv_focus.cpp": {
+      "blob": "097856465c9b591a",
+      "includes": [
+        "aurora/domain/playback/TvFocusModel.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798610890385407400,
+      "purpose": "Defines Slice 117: TvLayoutProfile overscan margins and D-pad focus navigation",
+      "size": 1532,
+      "subsystem": "tests.ui",
+      "symbols": [
+        "Slice 117: TvLayoutProfile overscan margins and D-pad focus navigation"
       ]
     },
     "tests/ui/test_viewmodel.cpp": {

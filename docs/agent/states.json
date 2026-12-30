@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 115,
-    "pending": 64,
+    "done": 116,
+    "pending": 63,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1582,10 +1582,10 @@
       "depends_on": [
         "052"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Implemented RemoteInputMapper (media keys, HID consumer, IR remote, gamepad defaults, profiles, keyboard conflict detection, debouncing, repeatable-action rules, session diagnostics, JSON persistence) and docs/user/INPUT.md."
     },
     {
       "id": "117",

@@ -1,5 +1,5 @@
 {
-  "file_count": 543,
+  "file_count": 547,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -122,12 +122,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "1d6429d10462b7ac",
+      "blob": "5ffcf8c6dd2635f7",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798610677466388000,
+      "mtime_ns": 1798610768194373800,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_core)",
-      "size": 19407,
+      "size": 19572,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -560,12 +560,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "998827b80185a26a",
+      "blob": "d0b17f2860ac1650",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798610732472624700,
+      "mtime_ns": 1798610791561183100,
       "purpose": "Config file states.json",
-      "size": 69862,
+      "size": 70087,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1329,6 +1329,16 @@
       "subsystem": "docs.user",
       "symbols": []
     },
+    "docs/user/INPUT.md": {
+      "blob": "0567d6c2a24ebbcc",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798610767857011500,
+      "purpose": "Remote, Media Key & Gamepad Input Mappings",
+      "size": 1002,
+      "subsystem": "docs.user",
+      "symbols": []
+    },
     "docs/user/SHORTCUTS.md": {
       "blob": "28e38fdcf82e81fd",
       "includes": [],
@@ -1897,6 +1907,19 @@
         "EngineCallScope"
       ]
     },
+    "src/app/playback/RemoteInputMapper.cpp": {
+      "blob": "8e24eb9374e42c2b",
+      "includes": [
+        "aurora/app/playback/RemoteInputMapper.hpp",
+        "aurora/domain/errors/Error.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798610791457873300,
+      "purpose": "C++ source in src/app/playback",
+      "size": 8379,
+      "subsystem": "app.playback",
+      "symbols": []
+    },
     "src/app/playback/ResumePolicy.cpp": {
       "blob": "62fefce775fa8236",
       "includes": [
@@ -2072,6 +2095,25 @@
         "PlaybackService",
         "PendingTrackSelection",
         "PendingQueueAction"
+      ]
+    },
+    "src/app/playback/include/aurora/app/playback/RemoteInputMapper.hpp": {
+      "blob": "e828678e7243a019",
+      "includes": [
+        "aurora/app/playback/ActionRegistry.hpp",
+        "aurora/domain/errors/Result.hpp"
+      ],
+      "kind": "header",
+      "mtime_ns": 1798610769713039000,
+      "purpose": "Defines InputDeviceKind, InputEventPhase, RemoteBinding, DetectedInputEvent...",
+      "size": 2867,
+      "subsystem": "app.playback",
+      "symbols": [
+        "InputDeviceKind",
+        "InputEventPhase",
+        "RemoteBinding",
+        "DetectedInputEvent",
+        "RemoteInputMapper"
       ]
     },
     "src/app/playback/include/aurora/app/playback/ResumePolicy.hpp": {
@@ -5387,6 +5429,20 @@
         "addExternalSubtitle validates size cap, extension, readability, and preserves selection ",
         "Sibling-file auto-discovery is off by default and obeys policy caps",
         "In-flight addExternalSubtitle discards stale result on stop or reopen"
+      ]
+    },
+    "tests/app/test_input_mapping.cpp": {
+      "blob": "f9aeaa0bae335ca4",
+      "includes": [
+        "aurora/app/playback/RemoteInputMapper.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798610818295413500,
+      "purpose": "Defines Slice 116: RemoteInputMapper defaults, repeats, debouncing, conflicts, and INPUT.md",
+      "size": 2710,
+      "subsystem": "tests.app",
+      "symbols": [
+        "Slice 116: RemoteInputMapper defaults, repeats, debouncing, conflicts, and INPUT.md"
       ]
     },
     "tests/app/test_m3u.cpp": {

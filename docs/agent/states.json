@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 98,
-    "pending": 81,
+    "done": 99,
+    "pending": 80,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1352,10 +1352,10 @@
       "depends_on": [
         "037"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Implemented EqualizerModel (10-band +/-12dB, presets, channel balance, Night Mode DRC, alimiter clipping safeguard, soft-boost limiter requirement, typed FFmpeg/mpv af filter chain builder, JSON persistence)."
     },
     {
       "id": "100",

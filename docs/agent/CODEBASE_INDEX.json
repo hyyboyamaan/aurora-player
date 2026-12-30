@@ -1,5 +1,5 @@
 {
-  "file_count": 487,
+  "file_count": 490,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -122,12 +122,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "e95bf22725c98628",
+      "blob": "c48d3b30574779e6",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798608994296945600,
+      "mtime_ns": 1798609175463081500,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_core)",
-      "size": 16827,
+      "size": 16990,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -151,10 +151,10 @@
         "playback.interface",
         "playback.chapters",
         "playback.abloop",
+        "playback.equalizer",
         "playback.engine_contract",
         "playback.mpv_events",
-        "playback.mpv_mapper",
-        "playback.mpv_props"
+        "playback.mpv_mapper"
       ]
     },
     "CMakePresets.json": {
@@ -560,12 +560,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "7c141adb913994ba",
+      "blob": "b0534ed94c38b175",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798609142328282200,
+      "mtime_ns": 1798609220776375100,
       "purpose": "Config file states.json",
-      "size": 66468,
+      "size": 66677,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -2719,6 +2719,20 @@
         "ChapterInfo"
       ]
     },
+    "src/domain/include/aurora/domain/playback/EqualizerModel.hpp": {
+      "blob": "816d869f3629b68d",
+      "includes": [],
+      "kind": "header",
+      "mtime_ns": 1798609199961920900,
+      "purpose": "Defines EqualizerPreset, EqualizerState, EqualizerModel",
+      "size": 1808,
+      "subsystem": "domain",
+      "symbols": [
+        "EqualizerPreset",
+        "EqualizerState",
+        "EqualizerModel"
+      ]
+    },
     "src/domain/include/aurora/domain/playback/PlaybackCapabilities.hpp": {
       "blob": "c7e0da9257f11982",
       "includes": [],
@@ -2939,6 +2953,18 @@
       "mtime_ns": 1798608820378562500,
       "purpose": "C++ source in src/domain/playback",
       "size": 4571,
+      "subsystem": "domain.playback",
+      "symbols": []
+    },
+    "src/domain/playback/EqualizerModel.cpp": {
+      "blob": "2fe2360b22e585ff",
+      "includes": [
+        "aurora/domain/playback/EqualizerModel.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798609177767042000,
+      "purpose": "C++ source in src/domain/playback",
+      "size": 7073,
       "subsystem": "domain.playback",
       "symbols": []
     },
@@ -5746,6 +5772,20 @@
       "symbols": [
         "StubMockEngine",
         "IPlaybackEngine is abstract, mockable, and exposes closed EngineEvent variant"
+      ]
+    },
+    "tests/playback/test_equalizer.cpp": {
+      "blob": "ee03bdc029dd3a5d",
+      "includes": [
+        "aurora/domain/playback/EqualizerModel.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798609177787655700,
+      "purpose": "Defines Slice 099: EqualizerModel bounds, presets, clipping safeguard, and filter generation",
+      "size": 2174,
+      "subsystem": "tests.playback",
+      "symbols": [
+        "Slice 099: EqualizerModel bounds, presets, clipping safeguard, and filter generation"
       ]
     },
     "tests/playback/test_header_leak.cpp": {

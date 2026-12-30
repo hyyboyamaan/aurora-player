@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 154,
-    "pending": 25,
+    "done": 155,
+    "pending": 24,
     "in_progress": 0,
     "blocked": 0
   },
@@ -2104,7 +2104,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "985c97c",
       "notes": "Added UpdateCheckPolicy (off by default), UpdateMetadataVerifier (pinned key, freeze/rollback/HTTPS checks), ADR-0024, and app.update_metadata tests."
     },
     {
@@ -2118,10 +2118,10 @@
         "129",
         "149"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added docs/release/RC_GATE.md, tools/release/rc-gate.py (with injected-failure verification), and .github/workflows/rc-gate.yml."
     },
     {
       "id": "156",

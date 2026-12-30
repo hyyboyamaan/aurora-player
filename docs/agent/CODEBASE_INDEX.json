@@ -1,5 +1,5 @@
 {
-  "file_count": 643,
+  "file_count": 646,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -88,6 +88,16 @@
       "mtime_ns": 1798612720081440000,
       "purpose": "Config file nightly-sanitizers.yml",
       "size": 1468,
+      "subsystem": "ci",
+      "symbols": []
+    },
+    ".github/workflows/rc-gate.yml": {
+      "blob": "c8d9be747fa0e53b",
+      "includes": [],
+      "kind": "config",
+      "mtime_ns": 1798634933375558800,
+      "purpose": "Config file rc-gate.yml",
+      "size": 852,
       "subsystem": "ci",
       "symbols": []
     },
@@ -571,12 +581,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "c3c5187320a9a62d",
+      "blob": "bc5d4b4059cab98d",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798634893670952400,
+      "mtime_ns": 1798634940636059000,
       "purpose": "Config file states.json",
-      "size": 76045,
+      "size": 76167,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1488,6 +1498,16 @@
       "purpose": "Windows Packaging & Clean-VM Install Checklist (Slice 073)",
       "size": 706,
       "subsystem": "docs.qa",
+      "symbols": []
+    },
+    "docs/release/RC_GATE.md": {
+      "blob": "98053d67b7228c74",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798634933106499400,
+      "purpose": "Release-Candidate Quality Gate (Slice 155)",
+      "size": 1201,
+      "subsystem": "docs.release",
       "symbols": []
     },
     "docs/release/REPRODUCIBILITY.md": {
@@ -8343,6 +8363,18 @@
       "size": 379,
       "subsystem": "tools.license-audit",
       "symbols": []
+    },
+    "tools/release/rc-gate.py": {
+      "blob": "4d39ff6727675a05",
+      "includes": [],
+      "kind": "script",
+      "mtime_ns": 1798634933260172800,
+      "purpose": "Release-candidate quality gate checker (Slice 155).",
+      "size": 1511,
+      "subsystem": "tools.release",
+      "symbols": [
+        "main"
+      ]
     },
     "tools/release/repro-check.sh": {
       "blob": "11d84a9f7bbbca99",

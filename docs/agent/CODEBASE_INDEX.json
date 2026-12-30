@@ -1,11 +1,13 @@
 {
-  "file_count": 465,
+  "file_count": 468,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
       "includes": [],
       "kind": "other",
+      "mtime_ns": 1796449167201015900,
       "purpose": "Other file .clang-format",
+      "size": 342,
       "subsystem": "root",
       "symbols": []
     },
@@ -13,7 +15,9 @@
       "blob": "e6ef9beee833693b",
       "includes": [],
       "kind": "other",
+      "mtime_ns": 1796450445694386200,
       "purpose": "Other file .clang-tidy",
+      "size": 723,
       "subsystem": "root",
       "symbols": []
     },
@@ -21,7 +25,9 @@
       "blob": "f6f92d50b42ee1ac",
       "includes": [],
       "kind": "other",
+      "mtime_ns": 1796449167209391400,
       "purpose": "Other file .editorconfig",
+      "size": 287,
       "subsystem": "root",
       "symbols": []
     },
@@ -29,7 +35,9 @@
       "blob": "4308f77775d6f20c",
       "includes": [],
       "kind": "other",
+      "mtime_ns": 1796450003913363800,
       "purpose": "Other file .gitattributes",
+      "size": 400,
       "subsystem": "root",
       "symbols": []
     },
@@ -37,7 +45,9 @@
       "blob": "e6440554fcd7b403",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796450164014685100,
       "purpose": "Markdown documentation bug_report.md",
+      "size": 323,
       "subsystem": "ci",
       "symbols": []
     },
@@ -45,7 +55,9 @@
       "blob": "67eae3990cea1f75",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796450164034800100,
       "purpose": "Markdown documentation feature_request.md",
+      "size": 270,
       "subsystem": "ci",
       "symbols": []
     },
@@ -53,7 +65,9 @@
       "blob": "32ff769dd1f3e2d4",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796450163998944200,
       "purpose": "Markdown documentation PULL_REQUEST_TEMPLATE.md",
+      "size": 394,
       "subsystem": "ci",
       "symbols": []
     },
@@ -61,7 +75,9 @@
       "blob": "b3bb5ee030dad17a",
       "includes": [],
       "kind": "config",
+      "mtime_ns": 1798204271888018400,
       "purpose": "Config file ci.yml",
+      "size": 21083,
       "subsystem": "ci",
       "symbols": []
     },
@@ -69,7 +85,9 @@
       "blob": "54a23ec8cd299040",
       "includes": [],
       "kind": "other",
+      "mtime_ns": 1796450013574564000,
       "purpose": "Other file .gitignore",
+      "size": 677,
       "subsystem": "root",
       "symbols": []
     },
@@ -77,7 +95,9 @@
       "blob": "e75d3a55485be5fd",
       "includes": [],
       "kind": "config",
+      "mtime_ns": 1796450456658354900,
       "purpose": "Config file .pre-commit-config.yaml",
+      "size": 773,
       "subsystem": "root",
       "symbols": []
     },
@@ -85,7 +105,9 @@
       "blob": "f28a998f06c6431e",
       "includes": [],
       "kind": "config",
+      "mtime_ns": 1796450445717513200,
       "purpose": "Config file .qmllint.ini",
+      "size": 144,
       "subsystem": "root",
       "symbols": []
     },
@@ -93,15 +115,19 @@
       "blob": "d428cfc2f2ca002e",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798180985921263100,
       "purpose": "AGENTS.md \u2014 Aurora Player *(Provisional Codename)* Standing Agent Instructions",
+      "size": 4862,
       "subsystem": "root",
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "c01d62619c4f1e65",
+      "blob": "0768a6a59e41e970",
       "includes": [],
       "kind": "build",
+      "mtime_ns": 1798607967439450400,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_core)",
+      "size": 15850,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -135,7 +161,9 @@
       "blob": "0d3fd25a33953444",
       "includes": [],
       "kind": "build",
+      "mtime_ns": 1798130552211811900,
       "purpose": "Build file CMakePresets.json",
+      "size": 5648,
       "subsystem": "root",
       "symbols": []
     },
@@ -143,7 +171,9 @@
       "blob": "bbf93627df0a7661",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796450158573392500,
       "purpose": "Code of Conduct",
+      "size": 1542,
       "subsystem": "root",
       "symbols": []
     },
@@ -151,7 +181,9 @@
       "blob": "8e2e20c157533e1d",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796486418522273100,
       "purpose": "Contributing to Aurora Player *(Provisional Codename)*",
+      "size": 2575,
       "subsystem": "root",
       "symbols": []
     },
@@ -159,7 +191,9 @@
       "blob": "c529e224796b4bef",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796566288691619100,
       "purpose": "Aurora Player *(Provisional Codename)*",
+      "size": 3064,
       "subsystem": "root",
       "symbols": []
     },
@@ -167,7 +201,9 @@
       "blob": "40f847456872bf8d",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796450158595819700,
       "purpose": "Security Policy",
+      "size": 1494,
       "subsystem": "root",
       "symbols": []
     },
@@ -175,7 +211,9 @@
       "blob": "133efd0a6e4b3144",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796450158614918400,
       "purpose": "Third-Party Notices",
+      "size": 407,
       "subsystem": "root",
       "symbols": []
     },
@@ -183,7 +221,9 @@
       "blob": "e9dd8507f4bf0c6f",
       "includes": [],
       "kind": "other",
+      "mtime_ns": 1796450238936970200,
       "purpose": "Other file VERSION",
+      "size": 6,
       "subsystem": "root",
       "symbols": []
     },
@@ -191,7 +231,9 @@
       "blob": "de942ab60247bea9",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796450013619109300,
       "purpose": "apps/",
+      "size": 297,
       "subsystem": "apps.README.md",
       "symbols": []
     },
@@ -199,7 +241,9 @@
       "blob": "99ff087dd1d997b8",
       "includes": [],
       "kind": "build",
+      "mtime_ns": 1798177178080224600,
       "purpose": "CMake build definitions (aurora_android)",
+      "size": 7392,
       "subsystem": "apps.android",
       "symbols": [
         "aurora_android"
@@ -209,7 +253,9 @@
       "blob": "9bcbc04c36077cc1",
       "includes": [],
       "kind": "config",
+      "mtime_ns": 1798177133053525300,
       "purpose": "Config file AndroidManifest.xml",
+      "size": 3810,
       "subsystem": "apps.android",
       "symbols": []
     },
@@ -217,7 +263,9 @@
       "blob": "5366f2d32e73ea67",
       "includes": [],
       "kind": "config",
+      "mtime_ns": 1798131411606020000,
       "purpose": "Config file build.gradle",
+      "size": 1620,
       "subsystem": "apps.android",
       "symbols": []
     },
@@ -225,7 +273,9 @@
       "blob": "2576ae0177b7fdc1",
       "includes": [],
       "kind": "source",
+      "mtime_ns": 1798131757806698600,
       "purpose": "Source file AudioFocusHelper.java",
+      "size": 2555,
       "subsystem": "apps.android",
       "symbols": []
     },
@@ -233,7 +283,9 @@
       "blob": "ae9e67c972770434",
       "includes": [],
       "kind": "source",
+      "mtime_ns": 1798177133128565400,
       "purpose": "Source file AuroraActivity.java",
+      "size": 5028,
       "subsystem": "apps.android",
       "symbols": []
     },
@@ -241,7 +293,9 @@
       "blob": "269ad23f9f0c7465",
       "includes": [],
       "kind": "source",
+      "mtime_ns": 1798131757873158600,
       "purpose": "Source file AuroraMediaService.java",
+      "size": 2392,
       "subsystem": "apps.android",
       "symbols": []
     },
@@ -259,7 +313,9 @@
         "aurora/playback/mpv/MpvEngine.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798174690464627800,
       "purpose": "Defines QtMainThreadDispatcher, PlaybackObserverBridge",
+      "size": 7682,
       "subsystem": "apps.android",
       "symbols": [
         "QtMainThreadDispatcher",
@@ -270,7 +326,9 @@
       "blob": "c865f300dbb56e08",
       "includes": [],
       "kind": "build",
+      "mtime_ns": 1798607259042059700,
       "purpose": "CMake build definitions (aurora_desktop, ui.shell_smoke, aurora_viewmodel_tests, ui.viewmodel)",
+      "size": 14401,
       "subsystem": "apps.desktop",
       "symbols": [
         "aurora_desktop",
@@ -307,7 +365,9 @@
         "aurora/playback/mpv/MpvEngine.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798178788562599200,
       "purpose": "Defines QtMainThreadDispatcher, PlaybackObserverBridge, FileOpenEventFilter",
+      "size": 26679,
       "subsystem": "apps.desktop",
       "symbols": [
         "QtMainThreadDispatcher",
@@ -319,7 +379,9 @@
       "blob": "96730c7132d97be3",
       "includes": [],
       "kind": "config",
+      "mtime_ns": 1796450445782747000,
       "purpose": "Config file clippy.toml",
+      "size": 95,
       "subsystem": "root",
       "symbols": []
     },
@@ -327,7 +389,9 @@
       "blob": "8232641259882812",
       "includes": [],
       "kind": "build",
+      "mtime_ns": 1796450238954666800,
       "purpose": "Build file CompilerWarnings.cmake",
+      "size": 523,
       "subsystem": "root",
       "symbols": []
     },
@@ -335,7 +399,9 @@
       "blob": "a60909ddad7de8a7",
       "includes": [],
       "kind": "build",
+      "mtime_ns": 1796530115933912900,
       "purpose": "Build file FindAuroraMpv.cmake",
+      "size": 1424,
       "subsystem": "root",
       "symbols": []
     },
@@ -343,7 +409,9 @@
       "blob": "fc3b4da7269112e7",
       "includes": [],
       "kind": "config",
+      "mtime_ns": 1796529971517855600,
       "purpose": "Config file mpv-pins.json",
+      "size": 875,
       "subsystem": "root",
       "symbols": []
     },
@@ -351,7 +419,9 @@
       "blob": "68b324c542b9de71",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796639005298169200,
       "purpose": "Aurora Player \u2014 Blueprint Patch Pack",
+      "size": 59213,
       "subsystem": "docs.AI_AGENT_PATCH_PACK.md",
       "symbols": []
     },
@@ -359,7 +429,9 @@
       "blob": "63a4c7f4ad45162c",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796639227577721000,
       "purpose": "Aurora Player \u2014 Agent Execution Blueprint",
+      "size": 330820,
       "subsystem": "docs.AI_AGENT_SLICES.md",
       "symbols": []
     },
@@ -367,7 +439,9 @@
       "blob": "244df78163454b91",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796639692937702800,
       "purpose": "Project Assets Registry",
+      "size": 1915,
       "subsystem": "docs.ASSETS.md",
       "symbols": []
     },
@@ -375,7 +449,9 @@
       "blob": "3e4708bc3e7bd131",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796449649153839800,
       "purpose": "Project Identity & Naming Rules",
+      "size": 4180,
       "subsystem": "docs.IDENTITY.md",
       "symbols": []
     },
@@ -383,7 +459,9 @@
       "blob": "dbe3f70a7b150f52",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798606277266881000,
       "purpose": "Licensing Strategy & Dependency Audit (Decision Pending)",
+      "size": 5567,
       "subsystem": "docs.LICENSING.md",
       "symbols": []
     },
@@ -391,7 +469,9 @@
       "blob": "432428363eb13806",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796449657559414000,
       "purpose": "Aurora Player (Provisional Codename) \u2014 Product Charter",
+      "size": 6463,
       "subsystem": "docs.PRODUCT_CHARTER.md",
       "symbols": []
     },
@@ -399,7 +479,9 @@
       "blob": "7bcaf21d5ae174b9",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796450013746540400,
       "purpose": "docs/",
+      "size": 246,
       "subsystem": "docs.README.md",
       "symbols": []
     },
@@ -407,7 +489,9 @@
       "blob": "6dd170c537b81e79",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798607563181368400,
       "purpose": "CONTEXT.md \u2014 Permanent Project Knowledge & Architectural Context",
+      "size": 18556,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -415,7 +499,9 @@
       "blob": "33dee0af2ffc23c6",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798033722506817000,
       "purpose": "FAILED.md \u2014 Permanent Failure Database & Anti-Regression Memory",
+      "size": 12904,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -423,7 +509,9 @@
       "blob": "8e2800d4a4446f7c",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798180985866639100,
       "purpose": "GENERAL.md \u2014 Master Agent Operating Protocol",
+      "size": 7777,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -431,7 +519,9 @@
       "blob": "8ebfbd93e0fd636d",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798607563312724400,
       "purpose": "HANDOFF.md \u2014 Current Operational State & Continuity",
+      "size": 4412,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -439,20 +529,25 @@
       "blob": "1967bde7760a3159",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798180985802111200,
       "purpose": "NAVIGATION.md \u2014 Codebase Intelligence & Navigation Atlas",
+      "size": 6119,
       "subsystem": "docs.agent",
       "symbols": []
     },
     "docs/agent/cins.py": {
-      "blob": "fa27da5046b3cc07",
+      "blob": "6f9c386ccc3e77c6",
       "includes": [],
       "kind": "script",
+      "mtime_ns": 1798608037680345200,
       "purpose": "Codebase Intelligence & Navigation System (CINS) CLI for Aurora Player.",
+      "size": 17001,
       "subsystem": "docs.agent",
       "symbols": [
-        "git_tracked_files",
+        "git_tracked_paths",
         "classify_file",
-        "extract_metadata",
+        "_extract_symbols",
+        "_process_changed_file",
         "load_index",
         "save_index",
         "cmd_update",
@@ -460,14 +555,17 @@
         "cmd_query",
         "cmd_impact",
         "cmd_stats",
-        "main"
+        "main",
+        "args_main"
       ]
     },
     "docs/agent/states.json": {
-      "blob": "b017c938222d9b06",
+      "blob": "7ac52d2471c0f443",
       "includes": [],
       "kind": "config",
+      "mtime_ns": 1798608038078292200,
       "purpose": "Config file states.json",
+      "size": 65024,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -475,7 +573,9 @@
       "blob": "e104459791e53dd1",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798131769622633200,
       "purpose": "Android Audio Focus Architecture (Slice 066)",
+      "size": 893,
       "subsystem": "docs.architecture",
       "symbols": []
     },
@@ -483,7 +583,9 @@
       "blob": "6e325aa8b77bf879",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798131769707529100,
       "purpose": "Android MediaSession & Background Playback Policy (Slice 067)",
+      "size": 915,
       "subsystem": "docs.architecture",
       "symbols": []
     },
@@ -491,7 +593,9 @@
       "blob": "036c28dca1516470",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796451688649489000,
       "purpose": "Application Service Interfaces \u2014 Aurora Player *(Provisional Codename)*",
+      "size": 856,
       "subsystem": "docs.architecture",
       "symbols": []
     },
@@ -499,7 +603,9 @@
       "blob": "782a8b6d7cfb91a6",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798606632647169800,
       "purpose": "Catalog Schema v1 (`docs/architecture/CATALOG_SCHEMA.md`)",
+      "size": 2835,
       "subsystem": "docs.architecture",
       "symbols": []
     },
@@ -507,7 +613,9 @@
       "blob": "581c4169cf7c19f9",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796452568675828000,
       "purpose": "Composition Root & Lifecycle \u2014 Aurora Player *(Provisional Codename)*",
+      "size": 1167,
       "subsystem": "docs.architecture",
       "symbols": []
     },
@@ -515,7 +623,9 @@
       "blob": "2fe25244c64f3f13",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796622174123208200,
       "purpose": "Aurora Player \u2014 Design Tokens & Themes",
+      "size": 3463,
       "subsystem": "docs.architecture",
       "symbols": []
     },
@@ -523,7 +633,9 @@
       "blob": "00d8cf6333b851e6",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796452115903422000,
       "purpose": "PlaybackEngine Contract \u2014 Aurora Player *(Provisional Codename)*",
+      "size": 3819,
       "subsystem": "docs.architecture",
       "symbols": []
     },
@@ -531,7 +643,9 @@
       "blob": "e28d3fe6c0184ca5",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796450666058341800,
       "purpose": "Error & Result Taxonomy \u2014 Aurora Player *(Provisional Codename)*",
+      "size": 2060,
       "subsystem": "docs.architecture",
       "symbols": []
     },
@@ -539,7 +653,9 @@
       "blob": "3e5383ecc6fd83bd",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796529005353551400,
       "purpose": "Gapless Playback & Prefetch \u2014 Design Note (Slice 041)",
+      "size": 676,
       "subsystem": "docs.architecture",
       "symbols": []
     },
@@ -547,7 +663,9 @@
       "blob": "c89baaa2aa4a51ec",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796453540670242400,
       "purpose": "libmpv Event & Error Mapping \u2014 Aurora Player *(Provisional Codename)*",
+      "size": 2281,
       "subsystem": "docs.architecture",
       "symbols": []
     },
@@ -555,7 +673,9 @@
       "blob": "e7315735a1435680",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796486411848814300,
       "purpose": "Architecture Overview \u2014 Aurora Player *(Provisional Codename)*",
+      "size": 6749,
       "subsystem": "docs.architecture",
       "symbols": []
     },
@@ -563,7 +683,9 @@
       "blob": "6a8d9c54321fda63",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796451952238815500,
       "purpose": "Playback State Machine \u2014 Aurora Player *(Provisional Codename)*",
+      "size": 1777,
       "subsystem": "docs.architecture",
       "symbols": []
     },
@@ -571,7 +693,9 @@
       "blob": "0dae237c3ea8566a",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796452841316321700,
       "purpose": "QML \u2194 Application Bridge \u2014 Aurora Player *(Provisional Codename)*",
+      "size": 1187,
       "subsystem": "docs.architecture",
       "symbols": []
     },
@@ -579,7 +703,9 @@
       "blob": "994a717234d0b17a",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796451206449509300,
       "purpose": "Playback Queue Semantics \u2014 Aurora Player *(Provisional Codename)*",
+      "size": 1334,
       "subsystem": "docs.architecture",
       "symbols": []
     },
@@ -587,7 +713,9 @@
       "blob": "a13e21502363a728",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796486411890636900,
       "purpose": "Aurora Player (Provisional Codename) Architecture",
+      "size": 2607,
       "subsystem": "docs.architecture",
       "symbols": []
     },
@@ -595,7 +723,9 @@
       "blob": "c5fe8c2a4230ff46",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796565742368897700,
       "purpose": "Aurora Player \u2014 Qt Quick / libmpv Rendering Architecture",
+      "size": 8217,
       "subsystem": "docs.architecture",
       "symbols": []
     },
@@ -603,7 +733,9 @@
       "blob": "7cca5c46b50b77af",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796486009250995800,
       "purpose": "Threading & Dispatch Model \u2014 Aurora Player *(Provisional Codename)*",
+      "size": 2438,
       "subsystem": "docs.architecture",
       "symbols": []
     },
@@ -611,7 +743,9 @@
       "blob": "e2de69a237bb1257",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798131665545424100,
       "purpose": "Building Aurora Player for Android",
+      "size": 2294,
       "subsystem": "docs.contributor",
       "symbols": []
     },
@@ -619,7 +753,9 @@
       "blob": "b0e3c1dec00f549d",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796453163404378200,
       "purpose": "Building on Linux \u2014 Aurora Player *(Provisional Codename)*",
+      "size": 577,
       "subsystem": "docs.contributor",
       "symbols": []
     },
@@ -627,7 +763,9 @@
       "blob": "9f35b9feb7a20101",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798178280082000600,
       "purpose": "Linux Packaging & Desktop Integration (Slice 077)",
+      "size": 578,
       "subsystem": "docs.contributor",
       "symbols": []
     },
@@ -635,7 +773,9 @@
       "blob": "c050e16c6b84de96",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796453163347111800,
       "purpose": "Building on macOS \u2014 Aurora Player *(Provisional Codename)*",
+      "size": 768,
       "subsystem": "docs.contributor",
       "symbols": []
     },
@@ -643,7 +783,9 @@
       "blob": "866e2f47aa486e2f",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796453163284395600,
       "purpose": "Building on Windows \u2014 Aurora Player *(Provisional Codename)*",
+      "size": 990,
       "subsystem": "docs.contributor",
       "symbols": []
     },
@@ -651,7 +793,9 @@
       "blob": "479004e9bac85590",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796546931642801900,
       "purpose": "Dependency Pinning & Toolchain Policy",
+      "size": 3608,
       "subsystem": "docs.contributor",
       "symbols": []
     },
@@ -659,7 +803,9 @@
       "blob": "4ba06121e389b2a2",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796618085418845200,
       "purpose": "Aurora Player \u2014 Contributor Handoff Notes",
+      "size": 17652,
       "subsystem": "docs.contributor",
       "symbols": []
     },
@@ -667,7 +813,9 @@
       "blob": "56a7e74186b19423",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796450804193665700,
       "purpose": "Logging Rules & Abstraction",
+      "size": 1314,
       "subsystem": "docs.contributor",
       "symbols": []
     },
@@ -675,7 +823,9 @@
       "blob": "f9d1eee800cb2142",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798178096958515400,
       "purpose": "macOS Notarization Plan (Deferred Execution to Slice 152)",
+      "size": 485,
       "subsystem": "docs.contributor",
       "symbols": []
     },
@@ -683,7 +833,9 @@
       "blob": "1a2f7146495b98b5",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796567549066646900,
       "purpose": "Aurora Player \u2014 Developer Quickstart",
+      "size": 2046,
       "subsystem": "docs.contributor",
       "symbols": []
     },
@@ -691,7 +843,9 @@
       "blob": "c2acebc54f2d3635",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796451595812459900,
       "purpose": "Testing Guide \u2014 Aurora Player *(Provisional Codename)*",
+      "size": 1409,
       "subsystem": "docs.contributor",
       "symbols": []
     },
@@ -699,7 +853,9 @@
       "blob": "ec83e0248bcbc562",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796449921076566200,
       "purpose": "ADR-NNNN: Title",
+      "size": 627,
       "subsystem": "docs.decisions",
       "symbols": []
     },
@@ -707,7 +863,9 @@
       "blob": "8775f9a40d6f3d71",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796449921086081000,
       "purpose": "ADR-0001: Qt 6 / Qt Quick (QML) for UI",
+      "size": 2526,
       "subsystem": "docs.decisions",
       "symbols": []
     },
@@ -715,7 +873,9 @@
       "blob": "eb1c7eaeb3c829a7",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796449921101722700,
       "purpose": "ADR-0002: C++20 Application and Domain Core",
+      "size": 1809,
       "subsystem": "docs.decisions",
       "symbols": []
     },
@@ -723,7 +883,9 @@
       "blob": "87938dc609141cfe",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796449921115355500,
       "purpose": "ADR-0003: libmpv as Initial Engine Behind PlaybackEngine",
+      "size": 2647,
       "subsystem": "docs.decisions",
       "symbols": []
     },
@@ -731,7 +893,9 @@
       "blob": "6721824cfb6db371",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796449929643503300,
       "purpose": "ADR-0004: SQLite for Local Persistence",
+      "size": 1597,
       "subsystem": "docs.decisions",
       "symbols": []
     },
@@ -739,7 +903,9 @@
       "blob": "3b6245edad04b8dc",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796449929650181000,
       "purpose": "ADR-0005: Optional Isolated Rust Services (Not in MVP Hot Path)",
+      "size": 1935,
       "subsystem": "docs.decisions",
       "symbols": []
     },
@@ -747,7 +913,9 @@
       "blob": "d4646992dee6d220",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796450247363247900,
       "purpose": "ADR-0006: Catch2 v3 as C++20 Unit Test Framework",
+      "size": 1805,
       "subsystem": "docs.decisions",
       "symbols": []
     },
@@ -755,7 +923,9 @@
       "blob": "2b05eddec9c22a31",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796450347969881000,
       "purpose": "ADR-0007: Dependency Management via vcpkg Manifest Mode (Plus Pinned Tarballs Where Needed)",
+      "size": 2121,
       "subsystem": "docs.decisions",
       "symbols": []
     },
@@ -763,7 +933,9 @@
       "blob": "0ed53470601cd684",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796535681996364600,
       "purpose": "ADR-0008: libmpv Desktop Acquisition Strategy",
+      "size": 2518,
       "subsystem": "docs.decisions",
       "symbols": []
     },
@@ -771,7 +943,9 @@
       "blob": "5fecea6ef123be37",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796486537608047500,
       "purpose": "ADR-0009: Layered Architecture and libmpv Isolation",
+      "size": 1156,
       "subsystem": "docs.decisions",
       "symbols": []
     },
@@ -779,7 +953,9 @@
       "blob": "55d25f79bf591fa9",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796486537631240400,
       "purpose": "ADR-0010: Offline-First Privacy, Zero Telemetry, and SQLite Persistence",
+      "size": 968,
       "subsystem": "docs.decisions",
       "symbols": []
     },
@@ -787,7 +963,9 @@
       "blob": "440fdc31fd739a95",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796535682028092700,
       "purpose": "ADR-0011: Qt 6 Version Pin (MSYS2 UCRT64 Dev Environment)",
+      "size": 1261,
       "subsystem": "docs.decisions",
       "symbols": []
     },
@@ -795,7 +973,9 @@
       "blob": "fd66724036eef381",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798131690335706000,
       "purpose": "ADR-0012: Android Playback Backend (`libmpv` + MediaCodec vs. Media3 Fallback)",
+      "size": 1671,
       "subsystem": "docs.decisions",
       "symbols": []
     },
@@ -803,7 +983,9 @@
       "blob": "a49f1ca257f59c9b",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798177011817140100,
       "purpose": "ADR-0013: Android ABI Packaging Policy",
+      "size": 1132,
       "subsystem": "docs.decisions",
       "symbols": []
     },
@@ -811,7 +993,9 @@
       "blob": "e4fbef7304bc8862",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798177751570200100,
       "purpose": "ADR-0014: Windows Installer Technology (Inno Setup vs. WiX/MSI vs. NSIS vs. MSIX)",
+      "size": 1708,
       "subsystem": "docs.decisions",
       "symbols": []
     },
@@ -819,7 +1003,9 @@
       "blob": "8bb6f86219c5dc89",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798178096879400400,
       "purpose": "ADR-0015: macOS Architecture Packaging Policy",
+      "size": 628,
       "subsystem": "docs.decisions",
       "symbols": []
     },
@@ -827,7 +1013,9 @@
       "blob": "198f50da8ffa120c",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798178222246056700,
       "purpose": "ADR-0016: macOS Sandbox Posture (Direct Distribution vs. App Sandbox)",
+      "size": 504,
       "subsystem": "docs.decisions",
       "symbols": []
     },
@@ -835,7 +1023,9 @@
       "blob": "503f010e235241dd",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798178279619144900,
       "purpose": "ADR-0017: Linux Packaging Format (Flatpak Primary, AppImage/Distro Secondary)",
+      "size": 514,
       "subsystem": "docs.decisions",
       "symbols": []
     },
@@ -843,7 +1033,9 @@
       "blob": "26e0e52f9c048238",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798606277205565500,
       "purpose": "ADR-0018: Pinned SQLite 3.55.0 Amalgamation with FTS5",
+      "size": 1265,
       "subsystem": "docs.decisions",
       "symbols": []
     },
@@ -851,7 +1043,9 @@
       "blob": "90f84104935bb215",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796529971730904500,
       "purpose": "Architecture Decision Records (ADRs)",
+      "size": 1691,
       "subsystem": "docs.decisions",
       "symbols": []
     },
@@ -859,7 +1053,9 @@
       "blob": "5059f2f8490c2466",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798035230993369800,
       "purpose": "Accessibility Baseline Audit 1 (Slice 055)",
+      "size": 1948,
       "subsystem": "docs.qa",
       "symbols": []
     },
@@ -867,7 +1063,9 @@
       "blob": "ebdc71eeceee092f",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798177011736261600,
       "purpose": "Android Benchmark Report (Slice 071)",
+      "size": 1486,
       "subsystem": "docs.qa",
       "symbols": []
     },
@@ -875,7 +1073,9 @@
       "blob": "4cc4d71e60524858",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798131690384582000,
       "purpose": "Android `libmpv` + MediaCodec Verification Checklist (Slice 063)",
+      "size": 830,
       "subsystem": "docs.qa",
       "symbols": []
     },
@@ -883,7 +1083,9 @@
       "blob": "c38cbf444efd7df6",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798177011432961000,
       "purpose": "Android Lifecycle & Touch Shell Checklist (Slice 064)",
+      "size": 1019,
       "subsystem": "docs.qa",
       "symbols": []
     },
@@ -891,7 +1093,9 @@
       "blob": "0b228a45caa5ee3a",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798131769939007300,
       "purpose": "Android Picture-in-Picture (PiP) Matrix (Slice 070)",
+      "size": 654,
       "subsystem": "docs.qa",
       "symbols": []
     },
@@ -899,7 +1103,9 @@
       "blob": "17f8ebe1055c4eb7",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798177011555883400,
       "purpose": "Android Rendering & Surface Matrix (Slice 069)",
+      "size": 578,
       "subsystem": "docs.qa",
       "symbols": []
     },
@@ -907,7 +1113,9 @@
       "blob": "266ab1f0803d718e",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798177011382175900,
       "purpose": "Android Shell Smoke Checklist (Slice 062)",
+      "size": 867,
       "subsystem": "docs.qa",
       "symbols": []
     },
@@ -915,7 +1123,9 @@
       "blob": "389f2966f50a2ccc",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798288944557166400,
       "purpose": "Manual Audio Device QA Matrix (Slice 081)",
+      "size": 987,
       "subsystem": "docs.qa",
       "symbols": []
     },
@@ -923,7 +1133,9 @@
       "blob": "ed2218ea9f95c7ce",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796713801195423000,
       "purpose": "Display & HiDPI Manual Test Matrix (Slice 054)",
+      "size": 3096,
       "subsystem": "docs.qa",
       "symbols": []
     },
@@ -931,7 +1143,9 @@
       "blob": "96478101080e3918",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798178280183369400,
       "purpose": "Linux Packaging & Desktop Environment Checklist (Slice 077)",
+      "size": 529,
       "subsystem": "docs.qa",
       "symbols": []
     },
@@ -939,7 +1153,9 @@
       "blob": "ec4f999ac9d73a44",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798178325061410000,
       "purpose": "Linux Portals & Sandbox Verification (Slice 078)",
+      "size": 693,
       "subsystem": "docs.qa",
       "symbols": []
     },
@@ -947,7 +1163,9 @@
       "blob": "c92a9d53ca6c693a",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798178222309110800,
       "purpose": "macOS Security-Scoped Bookmarks Checklist (Slice 076)",
+      "size": 228,
       "subsystem": "docs.qa",
       "symbols": []
     },
@@ -955,7 +1173,9 @@
       "blob": "4cfb78720d615114",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798178097038535800,
       "purpose": "macOS `.app` Bundle & Gatekeeper Checklist (Slice 075)",
+      "size": 694,
       "subsystem": "docs.qa",
       "symbols": []
     },
@@ -963,7 +1183,9 @@
       "blob": "b108f69aa2e3d000",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798289083401471400,
       "purpose": "Desktop OS Media Controls QA Checklist (Slice 082)",
+      "size": 1139,
       "subsystem": "docs.qa",
       "symbols": []
     },
@@ -971,7 +1193,9 @@
       "blob": "50232451f11635ff",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798131769553334700,
       "purpose": "Android SAF & Content-URI Provider Matrix (Slice 065)",
+      "size": 863,
       "subsystem": "docs.qa",
       "symbols": []
     },
@@ -979,7 +1203,9 @@
       "blob": "d7c3c709b2b7895b",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798177751871603800,
       "purpose": "Windows Packaging & Clean-VM Install Checklist (Slice 073)",
+      "size": 706,
       "subsystem": "docs.qa",
       "symbols": []
     },
@@ -987,7 +1213,9 @@
       "blob": "188233fb6e6cdcde",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798178415413252300,
       "purpose": "Aurora Player Command-Line Interface",
+      "size": 1585,
       "subsystem": "docs.user",
       "symbols": []
     },
@@ -995,7 +1223,9 @@
       "blob": "e00c0660b6d6ceb3",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796452441163338900,
       "purpose": "User Data & Settings Locations \u2014 Aurora Player *(Provisional Codename)*",
+      "size": 1136,
       "subsystem": "docs.user",
       "symbols": []
     },
@@ -1003,7 +1233,9 @@
       "blob": "382d005f704923e5",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796652481086800000,
       "purpose": "Keyboard Shortcuts",
+      "size": 1489,
       "subsystem": "docs.user",
       "symbols": []
     },
@@ -1011,7 +1243,9 @@
       "blob": "753cc8997aee7978",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796450013770659900,
       "purpose": "packaging/",
+      "size": 292,
       "subsystem": "packaging.README.md",
       "symbols": []
     },
@@ -1019,7 +1253,9 @@
       "blob": "09a954af33d604bf",
       "includes": [],
       "kind": "config",
+      "mtime_ns": 1798178279705885500,
       "purpose": "Config file org.example.aurora.desktop",
+      "size": 474,
       "subsystem": "packaging.linux",
       "symbols": []
     },
@@ -1027,7 +1263,9 @@
       "blob": "388385b693c21c37",
       "includes": [],
       "kind": "config",
+      "mtime_ns": 1798178279798592300,
       "purpose": "Config file org.example.aurora.metainfo.xml",
+      "size": 754,
       "subsystem": "packaging.linux",
       "symbols": []
     },
@@ -1035,7 +1273,9 @@
       "blob": "04428813ee062691",
       "includes": [],
       "kind": "asset",
+      "mtime_ns": 1798178279886236600,
       "purpose": "Asset file (org.example.aurora.svg)",
+      "size": 183,
       "subsystem": "packaging.linux",
       "symbols": []
     },
@@ -1043,7 +1283,9 @@
       "blob": "b91f1ae43342c082",
       "includes": [],
       "kind": "config",
+      "mtime_ns": 1798178279992062500,
       "purpose": "Config file org.example.aurora.yml",
+      "size": 917,
       "subsystem": "packaging.linux",
       "symbols": []
     },
@@ -1051,7 +1293,9 @@
       "blob": "5183e3a4fa94892e",
       "includes": [],
       "kind": "config",
+      "mtime_ns": 1798178096691655900,
       "purpose": "Config file Aurora.entitlements",
+      "size": 324,
       "subsystem": "packaging.macos",
       "symbols": []
     },
@@ -1059,7 +1303,9 @@
       "blob": "6302207eb547ef1b",
       "includes": [],
       "kind": "config",
+      "mtime_ns": 1798178096578828400,
       "purpose": "Config file Info.plist.in",
+      "size": 1432,
       "subsystem": "packaging.macos",
       "symbols": []
     },
@@ -1067,7 +1313,9 @@
       "blob": "4ee48d721b45f7c5",
       "includes": [],
       "kind": "script",
+      "mtime_ns": 1798178096773205500,
       "purpose": "Script file bundle-macos.sh",
+      "size": 678,
       "subsystem": "packaging.macos",
       "symbols": []
     },
@@ -1075,7 +1323,9 @@
       "blob": "b6dd0e83ce85d907",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1798177751701163600,
       "purpose": "Docs file THIRD_PARTY_NOTICES.txt",
+      "size": 527,
       "subsystem": "packaging.windows",
       "symbols": []
     },
@@ -1083,7 +1333,9 @@
       "blob": "9975a0b07f634ad2",
       "includes": [],
       "kind": "config",
+      "mtime_ns": 1798178037153275100,
       "purpose": "Config file aurora-setup.iss",
+      "size": 2339,
       "subsystem": "packaging.windows",
       "symbols": []
     },
@@ -1091,7 +1343,9 @@
       "blob": "8031adff0cf41874",
       "includes": [],
       "kind": "config",
+      "mtime_ns": 1796450445758149700,
       "purpose": "Config file rustfmt.toml",
+      "size": 154,
       "subsystem": "root",
       "symbols": []
     },
@@ -1099,7 +1353,9 @@
       "blob": "15daa14cb69b97bf",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796450013634320800,
       "purpose": "src/",
+      "size": 374,
       "subsystem": "src.README.md",
       "symbols": []
     },
@@ -1110,7 +1366,9 @@
         "aurora/domain/BuildInfo.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798178664366036500,
       "purpose": "C++ source in src/app",
+      "size": 11519,
       "subsystem": "app",
       "symbols": []
     },
@@ -1120,7 +1378,9 @@
         "aurora/app/SingleInstanceGuard.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798178788479304500,
       "purpose": "C++ source in src/app",
+      "size": 7633,
       "subsystem": "app",
       "symbols": []
     },
@@ -1134,7 +1394,9 @@
         "aurora/domain/logging/LogSinks.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1796535079503668400,
       "purpose": "Defines SystemClock, HostPlatformInfo, PlaceholderEngine",
+      "size": 6286,
       "subsystem": "app.composition",
       "symbols": [
         "SystemClock",
@@ -1153,7 +1415,9 @@
         "aurora/playback/IPlaybackEngine.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796535079484823700,
       "purpose": "Defines AppComposition, Dependencies",
+      "size": 3113,
       "subsystem": "app.composition",
       "symbols": [
         "AppComposition",
@@ -1166,7 +1430,9 @@
         "aurora/app/concurrency/ManualDispatcher.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1796452142432268000,
       "purpose": "C++ source in src/app/concurrency",
+      "size": 2339,
       "subsystem": "app.concurrency",
       "symbols": []
     },
@@ -1174,7 +1440,9 @@
       "blob": "751268c0a36d3b78",
       "includes": [],
       "kind": "header",
+      "mtime_ns": 1798178464822919600,
       "purpose": "Defines CliAction, CliTargetKind, CliTarget, CliOptions...",
+      "size": 1393,
       "subsystem": "app",
       "symbols": [
         "CliAction",
@@ -1192,7 +1460,9 @@
         "aurora/domain/media/MediaLocator.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796647386509757700,
       "purpose": "Defines FileOpenMode, IFileOpener",
+      "size": 806,
       "subsystem": "app",
       "symbols": [
         "FileOpenMode",
@@ -1211,7 +1481,9 @@
         "aurora/domain/playback/TrackInfo.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796713739429230600,
       "purpose": "Defines PlaybackOpenRequest, PlaybackSeekTarget, IPlaybackService",
+      "size": 3515,
       "subsystem": "app",
       "symbols": [
         "PlaybackOpenRequest",
@@ -1226,7 +1498,9 @@
         "aurora/domain/playlist/Playlist.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796535079603723800,
       "purpose": "Defines PlaylistSummary, IPlaylistStore",
+      "size": 849,
       "subsystem": "app",
       "symbols": [
         "PlaylistSummary",
@@ -1240,7 +1514,9 @@
         "aurora/domain/media/MediaItem.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796535079609414100,
       "purpose": "Defines RecentMediaEntry, IRecentMediaStore",
+      "size": 899,
       "subsystem": "app",
       "symbols": [
         "RecentMediaEntry",
@@ -1253,7 +1529,9 @@
         "aurora/domain/errors/Result.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796535079620082500,
       "purpose": "Defines ISettingsStore",
+      "size": 732,
       "subsystem": "app",
       "symbols": [
         "ISettingsStore"
@@ -1263,7 +1541,9 @@
       "blob": "ee57ccfb31cac5ca",
       "includes": [],
       "kind": "header",
+      "mtime_ns": 1796535079627091200,
       "purpose": "Defines IClock, IIdGenerator, IPlatformInfo",
+      "size": 826,
       "subsystem": "app",
       "symbols": [
         "IClock",
@@ -1277,7 +1557,9 @@
         "aurora/app/CliParser.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1798178788462101800,
       "purpose": "Defines ForwardedLaunchRequest, ILocalIpcChannel, SingleInstanceOutcome, SingleInstanceGuard",
+      "size": 2393,
       "subsystem": "app",
       "symbols": [
         "ForwardedLaunchRequest",
@@ -1290,7 +1572,9 @@
       "blob": "ba472dff600567c0",
       "includes": [],
       "kind": "header",
+      "mtime_ns": 1796535079520418700,
       "purpose": "Defines IDispatcher, SerialQueue, State",
+      "size": 2460,
       "subsystem": "app",
       "symbols": [
         "IDispatcher",
@@ -1304,7 +1588,9 @@
         "aurora/app/concurrency/IDispatcher.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796535079531924000,
       "purpose": "Defines ManualDispatcher, DelayedEntry",
+      "size": 1682,
       "subsystem": "app",
       "symbols": [
         "ManualDispatcher",
@@ -1315,7 +1601,9 @@
       "blob": "506c49e20b684a2c",
       "includes": [],
       "kind": "header",
+      "mtime_ns": 1796535079536862100,
       "purpose": "Defines ThreadAffinityChecker",
+      "size": 1880,
       "subsystem": "app",
       "symbols": [
         "ThreadAffinityChecker"
@@ -1327,7 +1615,9 @@
         "aurora/domain/errors/Result.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796535079553726100,
       "purpose": "Defines IFileSystem",
+      "size": 1190,
       "subsystem": "app",
       "symbols": [
         "IFileSystem"
@@ -1343,7 +1633,9 @@
         "aurora/domain/settings/Settings.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796535079565075400,
       "purpose": "Defines SettingsWarningEvent, JsonSettingsStore",
+      "size": 2447,
       "subsystem": "app",
       "symbols": [
         "SettingsWarningEvent",
@@ -1359,7 +1651,9 @@
         "aurora/domain/logging/ILogger.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1798035242500611400,
       "purpose": "Defines JsonRecentMediaStore",
+      "size": 2130,
       "subsystem": "app",
       "symbols": [
         "JsonRecentMediaStore"
@@ -1371,7 +1665,9 @@
         "aurora/app/storage/IFileSystem.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796535079574602800,
       "purpose": "Defines StdFileSystem",
+      "size": 1093,
       "subsystem": "app",
       "symbols": [
         "StdFileSystem"
@@ -1383,7 +1679,9 @@
         "aurora/domain/BuildInfo.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1796535079820278800,
       "purpose": "C++ source in src/app",
+      "size": 214,
       "subsystem": "app",
       "symbols": []
     },
@@ -1394,7 +1692,9 @@
         "aurora/domain/errors/Error.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1796652575590647900,
       "purpose": "C++ source in src/app/playback",
+      "size": 14855,
       "subsystem": "app.playback",
       "symbols": []
     },
@@ -1404,7 +1704,9 @@
         "aurora/app/playback/AudioControlsModel.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1796535079687500400,
       "purpose": "C++ source in src/app/playback",
+      "size": 4838,
       "subsystem": "app.playback",
       "symbols": []
     },
@@ -1414,7 +1716,9 @@
         "aurora/app/playback/AudioDeviceManager.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798288997211156600,
       "purpose": "C++ source in src/app/playback",
+      "size": 6748,
       "subsystem": "app.playback",
       "symbols": []
     },
@@ -1425,7 +1729,9 @@
         "aurora/app/playback/MediaFileFilters.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1796649796839254400,
       "purpose": "C++ source in src/app/playback",
+      "size": 7829,
       "subsystem": "app.playback",
       "symbols": []
     },
@@ -1436,7 +1742,9 @@
         "aurora/domain/errors/ErrorCode.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798129967714727200,
       "purpose": "C++ source in src/app/playback",
+      "size": 13389,
       "subsystem": "app.playback",
       "symbols": []
     },
@@ -1448,7 +1756,9 @@
         "aurora/domain/errors/Error.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1796647533006302300,
       "purpose": "C++ source in src/app/playback",
+      "size": 10622,
       "subsystem": "app.playback",
       "symbols": []
     },
@@ -1458,7 +1768,9 @@
         "aurora/app/playback/PlaybackService.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1796713739515104300,
       "purpose": "Defines EngineCallScope",
+      "size": 74917,
       "subsystem": "app.playback",
       "symbols": [
         "EngineCallScope"
@@ -1470,7 +1782,9 @@
         "aurora/app/playback/ResumePolicy.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798034078301979800,
       "purpose": "C++ source in src/app/playback",
+      "size": 1194,
       "subsystem": "app.playback",
       "symbols": []
     },
@@ -1480,7 +1794,9 @@
         "aurora/app/playback/SeekBarModel.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1796535079754733600,
       "purpose": "C++ source in src/app/playback",
+      "size": 4017,
       "subsystem": "app.playback",
       "symbols": []
     },
@@ -1490,7 +1806,9 @@
         "aurora/app/playback/SubtitleLoader.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1796535079770339100,
       "purpose": "C++ source in src/app/playback",
+      "size": 7310,
       "subsystem": "app.playback",
       "symbols": []
     },
@@ -1501,7 +1819,9 @@
         "aurora/domain/errors/Result.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796652575584171500,
       "purpose": "Defines ActionContext, ActionSpec, ActionRegistry",
+      "size": 3362,
       "subsystem": "app.playback",
       "symbols": [
         "ActionContext",
@@ -1518,7 +1838,9 @@
         "aurora/domain/playback/PlaybackCapabilities.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796535079637053600,
       "purpose": "Defines AudioControlsModel",
+      "size": 3532,
       "subsystem": "app.playback",
       "symbols": [
         "AudioControlsModel"
@@ -1530,7 +1852,9 @@
         "aurora/app/ISettingsStore.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1798288957955409400,
       "purpose": "Defines AudioDeviceInfo, AudioDisconnectPolicy, AudioAccessMode, IAudioDeviceBackend...",
+      "size": 3376,
       "subsystem": "app.playback",
       "symbols": [
         "AudioDeviceInfo",
@@ -1544,7 +1868,9 @@
       "blob": "ae7d6e7d18a2e6f7",
       "includes": [],
       "kind": "header",
+      "mtime_ns": 1796649889442220200,
       "purpose": "Defines DropLimits, DropBatchResult",
+      "size": 2062,
       "subsystem": "app.playback",
       "symbols": [
         "DropLimits",
@@ -1559,7 +1885,9 @@
         "aurora/domain/playlist/Playlist.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1798034287725107300,
       "purpose": "Defines M3uImportOptions, M3uExportOptions, M3uSkippedEntry, M3uImportSummary...",
+      "size": 1454,
       "subsystem": "app.playback",
       "symbols": [
         "M3uImportOptions",
@@ -1576,7 +1904,9 @@
         "aurora/domain/errors/Result.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796647401717851600,
       "purpose": "Defines MediaFileKind, MediaFilterSpec",
+      "size": 2046,
       "subsystem": "app.playback",
       "symbols": [
         "MediaFileKind",
@@ -1599,7 +1929,9 @@
         "aurora/playback/IPlaybackEngine.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796713739473294200,
       "purpose": "Defines IPlaybackServiceObserver, PlaybackService, PendingTrackSelection, PendingQueueAction",
+      "size": 14238,
       "subsystem": "app.playback",
       "symbols": [
         "IPlaybackServiceObserver",
@@ -1612,7 +1944,9 @@
       "blob": "4b04673d2674e5d0",
       "includes": [],
       "kind": "header",
+      "mtime_ns": 1798034078191133800,
       "purpose": "Defines ResumeMode, ResumeDecision, ResumePolicy",
+      "size": 1038,
       "subsystem": "app.playback",
       "symbols": [
         "ResumeMode",
@@ -1628,7 +1962,9 @@
         "aurora/domain/playback/PlaybackPosition.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796535079669094300,
       "purpose": "Defines SeekBarModel",
+      "size": 2278,
       "subsystem": "app.playback",
       "symbols": [
         "SeekBarModel"
@@ -1638,7 +1974,9 @@
       "blob": "41156da20a2ab54c",
       "includes": [],
       "kind": "header",
+      "mtime_ns": 1796535079678869200,
       "purpose": "Defines SubtitleEncoding, SubtitleEncodingResult",
+      "size": 1893,
       "subsystem": "app.playback",
       "symbols": [
         "SubtitleEncoding",
@@ -1649,7 +1987,9 @@
       "blob": "90cd30dd12992174",
       "includes": [],
       "kind": "source",
+      "mtime_ns": 1796535079774514300,
       "purpose": "C++ source in src/app/qt",
+      "size": 1297,
       "subsystem": "app.qt",
       "symbols": []
     },
@@ -1659,7 +1999,9 @@
         "aurora/app/concurrency/IDispatcher.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796535079787072500,
       "purpose": "Defines QtDispatcher",
+      "size": 653,
       "subsystem": "app.qt",
       "symbols": [
         "QtDispatcher"
@@ -1671,7 +2013,9 @@
         "aurora/app/qt/QtSingleInstanceChannel.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798178788512657900,
       "purpose": "C++ source in src/app/qt",
+      "size": 4821,
       "subsystem": "app.qt",
       "symbols": []
     },
@@ -1681,7 +2025,9 @@
         "aurora/app/SingleInstanceGuard.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1798178788495990400,
       "purpose": "Defines QtSingleInstanceChannel",
+      "size": 1125,
       "subsystem": "app.qt",
       "symbols": [
         "QtSingleInstanceChannel"
@@ -1693,7 +2039,9 @@
         "aurora/app/storage/JsonSettingsStore.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1796535079803700000,
       "purpose": "C++ source in src/app/storage",
+      "size": 13858,
       "subsystem": "app.storage",
       "symbols": []
     },
@@ -1705,7 +2053,9 @@
         "aurora/domain/media/MediaLocator.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798035242524020600,
       "purpose": "C++ source in src/app/storage",
+      "size": 9716,
       "subsystem": "app.storage",
       "symbols": []
     },
@@ -1715,7 +2065,9 @@
         "aurora/app/storage/StdFileSystem.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1796535079817617700,
       "purpose": "C++ source in src/app/storage",
+      "size": 4316,
       "subsystem": "app.storage",
       "symbols": []
     },
@@ -1725,7 +2077,9 @@
         "aurora/catalog/CatalogScanner.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798607089673222500,
       "purpose": "C++ source in src/catalog",
+      "size": 9201,
       "subsystem": "src.catalog",
       "symbols": []
     },
@@ -1735,7 +2089,9 @@
         "aurora/catalog/CatalogSchema.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798606632892705700,
       "purpose": "C++ source in src/catalog",
+      "size": 3561,
       "subsystem": "src.catalog",
       "symbols": []
     },
@@ -1745,7 +2101,9 @@
         "aurora/catalog/IncrementalRescanner.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798607166168092100,
       "purpose": "Defines ExistingRow",
+      "size": 10890,
       "subsystem": "src.catalog",
       "symbols": [
         "ExistingRow"
@@ -1758,7 +2116,9 @@
         "aurora/persistence/SqliteDatabase.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798607023179323500,
       "purpose": "C++ source in src/catalog",
+      "size": 7215,
       "subsystem": "src.catalog",
       "symbols": []
     },
@@ -1768,7 +2128,9 @@
         "aurora/catalog/MetadataExtractor.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798606956695220800,
       "purpose": "C++ source in src/catalog",
+      "size": 7401,
       "subsystem": "src.catalog",
       "symbols": []
     },
@@ -1778,7 +2140,9 @@
         "aurora/catalog/CatalogRepositories.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798606651945766800,
       "purpose": "C++ source in src/catalog",
+      "size": 19153,
       "subsystem": "src.catalog",
       "symbols": []
     },
@@ -1788,7 +2152,22 @@
         "aurora/catalog/ThumbnailCache.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798607898264751300,
       "purpose": "C++ source in src/catalog",
+      "size": 5531,
+      "subsystem": "src.catalog",
+      "symbols": []
+    },
+    "src/catalog/WatchHistoryService.cpp": {
+      "blob": "edf22e6b52a52fad",
+      "includes": [
+        "aurora/catalog/WatchHistoryService.hpp",
+        "aurora/domain/errors/Error.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798607996553066900,
+      "purpose": "C++ source in src/catalog",
+      "size": 16357,
       "subsystem": "src.catalog",
       "symbols": []
     },
@@ -1799,7 +2178,9 @@
         "aurora/persistence/SqliteDatabase.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1798606651905174900,
       "purpose": "Defines CatalogMediaKind, LibraryRootRecord, MediaItemRecord, MediaMetadataRecord...",
+      "size": 6351,
       "subsystem": "src.catalog",
       "symbols": [
         "CatalogMediaKind",
@@ -1826,7 +2207,9 @@
         "aurora/persistence/SqliteDatabase.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1798607089657027500,
       "purpose": "Defines ScanStage, ScannerConfig, ScannedFileEntry, ScanProgress...",
+      "size": 2719,
       "subsystem": "src.catalog",
       "symbols": [
         "ScanStage",
@@ -1844,7 +2227,9 @@
         "aurora/persistence/MigrationRunner.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1798606632746553200,
       "purpose": "C++ header in src/catalog/include/aurora/catalog",
+      "size": 234,
       "subsystem": "src.catalog",
       "symbols": []
     },
@@ -1857,7 +2242,9 @@
         "aurora/persistence/SqliteDatabase.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1798607166147838500,
       "purpose": "Defines RescanEntry, RescanStats, RescanConfig, IChangeWatcher...",
+      "size": 2956,
       "subsystem": "src.catalog",
       "symbols": [
         "RescanEntry",
@@ -1876,7 +2263,9 @@
         "aurora/persistence/SqliteDatabase.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1798607013760767200,
       "purpose": "Defines LibraryRootAddRequest, LibraryRootRemoveOptions, IRootPathValidator, StdRootPathValidator...",
+      "size": 2661,
       "subsystem": "src.catalog",
       "symbols": [
         "LibraryRootAddRequest",
@@ -1894,7 +2283,9 @@
         "aurora/domain/media/MediaLocator.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1798606902961430800,
       "purpose": "Defines MetadataExtractLimits, RawChapterProbe, RawProbeOutput, NormalizedMetadata...",
+      "size": 3671,
       "subsystem": "src.catalog",
       "symbols": [
         "MetadataExtractLimits",
@@ -1913,7 +2304,9 @@
         "aurora/domain/errors/Result.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1798607873846788500,
       "purpose": "Defines ThumbnailVariant, ThumbnailCacheConfig, IThumbnailGenerator, ThumbnailCache...",
+      "size": 2965,
       "subsystem": "src.catalog",
       "symbols": [
         "ThumbnailVariant",
@@ -1923,13 +2316,36 @@
         "CacheEntry"
       ]
     },
+    "src/catalog/include/aurora/catalog/WatchHistoryService.hpp": {
+      "blob": "818c310a57aefc23",
+      "includes": [
+        "aurora/catalog/CatalogRepositories.hpp",
+        "aurora/domain/errors/Result.hpp",
+        "aurora/persistence/SqliteDatabase.hpp"
+      ],
+      "kind": "header",
+      "mtime_ns": 1798607967320021800,
+      "purpose": "Defines WatchHistoryConfig, ResumeEvaluation, LegacyRecentEntry, LibraryWatchItem...",
+      "size": 3354,
+      "subsystem": "src.catalog",
+      "symbols": [
+        "WatchHistoryConfig",
+        "ResumeEvaluation",
+        "LegacyRecentEntry",
+        "LibraryWatchItem",
+        "WatchHistoryService",
+        "PendingProgress"
+      ]
+    },
     "src/domain/BuildInfo.cpp": {
       "blob": "814ebc9a46b9b709",
       "includes": [
         "aurora/domain/BuildInfo.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1796450252748141600,
       "purpose": "C++ source in src/domain",
+      "size": 466,
       "subsystem": "domain",
       "symbols": []
     },
@@ -1940,7 +2356,9 @@
         "aurora/domain/errors/Redaction.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1796535079836715900,
       "purpose": "C++ source in src/domain/errors",
+      "size": 1401,
       "subsystem": "domain.errors",
       "symbols": []
     },
@@ -1950,7 +2368,9 @@
         "aurora/domain/errors/Redaction.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1796549876389174600,
       "purpose": "C++ source in src/domain/errors",
+      "size": 3617,
       "subsystem": "domain.errors",
       "symbols": []
     },
@@ -1958,7 +2378,9 @@
       "blob": "c2631e6d4df022fb",
       "includes": [],
       "kind": "header",
+      "mtime_ns": 1796450252731671200,
       "purpose": "Defines BuildInfo",
+      "size": 398,
       "subsystem": "domain",
       "symbols": [
         "BuildInfo"
@@ -1970,7 +2392,9 @@
         "aurora/domain/errors/ErrorCode.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796535079853335400,
       "purpose": "Defines Error",
+      "size": 955,
       "subsystem": "domain",
       "symbols": [
         "Error"
@@ -1980,7 +2404,9 @@
       "blob": "9f67836120a2a9f4",
       "includes": [],
       "kind": "header",
+      "mtime_ns": 1796450652484989600,
       "purpose": "Defines ErrorCategory, ErrorCode",
+      "size": 4744,
       "subsystem": "domain",
       "symbols": [
         "ErrorCategory",
@@ -1991,7 +2417,9 @@
       "blob": "110bb124f0f568ef",
       "includes": [],
       "kind": "header",
+      "mtime_ns": 1796450652506478900,
       "purpose": "C++ header in src/domain/include/aurora/domain/errors",
+      "size": 371,
       "subsystem": "domain",
       "symbols": []
     },
@@ -2001,7 +2429,9 @@
         "aurora/domain/errors/Error.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796535079874043200,
       "purpose": "Defines Result",
+      "size": 3754,
       "subsystem": "domain",
       "symbols": [
         "Result"
@@ -2013,7 +2443,9 @@
         "aurora/domain/logging/Sensitive.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796535079886585400,
       "purpose": "Defines LogLevel, LogField, LogRecord, ILogger",
+      "size": 3416,
       "subsystem": "domain",
       "symbols": [
         "LogLevel",
@@ -2028,7 +2460,9 @@
         "aurora/domain/logging/ILogger.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796535079896951600,
       "purpose": "Defines NullLogger, InMemoryLogger, ConsoleLogger",
+      "size": 1702,
       "subsystem": "domain",
       "symbols": [
         "NullLogger",
@@ -2040,7 +2474,9 @@
       "blob": "f5bcd3867b233d6c",
       "includes": [],
       "kind": "header",
+      "mtime_ns": 1796535079908771600,
       "purpose": "Defines Sensitive, IsSensitive",
+      "size": 1659,
       "subsystem": "domain",
       "symbols": [
         "Sensitive",
@@ -2054,7 +2490,9 @@
         "aurora/domain/media/MediaLocator.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796535079917877300,
       "purpose": "Defines MediaItem",
+      "size": 1532,
       "subsystem": "domain",
       "symbols": [
         "MediaItem"
@@ -2066,7 +2504,9 @@
         "aurora/domain/errors/Result.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796535079929467200,
       "purpose": "Defines LocatorKind, LocalPath, ContentUri, NetworkUrl...",
+      "size": 2122,
       "subsystem": "domain",
       "symbols": [
         "LocatorKind",
@@ -2082,7 +2522,9 @@
         "aurora/domain/errors/Result.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796450883781158300,
       "purpose": "Defines StreamSummary, ChapterPlaceholder, MediaMetadata",
+      "size": 1288,
       "subsystem": "domain",
       "symbols": [
         "StreamSummary",
@@ -2094,7 +2536,9 @@
       "blob": "c7e0da9257f11982",
       "includes": [],
       "kind": "header",
+      "mtime_ns": 1796535079936986000,
       "purpose": "Defines PlaybackCapability, PlaybackCapabilities",
+      "size": 3283,
       "subsystem": "domain",
       "symbols": [
         "PlaybackCapability",
@@ -2108,7 +2552,9 @@
         "aurora/domain/media/MediaLocator.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796451099392874500,
       "purpose": "Defines PlaybackError",
+      "size": 1176,
       "subsystem": "domain",
       "symbols": [
         "PlaybackError"
@@ -2118,7 +2564,9 @@
       "blob": "51d0825252c6bde7",
       "includes": [],
       "kind": "header",
+      "mtime_ns": 1796535079953381900,
       "purpose": "Defines PlaybackPosition",
+      "size": 1034,
       "subsystem": "domain",
       "symbols": [
         "PlaybackPosition"
@@ -2128,7 +2576,9 @@
       "blob": "fef36e9b1ee70456",
       "includes": [],
       "kind": "header",
+      "mtime_ns": 1796451099250965100,
       "purpose": "Defines PlaybackState",
+      "size": 826,
       "subsystem": "domain",
       "symbols": [
         "PlaybackState"
@@ -2141,7 +2591,9 @@
         "aurora/domain/playback/PlaybackState.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796535079970088200,
       "purpose": "Defines PlaybackEvent, Transition, TransitionRule, PlaybackStateMachine",
+      "size": 2159,
       "subsystem": "domain",
       "symbols": [
         "PlaybackEvent",
@@ -2154,7 +2606,9 @@
       "blob": "de5a527b314373ec",
       "includes": [],
       "kind": "header",
+      "mtime_ns": 1796451099336770200,
       "purpose": "Defines TrackKind, TrackInfo",
+      "size": 1048,
       "subsystem": "domain",
       "symbols": [
         "TrackKind",
@@ -2168,7 +2622,9 @@
         "aurora/domain/media/MediaItem.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796451326925681200,
       "purpose": "Defines PlaylistLimits, PlaylistEntry, Playlist",
+      "size": 1182,
       "subsystem": "domain",
       "symbols": [
         "PlaylistLimits",
@@ -2183,7 +2639,9 @@
         "aurora/domain/playlist/Playlist.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796451326978935700,
       "purpose": "C++ header in src/domain/include/aurora/domain/playlist",
+      "size": 410,
       "subsystem": "domain",
       "symbols": []
     },
@@ -2194,7 +2652,9 @@
         "aurora/domain/media/MediaItem.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796535079986624500,
       "purpose": "Defines RepeatMode, QueueEntry, IQueueObserver, PlaybackQueue",
+      "size": 3717,
       "subsystem": "domain",
       "symbols": [
         "RepeatMode",
@@ -2207,7 +2667,9 @@
       "blob": "d27e04f7ed4067f3",
       "includes": [],
       "kind": "header",
+      "mtime_ns": 1796644862338102900,
       "purpose": "Defines ThemeMode, PlaybackSettings, UiSettings, PrivacySettings...",
+      "size": 3735,
       "subsystem": "domain",
       "symbols": [
         "ThemeMode",
@@ -2226,7 +2688,9 @@
         "aurora/domain/logging/LogSinks.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1796535080003559400,
       "purpose": "C++ source in src/domain/logging",
+      "size": 1351,
       "subsystem": "domain.logging",
       "symbols": []
     },
@@ -2236,7 +2700,9 @@
         "aurora/domain/media/MediaItem.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1796535080023774900,
       "purpose": "C++ source in src/domain/media",
+      "size": 1368,
       "subsystem": "domain.media",
       "symbols": []
     },
@@ -2246,7 +2712,9 @@
         "aurora/domain/media/MediaLocator.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1796535080037827400,
       "purpose": "C++ source in src/domain/media",
+      "size": 4434,
       "subsystem": "domain.media",
       "symbols": []
     },
@@ -2256,7 +2724,9 @@
         "aurora/domain/media/MediaMetadata.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1796535080037827400,
       "purpose": "C++ source in src/domain/media",
+      "size": 1537,
       "subsystem": "domain.media",
       "symbols": []
     },
@@ -2266,7 +2736,9 @@
         "aurora/domain/playback/PlaybackPosition.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1796535080054608200,
       "purpose": "C++ source in src/domain/playback",
+      "size": 1683,
       "subsystem": "domain.playback",
       "symbols": []
     },
@@ -2276,7 +2748,9 @@
         "aurora/domain/playback/PlaybackStateMachine.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1796535080113675400,
       "purpose": "C++ source in src/domain/playback",
+      "size": 5207,
       "subsystem": "domain.playback",
       "symbols": []
     },
@@ -2286,7 +2760,9 @@
         "aurora/domain/playback/TrackInfo.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1796528085456015400,
       "purpose": "C++ source in src/domain/playback",
+      "size": 3952,
       "subsystem": "domain.playback",
       "symbols": []
     },
@@ -2296,7 +2772,9 @@
         "aurora/domain/playlist/Playlist.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1796535080130368400,
       "purpose": "C++ source in src/domain/playlist",
+      "size": 3993,
       "subsystem": "domain.playlist",
       "symbols": []
     },
@@ -2306,7 +2784,9 @@
         "aurora/domain/playlist/PlaylistSerializer.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798130619360232300,
       "purpose": "Defines JsonValue, JsonParser",
+      "size": 21020,
       "subsystem": "domain.playlist",
       "symbols": [
         "JsonValue",
@@ -2319,7 +2799,9 @@
         "aurora/domain/queue/PlaybackQueue.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1796535080169218100,
       "purpose": "C++ source in src/domain/queue",
+      "size": 11967,
       "subsystem": "domain.queue",
       "symbols": []
     },
@@ -2329,7 +2811,9 @@
         "aurora/domain/settings/Settings.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798130644558093100,
       "purpose": "Defines JsonVal, MiniJsonParser",
+      "size": 20658,
       "subsystem": "domain.settings",
       "symbols": [
         "JsonVal",
@@ -2342,7 +2826,9 @@
         "aurora/persistence/MigrationRunner.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798606430643410300,
       "purpose": "C++ source in src/persistence",
+      "size": 5905,
       "subsystem": "persistence",
       "symbols": []
     },
@@ -2350,7 +2836,9 @@
       "blob": "99af68ca339e5346",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796449198763351500,
       "purpose": "src/persistence/",
+      "size": 151,
       "subsystem": "persistence.README.md",
       "symbols": []
     },
@@ -2360,7 +2848,9 @@
         "aurora/persistence/SqliteDatabase.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798606441228410500,
       "purpose": "C++ source in src/persistence",
+      "size": 13149,
       "subsystem": "persistence",
       "symbols": []
     },
@@ -2371,7 +2861,9 @@
         "aurora/persistence/SqliteDatabase.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1798606277604347100,
       "purpose": "Defines MigrationStep, MigrationRunner",
+      "size": 845,
       "subsystem": "persistence",
       "symbols": [
         "MigrationStep",
@@ -2384,7 +2876,9 @@
         "aurora/domain/errors/Result.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1798606313695771100,
       "purpose": "Defines SqliteOpenMode, SqliteConfig, SqliteStatement, SqliteDatabase...",
+      "size": 4500,
       "subsystem": "persistence",
       "symbols": [
         "SqliteOpenMode",
@@ -2400,7 +2894,9 @@
         "aurora/platform/AndroidAudioFocus.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798131719181724700,
       "purpose": "C++ source in src/platform",
+      "size": 1388,
       "subsystem": "platform",
       "symbols": []
     },
@@ -2410,7 +2906,9 @@
         "aurora/platform/AndroidIntentSanitizer.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798177124235392200,
       "purpose": "C++ source in src/platform",
+      "size": 2669,
       "subsystem": "platform",
       "symbols": []
     },
@@ -2420,7 +2918,9 @@
         "aurora/platform/AndroidLifecycle.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798174690510714000,
       "purpose": "C++ source in src/platform",
+      "size": 1736,
       "subsystem": "platform",
       "symbols": []
     },
@@ -2430,7 +2930,9 @@
         "aurora/platform/AndroidMediaSession.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798174690510714000,
       "purpose": "C++ source in src/platform",
+      "size": 1158,
       "subsystem": "platform",
       "symbols": []
     },
@@ -2440,7 +2942,9 @@
         "aurora/platform/AndroidPipController.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798131719376775700,
       "purpose": "C++ source in src/platform",
+      "size": 1328,
       "subsystem": "platform",
       "symbols": []
     },
@@ -2450,7 +2954,9 @@
         "aurora/platform/AndroidSaf.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798174690525379800,
       "purpose": "C++ source in src/platform",
+      "size": 1935,
       "subsystem": "platform",
       "symbols": []
     },
@@ -2460,7 +2966,9 @@
         "aurora/platform/AndroidSurfaceController.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798131719308885800,
       "purpose": "C++ source in src/platform",
+      "size": 933,
       "subsystem": "platform",
       "symbols": []
     },
@@ -2470,7 +2978,9 @@
         "aurora/platform/DesktopMediaSession.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798289107884343400,
       "purpose": "Defines NullDesktopMediaSessionAdapter",
+      "size": 3487,
       "subsystem": "platform",
       "symbols": [
         "NullDesktopMediaSessionAdapter"
@@ -2482,7 +2992,9 @@
         "aurora/platform/LinuxPortalAdapter.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798178324918398200,
       "purpose": "C++ source in src/platform",
+      "size": 872,
       "subsystem": "platform",
       "symbols": []
     },
@@ -2492,7 +3004,9 @@
         "aurora/platform/MacosBookmarks.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798178279452095900,
       "purpose": "C++ source in src/platform",
+      "size": 3039,
       "subsystem": "platform",
       "symbols": []
     },
@@ -2502,7 +3016,9 @@
         "aurora/platform/PowerInhibitor.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798289161540409100,
       "purpose": "Defines WindowsPowerInhibitor, FallbackPowerInhibitor",
+      "size": 3214,
       "subsystem": "platform",
       "symbols": [
         "WindowsPowerInhibitor",
@@ -2517,7 +3033,9 @@
         "aurora/domain/errors/Error.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1796647533015130600,
       "purpose": "C++ source in src/platform",
+      "size": 3530,
       "subsystem": "platform",
       "symbols": []
     },
@@ -2525,7 +3043,9 @@
       "blob": "9f1b0bc182b99b9b",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796449198747292500,
       "purpose": "src/platform/",
+      "size": 157,
       "subsystem": "platform.README.md",
       "symbols": []
     },
@@ -2535,7 +3055,9 @@
         "aurora/platform/WindowsShellIntegration.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798178029822172300,
       "purpose": "C++ source in src/platform",
+      "size": 3592,
       "subsystem": "platform",
       "symbols": []
     },
@@ -2543,7 +3065,9 @@
       "blob": "d34c47e256666809",
       "includes": [],
       "kind": "header",
+      "mtime_ns": 1798174690525379800,
       "purpose": "Defines AudioFocusEvent, AudioFocusDecision, AudioFocusMapper",
+      "size": 1278,
       "subsystem": "platform",
       "symbols": [
         "AudioFocusEvent",
@@ -2555,7 +3079,9 @@
       "blob": "2b922712d1d59c04",
       "includes": [],
       "kind": "header",
+      "mtime_ns": 1798207508434074200,
       "purpose": "Defines AndroidIntentAction, IncomingIntentInput, SanitizedIntentResult, AndroidIntentSanitizer",
+      "size": 848,
       "subsystem": "platform",
       "symbols": [
         "AndroidIntentAction",
@@ -2568,7 +3094,9 @@
       "blob": "aed2f44cbf90605e",
       "includes": [],
       "kind": "header",
+      "mtime_ns": 1798174690540739400,
       "purpose": "Defines AndroidLifecycleEvent, OrientationPolicy, BackgroundVideoPolicy, SystemInsets...",
+      "size": 2029,
       "subsystem": "platform",
       "symbols": [
         "AndroidLifecycleEvent",
@@ -2583,7 +3111,9 @@
       "blob": "336d126576377678",
       "includes": [],
       "kind": "header",
+      "mtime_ns": 1798131707364508200,
       "purpose": "Defines MediaSessionMetadata, BackgroundAudioPolicy, MediaServiceDecision, MediaSessionPolicy",
+      "size": 1198,
       "subsystem": "platform",
       "symbols": [
         "MediaSessionMetadata",
@@ -2596,7 +3126,9 @@
       "blob": "88f659775770f7d9",
       "includes": [],
       "kind": "header",
+      "mtime_ns": 1798174690540739400,
       "purpose": "Defines PipRequestState, PipDecision, AndroidPipController",
+      "size": 878,
       "subsystem": "platform",
       "symbols": [
         "PipRequestState",
@@ -2608,7 +3140,9 @@
       "blob": "ab64badf13a87c08",
       "includes": [],
       "kind": "header",
+      "mtime_ns": 1798174690555928600,
       "purpose": "Defines SafDocumentMetadata, SafUriStatus, SafResolutionResult, SafUriValidator",
+      "size": 1198,
       "subsystem": "platform",
       "symbols": [
         "SafDocumentMetadata",
@@ -2621,7 +3155,9 @@
       "blob": "24fd871b2e049a4c",
       "includes": [],
       "kind": "header",
+      "mtime_ns": 1798174690555928600,
       "purpose": "Defines AndroidSurfaceMetrics, AndroidSurfaceDecision, AndroidSurfaceController",
+      "size": 1189,
       "subsystem": "platform",
       "symbols": [
         "AndroidSurfaceMetrics",
@@ -2633,7 +3169,9 @@
       "blob": "422e8f0dd34ea697",
       "includes": [],
       "kind": "header",
+      "mtime_ns": 1798289107876607500,
       "purpose": "Defines MediaPlaybackStatus, MediaRemoteCommand, DesktopMediaMetadata, DesktopMediaState...",
+      "size": 2967,
       "subsystem": "platform",
       "symbols": [
         "MediaPlaybackStatus",
@@ -2648,7 +3186,9 @@
       "blob": "a40ba446c24c4145",
       "includes": [],
       "kind": "header",
+      "mtime_ns": 1798178352547530700,
       "purpose": "Defines LinuxPortalPathPolicy, LinuxPortalInhibitor",
+      "size": 645,
       "subsystem": "platform",
       "symbols": [
         "LinuxPortalPathPolicy",
@@ -2659,7 +3199,9 @@
       "blob": "eb89b17d0d1bcee6",
       "includes": [],
       "kind": "header",
+      "mtime_ns": 1798178242183648700,
       "purpose": "Defines BookmarkResolveStatus, BookmarkResolveResult, IMacosBookmarkBackend, ScopedBookmarkAccess...",
+      "size": 2418,
       "subsystem": "platform",
       "symbols": [
         "BookmarkResolveStatus",
@@ -2673,7 +3215,9 @@
       "blob": "d1f02d8c2ff48785",
       "includes": [],
       "kind": "header",
+      "mtime_ns": 1798289161529869700,
       "purpose": "Defines PowerPlaybackState, PowerInhibitPolicy, IPowerInhibitor, PowerInhibitionController",
+      "size": 2060,
       "subsystem": "platform",
       "symbols": [
         "PowerPlaybackState",
@@ -2688,7 +3232,9 @@
         "aurora/app/IFileOpener.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796648048812180200,
       "purpose": "Defines QtFileOpener",
+      "size": 1309,
       "subsystem": "platform",
       "symbols": [
         "QtFileOpener"
@@ -2698,7 +3244,9 @@
       "blob": "51fc048f6f9c4fd9",
       "includes": [],
       "kind": "header",
+      "mtime_ns": 1798178052029426600,
       "purpose": "Defines WinRegistryEntry, MediaMetadataSummary, ISystemMediaControls, NullSystemMediaControls...",
+      "size": 2023,
       "subsystem": "platform",
       "symbols": [
         "WinRegistryEntry",
@@ -2715,7 +3263,9 @@
       "blob": "6aa8bb86c9ef9a94",
       "includes": [],
       "kind": "source",
+      "mtime_ns": 1798289083216525200,
       "purpose": "C++ source in src/platform/macos",
+      "size": 1171,
       "subsystem": "platform.macos",
       "symbols": []
     },
@@ -2725,7 +3275,9 @@
         "aurora/platform/MacosBookmarks.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798178222169351000,
       "purpose": "Defines MacosSecurityBookmarkBridge",
+      "size": 3925,
       "subsystem": "platform.macos",
       "symbols": [
         "MacosSecurityBookmarkBridge"
@@ -2741,7 +3293,9 @@
         "aurora/playback/EngineTypes.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796535080203238600,
       "purpose": "Defines EndOfFileReason, StateChanged, PositionChanged, DurationChanged...",
+      "size": 1836,
       "subsystem": "playback.interface",
       "symbols": [
         "EndOfFileReason",
@@ -2760,7 +3314,9 @@
       "blob": "6e549f697a8b5e55",
       "includes": [],
       "kind": "header",
+      "mtime_ns": 1796451467257685700,
       "purpose": "Defines LoadOptions, SeekMode, SeekPrecision, SeekRequest",
+      "size": 711,
       "subsystem": "playback.interface",
       "symbols": [
         "LoadOptions",
@@ -2781,7 +3337,9 @@
         "aurora/playback/IVideoRenderer.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796535080221350800,
       "purpose": "Defines IPlaybackEngine",
+      "size": 3318,
       "subsystem": "playback.interface",
       "symbols": [
         "IPlaybackEngine"
@@ -2793,7 +3351,9 @@
         "aurora/domain/errors/Result.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796564419953088000,
       "purpose": "Defines OpenGLInitParams, RenderTargetFbo, RenderResourceCounters, IVideoRenderer",
+      "size": 3294,
       "subsystem": "playback.interface",
       "symbols": [
         "OpenGLInitParams",
@@ -2806,7 +3366,9 @@
       "blob": "e15220e85481c6d0",
       "includes": [],
       "kind": "build",
+      "mtime_ns": 1796703837822561700,
       "purpose": "CMake build definitions (aurora_mpv, mpv_link_test, playback.mpv_link, aurora_mpv_tests)",
+      "size": 3245,
       "subsystem": "playback.mpv",
       "symbols": [
         "aurora_mpv",
@@ -2828,7 +3390,9 @@
         "aurora/domain/logging/LogSinks.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798040255347830100,
       "purpose": "Defines LibMpvPropertyBackend, MpvEngine, ListenerState",
+      "size": 40954,
       "subsystem": "playback.mpv",
       "symbols": [
         "LibMpvPropertyBackend",
@@ -2842,7 +3406,9 @@
         "aurora/domain/errors/Redaction.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1796535080285872200,
       "purpose": "C++ source in src/playback/mpv",
+      "size": 1935,
       "subsystem": "playback.mpv",
       "symbols": []
     },
@@ -2852,7 +3418,9 @@
         "aurora/domain/errors/Error.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796535080286927800,
       "purpose": "C++ header in src/playback/mpv",
+      "size": 389,
       "subsystem": "playback.mpv",
       "symbols": []
     },
@@ -2862,7 +3430,9 @@
         "aurora/domain/errors/Redaction.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1796535080303657400,
       "purpose": "C++ source in src/playback/mpv",
+      "size": 7646,
       "subsystem": "playback.mpv",
       "symbols": []
     },
@@ -2873,7 +3443,9 @@
         "aurora/playback/EngineEvents.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796535080315315700,
       "purpose": "Defines MpvRawEventType, MpvEndFileReason, MpvEndFileErrorKind, MpvEventSnapshot...",
+      "size": 2036,
       "subsystem": "playback.mpv",
       "symbols": [
         "MpvRawEventType",
@@ -2887,7 +3459,9 @@
       "blob": "a215674d615b330b",
       "includes": [],
       "kind": "source",
+      "mtime_ns": 1796453424059546200,
       "purpose": "C++ source in src/playback/mpv",
+      "size": 3976,
       "subsystem": "playback.mpv",
       "symbols": []
     },
@@ -2895,7 +3469,9 @@
       "blob": "ea2d33d739f98145",
       "includes": [],
       "kind": "header",
+      "mtime_ns": 1796535080330915500,
       "purpose": "Defines RawEventKind, RawMpvEvent, CoalescingEventQueue, MpvEventPump",
+      "size": 2660,
       "subsystem": "playback.mpv",
       "symbols": [
         "RawEventKind",
@@ -2908,7 +3484,9 @@
       "blob": "f53a9affe701c23f",
       "includes": [],
       "kind": "header",
+      "mtime_ns": 1796535080340937900,
       "purpose": "Defines MpvHandle",
+      "size": 1303,
       "subsystem": "playback.mpv",
       "symbols": [
         "MpvHandle"
@@ -2918,7 +3496,9 @@
       "blob": "21b649cd711240f4",
       "includes": [],
       "kind": "source",
+      "mtime_ns": 1796535080353368700,
       "purpose": "C++ source in src/playback/mpv",
+      "size": 5426,
       "subsystem": "playback.mpv",
       "symbols": []
     },
@@ -2930,7 +3510,9 @@
         "aurora/domain/playback/TrackInfo.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796535080373346300,
       "purpose": "Defines MpvPropertyFormat, MpvCoalescingPolicy, ObservedPropertySpec, IMpvPropertyBackend...",
+      "size": 5402,
       "subsystem": "playback.mpv",
       "symbols": [
         "MpvPropertyFormat",
@@ -2946,7 +3528,9 @@
       "blob": "6511423bd548997a",
       "includes": [],
       "kind": "source",
+      "mtime_ns": 1796564333875126400,
       "purpose": "C++ source in src/playback/mpv",
+      "size": 4653,
       "subsystem": "playback.mpv",
       "symbols": []
     },
@@ -2956,7 +3540,9 @@
         "aurora/playback/IVideoRenderer.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796564419958807200,
       "purpose": "Defines MpvVideoRenderer",
+      "size": 1758,
       "subsystem": "playback.mpv",
       "symbols": [
         "MpvVideoRenderer"
@@ -2966,7 +3552,9 @@
       "blob": "5deff7a80d51d160",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796449198728722400,
       "purpose": "src/playback/mpv/",
+      "size": 141,
       "subsystem": "playback.mpv",
       "symbols": []
     },
@@ -2976,7 +3564,9 @@
         "aurora/playback/IPlaybackEngine.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796700441086268800,
       "purpose": "Defines MpvEngineConfig, MpvEngine",
+      "size": 3075,
       "subsystem": "playback.mpv",
       "symbols": [
         "MpvEngineConfig",
@@ -2987,7 +3577,9 @@
       "blob": "2f61138b3c9112e9",
       "includes": [],
       "kind": "source",
+      "mtime_ns": 1796535080402538000,
       "purpose": "C++ source in src/playback/mpv",
+      "size": 315,
       "subsystem": "playback.mpv",
       "symbols": []
     },
@@ -2995,7 +3587,9 @@
       "blob": "1339586ec81c5508",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796449198710235600,
       "purpose": "src/ui/",
+      "size": 104,
       "subsystem": "ui.README.md",
       "symbols": []
     },
@@ -3006,7 +3600,9 @@
         "aurora/domain/BuildInfo.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1796452841276704300,
       "purpose": "C++ source in src/ui/bridge",
+      "size": 787,
       "subsystem": "ui.bridge",
       "symbols": []
     },
@@ -3016,7 +3612,9 @@
         "aurora/ui/bridge/ErrorFeedback.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798035242603132200,
       "purpose": "Defines MappingEntry",
+      "size": 10671,
       "subsystem": "ui.bridge",
       "symbols": [
         "MappingEntry"
@@ -3028,7 +3626,9 @@
         "aurora/ui/bridge/GestureArbiter.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798131735123771100,
       "purpose": "C++ source in src/ui/bridge",
+      "size": 5626,
       "subsystem": "ui.bridge",
       "symbols": []
     },
@@ -3038,7 +3638,9 @@
         "aurora/ui/bridge/LibraryListModel.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798607260442656100,
       "purpose": "C++ source in src/ui/bridge",
+      "size": 4443,
       "subsystem": "ui.bridge",
       "symbols": []
     },
@@ -3051,7 +3653,9 @@
         "aurora/domain/media/MediaLocator.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798034816354563700,
       "purpose": "Defines SteadySystemClock",
+      "size": 50368,
       "subsystem": "ui.bridge",
       "symbols": [
         "SteadySystemClock"
@@ -3063,7 +3667,9 @@
         "aurora/ui/bridge/PreferencesViewModel.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798034317250307600,
       "purpose": "C++ source in src/ui/bridge",
+      "size": 11753,
       "subsystem": "ui.bridge",
       "symbols": []
     },
@@ -3075,7 +3681,9 @@
         "aurora/domain/media/MediaLocator.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798035242673758600,
       "purpose": "C++ source in src/ui/bridge",
+      "size": 7206,
       "subsystem": "ui.bridge",
       "symbols": []
     },
@@ -3085,7 +3693,9 @@
         "aurora/ui/bridge/ShortcutController.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1796653012460930400,
       "purpose": "C++ source in src/ui/bridge",
+      "size": 8021,
       "subsystem": "ui.bridge",
       "symbols": []
     },
@@ -3096,7 +3706,9 @@
         "aurora/ui/bridge/DesignTokensData.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1798130825269512000,
       "purpose": "C++ source in src/ui/bridge",
+      "size": 12115,
       "subsystem": "ui.bridge",
       "symbols": []
     },
@@ -3106,7 +3718,9 @@
         "aurora/ui/bridge/VideoSurface.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1796713808490096900,
       "purpose": "Defines VideoSurfaceRenderer",
+      "size": 12448,
       "subsystem": "ui.bridge",
       "symbols": [
         "VideoSurfaceRenderer"
@@ -3118,7 +3732,9 @@
         "aurora/ui/bridge/WindowGeometry.hpp"
       ],
       "kind": "source",
+      "mtime_ns": 1796713808506775500,
       "purpose": "C++ source in src/ui/bridge",
+      "size": 4621,
       "subsystem": "ui.bridge",
       "symbols": []
     },
@@ -3128,7 +3744,9 @@
         "aurora/app/concurrency/ThreadAffinity.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796535080405627400,
       "purpose": "Defines AppViewModel",
+      "size": 945,
       "subsystem": "ui.bridge",
       "symbols": [
         "AppViewModel"
@@ -3142,7 +3760,9 @@
         "aurora/domain/errors/ErrorCode.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1798034046511588200,
       "purpose": "Defines FeedbackSeverity, RecoveryAction, ErrorPresentation, ErrorFeedbackMapper...",
+      "size": 5017,
       "subsystem": "ui.bridge",
       "symbols": [
         "FeedbackSeverity",
@@ -3156,7 +3776,9 @@
       "blob": "6950f2a03bff15b3",
       "includes": [],
       "kind": "header",
+      "mtime_ns": 1798174690571375300,
       "purpose": "Defines GestureArbiter",
+      "size": 3829,
       "subsystem": "ui.bridge",
       "symbols": [
         "GestureArbiter"
@@ -3166,7 +3788,9 @@
       "blob": "e2c7496a6f9b7859",
       "includes": [],
       "kind": "header",
+      "mtime_ns": 1798607308135123700,
       "purpose": "Defines LibraryEntryItem, ILibraryPageSource, LibraryListModel, Roles",
+      "size": 5025,
       "subsystem": "ui.bridge",
       "symbols": [
         "LibraryEntryItem",
@@ -3189,7 +3813,9 @@
         "aurora/playback/IVideoRenderer.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1798034816258347700,
       "purpose": "Defines PlaybackViewModel",
+      "size": 21412,
       "subsystem": "ui.bridge",
       "symbols": [
         "PlaybackViewModel"
@@ -3205,7 +3831,9 @@
         "aurora/ui/bridge/Theme.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1798034560632256500,
       "purpose": "Defines PreferenceDescriptor, PreferencesViewModel",
+      "size": 4060,
       "subsystem": "ui.bridge",
       "symbols": [
         "PreferenceDescriptor",
@@ -3220,7 +3848,9 @@
         "aurora/domain/queue/PlaybackQueue.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1798035242652621300,
       "purpose": "Defines QueueListModel, Roles",
+      "size": 2703,
       "subsystem": "ui.bridge",
       "symbols": [
         "QueueListModel",
@@ -3235,7 +3865,9 @@
         "aurora/ui/bridge/PlaybackViewModel.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796652516880513900,
       "purpose": "Defines ShortcutController",
+      "size": 2869,
       "subsystem": "ui.bridge",
       "symbols": [
         "ShortcutController"
@@ -3245,7 +3877,9 @@
       "blob": "4a873ac9d3c48f9f",
       "includes": [],
       "kind": "header",
+      "mtime_ns": 1796622182219333900,
       "purpose": "Defines Theme",
+      "size": 8162,
       "subsystem": "ui.bridge",
       "symbols": [
         "Theme"
@@ -3257,7 +3891,9 @@
         "aurora/ui/bridge/PlaybackViewModel.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796713755819761700,
       "purpose": "Defines VideoSurface",
+      "size": 3681,
       "subsystem": "ui.bridge",
       "symbols": [
         "VideoSurface"
@@ -3269,7 +3905,9 @@
         "aurora/app/ISettingsStore.hpp"
       ],
       "kind": "header",
+      "mtime_ns": 1796713766554737400,
       "purpose": "Defines WindowGeometryState, WindowGeometryManager",
+      "size": 1533,
       "subsystem": "ui.bridge",
       "symbols": [
         "WindowGeometryState",
@@ -3280,7 +3918,9 @@
       "blob": "799f2bdd6ada4554",
       "includes": [],
       "kind": "qml",
+      "mtime_ns": 1796639755643842400,
       "purpose": "QML component ComponentGalleryScreen",
+      "size": 6409,
       "subsystem": "ui.qml",
       "symbols": []
     },
@@ -3288,7 +3928,9 @@
       "blob": "4151d42a24906eab",
       "includes": [],
       "kind": "qml",
+      "mtime_ns": 1798607511626874300,
       "purpose": "QML component LibraryScreen (libraryModel, compactLayout, addFolderRequested, itemActivated)",
+      "size": 12451,
       "subsystem": "ui.qml",
       "symbols": [
         "libraryModel",
@@ -3301,7 +3943,9 @@
       "blob": "6105dd37d0d25e59",
       "includes": [],
       "kind": "qml",
+      "mtime_ns": 1798034323983516800,
       "purpose": "QML component Main (playbackViewModel, shortcutController, preferencesViewModel, savedX)",
+      "size": 3303,
       "subsystem": "ui.qml",
       "symbols": [
         "playbackViewModel",
@@ -3321,7 +3965,9 @@
       "blob": "e22b3645916e0ed1",
       "includes": [],
       "kind": "qml",
+      "mtime_ns": 1796450445738105900,
       "purpose": "QML component Placeholder",
+      "size": 155,
       "subsystem": "ui.qml",
       "symbols": []
     },
@@ -3329,24 +3975,26 @@
       "blob": "d9ac6baac9b8a015",
       "includes": [],
       "kind": "qml",
+      "mtime_ns": 1798037131303682100,
       "purpose": "QML component PlayerScreen (viewModel, shortcutController, platformOpenerActive, sidePanelOpen)",
+      "size": 52708,
       "subsystem": "ui.qml",
       "symbols": [
         "viewModel",
         "shortcutController",
         "platformOpenerActive",
         "sidePanelOpen",
-        "platformSelectionAccepted",
-        "platformSelectionCancelled",
         "customSpeedError",
         "trackedFocusItem",
-        "isDescendantOf",
-        "syncOverlayInteractionState",
-        "syncSubtitleMargin",
         "isCompact",
         "isMedium",
         "isExpanded",
         "breakpointName",
+        "platformSelectionAccepted",
+        "platformSelectionCancelled",
+        "isDescendantOf",
+        "syncOverlayInteractionState",
+        "syncSubtitleMargin",
         "formatTime",
         "applyCustomSpeedText",
         "openPlatformDialog",
@@ -3361,7 +4009,9 @@
       "blob": "76997370128f0c98",
       "includes": [],
       "kind": "qml",
+      "mtime_ns": 1798034514256001800,
       "purpose": "QML component SettingsScreen (viewModel, sections)",
+      "size": 8878,
       "subsystem": "ui.qml",
       "symbols": [
         "viewModel",
@@ -3372,7 +4022,9 @@
       "blob": "fd685ab18aa177e7",
       "includes": [],
       "kind": "asset",
+      "mtime_ns": 1796639684864402000,
       "purpose": "Asset file (check.svg)",
+      "size": 166,
       "subsystem": "ui.qml",
       "symbols": []
     },
@@ -3380,7 +4032,9 @@
       "blob": "261703f7b5cfb461",
       "includes": [],
       "kind": "asset",
+      "mtime_ns": 1796639685019988600,
       "purpose": "Asset file (chevron-right.svg)",
+      "size": 174,
       "subsystem": "ui.qml",
       "symbols": []
     },
@@ -3388,7 +4042,9 @@
       "blob": "9b2990230b8926db",
       "includes": [],
       "kind": "asset",
+      "mtime_ns": 1796639684814871100,
       "purpose": "Asset file (close.svg)",
+      "size": 218,
       "subsystem": "ui.qml",
       "symbols": []
     },
@@ -3396,7 +4052,9 @@
       "blob": "fc90e27cbee4679d",
       "includes": [],
       "kind": "asset",
+      "mtime_ns": 1796639684763993800,
       "purpose": "Asset file (folder.svg)",
+      "size": 201,
       "subsystem": "ui.qml",
       "symbols": []
     },
@@ -3404,7 +4062,9 @@
       "blob": "953b5807062b3cf6",
       "includes": [],
       "kind": "asset",
+      "mtime_ns": 1796639684909284500,
       "purpose": "Asset file (info.svg)",
+      "size": 213,
       "subsystem": "ui.qml",
       "symbols": []
     },
@@ -3412,7 +4072,9 @@
       "blob": "5903e9337b5aa968",
       "includes": [],
       "kind": "asset",
+      "mtime_ns": 1796639684721168100,
       "purpose": "Asset file (mute.svg)",
+      "size": 237,
       "subsystem": "ui.qml",
       "symbols": []
     },
@@ -3420,7 +4082,9 @@
       "blob": "2915d298b421006d",
       "includes": [],
       "kind": "asset",
+      "mtime_ns": 1796645061674452000,
       "purpose": "Asset file (next.svg)",
+      "size": 151,
       "subsystem": "ui.qml",
       "symbols": []
     },
@@ -3428,7 +4092,9 @@
       "blob": "6e10491d790724ba",
       "includes": [],
       "kind": "asset",
+      "mtime_ns": 1796639684625665500,
       "purpose": "Asset file (pause.svg)",
+      "size": 142,
       "subsystem": "ui.qml",
       "symbols": []
     },
@@ -3436,7 +4102,9 @@
       "blob": "b9a12d6dec369a6a",
       "includes": [],
       "kind": "asset",
+      "mtime_ns": 1796639684583318200,
       "purpose": "Asset file (play.svg)",
+      "size": 130,
       "subsystem": "ui.qml",
       "symbols": []
     },
@@ -3444,7 +4112,9 @@
       "blob": "8ba09dc9566363cd",
       "includes": [],
       "kind": "asset",
+      "mtime_ns": 1796645061657975700,
       "purpose": "Asset file (previous.svg)",
+      "size": 143,
       "subsystem": "ui.qml",
       "symbols": []
     },
@@ -3452,7 +4122,9 @@
       "blob": "d8bc8fe77e8523c1",
       "includes": [],
       "kind": "asset",
+      "mtime_ns": 1796645061690484000,
       "purpose": "Asset file (skip-back.svg)",
+      "size": 159,
       "subsystem": "ui.qml",
       "symbols": []
     },
@@ -3460,7 +4132,9 @@
       "blob": "c58799c2b3838148",
       "includes": [],
       "kind": "asset",
+      "mtime_ns": 1796645061702552000,
       "purpose": "Asset file (skip-forward.svg)",
+      "size": 155,
       "subsystem": "ui.qml",
       "symbols": []
     },
@@ -3468,7 +4142,9 @@
       "blob": "37a00a5fee47179b",
       "includes": [],
       "kind": "asset",
+      "mtime_ns": 1796639684676740200,
       "purpose": "Asset file (volume.svg)",
+      "size": 204,
       "subsystem": "ui.qml",
       "symbols": []
     },
@@ -3476,7 +4152,9 @@
       "blob": "b072c36bc6eb93f6",
       "includes": [],
       "kind": "asset",
+      "mtime_ns": 1796639684974080400,
       "purpose": "Asset file (warning.svg)",
+      "size": 167,
       "subsystem": "ui.qml",
       "symbols": []
     },
@@ -3484,7 +4162,9 @@
       "blob": "0df1742206902449",
       "includes": [],
       "kind": "qml",
+      "mtime_ns": 1798034046714612500,
       "purpose": "QML component AuroraBanner (text, tone, dismissible, actionLabel)",
+      "size": 4311,
       "subsystem": "ui.qml",
       "symbols": [
         "text",
@@ -3504,7 +4184,9 @@
       "blob": "5e279f203b0f1079",
       "includes": [],
       "kind": "qml",
+      "mtime_ns": 1796645449360425000,
       "purpose": "QML component AuroraButton (text, iconSource, accessibleName, accessibleDescription)",
+      "size": 3663,
       "subsystem": "ui.qml",
       "symbols": [
         "text",
@@ -3521,7 +4203,9 @@
       "blob": "c2fdb441d429ef15",
       "includes": [],
       "kind": "qml",
+      "mtime_ns": 1798037013951721900,
       "purpose": "QML component AuroraDialog (title, message, confirmText, cancelText)",
+      "size": 4059,
       "subsystem": "ui.qml",
       "symbols": [
         "title",
@@ -3543,7 +4227,9 @@
       "blob": "fd3cb9b0a0f976ff",
       "includes": [],
       "kind": "qml",
+      "mtime_ns": 1796713766682823600,
       "purpose": "QML component AuroraIcon (source, color, size)",
+      "size": 862,
       "subsystem": "ui.qml",
       "symbols": [
         "source",
@@ -3555,7 +4241,9 @@
       "blob": "5c48a2056b7332ad",
       "includes": [],
       "kind": "qml",
+      "mtime_ns": 1796645449349884800,
       "purpose": "QML component AuroraIconButton (iconSource, iconSize, accessibleName, accessibleDescription)",
+      "size": 2994,
       "subsystem": "ui.qml",
       "symbols": [
         "iconSource",
@@ -3572,7 +4260,9 @@
       "blob": "bb2f303e6a33256d",
       "includes": [],
       "kind": "qml",
+      "mtime_ns": 1796639713661159400,
       "purpose": "QML component AuroraListRow (title, subtitle, leadingIcon, trailingIcon)",
+      "size": 3855,
       "subsystem": "ui.qml",
       "symbols": [
         "title",
@@ -3589,7 +4279,9 @@
       "blob": "803bd03bd89912dd",
       "includes": [],
       "kind": "qml",
+      "mtime_ns": 1796707572000670200,
       "purpose": "QML component AuroraMenu (open, accessibleName, accessibleDescription, closed)",
+      "size": 2429,
       "subsystem": "ui.qml",
       "symbols": [
         "open",
@@ -3605,7 +4297,9 @@
       "blob": "d0adeec770fb8a8e",
       "includes": [],
       "kind": "qml",
+      "mtime_ns": 1796639729637877500,
       "purpose": "QML component AuroraMenuItem (text, iconSource, accessibleName, accessibleDescription)",
+      "size": 2878,
       "subsystem": "ui.qml",
       "symbols": [
         "text",
@@ -3620,7 +4314,9 @@
       "blob": "b1207b2690f419de",
       "includes": [],
       "kind": "qml",
+      "mtime_ns": 1798034787916078200,
       "purpose": "QML component AuroraQueuePanel (queueModel)",
+      "size": 4443,
       "subsystem": "ui.qml",
       "symbols": [
         "queueModel"
@@ -3630,7 +4326,9 @@
       "blob": "5a5a7b0edf02e8fd",
       "includes": [],
       "kind": "qml",
+      "mtime_ns": 1796645669810154700,
       "purpose": "QML component AuroraSlider (variant, from, to, value)",
+      "size": 8088,
       "subsystem": "ui.qml",
       "symbols": [
         "variant",
@@ -3645,6 +4343,9 @@
         "accessibleName",
         "accessibleDescription",
         "pressed",
+        "markerRatio",
+        "visualRatio",
+        "visualHoverRatio",
         "moved",
         "beginScrub",
         "scrubMoved",
@@ -3653,17 +4354,16 @@
         "clamped",
         "ratio",
         "ratioFromX",
-        "setFromX",
-        "markerRatio",
-        "visualRatio",
-        "visualHoverRatio"
+        "setFromX"
       ]
     },
     "src/ui/qml/components/AuroraToast.qml": {
       "blob": "af529e6ba9a697ad",
       "includes": [],
       "kind": "qml",
+      "mtime_ns": 1796639729824112400,
       "purpose": "QML component AuroraToast (text, open, durationMs, accessibleName)",
+      "size": 2479,
       "subsystem": "ui.qml",
       "symbols": [
         "text",
@@ -3680,7 +4380,9 @@
       "blob": "5361f968b40a0e76",
       "includes": [],
       "kind": "qml",
+      "mtime_ns": 1796639713607475500,
       "purpose": "QML component AuroraToggle (checked, text, accessibleName, accessibleDescription)",
+      "size": 3110,
       "subsystem": "ui.qml",
       "symbols": [
         "checked",
@@ -3695,7 +4397,9 @@
       "blob": "5f4553b6d4458ad3",
       "includes": [],
       "kind": "qml",
+      "mtime_ns": 1796639729725756800,
       "purpose": "QML component AuroraTooltip (text, shown, accessibleName, accessibleDescription)",
+      "size": 1096,
       "subsystem": "ui.qml",
       "symbols": [
         "text",
@@ -3708,7 +4412,9 @@
       "blob": "a66e0c3ab2aa1bba",
       "includes": [],
       "kind": "qml",
+      "mtime_ns": 1798174724592296400,
       "purpose": "QML component AuroraTouchOverlay (firstRunHintVisible, helpSheetVisible, hudText, hudVisible)",
+      "size": 3001,
       "subsystem": "ui.qml",
       "symbols": [
         "firstRunHintVisible",
@@ -3726,7 +4432,9 @@
       "blob": "b6a771da92b46d89",
       "includes": [],
       "kind": "config",
+      "mtime_ns": 1796622140853679400,
       "purpose": "Config file tokens.json",
+      "size": 2821,
       "subsystem": "ui.qml",
       "symbols": []
     },
@@ -3734,7 +4442,9 @@
       "blob": "94d4da6541b7b529",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796450013680981300,
       "purpose": "tests/",
+      "size": 256,
       "subsystem": "tests.README.md",
       "symbols": []
     },
@@ -3750,7 +4460,9 @@
         "aurora/domain/queue/PlaybackQueue.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1796535080484373900,
       "purpose": "Defines FakePlaybackService, FakeRecentMediaStore, FakeSettingsStore, FakePlaylistStore...",
+      "size": 11124,
       "subsystem": "tests.app",
       "symbols": [
         "FakePlaybackService",
@@ -3767,7 +4479,9 @@
       "blob": "2c2ae47bb3ba1114",
       "includes": [],
       "kind": "test",
+      "mtime_ns": 1796737529840198700,
       "purpose": "Defines FakePlaybackService and stores satisfy application interface contracts",
+      "size": 2330,
       "subsystem": "tests.app",
       "symbols": [
         "FakePlaybackService and stores satisfy application interface contracts"
@@ -3782,10 +4496,13 @@
         "aurora/domain/logging/LogSinks.hpp"
       ],
       "kind": "test",
-      "purpose": "Defines AlwaysExistsFs, PlaybackService rejects NaN, Inf, and out-of-range volume and speed, Soft-boost is off by default and sets clipping warning when active, Mute restores exact prior volume and volume-while-muted does not unmute...",
+      "mtime_ns": 1796535080507079200,
+      "purpose": "Defines AlwaysExistsFs, ReentrantStopEngine, PlaybackService rejects NaN, Inf, and out-of-range volume and speed, Soft-boost is off by default and sets clipping warning when active...",
+      "size": 16192,
       "subsystem": "tests.app",
       "symbols": [
         "AlwaysExistsFs",
+        "ReentrantStopEngine",
         "PlaybackService rejects NaN, Inf, and out-of-range volume and speed",
         "Soft-boost is off by default and sets clipping warning when active",
         "Mute restores exact prior volume and volume-while-muted does not unmute",
@@ -3794,8 +4511,7 @@
         "Round-trip UI -> service -> engine -> PropertyChanged -> UI has zero feedback loop",
         "Rapid slider moves debounce with test clock and final value always wins",
         "Pitch correction is capability-gated and disabled in UI model when unsupported",
-        "Stop or reopen during in-flight volume/speed set does not deadlock or corrupt state",
-        "ReentrantStopEngine"
+        "Stop or reopen during in-flight volume/speed set does not deadlock or corrupt state"
       ]
     },
     "tests/app/test_audio_devices.cpp": {
@@ -3804,7 +4520,9 @@
         "aurora/app/playback/AudioDeviceManager.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1798289032682123300,
       "purpose": "Defines MockAudioDeviceBackend, Slice 081: device enumeration, selection persistence, and fallback, Slice 081: hot-unplug recovery and sample-rate change handling, Slice 081: no-audio-device and exclusive mode capability gating",
+      "size": 5024,
       "subsystem": "tests.app",
       "symbols": [
         "MockAudioDeviceBackend",
@@ -3819,7 +4537,9 @@
         "aurora/app/CliParser.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1798178464853572400,
       "purpose": "Defines Slice 079: help and version actions, Slice 079: spaces, Unicode, and relative paths, Slice 079: end-of-options prevents option injection, Slice 079: start time parsing and validation...",
+      "size": 4025,
       "subsystem": "tests.app",
       "symbols": [
         "Slice 079: help and version actions",
@@ -3837,7 +4557,9 @@
         "aurora/domain/logging/LogSinks.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1796535080530262800,
       "purpose": "Defines LifecycleTracker, TrackedWrapper, TestRig, TrackedSettingsStore...",
+      "size": 9296,
       "subsystem": "tests.app",
       "symbols": [
         "LifecycleTracker",
@@ -3847,6 +4569,7 @@
         "TrackedLogger",
         "TrackedMockEngine",
         "NullFs",
+        "AppComposition composes with fakes, runs session, and tears down in order with zero leaks",
         "AppComposition::createDefault constructs and shuts down cleanly"
       ]
     },
@@ -3858,14 +4581,18 @@
         "aurora/domain/logging/LogSinks.hpp"
       ],
       "kind": "test",
-      "purpose": "Defines AlwaysExistsFs, RecordingDelayObserver, Audio and subtitle delays enforce +/-60s bounds and reject NaN/Inf/overflow, Rapid repeated 50ms/100ms delay steps accumulate and reset cleanly...",
+      "mtime_ns": 1796535080545974300,
+      "purpose": "Defines AlwaysExistsFs, RecordingDelayObserver, StopDuringDelayEngine, Audio and subtitle delays enforce +/-60s bounds and reject NaN/Inf/overflow...",
+      "size": 11163,
       "subsystem": "tests.app",
       "symbols": [
         "AlwaysExistsFs",
         "RecordingDelayObserver",
+        "StopDuringDelayEngine",
         "Audio and subtitle delays enforce +/-60s bounds and reject NaN/Inf/overflow",
         "Rapid repeated 50ms/100ms delay steps accumulate and reset cleanly",
-        "StopDuringDelayEngine"
+        "Delays reapply after load and engine recreation, and reset on new file unless history enabled",
+        "Delay PropertyChanged echo suppression prevents feedback loop and handles in-flight stop race"
       ]
     },
     "tests/app/test_dispatch.cpp": {
@@ -3876,7 +4603,9 @@
         "aurora/app/concurrency/ThreadAffinity.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1796535080553599500,
       "purpose": "Defines ManualDispatcher orders immediate and delayed tasks deterministically, SerialQueue delivers cross-thread events in strict FIFO order, ThreadAffinityChecker passes on owning thread and triggers on wrong thread",
+      "size": 2552,
       "subsystem": "tests.app",
       "symbols": [
         "ManualDispatcher orders immediate and delayed tasks deterministically",
@@ -3893,15 +4622,17 @@
         "aurora/domain/logging/LogSinks.hpp"
       ],
       "kind": "test",
-      "purpose": "Defines InMemorySubFs, detectSubtitleEncoding handles BOMs, poor decode warning, binary, and empty buffers, addExternalSubtitle validates size cap, extension, readability, and preserves selection , Sibling-file auto-discovery is off by default and obeys policy caps...",
+      "mtime_ns": 1796535080573247400,
+      "purpose": "Defines InMemorySubFs, StopDuringSubAddEngine, detectSubtitleEncoding handles BOMs, poor decode warning, binary, and empty buffers, addExternalSubtitle validates size cap, extension, readability, and preserves selection ...",
+      "size": 13509,
       "subsystem": "tests.app",
       "symbols": [
         "InMemorySubFs",
+        "StopDuringSubAddEngine",
         "detectSubtitleEncoding handles BOMs, poor decode warning, binary, and empty buffers",
         "addExternalSubtitle validates size cap, extension, readability, and preserves selection ",
         "Sibling-file auto-discovery is off by default and obeys policy caps",
-        "In-flight addExternalSubtitle discards stale result on stop or reopen",
-        "StopDuringSubAddEngine"
+        "In-flight addExternalSubtitle discards stale result on stop or reopen"
       ]
     },
     "tests/app/test_m3u.cpp": {
@@ -3910,7 +4641,9 @@
         "aurora/app/playback/M3uPlaylistCodec.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1798035242792970700,
       "purpose": "Defines Slice 059: M3U/M3U8 round-trip with Unicode paths, CRLF/LF, BOM, and relative export, Slice 059: M3U rejects traversal, NUL, file:///etc/passwd, unsupported schemes, and ",
+      "size": 3124,
       "subsystem": "tests.app",
       "symbols": [
         "Slice 059: M3U/M3U8 round-trip with Unicode paths, CRLF/LF, BOM, and relative export",
@@ -3926,15 +4659,17 @@
         "aurora/domain/logging/LogSinks.hpp"
       ],
       "kind": "test",
-      "purpose": "Defines RecordingUiMirror, AlwaysExistsFs, PlaybackService drives open, play, pause, toggle, and stop with UI state parity, PlaybackService handles missing, corrupt, and truncated fixtures with typed errors...",
+      "mtime_ns": 1796535080596436500,
+      "purpose": "Defines RecordingUiMirror, AlwaysExistsFs, ReentrantStubEngine, PlaybackService drives open, play, pause, toggle, and stop with UI state parity...",
+      "size": 11432,
       "subsystem": "tests.app",
       "symbols": [
         "RecordingUiMirror",
         "AlwaysExistsFs",
+        "ReentrantStubEngine",
         "PlaybackService drives open, play, pause, toggle, and stop with UI state parity",
         "PlaybackService handles missing, corrupt, and truncated fixtures with typed errors",
         "PlaybackService ignores stale events from superseded rapid reopens",
-        "ReentrantStubEngine",
         "PlaybackService rejects re-entrant engine event delivery"
       ]
     },
@@ -3946,7 +4681,9 @@
         "aurora/domain/logging/LogSinks.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1796535080617446500,
       "purpose": "Defines SelectiveFs, RecordingQueueObs, Three-item queue plays through and obeys Repeat Off/One/All and non-EOF guards, Queue error policy skips single failed item and terminates all-error queue...",
+      "size": 8304,
       "subsystem": "tests.app",
       "symbols": [
         "SelectiveFs",
@@ -3965,7 +4702,9 @@
         "aurora/domain/logging/LogSinks.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1798035242777223500,
       "purpose": "Defines RecentsMemoryFs, Slice 058: Recent media store cap, dedupe, persistence, missing check, and privacy wipe, Slice 058: ResumePolicy >5% and <95% thresholds and mode behavior",
+      "size": 6420,
       "subsystem": "tests.app",
       "symbols": [
         "RecentsMemoryFs",
@@ -3982,16 +4721,19 @@
         "aurora/domain/logging/LogSinks.hpp"
       ],
       "kind": "test",
-      "purpose": "Defines AlwaysExistsFs, formatMediaTime handles hours rollover, negative values, and NaN/Inf safely, SeekBarModel suppresses engine updates while scrubbing and throttles seeks, PlaybackService clears queued and in-flight seeks on stop and reopen...",
+      "mtime_ns": 1796535080645942800,
+      "purpose": "Defines AlwaysExistsFs, FailingSeekEngine, StateTracker, formatMediaTime handles hours rollover, negative values, and NaN/Inf safely...",
+      "size": 12834,
       "subsystem": "tests.app",
       "symbols": [
         "AlwaysExistsFs",
+        "FailingSeekEngine",
+        "StateTracker",
         "formatMediaTime handles hours rollover, negative values, and NaN/Inf safely",
         "SeekBarModel suppresses engine updates while scrubbing and throttles seeks",
+        "PlaybackService::seek clamps known durations, queues during Loading, and supports live/Ended",
         "PlaybackService clears queued and in-flight seeks on stop and reopen",
-        "PlaybackService::seek leaves state unchanged in Ended when engine seek fails",
-        "FailingSeekEngine",
-        "StateTracker"
+        "PlaybackService::seek leaves state unchanged in Ended when engine seek fails"
       ]
     },
     "tests/app/test_settings_store.cpp": {
@@ -4002,7 +4744,9 @@
         "aurora/domain/logging/LogSinks.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1796535080665851500,
       "purpose": "Defines InMemoryFileSystem, NamedPlatform, JsonSettingsStore persists across restart and stores no absolute user paths, JsonSettingsStore recovers from truncated, garbage, and power-loss temp files...",
+      "size": 9846,
       "subsystem": "tests.app",
       "symbols": [
         "InMemoryFileSystem",
@@ -4019,7 +4763,9 @@
         "aurora/app/SingleInstanceGuard.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1798178788529243400,
       "purpose": "Defines MockIpcBus, Entry, MockLocalIpcChannel, Slice 080: two launches forward arguments to primary...",
+      "size": 6801,
       "subsystem": "tests.app",
       "symbols": [
         "MockIpcBus",
@@ -4039,18 +4785,20 @@
         "aurora/domain/logging/LogSinks.hpp"
       ],
       "kind": "test",
-      "purpose": "Defines AlwaysExistsFs, RecordingTrackObserver, TrackInfo displayName sanitizes control characters and caps length safely, PlaybackService validates selectTrack against current track list...",
+      "mtime_ns": 1796535080692905000,
+      "purpose": "Defines AlwaysExistsFs, RecordingTrackObserver, TrackChangeDuringSelectEngine, TrackInfo displayName sanitizes control characters and caps length safely...",
+      "size": 16352,
       "subsystem": "tests.app",
       "symbols": [
         "AlwaysExistsFs",
         "RecordingTrackObserver",
+        "TrackChangeDuringSelectEngine",
         "TrackInfo displayName sanitizes control characters and caps length safely",
         "PlaybackService validates selectTrack against current track list",
         "Default-selection policy applies user language, forced subtitle, container default, and ",
         "Mid-playback track list change keeps surviving selections and invalidates stale ones",
         "Per-item track preference persists only when privacy.recordHistory is enabled",
-        "Track list changing while selectTrack is in flight invalidates stale selection safely",
-        "TrackChangeDuringSelectEngine"
+        "Track list changing while selectTrack is in flight invalidates stale selection safely"
       ]
     },
     "tests/catalog/test_catalog_repo.cpp": {
@@ -4062,7 +4810,9 @@
         "aurora/persistence/SqliteDatabase.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1798606846831615900,
       "purpose": "Defines Slice 085: schema v1 CRUD, cascade delete, Unicode, and history minimization, Slice 085: EXPLAIN QUERY PLAN uses indexes and 100k-row insert/query benchmark",
+      "size": 6134,
       "subsystem": "tests.catalog",
       "symbols": [
         "Slice 085: schema v1 CRUD, cascade delete, Unicode, and history minimization",
@@ -4078,7 +4828,9 @@
         "aurora/persistence/SqliteDatabase.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1798607023194752400,
       "purpose": "Defines MockRootPathValidator, Slice 087: consent enforcement, system dir & nested root rejection, unavailable media, Slice 087: root removal cancels active scan and honors keepWatchHistory",
+      "size": 4968,
       "subsystem": "tests.catalog",
       "symbols": [
         "MockRootPathValidator",
@@ -4095,7 +4847,9 @@
         "aurora/persistence/SqliteDatabase.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1798606956743231100,
       "purpose": "Defines FakeProbeBackend, Slice 086: normalizes Unicode, strips control chars, caps tags and cover art, Slice 086: enforces probe timeout and records typed error without re-probing",
+      "size": 4710,
       "subsystem": "tests.catalog",
       "symbols": [
         "FakeProbeBackend",
@@ -4112,7 +4866,9 @@
         "aurora/persistence/SqliteDatabase.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1798607166179667400,
       "purpose": "Defines FakeValidator, FakeWatcher, Slice 089: unchanged skip, rename, cross-root move, modify, tombstone & purge, Slice 089: debounce storm, still-writing file, unavailable drive, and watcher stop",
+      "size": 6187,
       "subsystem": "tests.catalog",
       "symbols": [
         "FakeValidator",
@@ -4131,7 +4887,9 @@
         "aurora/persistence/SqliteDatabase.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1798607089690117400,
       "purpose": "Defines SyntheticLargeTreeWalker, Slice 088: real filesystem walk honors .nomedia, hidden dirs, and depth limit, Slice 088: 100k-entry scan cap, cooperative cancellation latency, and DB consistency",
+      "size": 5299,
       "subsystem": "tests.catalog",
       "symbols": [
         "SyntheticLargeTreeWalker",
@@ -4145,12 +4903,32 @@
         "aurora/catalog/ThumbnailCache.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1798607873875021700,
       "purpose": "Defines FakeThumbnailGenerator, Slice 091: LRU eviction, size limits, mtime invalidation, and clear, Slice 091: disabled mode produces no files, cancellation, and negative cache",
+      "size": 4210,
       "subsystem": "tests.catalog",
       "symbols": [
         "FakeThumbnailGenerator",
         "Slice 091: LRU eviction, size limits, mtime invalidation, and clear",
         "Slice 091: disabled mode produces no files, cancellation, and negative cache"
+      ]
+    },
+    "tests/catalog/test_watch_history.cpp": {
+      "blob": "be59e6d047494f0d",
+      "includes": [
+        "aurora/catalog/CatalogSchema.hpp",
+        "aurora/catalog/WatchHistoryService.hpp",
+        "aurora/persistence/MigrationRunner.hpp",
+        "aurora/persistence/SqliteDatabase.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798608013697985800,
+      "purpose": "Defines Slice 092: WatchHistoryService throttling, resume, auto-complete, and historyEnabled, Slice 092: WatchHistoryService migrates legacy RecentMediaEntry records",
+      "size": 5537,
+      "subsystem": "tests.catalog",
+      "symbols": [
+        "Slice 092: WatchHistoryService throttling, resume, auto-complete, and historyEnabled",
+        "Slice 092: WatchHistoryService migrates legacy RecentMediaEntry records"
       ]
     },
     "tests/domain/test_build_info.cpp": {
@@ -4159,7 +4937,9 @@
         "aurora/domain/BuildInfo.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1796450252779116500,
       "purpose": "Defines BuildInfo exposes non-empty version and telemetry disabled by default",
+      "size": 421,
       "subsystem": "tests.domain",
       "symbols": [
         "BuildInfo exposes non-empty version and telemetry disabled by default"
@@ -4174,7 +4954,9 @@
         "aurora/domain/errors/Result.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1796549876400607800,
       "purpose": "Defines ErrorCode maps deterministically to all 7 ErrorCategories, Result supports ok, err, map, andThen, mapError, and valueOr, Error supports cause chaining and retryable semantics, Default Error::format never leaks raw paths or URLs...",
+      "size": 5150,
       "subsystem": "tests.domain",
       "symbols": [
         "ErrorCode maps deterministically to all 7 ErrorCategories",
@@ -4192,7 +4974,9 @@
         "aurora/domain/logging/Sensitive.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1796535080718718800,
       "purpose": "Defines NullLogger drops all messages and reports Off, InMemoryLogger filters by level and avoids disabled argument evaluation, Sensitive<T> never leaks via operator<<, makeField, or ConsoleLogger",
+      "size": 3076,
       "subsystem": "tests.domain",
       "symbols": [
         "NullLogger drops all messages and reports Off",
@@ -4208,7 +4992,9 @@
         "aurora/domain/media/MediaMetadata.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1796535080729279100,
       "purpose": "Defines MediaLocator enforces tagged union and rejects invalid inputs, MediaItem enforces invariants and value equality, MediaMetadata supports empty, Unicode UTF-8, and very long strings",
+      "size": 4092,
       "subsystem": "tests.domain",
       "symbols": [
         "MediaLocator enforces tagged union and rejects invalid inputs",
@@ -4226,7 +5012,9 @@
         "aurora/domain/playback/TrackInfo.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1796535080739896500,
       "purpose": "Defines PlaybackState exposes expected values, PlaybackPosition handles unknown duration and zero-length safely, TrackInfo displayName formats metadata and flags safely, PlaybackError preserves Error redaction and adds media context...",
+      "size": 4593,
       "subsystem": "tests.domain",
       "symbols": [
         "PlaybackState exposes expected values",
@@ -4245,7 +5033,9 @@
         "aurora/domain/playlist/PlaylistSerializer.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1796535080750894500,
       "purpose": "Defines Playlist round-trip preserves LocalPath, ContentUri, NetworkUrl, and Unicode, Playlist tolerates unknown fields and rejects unknown future schemaVersion, Playlist rejects malformed JSON, embedded NUL, path traversal, and oversize inputs",
+      "size": 4057,
       "subsystem": "tests.domain",
       "symbols": [
         "Playlist round-trip preserves LocalPath, ContentUri, NetworkUrl, and Unicode",
@@ -4261,7 +5051,9 @@
         "aurora/domain/queue/PlaybackQueue.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1796535080755135600,
       "purpose": "Defines RecordingObserver, PlaybackQueue handles empty and single-item boundaries, PlaybackQueue repeat modes Off, One, and All behave deterministically, PlaybackQueue seeded shuffle is reproducible and preserves played history...",
+      "size": 5236,
       "subsystem": "tests.domain",
       "symbols": [
         "RecordingObserver",
@@ -4277,7 +5069,9 @@
         "aurora/domain/settings/Settings.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1796644862529340600,
       "purpose": "Defines Settings defaults enforce protective privacy and disabled library, Settings::fromJson falls back safely on invalid, missing, out-of-range, wrong-type, and , Settings::fromJson invokes migration hook for legacy v0 payloads, Settings::fromJson validates HighContrast theme and migrates hyphenated legacy value...",
+      "size": 7080,
       "subsystem": "tests.domain",
       "symbols": [
         "Settings defaults enforce protective privacy and disabled library",
@@ -4293,11 +5087,13 @@
         "aurora/domain/playback/PlaybackStateMachine.hpp"
       ],
       "kind": "test",
-      "purpose": "Defines PlaybackStateMachine enumerates all 7x10 state-event pairs deterministically, ExpectedCell, PlaybackStateMachine Error recovery and Ended replay-vs-next rules",
+      "mtime_ns": 1796535080825214600,
+      "purpose": "Defines ExpectedCell, PlaybackStateMachine enumerates all 7x10 state-event pairs deterministically, PlaybackStateMachine Error recovery and Ended replay-vs-next rules",
+      "size": 6033,
       "subsystem": "tests.domain",
       "symbols": [
-        "PlaybackStateMachine enumerates all 7x10 state-event pairs deterministically",
         "ExpectedCell",
+        "PlaybackStateMachine enumerates all 7x10 state-event pairs deterministically",
         "PlaybackStateMachine Error recovery and Ended replay-vs-next rules"
       ]
     },
@@ -4305,7 +5101,9 @@
       "blob": "49eeeec741751490",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796452974510056400,
       "purpose": "tests/fixtures/",
+      "size": 941,
       "subsystem": "tests.fixtures",
       "symbols": []
     },
@@ -4313,7 +5111,9 @@
       "blob": "2e4ef2804d68cf4a",
       "includes": [],
       "kind": "other",
+      "mtime_ns": 1798034288036558500,
       "purpose": "Other file hostile_traversal.m3u",
+      "size": 126,
       "subsystem": "tests.fixtures",
       "symbols": []
     },
@@ -4321,7 +5121,9 @@
       "blob": "68088a047603c10e",
       "includes": [],
       "kind": "config",
+      "mtime_ns": 1796452974466450900,
       "purpose": "Config file manifest.json",
+      "size": 7355,
       "subsystem": "tests.fixtures",
       "symbols": []
     },
@@ -4329,7 +5131,9 @@
       "blob": "8e14537088786066",
       "includes": [],
       "kind": "config",
+      "mtime_ns": 1796451337932903400,
       "purpose": "Config file bad_json_syntax.json",
+      "size": 47,
       "subsystem": "tests.fixtures",
       "symbols": []
     },
@@ -4337,7 +5141,9 @@
       "blob": "f56604eaa441877e",
       "includes": [],
       "kind": "config",
+      "mtime_ns": 1796451338085074200,
       "purpose": "Config file deep_nesting.json",
+      "size": 82,
       "subsystem": "tests.fixtures",
       "symbols": []
     },
@@ -4345,7 +5151,9 @@
       "blob": "a75d03e9f579d240",
       "includes": [],
       "kind": "config",
+      "mtime_ns": 1796451338023784100,
       "purpose": "Config file embedded_nul.json",
+      "size": 82,
       "subsystem": "tests.fixtures",
       "symbols": []
     },
@@ -4353,7 +5161,9 @@
       "blob": "1790125aea70882d",
       "includes": [],
       "kind": "config",
+      "mtime_ns": 1796451337970923400,
       "purpose": "Config file future_schema_version.json",
+      "size": 93,
       "subsystem": "tests.fixtures",
       "symbols": []
     },
@@ -4361,7 +5171,9 @@
       "blob": "b50b7b5c1223f22c",
       "includes": [],
       "kind": "config",
+      "mtime_ns": 1796451338049897500,
       "purpose": "Config file missing_locator_kind.json",
+      "size": 192,
       "subsystem": "tests.fixtures",
       "symbols": []
     },
@@ -4369,7 +5181,9 @@
       "blob": "444271e794415a96",
       "includes": [],
       "kind": "config",
+      "mtime_ns": 1796451337995517000,
       "purpose": "Config file path_traversal.json",
+      "size": 217,
       "subsystem": "tests.fixtures",
       "symbols": []
     },
@@ -4380,7 +5194,9 @@
         "aurora/persistence/SqliteDatabase.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1798606313751023600,
       "purpose": "Defines Slice 084: pinned SQLite version, FTS5, and parameterized RAII queries, Slice 084: forward migrations, backup, rollback, and checksum tampering, Slice 084: corrupted file quarantine/rebuild and concurrent read/write",
+      "size": 6126,
       "subsystem": "tests.persistence",
       "symbols": [
         "Slice 084: pinned SQLite version, FTS5, and parameterized RAII queries",
@@ -4394,7 +5210,9 @@
         "aurora/platform/AndroidIntentSanitizer.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1798177147772938700,
       "purpose": "Defines Slice 072: AndroidIntentSanitizer accepts valid VIEW/SEND and rejects malformed intents",
+      "size": 3449,
       "subsystem": "tests.platform",
       "symbols": [
         "Slice 072: AndroidIntentSanitizer accepts valid VIEW/SEND and rejects malformed intents"
@@ -4411,14 +5229,17 @@
         "aurora/platform/AndroidSurfaceController.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1798174690607537500,
       "purpose": "Defines Slice 064: AndroidLifecycleMapper pauses video on background and resumes, Slice 065: SafUriValidator handles content URIs, history, timeout, and revocation, Slice 066: AudioFocusMapper handles loss, transient, duck, noisy, and manual pause, Slice 067: MediaSessionPolicy gates foreground service and lock-screen privacy...",
+      "size": 7658,
       "subsystem": "tests.platform",
       "symbols": [
         "Slice 064: AndroidLifecycleMapper pauses video on background and resumes",
         "Slice 065: SafUriValidator handles content URIs, history, timeout, and revocation",
         "Slice 066: AudioFocusMapper handles loss, transient, duck, noisy, and manual pause",
         "Slice 067: MediaSessionPolicy gates foreground service and lock-screen privacy",
-        "Slice 069: AndroidSurfaceController tracks attach/detach cycles and frame rate hint"
+        "Slice 069: AndroidSurfaceController tracks attach/detach cycles and frame rate hint",
+        "Slice 070: AndroidPipController enters PiP, clamps aspect, and handles dismiss vs expand"
       ]
     },
     "tests/platform/test_linux_portals.cpp": {
@@ -4427,7 +5248,9 @@
         "aurora/platform/LinuxPortalAdapter.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1798178352556010400,
       "purpose": "Defines Slice 078: LinuxPortalPathPolicy detects document portal paths and sidecar limits",
+      "size": 899,
       "subsystem": "tests.platform",
       "symbols": [
         "Slice 078: LinuxPortalPathPolicy detects document portal paths and sidecar limits"
@@ -4439,7 +5262,9 @@
         "aurora/platform/MacosBookmarks.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1798178279523379500,
       "purpose": "Defines FakeBookmarkBackend, Slice 076: MacosBookmarkManager create, resolve, stale, revoked, and access balance",
+      "size": 2969,
       "subsystem": "tests.platform",
       "symbols": [
         "FakeBookmarkBackend",
@@ -4452,7 +5277,9 @@
         "aurora/platform/DesktopMediaSession.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1798289107886850500,
       "purpose": "Defines FakeMediaSessionAdapter, Slice 082: desktop media session publishes only on state change and clears on stop, Slice 082: desktop media session honors privacy metadata toggle",
+      "size": 3985,
       "subsystem": "tests.platform",
       "symbols": [
         "FakeMediaSessionAdapter",
@@ -4466,7 +5293,9 @@
         "aurora/platform/PowerInhibitor.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1798289161551197600,
       "purpose": "Defines FakePowerInhibitor, Slice 083: inhibits during active video playback and releases on every exit state, Slice 083: ref-counting, destructor release, disable policy, and acquire failure",
+      "size": 3356,
       "subsystem": "tests.platform",
       "symbols": [
         "FakePowerInhibitor",
@@ -4480,7 +5309,9 @@
         "aurora/platform/WindowsShellIntegration.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1798178052047428100,
       "purpose": "Defines Slice 074: WinPathNormalizer handles long, UNC, and non-ASCII paths, Slice 074: Windows Open-With ProgID, jump-list history, and sleep inhibitor",
+      "size": 2216,
       "subsystem": "tests.platform",
       "symbols": [
         "Slice 074: WinPathNormalizer handles long, UNC, and non-ASCII paths",
@@ -4493,7 +5324,9 @@
         "aurora/playback/IPlaybackEngine.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1796703837557893400,
       "purpose": "Defines PropertyProbe, EngineContractConfig, RecordingEventListener",
+      "size": 7010,
       "subsystem": "tests.playback",
       "symbols": [
         "PropertyProbe",
@@ -4505,7 +5338,9 @@
       "blob": "60b26c78e8aff80f",
       "includes": [],
       "kind": "test",
+      "mtime_ns": 1796535080867692000,
       "purpose": "C++ test in tests/playback/support",
+      "size": 20305,
       "subsystem": "tests.playback",
       "symbols": []
     },
@@ -4516,7 +5351,9 @@
         "aurora/playback/IPlaybackEngine.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1796535080880420500,
       "purpose": "Defines MockEngine, ListenerState",
+      "size": 6741,
       "subsystem": "tests.playback",
       "symbols": [
         "MockEngine",
@@ -4530,7 +5367,9 @@
         "aurora/playback/mpv/MpvEngine.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1796660005116174000,
       "purpose": "Defines ScenarioTimingRecord, ScenarioTimingLog, ScenarioContext, PlaybackScenario",
+      "size": 6464,
       "subsystem": "tests.playback",
       "symbols": [
         "ScenarioTimingRecord",
@@ -4543,7 +5382,9 @@
       "blob": "ed8e1aca4af3bf84",
       "includes": [],
       "kind": "test",
+      "mtime_ns": 1796535080899851400,
       "purpose": "Defines ITestClock, FakeClock",
+      "size": 817,
       "subsystem": "tests.playback",
       "symbols": [
         "ITestClock",
@@ -4554,7 +5395,9 @@
       "blob": "b5e8e03aa940c370",
       "includes": [],
       "kind": "test",
+      "mtime_ns": 1796535080903272400,
       "purpose": "Defines EngineContractTests pass for MockEngine, MockEngine deterministic timeline uses FakeClock without sleeps, MockEngine fault-injection hooks behave deterministically",
+      "size": 3566,
       "subsystem": "tests.playback",
       "symbols": [
         "EngineContractTests pass for MockEngine",
@@ -4568,7 +5411,9 @@
         "aurora/playback/IPlaybackEngine.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1796535080921189900,
       "purpose": "Defines StubMockEngine, IPlaybackEngine is abstract, mockable, and exposes closed EngineEvent variant",
+      "size": 2488,
       "subsystem": "tests.playback",
       "symbols": [
         "StubMockEngine",
@@ -4583,7 +5428,9 @@
         "aurora/playback/IPlaybackEngine.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1796453553200591400,
       "purpose": "Defines Public playback interface compiles without libmpv headers",
+      "size": 508,
       "subsystem": "tests.playback",
       "symbols": [
         "Public playback interface compiles without libmpv headers"
@@ -4595,14 +5442,16 @@
         "aurora/playback/mpv/MpvEngine.hpp"
       ],
       "kind": "test",
-      "purpose": "Defines EngineContractTests pass for MpvEngine with synthetic fixture, MpvEngine getProperty returns typed bool, int64, double, and string values, MpvEngine emits live TracksChanged from multi_track.mkv, MpvEngine delivers events outside mutex without deadlocking on re-entrant engine calls...",
+      "mtime_ns": 1796703869211558300,
+      "purpose": "Defines ReentrantProbeListener, EngineContractTests pass for MpvEngine with synthetic fixture, MpvEngine getProperty returns typed bool, int64, double, and string values, MpvEngine emits live TracksChanged from multi_track.mkv...",
+      "size": 8158,
       "subsystem": "tests.playback",
       "symbols": [
+        "ReentrantProbeListener",
         "EngineContractTests pass for MpvEngine with synthetic fixture",
         "MpvEngine getProperty returns typed bool, int64, double, and string values",
         "MpvEngine emits live TracksChanged from multi_track.mkv",
         "MpvEngine delivers events outside mutex without deadlocking on re-entrant engine calls",
-        "ReentrantProbeListener",
         "MpvEngine waitForState(Playing) fault-injection fast-fail bound"
       ]
     },
@@ -4610,10 +5459,13 @@
       "blob": "83d82a7f5bd30fae",
       "includes": [],
       "kind": "test",
-      "purpose": "Defines CoalescingEventQueue bounds time-pos flood and never drops state-changing events",
+      "mtime_ns": 1796535080948950800,
+      "purpose": "Defines CoalescingEventQueue bounds time-pos flood and never drops state-changing events, MpvEventPump handles event flood, shutdown during pending events, and destroy while loading",
+      "size": 4106,
       "subsystem": "tests.playback",
       "symbols": [
-        "CoalescingEventQueue bounds time-pos flood and never drops state-changing events"
+        "CoalescingEventQueue bounds time-pos flood and never drops state-changing events",
+        "MpvEventPump handles event flood, shutdown during pending events, and destroy while loading"
       ]
     },
     "tests/playback/test_mpv_integration.cpp": {
@@ -4626,7 +5478,9 @@
         "aurora/playback/mpv/MpvEngine.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1796700467159385200,
       "purpose": "Defines RealFixtureFs, RecordingServiceObserver, CapturingLogger, IntegrationHarness...",
+      "size": 35749,
       "subsystem": "tests.playback",
       "symbols": [
         "RealFixtureFs",
@@ -4634,6 +5488,7 @@
         "CapturingLogger",
         "IntegrationHarness",
         "Slice 044: PlaybackService + MpvEngine open, transport, and real EndOfFile(Natural)",
+        "Slice 044: PlaybackService + MpvEngine fails cleanly on corrupt/truncated media and recovers",
         "Slice 044: PlaybackService + MpvEngine real-media seeks (MP4, MKV, audio-only, ",
         "Slice 044: PlaybackService + MpvEngine volume, mute, speed, and pitch correction",
         "Slice 044: PlaybackService + MpvEngine multi-track MKV enumeration and live aid/sid/vid ",
@@ -4649,12 +5504,14 @@
         "aurora/playback/mpv/MpvEngine.hpp"
       ],
       "kind": "test",
-      "purpose": "Defines MpvEngine initializes and shuts down cleanly across 200 cycles, MpvEngine event pump, listener delivery, and shutdown are race-free without media, CountingListener",
+      "mtime_ns": 1796561067119176100,
+      "purpose": "Defines CountingListener, MpvEngine initializes and shuts down cleanly across 200 cycles, MpvEngine event pump, listener delivery, and shutdown are race-free without media",
+      "size": 2214,
       "subsystem": "tests.playback",
       "symbols": [
+        "CountingListener",
         "MpvEngine initializes and shuts down cleanly across 200 cycles",
-        "MpvEngine event pump, listener delivery, and shutdown are race-free without media",
-        "CountingListener"
+        "MpvEngine event pump, listener delivery, and shutdown are race-free without media"
       ]
     },
     "tests/playback/test_mpv_mapper.cpp": {
@@ -4663,12 +5520,14 @@
         "aurora/domain/logging/LogSinks.hpp"
       ],
       "kind": "test",
-      "purpose": "Defines MpvEventMapper translates lifecycle, property, and EOF events, MpvEventMapper maps EndFile error reasons with redacted diagnostics, Case, MpvEventMapper ignores unknown/malformed events safely with debug log",
+      "mtime_ns": 1796535081112641000,
+      "purpose": "Defines Case, MpvEventMapper translates lifecycle, property, and EOF events, MpvEventMapper maps EndFile error reasons with redacted diagnostics, MpvEventMapper ignores unknown/malformed events safely with debug log",
+      "size": 6674,
       "subsystem": "tests.playback",
       "symbols": [
+        "Case",
         "MpvEventMapper translates lifecycle, property, and EOF events",
         "MpvEventMapper maps EndFile error reasons with redacted diagnostics",
-        "Case",
         "MpvEventMapper ignores unknown/malformed events safely with debug log"
       ]
     },
@@ -4678,7 +5537,9 @@
         "aurora/domain/logging/LogSinks.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1796535081128221300,
       "purpose": "Defines FakePropertyBackend, MpvObservationSession probes properties, derives capabilities, and tears down cleanly, parseTrackListNodes handles valid, malformed, missing-key, and oversized lists safely, Track selection maps to mpv aid/sid/vid properties via fake property backend...",
+      "size": 6468,
       "subsystem": "tests.playback",
       "symbols": [
         "FakePropertyBackend",
@@ -4692,7 +5553,9 @@
       "blob": "83fdf3d4fab757a4",
       "includes": [],
       "kind": "build",
+      "mtime_ns": 1798607259097727800,
       "purpose": "CMake build definitions (aurora_qml_components_tests, ui.qml_components)",
+      "size": 2281,
       "subsystem": "tests.ui",
       "symbols": [
         "aurora_qml_components_tests",
@@ -4703,7 +5566,9 @@
       "blob": "b14ca23259a4efc3",
       "includes": [],
       "kind": "build",
+      "mtime_ns": 1798035231134993300,
       "purpose": "CMake build definitions (aurora_a11y_tests, ui.a11y)",
+      "size": 2398,
       "subsystem": "tests.ui",
       "symbols": [
         "aurora_a11y_tests",
@@ -4714,7 +5579,9 @@
       "blob": "28c30ee48c7cc302",
       "includes": [],
       "kind": "build",
+      "mtime_ns": 1798034864327992000,
       "purpose": "CMake build definitions (aurora_dragdrop_tests, ui.dragdrop)",
+      "size": 2434,
       "subsystem": "tests.ui",
       "symbols": [
         "aurora_dragdrop_tests",
@@ -4725,7 +5592,9 @@
       "blob": "fedb8f4becb0c594",
       "includes": [],
       "kind": "build",
+      "mtime_ns": 1798034059893166300,
       "purpose": "CMake build definitions (aurora_error_ui_tests, ui.error_ui)",
+      "size": 1607,
       "subsystem": "tests.ui",
       "symbols": [
         "aurora_error_ui_tests",
@@ -4736,7 +5605,9 @@
       "blob": "0b3fe43ddc9ed52d",
       "includes": [],
       "kind": "build",
+      "mtime_ns": 1798034864446583600,
       "purpose": "CMake build definitions (aurora_fullscreen_tests, ui.fullscreen)",
+      "size": 2452,
       "subsystem": "tests.ui",
       "symbols": [
         "aurora_fullscreen_tests",
@@ -4747,7 +5618,9 @@
       "blob": "29944359e314f96d",
       "includes": [],
       "kind": "build",
+      "mtime_ns": 1798131786629744900,
       "purpose": "CMake build definitions (aurora_gesture_arbiter_tests, ui.gesture_arbiter)",
+      "size": 571,
       "subsystem": "tests.ui",
       "symbols": [
         "aurora_gesture_arbiter_tests",
@@ -4758,7 +5631,9 @@
       "blob": "66e0505dfa1d4376",
       "includes": [],
       "kind": "build",
+      "mtime_ns": 1798034864559952200,
       "purpose": "CMake build definitions (aurora_player_layout_tests, ui.player_layout)",
+      "size": 2479,
       "subsystem": "tests.ui",
       "symbols": [
         "aurora_player_layout_tests",
@@ -4769,7 +5644,9 @@
       "blob": "f533bc86dc23a5a4",
       "includes": [],
       "kind": "build",
+      "mtime_ns": 1798607273312197800,
       "purpose": "CMake build definitions (aurora_library_ui_tests, ui.library_ui)",
+      "size": 1828,
       "subsystem": "tests.ui",
       "symbols": [
         "aurora_library_ui_tests",
@@ -4780,7 +5657,9 @@
       "blob": "5b8dbe0eb1564647",
       "includes": [],
       "kind": "build",
+      "mtime_ns": 1798034846711880000,
       "purpose": "CMake build definitions (aurora_menus_tests, ui.menus)",
+      "size": 2407,
       "subsystem": "tests.ui",
       "symbols": [
         "aurora_menus_tests",
@@ -4791,7 +5670,9 @@
       "blob": "99f23e210b4a2105",
       "includes": [],
       "kind": "build",
+      "mtime_ns": 1798034864681054100,
       "purpose": "CMake build definitions (aurora_open_file_tests, ui.open_file)",
+      "size": 2624,
       "subsystem": "tests.ui",
       "symbols": [
         "aurora_open_file_tests",
@@ -4802,7 +5683,9 @@
       "blob": "3c54c811eb633a04",
       "includes": [],
       "kind": "build",
+      "mtime_ns": 1798034317417466100,
       "purpose": "CMake build definitions (aurora_preferences_tests, ui.preferences)",
+      "size": 2306,
       "subsystem": "tests.ui",
       "symbols": [
         "aurora_preferences_tests",
@@ -4813,7 +5696,9 @@
       "blob": "b45b53e566d6a236",
       "includes": [],
       "kind": "build",
+      "mtime_ns": 1798034788072869500,
       "purpose": "CMake build definitions (aurora_queue_ui_tests, ui.queue_ui)",
+      "size": 1609,
       "subsystem": "tests.ui",
       "symbols": [
         "aurora_queue_ui_tests",
@@ -4824,7 +5709,9 @@
       "blob": "c6a264007b2bde3b",
       "includes": [],
       "kind": "build",
+      "mtime_ns": 1798034864770314400,
       "purpose": "CMake build definitions (aurora_shortcuts_tests, ui.shortcuts)",
+      "size": 2555,
       "subsystem": "tests.ui",
       "symbols": [
         "aurora_shortcuts_tests",
@@ -4841,7 +5728,9 @@
         "aurora/ui/bridge/Theme.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1798037051692881100,
       "purpose": "Defines A11yMockPlaybackService, A11yTests",
+      "size": 7158,
       "subsystem": "tests.ui",
       "symbols": [
         "A11yMockPlaybackService",
@@ -4858,7 +5747,9 @@
         "aurora/ui/bridge/PlaybackViewModel.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1796650215553756900,
       "purpose": "Defines SpyLogger, MockPlaybackService, DragDropTest",
+      "size": 12433,
       "subsystem": "tests.ui",
       "symbols": [
         "SpyLogger",
@@ -4875,7 +5766,9 @@
         "aurora/ui/bridge/ErrorFeedback.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1798034060075395200,
       "purpose": "Defines FakeFeedbackClock, ErrorUiTests",
+      "size": 5880,
       "subsystem": "tests.ui",
       "symbols": [
         "FakeFeedbackClock",
@@ -4893,7 +5786,9 @@
         "aurora/ui/bridge/Theme.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1796710435462636600,
       "purpose": "Defines FakeOverlayClock, FullscreenMockPlaybackService, PlayerScreenHarness, FullscreenTests",
+      "size": 11144,
       "subsystem": "tests.ui",
       "symbols": [
         "FakeOverlayClock",
@@ -4908,7 +5803,9 @@
         "aurora/ui/bridge/GestureArbiter.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1798131786564478700,
       "purpose": "Defines GestureArbiterTest",
+      "size": 2546,
       "subsystem": "tests.ui",
       "symbols": [
         "GestureArbiterTest"
@@ -4920,7 +5817,9 @@
         "aurora/ui/bridge/LibraryListModel.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1798607260459393300,
       "purpose": "Defines LargeCatalogPageSource, LibraryUiTests",
+      "size": 3884,
       "subsystem": "tests.ui",
       "symbols": [
         "LargeCatalogPageSource",
@@ -4936,7 +5835,9 @@
         "aurora/ui/bridge/ShortcutController.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1798035242857133200,
       "purpose": "Defines MenusMockPlaybackService, MenusTests",
+      "size": 7195,
       "subsystem": "tests.ui",
       "symbols": [
         "MenusMockPlaybackService",
@@ -4956,7 +5857,9 @@
         "aurora/ui/bridge/PlaybackViewModel.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1796647920975599800,
       "purpose": "Defines SpyLogger, InMemorySettingsStore, FakeFileOpener, MockPlaybackService...",
+      "size": 16067,
       "subsystem": "tests.ui",
       "symbols": [
         "SpyLogger",
@@ -4975,7 +5878,9 @@
         "aurora/ui/bridge/VideoSurface.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1796641641162403200,
       "purpose": "Defines PlayerLayoutTest",
+      "size": 7269,
       "subsystem": "tests.ui",
       "symbols": [
         "PlayerLayoutTest"
@@ -4988,7 +5893,9 @@
         "aurora/ui/bridge/PreferencesViewModel.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1798035242821211500,
       "purpose": "Defines PrefsMemoryStore, PreferencesTests",
+      "size": 4950,
       "subsystem": "tests.ui",
       "symbols": [
         "PrefsMemoryStore",
@@ -4999,7 +5906,9 @@
       "blob": "78846889afa88c3f",
       "includes": [],
       "kind": "test",
+      "mtime_ns": 1796639793470738200,
       "purpose": "Defines QmlComponentsSetup",
+      "size": 330,
       "subsystem": "tests.ui",
       "symbols": [
         "QmlComponentsSetup"
@@ -5013,7 +5922,9 @@
         "aurora/ui/bridge/QueueListModel.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1798035242837226900,
       "purpose": "Defines QueueUiTests",
+      "size": 4084,
       "subsystem": "tests.ui",
       "symbols": [
         "QueueUiTests"
@@ -5032,7 +5943,9 @@
         "aurora/ui/bridge/VideoSurface.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1796564420037400600,
       "purpose": "Defines FakeNullFs, FakeVideoRenderer, RenderLifecycleTests",
+      "size": 10638,
       "subsystem": "tests.ui",
       "symbols": [
         "FakeNullFs",
@@ -5052,7 +5965,9 @@
         "aurora/ui/bridge/VideoSurface.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1796618326611804200,
       "purpose": "Defines LocalSmokeFs, FrameStats",
+      "size": 13603,
       "subsystem": "tests.ui",
       "symbols": [
         "LocalSmokeFs",
@@ -5071,7 +5986,9 @@
         "aurora/ui/bridge/VideoSurface.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1796565751278549200,
       "purpose": "Defines LocalStressFs",
+      "size": 12989,
       "subsystem": "tests.ui",
       "symbols": [
         "LocalStressFs"
@@ -5088,7 +6005,9 @@
         "aurora/ui/bridge/ShortcutController.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1796652643246524900,
       "purpose": "Defines InMemorySettingsStore, MockPlaybackService, ShortcutsTest",
+      "size": 13608,
       "subsystem": "tests.ui",
       "symbols": [
         "InMemorySettingsStore",
@@ -5102,7 +6021,9 @@
         "aurora/ui/bridge/Theme.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1796622182251584200,
       "purpose": "Defines ThemeTest",
+      "size": 4856,
       "subsystem": "tests.ui",
       "symbols": [
         "ThemeTest"
@@ -5116,7 +6037,9 @@
         "aurora/ui/bridge/PlaybackViewModel.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1796645449408487000,
       "purpose": "Defines MockPlaybackService, ScreenHarness, TransportUiTest",
+      "size": 14324,
       "subsystem": "tests.ui",
       "symbols": [
         "MockPlaybackService",
@@ -5132,7 +6055,9 @@
         "aurora/ui/bridge/PlaybackViewModel.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1796535218208900300,
       "purpose": "Defines EngineToVmListener, ViewModelBridgeTest",
+      "size": 2351,
       "subsystem": "tests.ui",
       "symbols": [
         "EngineToVmListener",
@@ -5150,7 +6075,9 @@
         "aurora/ui/bridge/WindowGeometry.hpp"
       ],
       "kind": "test",
+      "mtime_ns": 1796732431888357500,
       "purpose": "Defines InMemorySettingsStore, DisplayMockPlaybackService, WindowGeometryTests",
+      "size": 8237,
       "subsystem": "tests.ui",
       "symbols": [
         "InMemorySettingsStore",
@@ -5162,7 +6089,9 @@
       "blob": "d448ffe37546c1fb",
       "includes": [],
       "kind": "build",
+      "mtime_ns": 1798034864883424300,
       "purpose": "CMake build definitions (aurora_transport_ui_tests, ui.transport_ui)",
+      "size": 2470,
       "subsystem": "tests.ui",
       "symbols": [
         "aurora_transport_ui_tests",
@@ -5173,7 +6102,9 @@
       "blob": "a68ee51e559a5a15",
       "includes": [],
       "kind": "test",
+      "mtime_ns": 1796639793519123200,
       "purpose": "QML component tst_qml_components (iconClicks, buttonClicks, menuTriggers, bannerDismissals)",
+      "size": 7158,
       "subsystem": "tests.ui",
       "symbols": [
         "iconClicks",
@@ -5194,7 +6125,9 @@
       "blob": "3d4e361ab205d9b5",
       "includes": [],
       "kind": "build",
+      "mtime_ns": 1796732453958293400,
       "purpose": "CMake build definitions (aurora_window_geometry_tests, ui.window_geometry)",
+      "size": 1611,
       "subsystem": "tests.ui",
       "symbols": [
         "aurora_window_geometry_tests",
@@ -5205,7 +6138,9 @@
       "blob": "08804a67a6652e8d",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796450013714601700,
       "purpose": "tools/",
+      "size": 233,
       "subsystem": "tools.README.md",
       "symbols": []
     },
@@ -5213,7 +6148,9 @@
       "blob": "97971996606b79bd",
       "includes": [],
       "kind": "script",
+      "mtime_ns": 1798177011632522500,
       "purpose": "Script file run.sh",
+      "size": 845,
       "subsystem": "tools.benchmarks",
       "symbols": []
     },
@@ -5221,7 +6158,9 @@
       "blob": "cc11db813fa64130",
       "includes": [],
       "kind": "script",
+      "mtime_ns": 1796452953716295900,
       "purpose": "Deterministic synthetic test-fixture generator (never commits to source tree).",
+      "size": 4880,
       "subsystem": "tools.fixtures",
       "symbols": [
         "sha256_bytes",
@@ -5232,7 +6171,9 @@
       "blob": "e75f267a99699f0c",
       "includes": [],
       "kind": "script",
+      "mtime_ns": 1796452953787048100,
       "purpose": "Validate tests/fixtures/manifest.json and verify generated fixtures.",
+      "size": 3682,
       "subsystem": "tools.fixtures",
       "symbols": [
         "main"
@@ -5242,7 +6183,9 @@
       "blob": "5c3136749f550078",
       "includes": [],
       "kind": "other",
+      "mtime_ns": 1796532458005173200,
       "purpose": "Other file lsan.supp",
+      "size": 439,
       "subsystem": "tools.sanitizers",
       "symbols": []
     },
@@ -5250,7 +6193,9 @@
       "blob": "8229ed2d4a7c1c5c",
       "includes": [],
       "kind": "other",
+      "mtime_ns": 1796561056211003100,
       "purpose": "Other file tsan.supp",
+      "size": 1389,
       "subsystem": "tools.sanitizers",
       "symbols": []
     },
@@ -5258,7 +6203,9 @@
       "blob": "268e8b56df2d5604",
       "includes": [],
       "kind": "script",
+      "mtime_ns": 1798177124374518200,
       "purpose": "Script file android-intent-test.sh",
+      "size": 675,
       "subsystem": "tools.scripts",
       "symbols": []
     },
@@ -5266,7 +6213,9 @@
       "blob": "06fd00bcfa690631",
       "includes": [],
       "kind": "script",
+      "mtime_ns": 1798131769780379800,
       "purpose": "Script file android-stress.sh",
+      "size": 892,
       "subsystem": "tools.scripts",
       "symbols": []
     },
@@ -5274,7 +6223,9 @@
       "blob": "829ea13903768491",
       "includes": [],
       "kind": "script",
+      "mtime_ns": 1798131690284270000,
       "purpose": "Script file build-android-deps.sh",
+      "size": 791,
       "subsystem": "tools.scripts",
       "symbols": []
     },
@@ -5282,7 +6233,9 @@
       "blob": "cd545fa7a666b435",
       "includes": [],
       "kind": "script",
+      "mtime_ns": 1796546931606508100,
       "purpose": "Script file build-linux-deps.sh",
+      "size": 3910,
       "subsystem": "tools.scripts",
       "symbols": []
     },
@@ -5290,7 +6243,9 @@
       "blob": "6db1a839e2c4325b",
       "includes": [],
       "kind": "script",
+      "mtime_ns": 1796620899829968600,
       "purpose": "WCAG 2.1 contrast checker for Aurora Player design tokens (stdlib only).",
+      "size": 3145,
       "subsystem": "tools.scripts",
       "symbols": [
         "parse_hex_color",
@@ -5305,7 +6260,9 @@
       "blob": "227231f9108a72ed",
       "includes": [],
       "kind": "script",
+      "mtime_ns": 1796546974426328500,
       "purpose": "Verify that all dependency manifests and CMake fetch declarations are strictly pinned.",
+      "size": 6576,
       "subsystem": "tools.scripts",
       "symbols": [
         "check_cmake_text",
@@ -5322,7 +6279,9 @@
       "blob": "2cbfc1cd699d7979",
       "includes": [],
       "kind": "script",
+      "mtime_ns": 1796547609781083700,
       "purpose": "Script file check_boundaries.ps1",
+      "size": 781,
       "subsystem": "tools.scripts",
       "symbols": []
     },
@@ -5330,7 +6289,9 @@
       "blob": "276ead99870fab4c",
       "includes": [],
       "kind": "script",
+      "mtime_ns": 1796566208673308800,
       "purpose": "Cross-platform architectural boundary checker for Aurora Player.",
+      "size": 3947,
       "subsystem": "tools.scripts",
       "symbols": [
         "iter_code_files",
@@ -5342,7 +6303,9 @@
       "blob": "d6263c567ab78d12",
       "includes": [],
       "kind": "script",
+      "mtime_ns": 1796737743204647800,
       "purpose": "Script file e2e-smoke.ps1",
+      "size": 4977,
       "subsystem": "tools.scripts",
       "symbols": []
     },
@@ -5350,7 +6313,9 @@
       "blob": "b0780ad1acfbc720",
       "includes": [],
       "kind": "script",
+      "mtime_ns": 1796451950230848600,
       "purpose": "Generate docs/architecture/PLAYBACK_STATES.md directly from PlaybackStateMachine.cpp.",
+      "size": 3027,
       "subsystem": "tools.scripts",
       "symbols": [
         "render_markdown",
@@ -5361,7 +6326,9 @@
       "blob": "7c787ffcd91de6ad",
       "includes": [],
       "kind": "script",
+      "mtime_ns": 1796450456580647400,
       "purpose": "Script file format-check.ps1",
+      "size": 1383,
       "subsystem": "tools.scripts",
       "symbols": []
     },
@@ -5369,7 +6336,9 @@
       "blob": "67b6f211c1746a91",
       "includes": [],
       "kind": "script",
+      "mtime_ns": 1796450456561086900,
       "purpose": "Script file format-check.sh",
+      "size": 877,
       "subsystem": "tools.scripts",
       "symbols": []
     },
@@ -5377,7 +6346,9 @@
       "blob": "eee5b1b1aa87a9ae",
       "includes": [],
       "kind": "script",
+      "mtime_ns": 1796622140948592600,
       "purpose": "Generate C++ DesignTokensData.hpp from src/ui/qml/theme/tokens.json.",
+      "size": 5006,
       "subsystem": "tools.scripts",
       "symbols": [
         "cpp_str",
@@ -5389,7 +6360,9 @@
       "blob": "8fdc0a4912da1813",
       "includes": [],
       "kind": "script",
+      "mtime_ns": 1796640079945022100,
       "purpose": "Lint QML files outside src/ui/qml/theme/ for raw visual literals instead of Theme tokens.",
+      "size": 2617,
       "subsystem": "tools.scripts",
       "symbols": [
         "main"
@@ -5399,7 +6372,9 @@
       "blob": "d5ff7a0f4664756a",
       "includes": [],
       "kind": "script",
+      "mtime_ns": 1796567549022720500,
       "purpose": "Script file lint.ps1",
+      "size": 3316,
       "subsystem": "tools.scripts",
       "symbols": []
     },
@@ -5407,7 +6382,9 @@
       "blob": "47da5df9a8f648e2",
       "includes": [],
       "kind": "script",
+      "mtime_ns": 1796567549046910100,
       "purpose": "Script file lint.sh",
+      "size": 1185,
       "subsystem": "tools.scripts",
       "symbols": []
     },
@@ -5415,7 +6392,9 @@
       "blob": "a17b9e65a6fd85f7",
       "includes": [],
       "kind": "script",
+      "mtime_ns": 1796647524839283100,
       "purpose": "Script file manual_open_dialog_test.ps1",
+      "size": 1509,
       "subsystem": "tools.scripts",
       "symbols": []
     },
@@ -5423,7 +6402,9 @@
       "blob": "5ba8057bc4f34880",
       "includes": [],
       "kind": "script",
+      "mtime_ns": 1798177932046744700,
       "purpose": "Script file package-windows.ps1",
+      "size": 2757,
       "subsystem": "tools.scripts",
       "symbols": []
     },
@@ -5431,7 +6412,9 @@
       "blob": "72eb61786534a465",
       "includes": [],
       "kind": "script",
+      "mtime_ns": 1798131592515858900,
       "purpose": "path = Path(sys.argv[1])",
+      "size": 300,
       "subsystem": "tools.scripts",
       "symbols": []
     },
@@ -5439,7 +6422,9 @@
       "blob": "88ec95caf7e37241",
       "includes": [],
       "kind": "script",
+      "mtime_ns": 1796535070399905600,
       "purpose": "Verify every GitHub Actions `uses:` pin in .github/workflows/*.yml resolves.",
+      "size": 2315,
       "subsystem": "tools.scripts",
       "symbols": [
         "main"
@@ -5449,7 +6434,9 @@
       "blob": "eebc0d663c1996b9",
       "includes": [],
       "kind": "script",
+      "mtime_ns": 1796547657227866300,
       "purpose": "Script file verify-linux-configure.sh",
+      "size": 1814,
       "subsystem": "tools.scripts",
       "symbols": []
     },
@@ -5457,7 +6444,9 @@
       "blob": "cabeb16093f098b6",
       "includes": [],
       "kind": "script",
+      "mtime_ns": 1796453178937758800,
       "purpose": "Verify cmake/mpv-pins.json policy and optional downloaded archive SHA-256.",
+      "size": 3599,
       "subsystem": "tools.scripts",
       "symbols": [
         "verify_manifest",
@@ -5469,7 +6458,9 @@
       "blob": "d3193802b5622e78",
       "includes": [],
       "kind": "docs",
+      "mtime_ns": 1796450013657189000,
       "purpose": "ui/",
+      "size": 283,
       "subsystem": "root",
       "symbols": []
     }

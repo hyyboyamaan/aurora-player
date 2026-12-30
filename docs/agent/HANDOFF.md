@@ -4,9 +4,9 @@
 
 - **Last Updated**: `2026-12-30`
 - **Current Branch**: `main`
-- **Latest Verified Commit**: `da0351d` *(Slice 094; Slice 095 + memory sync commit follows)*
-- **Current Milestone**: **Phase 6 Batch `091`–`095` Complete** *(entire Phase 6 `084`–`095` complete)*; ready for **Slice 096 — Chapters** (Phase 7)
-- **Current Phase**: `P6` (Phase 6 — Media catalog & library) -> `P7` next
+- **Latest Verified Commit**: `b891582` *(Slice 107; Slice 108 + memory sync commit follows)*
+- **Current Milestone**: **Phase 7 Complete (`096`–`108`)**; ready for **Slice 109 — Credential store abstraction** (Phase 8)
+- **Current Phase**: `P7` (Phase 7 — Advanced Playback & Subtitles) -> `P8` next
 - **Current Slice**: `null` (no slice `in_progress`)
 
 ## 2. Overall Progress
@@ -14,19 +14,27 @@
 Source of truth: `docs/agent/states.json`
 
 - **Total Slices**: `179` (`162` core + `17` addendum)
-- **Completed (`done`)**: `95` (`53.1%`) — Slices `001`–`095`
-- **Pending (`pending`)**: `84` — Slices `096`–`179`
+- **Completed (`done`)**: `108` (`60.3%`) — Slices `001`–`108`
+- **Pending (`pending`)**: `71` — Slices `109`–`179`
 - **In Progress (`in_progress`)**: `0`
 - **Blocked (`blocked`)**: `0`
 
 ## 3. Recently Completed Work
 
-Completed in the **Slices 091–095** Phase 6 batch (each slice committed individually):
-- **Slice 091 (`6223692`) — Artwork and thumbnails**: Bounded LRU `ThumbnailCache` (`128 MiB` default, content-addressed keys, mtime invalidation, negative cache TTL, cooperative cancellation, battery/inactive pause, disabled mode), `tests/catalog/test_thumbnails.cpp` (`catalog.thumbnails`).
-- **Slice 092 (`cf8f507`) — Resume and watch history**: `WatchHistoryService` (configurable resume/auto-complete thresholds, throttled persistence + flush, `historyEnabled` guard, legacy `RecentMediaEntry` migration, granular clears, JOIN queries), `tests/catalog/test_watch_history.cpp` (`catalog.watch_history`).
-- **Slice 093 (`ae00580`) — Search and filters**: Schema v2 `catalog_fts` FTS5 (`unicode61 remove_diacritics 1` + sync triggers) and `CatalogSearchEngine` (query sanitization, faceted filters, highlight spans, cooperative cancellation, `100k`-row `<100ms` latency test), `tests/catalog/test_library_search.cpp` (`catalog.library_search`).
-- **Slice 094 (`da0351d`) — Playlist persistence in the database**: Schema v3 (`smart_playlist`, `saved_queue_state`, `saved_queue_entry`) and `SqlitePlaylistStore` (gapped ordering keys + compaction, batch insert, M3U export/import, smart playlists, queue restore marking missing media unavailable, `10k`-entry stress test), `tests/catalog/test_playlist_store.cpp` (`catalog.playlist_store`).
-- **Slice 095 — Library backup, export, and reset**: `DataPortabilityManager` (versioned JSON export with default absolute-path redaction, strict import validation/preview/caps/transactional rollback, `deleteAllLibraryData`, `resetApp`, backup pruning), `docs/user/DATA_FORMAT.md`, `tests/catalog/test_data_portability.cpp` (`catalog.data_portability`).
+Completed in the **Slices 096–108** Phase 7 batch (each slice committed individually):
+- **Slice 096 (`1a5f81e`) — Chapters**: `ChapterInfo` normalization, live `mpv` `chapter-list` node parsing, `PlaybackService` next/prev/jumpToChapter, `PgUp`/`PgDown` shortcuts + `SHORTCUTS.md`.
+- **Slice 097 (`5e2917c`) — Bookmarks**: Schema v4 (`bookmark.note`), `BookmarkService` with UTF-8/length caps and relocation lookup (`catalog.bookmarks`).
+- **Slice 098 (`17a866b`) — Frame stepping & A-B repeat**: `AbLoopModel`, `MpvEngine` `frame-step`/`frame-back-step`, `PlaybackService` auto-pause & A-B wrap, `,`/`.`/`L` shortcuts (`playback.abloop`).
+- **Slice 099 (`640d443`) — Equalizer**: `EqualizerModel` (10-band, presets, DRC, `alimiter`, soft-boost limiter guard, typed `af` filter chain) (`playback.equalizer`).
+- **Slice 100 (`5fae18d`) — Video adjustment controls**: `VideoAdjustModel` capability-gated controls (`playback.video_adjust`).
+- **Slice 101 (`7f499d0`) — Audio visualization**: `AudioVisualizer` (Off default, bounded ring buffer, `<=3Hz` photosensitivity guard) (`playback.visualization`).
+- **Slice 102 (`df7b2f2`) — HDR and color handling**: `docs/architecture/HDR_COLOR.md`, `docs/qa/HDR_MATRIX.md`, `ColorPipeline` (`playback.hdr_color`).
+- **Slice 103 (`0421d47`) — Hardware decode diagnostics**: `DecodePathInfo` & `HwdecDiagnostics` (`playback.hwdec_info`).
+- **Slice 104 (`e29404d`) — Hardware decode fallback**: `HwdecFallbackPolicy` (`playback.hwdec_fallback`).
+- **Slice 105 (`b5317fe`) — Loudness and ReplayGain**: `ReplayGainModel` (`playback.replaygain`).
+- **Slice 106 (`3a13e33`) — Subtitle styling controls**: `SubtitleStyleModel` & `docs/qa/SUBTITLES.md` (`playback.sub_style`).
+- **Slice 107 (`b891582`) — Playback statistics overlay**: `StatsOverlayModel` & `I` shortcut (`ui.stats_overlay`).
+- **Slice 108 — Network stream baseline**: `NetworkUrl` & `NetworkStreamPolicy` (`playback.network_stream`).
 
 ## 4. Current Work
 
@@ -34,7 +42,7 @@ No slice is currently in progress (`current_slice: null`).
 
 ## 5. Next Action
 
-1. **Next eligible slice**: **Slice 096 — Chapters** (`docs/AI_AGENT_SLICES.md`, Phase 7 — Advanced Playback & Subtitles).
+1. **Next eligible slice**: **Slice 109 — Credential store abstraction** (`docs/AI_AGENT_SLICES.md`, Phase 8 — Network, subtitles, and advanced I/O).
 
 ## 6. Outstanding Issues
 

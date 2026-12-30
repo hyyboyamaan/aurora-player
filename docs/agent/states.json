@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 107,
-    "pending": 72,
+    "done": 108,
+    "pending": 71,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1474,10 +1474,10 @@
         "035",
         "056"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Implemented NetworkUrl (http/https allow-list, embedded credential & control-char rejection, host-only redaction), NetworkStreamPolicy (session host confirmation, alwaysAllowHttps off by default, tls-verify/ytdl=no/timeout options, HTTP status classification), and loopback QTcpServer tests."
     },
     {
       "id": "109",

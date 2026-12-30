@@ -1,5 +1,5 @@
 {
-  "file_count": 517,
+  "file_count": 520,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -122,12 +122,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "95dcbace584519be",
+      "blob": "30eaba449c323a8a",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798609645223927300,
+      "mtime_ns": 1798609726046780800,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_core)",
-      "size": 18346,
+      "size": 18581,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -486,12 +486,12 @@
       "symbols": []
     },
     "docs/agent/CONTEXT.md": {
-      "blob": "e2005ec3dcc10a50",
+      "blob": "7ff9903011f3e603",
       "includes": [],
       "kind": "docs",
-      "mtime_ns": 1798608397227685600,
+      "mtime_ns": 1798609752420419600,
       "purpose": "CONTEXT.md \u2014 Permanent Project Knowledge & Architectural Context",
-      "size": 18596,
+      "size": 18668,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -516,12 +516,12 @@
       "symbols": []
     },
     "docs/agent/HANDOFF.md": {
-      "blob": "a89c795f57fe4e78",
+      "blob": "1452b33e57593130",
       "includes": [],
       "kind": "docs",
-      "mtime_ns": 1798608374472356400,
+      "mtime_ns": 1798609751712475600,
       "purpose": "HANDOFF.md \u2014 Current Operational State & Continuity",
-      "size": 3550,
+      "size": 3727,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -560,12 +560,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "62176d8f724876aa",
+      "blob": "8d7fd802a8be97cd",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798609664818630100,
+      "mtime_ns": 1798609750823649100,
       "purpose": "Config file states.json",
-      "size": 68212,
+      "size": 68504,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -2820,6 +2820,23 @@
         "HwdecFallbackPolicy"
       ]
     },
+    "src/domain/include/aurora/domain/playback/NetworkStream.hpp": {
+      "blob": "52e9be0e4fe9e56a",
+      "includes": [
+        "aurora/domain/errors/Result.hpp"
+      ],
+      "kind": "header",
+      "mtime_ns": 1798609715268738100,
+      "purpose": "Defines NetworkStreamErrorKind, NetworkUrl, NetworkOptionsConfig, NetworkStreamPolicy",
+      "size": 1905,
+      "subsystem": "domain",
+      "symbols": [
+        "NetworkStreamErrorKind",
+        "NetworkUrl",
+        "NetworkOptionsConfig",
+        "NetworkStreamPolicy"
+      ]
+    },
     "src/domain/include/aurora/domain/playback/PlaybackCapabilities.hpp": {
       "blob": "c7e0da9257f11982",
       "includes": [],
@@ -3160,6 +3177,19 @@
       "mtime_ns": 1798609459356838000,
       "purpose": "C++ source in src/domain/playback",
       "size": 1586,
+      "subsystem": "domain.playback",
+      "symbols": []
+    },
+    "src/domain/playback/NetworkStream.cpp": {
+      "blob": "30979983557af945",
+      "includes": [
+        "aurora/domain/playback/NetworkStream.hpp",
+        "aurora/domain/errors/Error.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798609727217609000,
+      "purpose": "C++ source in src/domain/playback",
+      "size": 7284,
       "subsystem": "domain.playback",
       "symbols": []
     },
@@ -5441,7 +5471,7 @@
       ]
     },
     "tests/catalog/test_scanner.cpp": {
-      "blob": "2a5416557eaf2e94",
+      "blob": "65882656fbe7663b",
       "includes": [
         "aurora/catalog/CatalogScanner.hpp",
         "aurora/catalog/CatalogSchema.hpp",
@@ -5450,9 +5480,9 @@
         "aurora/persistence/SqliteDatabase.hpp"
       ],
       "kind": "test",
-      "mtime_ns": 1798607089690117400,
+      "mtime_ns": 1798610089688133400,
       "purpose": "Defines SyntheticLargeTreeWalker, Slice 088: real filesystem walk honors .nomedia, hidden dirs, and depth limit, Slice 088: 100k-entry scan cap, cooperative cancellation latency, and DB consistency",
-      "size": 5299,
+      "size": 5389,
       "subsystem": "tests.catalog",
       "symbols": [
         "SyntheticLargeTreeWalker",
@@ -6200,6 +6230,21 @@
         "parseTrackListNodes handles valid, malformed, missing-key, and oversized lists safely",
         "Track selection maps to mpv aid/sid/vid properties via fake property backend",
         "External subtitle maps to discrete mpv sub-add argv command"
+      ]
+    },
+    "tests/playback/test_network_stream.cpp": {
+      "blob": "d1cee390e6f194fa",
+      "includes": [
+        "aurora/domain/playback/NetworkStream.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798609715464984800,
+      "purpose": "Defines Slice 108: NetworkUrl allow-list, credential rejection, and host-only redaction, Slice 108: NetworkStreamPolicy consent, safe mpv options, and local HTTP server",
+      "size": 3481,
+      "subsystem": "tests.playback",
+      "symbols": [
+        "Slice 108: NetworkUrl allow-list, credential rejection, and host-only redaction",
+        "Slice 108: NetworkStreamPolicy consent, safe mpv options, and local HTTP server"
       ]
     },
     "tests/playback/test_replaygain.cpp": {

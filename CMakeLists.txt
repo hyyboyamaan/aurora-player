@@ -176,6 +176,7 @@ add_library(aurora_app_core STATIC
     src/app/SingleInstanceGuard.cpp
     src/app/AppActivityPolicy.cpp
     src/app/LocalizationManager.cpp
+    src/app/OnboardingModel.cpp
     src/app/composition/AppComposition.cpp
     src/app/concurrency/ManualDispatcher.cpp
     src/app/playback/ActionRegistry.cpp
@@ -367,6 +368,7 @@ if(AURORA_BUILD_TESTS)
         tests/plugins/test_plugin_host.cpp
         tests/plugins/test_plugin_broker.cpp
         tests/ui/test_plugin_ui.cpp
+        tests/ui/test_onboarding.cpp
     )
     target_include_directories(aurora_core_tests
         PRIVATE
@@ -476,6 +478,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME plugins.plugin_host COMMAND aurora_core_tests "[plugin_host]")
     add_test(NAME plugins.plugin_broker COMMAND aurora_core_tests "[plugin_broker]")
     add_test(NAME ui.plugin_ui COMMAND aurora_core_tests "[plugin_ui]")
+    add_test(NAME ui.onboarding COMMAND aurora_core_tests "[onboarding]")
 
     find_package(Python3 COMPONENTS Interpreter QUIET)
     if(Python3_Interpreter_FOUND)

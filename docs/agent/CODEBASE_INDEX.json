@@ -1,5 +1,5 @@
 {
-  "file_count": 620,
+  "file_count": 624,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -132,12 +132,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "2bef69b99ea2cce5",
+      "blob": "b222ab3366b56dd9",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798634463783441600,
+      "mtime_ns": 1798634516693784800,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_plugins)",
-      "size": 22307,
+      "size": 22450,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -333,12 +333,12 @@
       ]
     },
     "apps/desktop/CMakeLists.txt": {
-      "blob": "8fcfb0d828249beb",
+      "blob": "8e1aac99e9a46118",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798611965254059600,
+      "mtime_ns": 1798634516817969100,
       "purpose": "CMake build definitions (aurora_desktop, ui.shell_smoke, aurora_viewmodel_tests, ui.viewmodel)",
-      "size": 14803,
+      "size": 15001,
       "subsystem": "apps.desktop",
       "symbols": [
         "aurora_desktop",
@@ -570,12 +570,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "6155e26711b269d5",
+      "blob": "865bc2cc92a41e50",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798634463880538900,
+      "mtime_ns": 1798634516931572200,
       "purpose": "Config file states.json",
-      "size": 74600,
+      "size": 74750,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1716,6 +1716,18 @@
       "subsystem": "app",
       "symbols": []
     },
+    "src/app/OnboardingModel.cpp": {
+      "blob": "e8fc15a29a503595",
+      "includes": [
+        "aurora/app/OnboardingModel.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798634524815414000,
+      "purpose": "C++ source in src/app",
+      "size": 2027,
+      "subsystem": "app",
+      "symbols": []
+    },
     "src/app/SingleInstanceGuard.cpp": {
       "blob": "3b63145fc7624147",
       "includes": [
@@ -1942,6 +1954,20 @@
         "LayoutDirection",
         "LocaleDescriptor",
         "LocalizationManager"
+      ]
+    },
+    "src/app/include/aurora/app/OnboardingModel.hpp": {
+      "blob": "03e235920b95aa68",
+      "includes": [],
+      "kind": "header",
+      "mtime_ns": 1798634524803374700,
+      "purpose": "Defines OnboardingStep, HelpSection, OnboardingModel",
+      "size": 1372,
+      "subsystem": "app",
+      "symbols": [
+        "OnboardingStep",
+        "HelpSection",
+        "OnboardingModel"
       ]
     },
     "src/app/include/aurora/app/SingleInstanceGuard.hpp": {
@@ -5276,6 +5302,23 @@
         "onFullscreenChanged"
       ]
     },
+    "src/ui/qml/OnboardingSheet.qml": {
+      "blob": "bec4903baa571693",
+      "includes": [],
+      "kind": "qml",
+      "mtime_ns": 1798634509435890800,
+      "purpose": "QML component OnboardingSheet (currentStep, onboardingVisible, stepBody, stepTitle)",
+      "size": 2492,
+      "subsystem": "ui.qml",
+      "symbols": [
+        "currentStep",
+        "onboardingVisible",
+        "stepBody",
+        "stepTitle",
+        "nextRequested",
+        "skipRequested"
+      ]
+    },
     "src/ui/qml/Placeholder.qml": {
       "blob": "e22b3645916e0ed1",
       "includes": [],
@@ -7710,6 +7753,20 @@
       "symbols": [
         "MenusMockPlaybackService",
         "MenusTests"
+      ]
+    },
+    "tests/ui/test_onboarding.cpp": {
+      "blob": "5de48145c76f66bb",
+      "includes": [
+        "aurora/app/OnboardingModel.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798634524819014700,
+      "purpose": "Defines Slice 145: Skippable onboarding and in-app help never block playback",
+      "size": 1538,
+      "subsystem": "tests.ui",
+      "symbols": [
+        "Slice 145: Skippable onboarding and in-app help never block playback"
       ]
     },
     "tests/ui/test_open_file.cpp": {

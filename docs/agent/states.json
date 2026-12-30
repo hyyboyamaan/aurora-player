@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 144,
-    "pending": 35,
+    "done": 145,
+    "pending": 34,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1966,7 +1966,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "70d689b",
       "notes": "Added German & pseudo-locale .ts translations, check-translations.py CI check, docs/contributor/TRANSLATING.md, and app.locale RTL/Unicode/width regression tests."
     },
     {
@@ -1978,10 +1978,10 @@
         "057",
         "052"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added OnboardingModel (skippable 3-step, non-blocking on media open, offline privacy summary & help sections), OnboardingSheet.qml, and ui.onboarding tests."
     },
     {
       "id": "146",

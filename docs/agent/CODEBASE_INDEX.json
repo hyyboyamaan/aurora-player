@@ -1,5 +1,5 @@
 {
-  "file_count": 490,
+  "file_count": 493,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -122,12 +122,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "c48d3b30574779e6",
+      "blob": "091dc1d01d7603f8",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798609175463081500,
+      "mtime_ns": 1798609241904171500,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_core)",
-      "size": 16990,
+      "size": 17164,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -152,9 +152,9 @@
         "playback.chapters",
         "playback.abloop",
         "playback.equalizer",
+        "playback.video_adjust",
         "playback.engine_contract",
-        "playback.mpv_events",
-        "playback.mpv_mapper"
+        "playback.mpv_events"
       ]
     },
     "CMakePresets.json": {
@@ -560,12 +560,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "b0534ed94c38b175",
+      "blob": "9fbd59facc11ad26",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798609220776375100,
+      "mtime_ns": 1798609263007172500,
       "purpose": "Config file states.json",
-      "size": 66677,
+      "size": 66868,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -2816,6 +2816,21 @@
         "TrackInfo"
       ]
     },
+    "src/domain/include/aurora/domain/playback/VideoAdjustModel.hpp": {
+      "blob": "638473d5955b0913",
+      "includes": [],
+      "kind": "header",
+      "mtime_ns": 1798609241710490200,
+      "purpose": "Defines VideoAdjustControl, VideoAdjustCapabilities, VideoAdjustValues, VideoAdjustModel",
+      "size": 1686,
+      "subsystem": "domain",
+      "symbols": [
+        "VideoAdjustControl",
+        "VideoAdjustCapabilities",
+        "VideoAdjustValues",
+        "VideoAdjustModel"
+      ]
+    },
     "src/domain/include/aurora/domain/playlist/Playlist.hpp": {
       "blob": "29860fc102b8f4a9",
       "includes": [
@@ -3001,6 +3016,18 @@
       "mtime_ns": 1796528085456015400,
       "purpose": "C++ source in src/domain/playback",
       "size": 3952,
+      "subsystem": "domain.playback",
+      "symbols": []
+    },
+    "src/domain/playback/VideoAdjustModel.cpp": {
+      "blob": "207d55601d29bddc",
+      "includes": [
+        "aurora/domain/playback/VideoAdjustModel.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798609243614893100,
+      "purpose": "C++ source in src/domain/playback",
+      "size": 3374,
       "subsystem": "domain.playback",
       "symbols": []
     },
@@ -5915,6 +5942,20 @@
         "parseTrackListNodes handles valid, malformed, missing-key, and oversized lists safely",
         "Track selection maps to mpv aid/sid/vid properties via fake property backend",
         "External subtitle maps to discrete mpv sub-add argv command"
+      ]
+    },
+    "tests/playback/test_video_adjust.cpp": {
+      "blob": "336250c1c0f35a27",
+      "includes": [
+        "aurora/domain/playback/VideoAdjustModel.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798609241826323700,
+      "purpose": "Defines Slice 100: VideoAdjustModel enforces capability matrix, bounds, and resets",
+      "size": 1234,
+      "subsystem": "tests.playback",
+      "symbols": [
+        "Slice 100: VideoAdjustModel enforces capability matrix, bounds, and resets"
       ]
     },
     "tests/ui/CMakeLists.txt": {

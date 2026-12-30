@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 99,
-    "pending": 80,
+    "done": 100,
+    "pending": 79,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1365,10 +1365,10 @@
       "depends_on": [
         "043"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Implemented VideoAdjustModel with per-control capability gating (brightness/contrast/saturation/hue/gamma), [-100, 100] bounds, single/all reset, mpv property mapping, and explanation note."
     },
     {
       "id": "101",

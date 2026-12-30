@@ -110,6 +110,8 @@ qt_add_qml_module(aurora_desktop
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/PlaybackViewModel.cpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/PreferencesViewModel.hpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/PreferencesViewModel.cpp
+        ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/LibraryListModel.hpp
+        ${CMAKE_SOURCE_DIR}/src/ui/bridge/LibraryListModel.cpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/QueueListModel.hpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/QueueListModel.cpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/ShortcutController.hpp

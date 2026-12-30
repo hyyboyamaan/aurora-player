@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 89,
-    "pending": 90,
+    "done": 90,
+    "pending": 89,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1226,10 +1226,10 @@
         "060",
         "047"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending",
+      "notes": "Implemented paged/virtualized LibraryListModel (canFetchMore/fetchMore, 100-item pages, scroll-offset restore), responsive LibraryScreen.qml (desktop sidebar/mobile bottom bar, Folders/Recent/Videos/Music(Albums/Artists/Tracks)/Playlists, Grid/List, Sort, empty/loading/error/scan-progress states, Theme tokens only), 100k-item benchmark, and ui.library_ui."
     },
     {
       "id": "091",

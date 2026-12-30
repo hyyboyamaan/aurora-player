@@ -1,5 +1,5 @@
 {
-  "file_count": 458,
+  "file_count": 462,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -267,7 +267,7 @@
       ]
     },
     "apps/desktop/CMakeLists.txt": {
-      "blob": "5e41ec1de76917de",
+      "blob": "c865f300dbb56e08",
       "includes": [],
       "kind": "build",
       "purpose": "CMake build definitions (aurora_desktop, ui.shell_smoke, aurora_viewmodel_tests, ui.viewmodel)",
@@ -464,7 +464,7 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "61046ed4810fe37c",
+      "blob": "d1ba49fc6c162876",
       "includes": [],
       "kind": "config",
       "purpose": "Config file states.json",
@@ -3006,6 +3006,16 @@
       "subsystem": "ui.bridge",
       "symbols": []
     },
+    "src/ui/bridge/LibraryListModel.cpp": {
+      "blob": "3227532bfba395c2",
+      "includes": [
+        "aurora/ui/bridge/LibraryListModel.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/ui/bridge",
+      "subsystem": "ui.bridge",
+      "symbols": []
+    },
     "src/ui/bridge/PlaybackViewModel.cpp": {
       "blob": "9c0f12244266fdcb",
       "includes": [
@@ -3126,6 +3136,19 @@
         "GestureArbiter"
       ]
     },
+    "src/ui/bridge/include/aurora/ui/bridge/LibraryListModel.hpp": {
+      "blob": "e2c7496a6f9b7859",
+      "includes": [],
+      "kind": "header",
+      "purpose": "Defines LibraryEntryItem, ILibraryPageSource, LibraryListModel, Roles",
+      "subsystem": "ui.bridge",
+      "symbols": [
+        "LibraryEntryItem",
+        "ILibraryPageSource",
+        "LibraryListModel",
+        "Roles"
+      ]
+    },
     "src/ui/bridge/include/aurora/ui/bridge/PlaybackViewModel.hpp": {
       "blob": "377963a39d417fcf",
       "includes": [
@@ -3236,12 +3259,17 @@
       "symbols": []
     },
     "src/ui/qml/LibraryScreen.qml": {
-      "blob": "4e54e2df61ce0da1",
+      "blob": "4151d42a24906eab",
       "includes": [],
       "kind": "qml",
-      "purpose": "QML component LibraryScreen",
+      "purpose": "QML component LibraryScreen (libraryModel, compactLayout, addFolderRequested, itemActivated)",
       "subsystem": "ui.qml",
-      "symbols": []
+      "symbols": [
+        "libraryModel",
+        "compactLayout",
+        "addFolderRequested",
+        "itemActivated"
+      ]
     },
     "src/ui/qml/Main.qml": {
       "blob": "6105dd37d0d25e59",
@@ -4621,7 +4649,7 @@
       ]
     },
     "tests/ui/CMakeLists.txt": {
-      "blob": "6c4ef861444584ce",
+      "blob": "83fdf3d4fab757a4",
       "includes": [],
       "kind": "build",
       "purpose": "CMake build definitions (aurora_qml_components_tests, ui.qml_components)",
@@ -4695,6 +4723,17 @@
       "symbols": [
         "aurora_player_layout_tests",
         "ui.player_layout"
+      ]
+    },
+    "tests/ui/library_ui/CMakeLists.txt": {
+      "blob": "f533bc86dc23a5a4",
+      "includes": [],
+      "kind": "build",
+      "purpose": "CMake build definitions (aurora_library_ui_tests, ui.library_ui)",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "aurora_library_ui_tests",
+        "ui.library_ui"
       ]
     },
     "tests/ui/menus/CMakeLists.txt": {
@@ -4833,6 +4872,19 @@
       "subsystem": "tests.ui",
       "symbols": [
         "GestureArbiterTest"
+      ]
+    },
+    "tests/ui/test_library_ui.cpp": {
+      "blob": "13c74ede2448b002",
+      "includes": [
+        "aurora/ui/bridge/LibraryListModel.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines LargeCatalogPageSource, LibraryUiTests",
+      "subsystem": "tests.ui",
+      "symbols": [
+        "LargeCatalogPageSource",
+        "LibraryUiTests"
       ]
     },
     "tests/ui/test_menus.cpp": {

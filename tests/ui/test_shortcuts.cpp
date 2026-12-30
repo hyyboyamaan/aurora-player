@@ -193,7 +193,7 @@ class ShortcutsTest final : public QObject {
   private slots:
     void registryDefaultsAndGeneratedDocsMatch() {
         ActionRegistry registry;
-        QCOMPARE(registry.actions().size(), std::size_t{22});
+        QCOMPARE(registry.actions().size(), std::size_t{25});
         QCOMPARE(QString::fromStdString(registry.primaryShortcut("playback.play_pause")),
                  QStringLiteral("Space"));
 

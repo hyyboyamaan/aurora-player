@@ -840,6 +840,42 @@ Result<void> MpvEngine::setSubtitleDelay(std::chrono::milliseconds delay) {
     return Result<void>::ok();
 }
 
+Result<void> MpvEngine::frameStepForward() {
+    std::lock_guard<std::mutex> lock(impl_->mutex);
+    if (auto ready = impl_->checkReadyLocked(); ready.isErr()) {
+        return ready;
+    }
+    if (!impl_->capabilities.has(domain::playback::PlaybackCapability::FrameStep)) {
+        return Result<void>::err(makeError(ErrorCode::InternalInvalidState,
+                                           "error.playback.unsupported", "Frame step unsupported",
+                                           false));
+    }
+    const char* cmd[] = {"frame-step", nullptr};
+    const int rc = mpv_command(impl_->handle.get(), cmd);
+    if (rc < 0) {
+        return Result<void>::err(translateMpvError(rc, "frame-step"));
+    }
+    return Result<void>::ok();
+}
+
+Result<void> MpvEngine::frameStepBackward() {
+    std::lock_guard<std::mutex> lock(impl_->mutex);
+    if (auto ready = impl_->checkReadyLocked(); ready.isErr()) {
+        return ready;
+    }
+    if (!impl_->capabilities.has(domain::playback::PlaybackCapability::FrameStep)) {
+        return Result<void>::err(makeError(ErrorCode::InternalInvalidState,
+                                           "error.playback.unsupported", "Frame step unsupported",
+                                           false));
+    }
+    const char* cmd[] = {"frame-back-step", nullptr};
+    const int rc = mpv_command(impl_->handle.get(), cmd);
+    if (rc < 0) {
+        return Result<void>::err(translateMpvError(rc, "frame-back-step"));
+    }
+    return Result<void>::ok();
+}
+
 Result<PropertyValue> MpvEngine::getProperty(std::string_view name) const {
     std::lock_guard<std::mutex> lock(impl_->mutex);
     if (auto ready = impl_->checkReadyLocked(); ready.isErr()) {

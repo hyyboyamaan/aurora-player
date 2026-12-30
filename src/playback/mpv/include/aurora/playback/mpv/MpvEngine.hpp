@@ -49,6 +49,8 @@ class MpvEngine final : public IPlaybackEngine {
 
     domain::errors::Result<void> setAudioDelay(std::chrono::milliseconds delay) override;
     domain::errors::Result<void> setSubtitleDelay(std::chrono::milliseconds delay) override;
+    domain::errors::Result<void> frameStepForward() override;
+    domain::errors::Result<void> frameStepBackward() override;
 
     [[nodiscard]] domain::errors::Result<PropertyValue>
     getProperty(std::string_view name) const override;

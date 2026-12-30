@@ -1,5 +1,6 @@
 #pragma once
 
+#include "aurora/domain/errors/Error.hpp"
 #include "aurora/domain/errors/Result.hpp"
 #include "aurora/domain/media/MediaLocator.hpp"
 #include "aurora/domain/playback/PlaybackCapabilities.hpp"
@@ -54,6 +55,17 @@ class IPlaybackEngine {
 
     virtual domain::errors::Result<void> setAudioDelay(std::chrono::milliseconds delay) = 0;
     virtual domain::errors::Result<void> setSubtitleDelay(std::chrono::milliseconds delay) = 0;
+
+    virtual domain::errors::Result<void> frameStepForward() {
+        return domain::errors::Result<void>::err(domain::errors::makeError(
+            domain::errors::ErrorCode::InternalInvalidState, "error.playback.unsupported",
+            "Frame step forward unsupported", false));
+    }
+    virtual domain::errors::Result<void> frameStepBackward() {
+        return domain::errors::Result<void>::err(domain::errors::makeError(
+            domain::errors::ErrorCode::InternalInvalidState, "error.playback.unsupported",
+            "Frame step backward unsupported", false));
+    }
 
     [[nodiscard]] virtual domain::errors::Result<PropertyValue>
     getProperty(std::string_view name) const = 0;

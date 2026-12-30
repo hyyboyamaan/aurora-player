@@ -165,6 +165,7 @@ void PlaybackService::openInternal(const PlaybackOpenRequest& request, bool from
         pendingSeek_.reset();
         tracks_.clear();
         chapters_.clear();
+        abLoop_.clear();
         selectedAudioTrackId_.reset();
         selectedSubtitleTrackId_.reset();
         selectedVideoTrackId_.reset();
@@ -343,6 +344,7 @@ void PlaybackService::stop(CompletionCallback onDone) {
         consecutiveQueueFailures_ = 0;
         tracks_.clear();
         chapters_.clear();
+        abLoop_.clear();
         selectedAudioTrackId_.reset();
         selectedSubtitleTrackId_.reset();
         selectedVideoTrackId_.reset();
@@ -1415,6 +1417,65 @@ domain::errors::Result<void> PlaybackService::previousChapter() {
     return jumpToChapter(targetIdx);
 }
 
+domain::errors::Result<void> PlaybackService::frameStepForward() {
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!engine_.capabilities().has(PlaybackCapability::FrameStep)) {
+            return Result<void>::err(makeError(ErrorCode::InternalInvalidState,
+                                               "error.playback.unsupported",
+                                               "Frame step unsupported", false));
+        }
+        if (state_ == PlaybackState::Playing) {
+            state_ = PlaybackState::Paused;
+            notifyState(state_);
+        }
+    }
+    EngineCallScope scope(mutex_, inEngineCall_, engineCallThread_);
+    return engine_.frameStepForward();
+}
+
+domain::errors::Result<void> PlaybackService::frameStepBackward() {
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!engine_.capabilities().has(PlaybackCapability::FrameStep)) {
+            return Result<void>::err(makeError(ErrorCode::InternalInvalidState,
+                                               "error.playback.unsupported",
+                                               "Frame step unsupported", false));
+        }
+        if (state_ == PlaybackState::Playing) {
+            state_ = PlaybackState::Paused;
+            notifyState(state_);
+        }
+    }
+    EngineCallScope scope(mutex_, inEngineCall_, engineCallThread_);
+    return engine_.frameStepBackward();
+}
+
+domain::errors::Result<void> PlaybackService::setAbLoopA() {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return abLoop_.setA(position_.position, position_.duration);
+}
+
+domain::errors::Result<void> PlaybackService::setAbLoopB() {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return abLoop_.setB(position_.position, position_.duration);
+}
+
+domain::errors::Result<void> PlaybackService::cycleAbLoop() {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return abLoop_.cycle(position_.position, position_.duration);
+}
+
+void PlaybackService::clearAbLoop() {
+    std::lock_guard<std::mutex> lock(mutex_);
+    abLoop_.clear();
+}
+
+AbLoopState PlaybackService::abLoopState() const {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return abLoop_.state();
+}
+
 std::uint64_t PlaybackService::currentLoadGeneration() const noexcept {
     std::lock_guard<std::mutex> lock(mutex_);
     return loadGeneration_;
@@ -1542,6 +1603,12 @@ void PlaybackService::handleEventLocked(
     } else if (const auto* pc = std::get_if<aurora::playback::events::PositionChanged>(&event)) {
         position_ = pc->position;
         notifyPosition(position_);
+        if (const auto wrapTarget = abLoop_.shouldWrapToA(position_.position);
+            wrapTarget.has_value()) {
+            seekToDispatch =
+                aurora::playback::SeekRequest{aurora::playback::SeekMode::Absolute,
+                                              aurora::playback::SeekPrecision::Exact, *wrapTarget};
+        }
     } else if (const auto* dc = std::get_if<aurora::playback::events::DurationChanged>(&event)) {
         position_ = PlaybackPosition::create(position_.position, dc->duration);
         notifyPosition(position_);
@@ -1552,6 +1619,7 @@ void PlaybackService::handleEventLocked(
         ++trackListGeneration_;
         tracks_.clear();
         chapters_.clear();
+        abLoop_.clear();
         tracks_.reserve(tc->tracks.size());
         for (const auto& t : tc->tracks) {
             if (t.isExternal && removedExternalTrackIds_.count(t.id) > 0) {

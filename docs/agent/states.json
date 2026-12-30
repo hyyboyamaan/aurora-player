@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 97,
-    "pending": 82,
+    "done": 98,
+    "pending": 81,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1339,10 +1339,10 @@
         "036",
         "049"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Implemented AbLoopModel (order swap, >=250ms guard, duration clamping, wrap), IPlaybackEngine/MpvEngine frame-step/frame-back-step with capability gating, PlaybackService auto-pause & A-B loop wrap, and ActionRegistry shortcuts (, . L) + SHORTCUTS.md."
     },
     {
       "id": "099",

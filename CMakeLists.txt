@@ -108,6 +108,7 @@ add_library(aurora_core STATIC
     src/domain/playback/PlaybackStateMachine.cpp
     src/domain/playback/TrackInfo.cpp
     src/domain/playback/ChapterInfo.cpp
+    src/domain/playback/AbLoopModel.cpp
     src/domain/playlist/Playlist.cpp
     src/domain/playlist/PlaylistSerializer.cpp
     src/domain/queue/PlaybackQueue.cpp
@@ -246,6 +247,7 @@ if(AURORA_BUILD_TESTS)
         tests/playback/test_engine_contract.cpp
         tests/playback/test_engine_interface.cpp
         tests/playback/test_chapters.cpp
+        tests/playback/test_abloop.cpp
         tests/playback/test_header_leak.cpp
         tests/playback/test_mpv_events.cpp
         tests/playback/test_mpv_mapper.cpp
@@ -329,6 +331,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME domain.state_machine COMMAND aurora_core_tests "[state_machine]")
     add_test(NAME playback.interface COMMAND aurora_core_tests "[interface]")
     add_test(NAME playback.chapters COMMAND aurora_core_tests "[chapters]")
+    add_test(NAME playback.abloop COMMAND aurora_core_tests "[abloop]")
     add_test(NAME playback.engine_contract COMMAND aurora_core_tests "[engine_contract]")
     add_test(NAME playback.mpv_events COMMAND aurora_core_tests "[mpv_events]")
     add_test(NAME playback.mpv_mapper COMMAND aurora_core_tests "[mpv_mapper]")

@@ -146,6 +146,13 @@ class PlaybackService final : public IPlaybackService,
     domain::errors::Result<void> jumpToChapter(std::size_t index) override;
     domain::errors::Result<void> nextChapter() override;
     domain::errors::Result<void> previousChapter() override;
+    domain::errors::Result<void> frameStepForward() override;
+    domain::errors::Result<void> frameStepBackward() override;
+    domain::errors::Result<void> setAbLoopA() override;
+    domain::errors::Result<void> setAbLoopB() override;
+    domain::errors::Result<void> cycleAbLoop() override;
+    void clearAbLoop() override;
+    [[nodiscard]] domain::playback::AbLoopState abLoopState() const override;
 
     [[nodiscard]] std::uint64_t currentLoadGeneration() const noexcept;
     [[nodiscard]] bool reentrantDeliveryDetected() const noexcept;
@@ -241,6 +248,7 @@ class PlaybackService final : public IPlaybackService,
     domain::playback::PlaybackPosition position_{};
     std::vector<domain::playback::TrackInfo> tracks_{};
     std::vector<domain::playback::ChapterInfo> chapters_{};
+    domain::playback::AbLoopModel abLoop_{};
     std::uint64_t loadGeneration_{0};
     std::optional<PlaybackSeekTarget> pendingSeek_{};
     double volume_{1.0};

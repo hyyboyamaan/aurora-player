@@ -1,5 +1,5 @@
 {
-  "file_count": 484,
+  "file_count": 487,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -122,12 +122,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "83498c3f2a58a90f",
+      "blob": "e95bf22725c98628",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798608903179641900,
+      "mtime_ns": 1798608994296945600,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_core)",
-      "size": 16676,
+      "size": 16827,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -150,11 +150,11 @@
         "domain.state_machine",
         "playback.interface",
         "playback.chapters",
+        "playback.abloop",
         "playback.engine_contract",
         "playback.mpv_events",
         "playback.mpv_mapper",
-        "playback.mpv_props",
-        "app.interfaces"
+        "playback.mpv_props"
       ]
     },
     "CMakePresets.json": {
@@ -560,12 +560,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "197e0fdb69dfea6d",
+      "blob": "7c141adb913994ba",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798608923148412700,
+      "mtime_ns": 1798609142328282200,
       "purpose": "Config file states.json",
-      "size": 66216,
+      "size": 66468,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1240,12 +1240,12 @@
       "symbols": []
     },
     "docs/user/SHORTCUTS.md": {
-      "blob": "a7ab0a0cb85e7fa3",
+      "blob": "9ca9cf1e1243128a",
       "includes": [],
       "kind": "docs",
-      "mtime_ns": 1798608697468524300,
+      "mtime_ns": 1798608989244064800,
       "purpose": "Keyboard Shortcuts",
-      "size": 1629,
+      "size": 1836,
       "subsystem": "docs.user",
       "symbols": []
     },
@@ -1480,11 +1480,12 @@
       ]
     },
     "src/app/include/aurora/app/IPlaybackService.hpp": {
-      "blob": "a89044e50230e4cf",
+      "blob": "103eed5b55a437f1",
       "includes": [
         "aurora/domain/errors/Result.hpp",
         "aurora/domain/media/MediaItem.hpp",
         "aurora/domain/media/MediaLocator.hpp",
+        "aurora/domain/playback/AbLoopModel.hpp",
         "aurora/domain/playback/ChapterInfo.hpp",
         "aurora/domain/playback/PlaybackCapabilities.hpp",
         "aurora/domain/playback/PlaybackPosition.hpp",
@@ -1492,9 +1493,9 @@
         "aurora/domain/playback/TrackInfo.hpp"
       ],
       "kind": "header",
-      "mtime_ns": 1798608657897390500,
+      "mtime_ns": 1798608979816757700,
       "purpose": "Defines PlaybackOpenRequest, PlaybackSeekTarget, IPlaybackService",
-      "size": 4064,
+      "size": 4830,
       "subsystem": "app",
       "symbols": [
         "PlaybackOpenRequest",
@@ -1697,15 +1698,15 @@
       "symbols": []
     },
     "src/app/playback/ActionRegistry.cpp": {
-      "blob": "d1d19e519af1c8ef",
+      "blob": "7fac5f816bd5b34c",
       "includes": [
         "aurora/app/playback/ActionRegistry.hpp",
         "aurora/domain/errors/Error.hpp"
       ],
       "kind": "source",
-      "mtime_ns": 1798608684454239400,
+      "mtime_ns": 1798608989193775800,
       "purpose": "C++ source in src/app/playback",
-      "size": 15516,
+      "size": 15788,
       "subsystem": "app.playback",
       "symbols": []
     },
@@ -1774,14 +1775,14 @@
       "symbols": []
     },
     "src/app/playback/PlaybackService.cpp": {
-      "blob": "61cd8962a9a0eb68",
+      "blob": "bf0b5161662f01ea",
       "includes": [
         "aurora/app/playback/PlaybackService.hpp"
       ],
       "kind": "source",
-      "mtime_ns": 1798608719319254000,
+      "mtime_ns": 1798609071684437100,
       "purpose": "Defines EngineCallScope",
-      "size": 77739,
+      "size": 80315,
       "subsystem": "app.playback",
       "symbols": [
         "EngineCallScope"
@@ -1925,7 +1926,7 @@
       ]
     },
     "src/app/playback/include/aurora/app/playback/PlaybackService.hpp": {
-      "blob": "8a65adfe73c5bac6",
+      "blob": "857d5fa6d919227f",
       "includes": [
         "aurora/app/IPlaybackService.hpp",
         "aurora/app/ISettingsStore.hpp",
@@ -1940,9 +1941,9 @@
         "aurora/playback/IPlaybackEngine.hpp"
       ],
       "kind": "header",
-      "mtime_ns": 1798608657933464100,
+      "mtime_ns": 1798608979878029600,
       "purpose": "Defines IPlaybackServiceObserver, PlaybackService, PendingTrackSelection, PendingQueueAction",
-      "size": 14779,
+      "size": 15229,
       "subsystem": "app.playback",
       "symbols": [
         "IPlaybackServiceObserver",
@@ -2688,6 +2689,22 @@
         "MediaMetadata"
       ]
     },
+    "src/domain/include/aurora/domain/playback/AbLoopModel.hpp": {
+      "blob": "90a6ea0b6c31cf39",
+      "includes": [
+        "aurora/domain/errors/Result.hpp"
+      ],
+      "kind": "header",
+      "mtime_ns": 1798608953831431300,
+      "purpose": "Defines AbLoopPhase, AbLoopState, AbLoopModel",
+      "size": 1550,
+      "subsystem": "domain",
+      "symbols": [
+        "AbLoopPhase",
+        "AbLoopState",
+        "AbLoopModel"
+      ]
+    },
     "src/domain/include/aurora/domain/playback/ChapterInfo.hpp": {
       "blob": "7fa4caf19ddae640",
       "includes": [
@@ -2898,6 +2915,19 @@
       "purpose": "C++ source in src/domain/media",
       "size": 1537,
       "subsystem": "domain.media",
+      "symbols": []
+    },
+    "src/domain/playback/AbLoopModel.cpp": {
+      "blob": "7c3075931b30221e",
+      "includes": [
+        "aurora/domain/playback/AbLoopModel.hpp",
+        "aurora/domain/errors/Error.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798608953875354600,
+      "purpose": "C++ source in src/domain/playback",
+      "size": 3252,
+      "subsystem": "domain.playback",
       "symbols": []
     },
     "src/domain/playback/ChapterInfo.cpp": {
@@ -3510,8 +3540,9 @@
       ]
     },
     "src/playback/interface/include/aurora/playback/IPlaybackEngine.hpp": {
-      "blob": "dcd7c1e53c35ad14",
+      "blob": "68907e311be61490",
       "includes": [
+        "aurora/domain/errors/Error.hpp",
         "aurora/domain/errors/Result.hpp",
         "aurora/domain/media/MediaLocator.hpp",
         "aurora/domain/playback/PlaybackCapabilities.hpp",
@@ -3521,9 +3552,9 @@
         "aurora/playback/IVideoRenderer.hpp"
       ],
       "kind": "header",
-      "mtime_ns": 1796535080221350800,
+      "mtime_ns": 1798609038292170600,
       "purpose": "Defines IPlaybackEngine",
-      "size": 3318,
+      "size": 3943,
       "subsystem": "playback.interface",
       "symbols": [
         "IPlaybackEngine"
@@ -3568,15 +3599,15 @@
       ]
     },
     "src/playback/mpv/MpvEngine.cpp": {
-      "blob": "b3d1a29e1ca7ea45",
+      "blob": "72e389a8ae69f6ea",
       "includes": [
         "aurora/playback/mpv/MpvEngine.hpp",
         "aurora/domain/logging/LogSinks.hpp"
       ],
       "kind": "source",
-      "mtime_ns": 1798608629578524600,
+      "mtime_ns": 1798609030799202300,
       "purpose": "Defines LibMpvPropertyBackend, MpvEngine, ListenerState",
-      "size": 42911,
+      "size": 44410,
       "subsystem": "playback.mpv",
       "symbols": [
         "LibMpvPropertyBackend",
@@ -3745,14 +3776,14 @@
       "symbols": []
     },
     "src/playback/mpv/include/aurora/playback/mpv/MpvEngine.hpp": {
-      "blob": "57388afe1618d59f",
+      "blob": "6fe11e6997df9824",
       "includes": [
         "aurora/playback/IPlaybackEngine.hpp"
       ],
       "kind": "header",
-      "mtime_ns": 1796700441086268800,
+      "mtime_ns": 1798608979611354200,
       "purpose": "Defines MpvEngineConfig, MpvEngine",
-      "size": 3075,
+      "size": 3200,
       "subsystem": "playback.mpv",
       "symbols": [
         "MpvEngineConfig",
@@ -5654,6 +5685,22 @@
         "FakeClock"
       ]
     },
+    "tests/playback/test_abloop.cpp": {
+      "blob": "9323bf8e65d79a7c",
+      "includes": [
+        "aurora/app/playback/ActionRegistry.hpp",
+        "aurora/domain/playback/AbLoopModel.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798608989363380500,
+      "purpose": "Defines Slice 098: AbLoopModel validates order, min length, duration clamping, and wrap, Slice 098: ActionRegistry registers frame step (, .) and A-B loop (L)",
+      "size": 1937,
+      "subsystem": "tests.playback",
+      "symbols": [
+        "Slice 098: AbLoopModel validates order, min length, duration clamping, and wrap",
+        "Slice 098: ActionRegistry registers frame step (, .) and A-B loop (L)"
+      ]
+    },
     "tests/playback/test_chapters.cpp": {
       "blob": "34dcda722d6f607a",
       "includes": [
@@ -6276,7 +6323,7 @@
       ]
     },
     "tests/ui/test_shortcuts.cpp": {
-      "blob": "ac80f2fcf1c03f71",
+      "blob": "eaddb3a0cce5e7ff",
       "includes": [
         "aurora/app/IPlaybackService.hpp",
         "aurora/app/ISettingsStore.hpp",
@@ -6286,7 +6333,7 @@
         "aurora/ui/bridge/ShortcutController.hpp"
       ],
       "kind": "test",
-      "mtime_ns": 1798608841760247400,
+      "mtime_ns": 1798608989309859200,
       "purpose": "Defines InMemorySettingsStore, MockPlaybackService, ShortcutsTest",
       "size": 13608,
       "subsystem": "tests.ui",

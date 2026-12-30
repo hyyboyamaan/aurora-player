@@ -6,6 +6,7 @@
 #include "aurora/domain/errors/Result.hpp"
 #include "aurora/domain/media/MediaItem.hpp"
 #include "aurora/domain/media/MediaLocator.hpp"
+#include "aurora/domain/playback/AbLoopModel.hpp"
 #include "aurora/domain/playback/ChapterInfo.hpp"
 #include "aurora/domain/playback/PlaybackCapabilities.hpp"
 #include "aurora/domain/playback/PlaybackPosition.hpp"
@@ -92,6 +93,25 @@ class IPlaybackService {
     }
     virtual domain::errors::Result<void> previousChapter() {
         return domain::errors::Result<void>::ok();
+    }
+    virtual domain::errors::Result<void> frameStepForward() {
+        return domain::errors::Result<void>::ok();
+    }
+    virtual domain::errors::Result<void> frameStepBackward() {
+        return domain::errors::Result<void>::ok();
+    }
+    virtual domain::errors::Result<void> setAbLoopA() {
+        return domain::errors::Result<void>::ok();
+    }
+    virtual domain::errors::Result<void> setAbLoopB() {
+        return domain::errors::Result<void>::ok();
+    }
+    virtual domain::errors::Result<void> cycleAbLoop() {
+        return domain::errors::Result<void>::ok();
+    }
+    virtual void clearAbLoop() {}
+    [[nodiscard]] virtual domain::playback::AbLoopState abLoopState() const {
+        return {};
     }
 };
 

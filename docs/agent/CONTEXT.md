@@ -151,14 +151,14 @@ python tools/scripts/verify-action-pins.py
 - **`VideoSurface` `setMirrorVertically(false)` (`2e326ad`)**: Fixed inverted video rendering in Qt Quick `QQuickFramebufferObject`; guarded by `ecae419` asymmetric pixel orientation test.
 - **Composable Subtitle Margin & Temporary `0..500` Clamp (`2b2ceaf`)**: `PlaybackService::setSubtitleMarginY` and `PlaybackViewModel` enforce a temporary `0..500` px clamp (`TODO(106)`), while `PlayerScreen.qml` composes `Math.max(userMarginPx, overlayClearance)` so Slice 106 can wire user subtitle bottom margin without losing overlay clearance.
 - **Display Refresh Rate Hint (`acdc0fc`)**: `PlaybackService::setDisplayRefreshRateHz` forwards `QScreen::refreshRate()` to `display-fps-override`; under `vo=libmpv` embedded in Qt Quick, Qt Quick drives swapchain/vsync so this is a pacing hint only (`docs/qa/DISPLAY_MATRIX.md`).
-- **ADR-0014..0017 (`docs/decisions/`)**: Windows installer via Inno Setup + `windeployqt` (`073`), macOS `universal2` / per-arch bundle policy (`075`), macOS App Sandbox + Security-Scoped Bookmarks (`076`), Linux Flatpak + AppImage + AppStream packaging (`077`).
+- **ADR-0014..0018 (`docs/decisions/`)**: Windows installer via Inno Setup + `windeployqt` (`073`), macOS `universal2` / per-arch bundle policy (`075`), macOS App Sandbox + Security-Scoped Bookmarks (`076`), Linux Flatpak + AppImage + AppStream packaging (`077`), Pinned SQLite `3.55.0` amalgamation with FTS5 (`084`).
 - **Single-Instance & CLI Boundary (`0320110`, `2d05184`)**: `CliParser` (`src/app/CliParser.cpp`) validates all CLI flags/schemes without invoking any shell; `SingleInstanceGuard` (`src/app/SingleInstanceGuard.cpp`) abstracts IPC over `ILocalIpcChannel` (`QtSingleInstanceChannel` uses `QLockFile` + `QLocalServer::UserAccessOption` + `<=64 KB` validated payloads).
 
 ## 9. Current Project State
 
 - **Completed Phases**: Phase 0 (`001`–`012`), Phase 1 (`013`–`028`), Phase 2 (`029`–`045`, tagged `milestone/first-playable`), Phase 3 (`046`–`061`), Phase 4 (`062`–`072` host + physical `SM-E156B` shell/intent/benchmark verified; codec playback checks `BLOCKED` pending `libmpv.so`), Phase 5 (`073`–`083` Desktop platform integration complete).
-- **Current Phase**: Phase 6 (Media catalog & library — `084`+ pending).
-- **Overall Progress**: `83 / 179` slices `done` (`46.4%`), `96` `pending`, `0` `in_progress`, `0` `blocked` (authoritative tracker: `docs/agent/states.json`).
+- **Current Phase**: Phase 6 (Media catalog & library — `084`–`090` complete; `091`+ pending).
+- **Overall Progress**: `90 / 179` slices `done` (`50.3%`), `89` `pending`, `0` `in_progress`, `0` `blocked` (authoritative tracker: `docs/agent/states.json`).
 - **Documentation Discrepancy Found**: `docs/AI_AGENT_SLICES.md:9` and its Phase Index table (`:31`) still say *"Slices 001–045 complete... Phase 3 not started"*, which is stale relative to `git log` (Phases 0–3 `001`–`061` are complete). `docs/contributor/HANDOFF.md` also stops at Slice 045 notes. `docs/agent/` is now the authoritative up-to-date operational tracker.
 
 ## 10. Known Risks and Constraints

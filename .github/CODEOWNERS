@@ -1,0 +1,8 @@
+# Aurora Player Module Ownership
+
+*                       @hyyboyamaan
+/src/playback/mpv/      @hyyboyamaan
+/src/ui/                @hyyboyamaan
+/src/plugins/           @hyyboyamaan
+/docs/security/         @hyyboyamaan
+/.github/workflows/     @hyyboyamaan

@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 158,
-    "pending": 20,
+    "done": 159,
+    "pending": 19,
     "in_progress": 0,
     "blocked": 1
   },
@@ -2174,7 +2174,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "4a79bdb",
       "notes": "Added docs/contributor/PRIORITIZATION.md with weighted rubric, hard security/reliability/a11y/AI rules, and ranked backlog."
     },
     {
@@ -2185,10 +2185,10 @@
       "depends_on": [
         "147"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added .github/CODEOWNERS and docs/contributor/FIRST_PR.md with good-first-issue guidance, welcome checks, and 48h review SLA."
     },
     {
       "id": "161",

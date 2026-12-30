@@ -1,5 +1,5 @@
 {
-  "file_count": 659,
+  "file_count": 661,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -39,6 +39,16 @@
       "purpose": "Other file .gitattributes",
       "size": 400,
       "subsystem": "root",
+      "symbols": []
+    },
+    ".github/CODEOWNERS": {
+      "blob": "8137292605add3ee",
+      "includes": [],
+      "kind": "other",
+      "mtime_ns": 1798635412322504100,
+      "purpose": "Other file CODEOWNERS",
+      "size": 256,
+      "subsystem": "ci",
       "symbols": []
     },
     ".github/ISSUE_TEMPLATE/bug_report.md": {
@@ -631,12 +641,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "6494a9e328a6f038",
+      "blob": "4e7902ac078964dc",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798635396654367500,
+      "mtime_ns": 1798635412528067900,
       "purpose": "Config file states.json",
-      "size": 76840,
+      "size": 76959,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -897,6 +907,16 @@
       "mtime_ns": 1796546931642801900,
       "purpose": "Dependency Pinning & Toolchain Policy",
       "size": 3608,
+      "subsystem": "docs.contributor",
+      "symbols": []
+    },
+    "docs/contributor/FIRST_PR.md": {
+      "blob": "82eb65cbb80d0d0b",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798635412424621700,
+      "purpose": "First Pull Request & Contributor Onboarding (Slice 160)",
+      "size": 853,
       "subsystem": "docs.contributor",
       "symbols": []
     },

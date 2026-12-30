@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 137,
-    "pending": 42,
+    "done": 138,
+    "pending": 41,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1868,7 +1868,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "ad15060",
       "notes": "Recorded UI baseline (820.31 ms ui_shell_and_layout) and verified QML virtualization/a11y/layout in docs/perf/UI_PROFILE.md without speculative micro-optimizations."
     },
     {
@@ -1880,10 +1880,10 @@
         "136",
         "104"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Recorded playback baseline (191.21 ms playback_seek_and_open) and evidence-based libmpv tuning policy in docs/perf/PLAYBACK_PROFILE.md; verified playback.mpv_integration, app.seek, and app.playback_transport."
     },
     {
       "id": "139",

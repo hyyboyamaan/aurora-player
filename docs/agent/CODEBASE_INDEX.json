@@ -1,5 +1,5 @@
 {
-  "file_count": 594,
+  "file_count": 595,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -570,12 +570,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "4476fe7809dd13f6",
+      "blob": "7989c0b3825c0bf3",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798613001186573800,
+      "mtime_ns": 1798613019343978400,
       "purpose": "Config file states.json",
-      "size": 73369,
+      "size": 73571,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1167,6 +1167,16 @@
       "purpose": "Architecture Decision Records (ADRs)",
       "size": 1691,
       "subsystem": "docs.decisions",
+      "symbols": []
+    },
+    "docs/perf/PLAYBACK_PROFILE.md": {
+      "blob": "216ebb9ce0161e74",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798613019275073700,
+      "purpose": "Playback Profiling & Evidence-Based Tuning (Slice 138)",
+      "size": 1483,
+      "subsystem": "docs.perf",
       "symbols": []
     },
     "docs/perf/UI_PROFILE.md": {

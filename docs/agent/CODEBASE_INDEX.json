@@ -1,5 +1,5 @@
 {
-  "file_count": 468,
+  "file_count": 471,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -122,12 +122,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "0768a6a59e41e970",
+      "blob": "23287af4e9c2688b",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798607967439450400,
+      "mtime_ns": 1798608082637391100,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_core)",
-      "size": 15850,
+      "size": 16017,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -560,12 +560,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "7ac52d2471c0f443",
+      "blob": "ea9056d2cc15916c",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798608038078292200,
+      "mtime_ns": 1798608129231180300,
       "purpose": "Config file states.json",
-      "size": 65024,
+      "size": 65276,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -2084,16 +2084,32 @@
       "symbols": []
     },
     "src/catalog/CatalogSchema.cpp": {
-      "blob": "1ee1e75125765d45",
+      "blob": "28ff94d5e4a7b862",
       "includes": [
         "aurora/catalog/CatalogSchema.hpp"
       ],
       "kind": "source",
-      "mtime_ns": 1798606632892705700,
+      "mtime_ns": 1798608076747634100,
       "purpose": "C++ source in src/catalog",
-      "size": 3561,
+      "size": 6436,
       "subsystem": "src.catalog",
       "symbols": []
+    },
+    "src/catalog/CatalogSearch.cpp": {
+      "blob": "cf7685c066948ffc",
+      "includes": [
+        "aurora/catalog/CatalogSearch.hpp",
+        "aurora/domain/errors/Error.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798608122815351600,
+      "purpose": "Defines ParamType, BoundParam",
+      "size": 10723,
+      "subsystem": "src.catalog",
+      "symbols": [
+        "ParamType",
+        "BoundParam"
+      ]
     },
     "src/catalog/IncrementalRescanner.cpp": {
       "blob": "bc99f469935c8c92",
@@ -2232,6 +2248,26 @@
       "size": 234,
       "subsystem": "src.catalog",
       "symbols": []
+    },
+    "src/catalog/include/aurora/catalog/CatalogSearch.hpp": {
+      "blob": "88a202fa1105a3e9",
+      "includes": [
+        "aurora/catalog/CatalogRepositories.hpp",
+        "aurora/domain/errors/Result.hpp",
+        "aurora/persistence/SqliteDatabase.hpp"
+      ],
+      "kind": "header",
+      "mtime_ns": 1798608076793725800,
+      "purpose": "Defines WatchedFilter, SearchFilter, HighlightSpan, SearchResultItem...",
+      "size": 2042,
+      "subsystem": "src.catalog",
+      "symbols": [
+        "WatchedFilter",
+        "SearchFilter",
+        "HighlightSpan",
+        "SearchResultItem",
+        "CatalogSearchEngine"
+      ]
     },
     "src/catalog/include/aurora/catalog/IncrementalRescanner.hpp": {
       "blob": "a5937584209422ce",
@@ -4836,6 +4872,24 @@
         "MockRootPathValidator",
         "Slice 087: consent enforcement, system dir & nested root rejection, unavailable media",
         "Slice 087: root removal cancels active scan and honors keepWatchHistory"
+      ]
+    },
+    "tests/catalog/test_library_search.cpp": {
+      "blob": "f01d0da2fc03a8ef",
+      "includes": [
+        "aurora/catalog/CatalogSchema.hpp",
+        "aurora/catalog/CatalogSearch.hpp",
+        "aurora/persistence/MigrationRunner.hpp",
+        "aurora/persistence/SqliteDatabase.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798608083848484500,
+      "purpose": "Defines Slice 093: FTS5 search, Unicode diacritics, hostile queries, and filters, Slice 093: FTS5 search latency benchmark on 100k rows (<100ms)",
+      "size": 6794,
+      "subsystem": "tests.catalog",
+      "symbols": [
+        "Slice 093: FTS5 search, Unicode diacritics, hostile queries, and filters",
+        "Slice 093: FTS5 search latency benchmark on 100k rows (<100ms)"
       ]
     },
     "tests/catalog/test_metadata.cpp": {

@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 92,
-    "pending": 87,
+    "done": 93,
+    "pending": 86,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1268,10 +1268,10 @@
         "085",
         "090"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added schema v2 FTS5 virtual table (catalog_fts with unicode61 remove_diacritics 1 and sync triggers) and CatalogSearchEngine with query sanitization, faceted filters, highlight spans, cooperative cancellation, and 100k-row latency benchmark (<100ms)."
     },
     {
       "id": "094",

@@ -80,6 +80,7 @@ add_library(aurora_catalog STATIC
     src/catalog/SqliteCatalogRepositories.cpp
     src/catalog/ThumbnailCache.cpp
     src/catalog/WatchHistoryService.cpp
+    src/catalog/CatalogSearch.cpp
 )
 target_include_directories(aurora_catalog
     PUBLIC
@@ -287,6 +288,7 @@ if(AURORA_BUILD_TESTS)
         tests/catalog/test_rescan.cpp
         tests/catalog/test_thumbnails.cpp
         tests/catalog/test_watch_history.cpp
+        tests/catalog/test_library_search.cpp
     )
     target_include_directories(aurora_core_tests
         PRIVATE
@@ -358,6 +360,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME catalog.rescan COMMAND aurora_core_tests "[rescan]")
     add_test(NAME catalog.thumbnails COMMAND aurora_core_tests "[thumbnails]")
     add_test(NAME catalog.watch_history COMMAND aurora_core_tests "[watch_history]")
+    add_test(NAME catalog.library_search COMMAND aurora_core_tests "[library_search]")
 
     find_package(Python3 COMPONENTS Interpreter QUIET)
     if(Python3_Interpreter_FOUND)

@@ -96,6 +96,99 @@ CREATE INDEX IF NOT EXISTS idx_bookmark_media ON bookmark(media_id, position_ms)
 INSERT OR IGNORE INTO schema_meta(key, value) VALUES('schema_version', '1');
 )SQL",
         },
+        {
+            2,
+            "catalog_fts5_v2",
+            R"SQL(
+CREATE VIRTUAL TABLE IF NOT EXISTS catalog_fts USING fts5(
+    title,
+    artist,
+    album,
+    relative_path,
+    tokenize = 'unicode61 remove_diacritics 1'
+);
+
+INSERT INTO catalog_fts(rowid, title, artist, album, relative_path)
+SELECT m.id,
+       COALESCE(md.title, ''),
+       COALESCE(md.artist, ''),
+       COALESCE(md.album, ''),
+       m.relative_path
+FROM media_item m
+LEFT JOIN metadata md ON md.media_id = m.id
+WHERE m.tombstone_at_ms IS NULL;
+
+CREATE TRIGGER IF NOT EXISTS trg_media_item_fts_insert
+AFTER INSERT ON media_item
+WHEN new.tombstone_at_ms IS NULL
+BEGIN
+    DELETE FROM catalog_fts WHERE rowid = new.id;
+    INSERT INTO catalog_fts(rowid, title, artist, album, relative_path)
+    VALUES(new.id, '', '', '', new.relative_path);
+END;
+
+CREATE TRIGGER IF NOT EXISTS trg_media_item_fts_update
+AFTER UPDATE OF relative_path, tombstone_at_ms ON media_item
+BEGIN
+    DELETE FROM catalog_fts WHERE rowid = old.id;
+    INSERT INTO catalog_fts(rowid, title, artist, album, relative_path)
+    SELECT m.id,
+           COALESCE(md.title, ''),
+           COALESCE(md.artist, ''),
+           COALESCE(md.album, ''),
+           m.relative_path
+    FROM media_item m
+    LEFT JOIN metadata md ON md.media_id = m.id
+    WHERE m.id = new.id AND m.tombstone_at_ms IS NULL;
+END;
+
+CREATE TRIGGER IF NOT EXISTS trg_media_item_fts_delete
+AFTER DELETE ON media_item
+BEGIN
+    DELETE FROM catalog_fts WHERE rowid = old.id;
+END;
+
+CREATE TRIGGER IF NOT EXISTS trg_metadata_fts_insert
+AFTER INSERT ON metadata
+BEGIN
+    DELETE FROM catalog_fts WHERE rowid = new.media_id;
+    INSERT INTO catalog_fts(rowid, title, artist, album, relative_path)
+    SELECT m.id,
+           COALESCE(new.title, ''),
+           COALESCE(new.artist, ''),
+           COALESCE(new.album, ''),
+           m.relative_path
+    FROM media_item m
+    WHERE m.id = new.media_id AND m.tombstone_at_ms IS NULL;
+END;
+
+CREATE TRIGGER IF NOT EXISTS trg_metadata_fts_update
+AFTER UPDATE OF title, artist, album ON metadata
+BEGIN
+    DELETE FROM catalog_fts WHERE rowid = new.media_id;
+    INSERT INTO catalog_fts(rowid, title, artist, album, relative_path)
+    SELECT m.id,
+           COALESCE(new.title, ''),
+           COALESCE(new.artist, ''),
+           COALESCE(new.album, ''),
+           m.relative_path
+    FROM media_item m
+    WHERE m.id = new.media_id AND m.tombstone_at_ms IS NULL;
+END;
+
+CREATE TRIGGER IF NOT EXISTS trg_metadata_fts_delete
+AFTER DELETE ON metadata
+BEGIN
+    DELETE FROM catalog_fts WHERE rowid = old.media_id;
+    INSERT INTO catalog_fts(rowid, title, artist, album, relative_path)
+    SELECT m.id, '', '', '', m.relative_path
+    FROM media_item m
+    WHERE m.id = old.media_id AND m.tombstone_at_ms IS NULL;
+END;
+
+INSERT OR REPLACE INTO schema_meta(key, value) VALUES('schema_version', '2');
+)SQL",
+        },
     };
 }
 

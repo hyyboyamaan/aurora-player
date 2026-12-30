@@ -1,5 +1,5 @@
 {
-  "file_count": 658,
+  "file_count": 659,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -631,12 +631,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "77ba7779e303554f",
+      "blob": "6494a9e328a6f038",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798635330589534400,
+      "mtime_ns": 1798635396654367500,
       "purpose": "Config file states.json",
-      "size": 76723,
+      "size": 76840,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -947,6 +947,16 @@
       "mtime_ns": 1798612113192760100,
       "purpose": "Aurora Player Plugin SDK (Slice 123)",
       "size": 4077,
+      "subsystem": "docs.contributor",
+      "symbols": []
+    },
+    "docs/contributor/PRIORITIZATION.md": {
+      "blob": "099b7e5615f66f19",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798635396563861600,
+      "purpose": "Feature Prioritization Rubric & Ranked Backlog (Slice 159)",
+      "size": 1837,
       "subsystem": "docs.contributor",
       "symbols": []
     },

@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 168,
-    "pending": 10,
+    "done": 169,
+    "pending": 9,
     "in_progress": 0,
     "blocked": 1
   },
@@ -2316,7 +2316,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "7399328",
       "notes": "Added PerFilePreferencesStore (sparse prefs, defaults < show < per-file precedence, language/title track heuristics, history-off guard, clearItem/Folder/All) and catalog.per_file_prefs tests."
     },
     {
@@ -2343,10 +2343,10 @@
         "085",
         "093"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending (Addendum; insert after Slice 093)."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added ADR-0026, CollectionsAndTagsRepo (favorites, normalized case-insensitive unique tags, bulk tagging, manual collections, clear-all), and catalog.tags tests."
     },
     {
       "id": "172",

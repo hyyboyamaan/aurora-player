@@ -1,5 +1,5 @@
 {
-  "file_count": 693,
+  "file_count": 697,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -202,12 +202,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "d459ecf17840237b",
+      "blob": "b3d9af913071b586",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798636258377961900,
+      "mtime_ns": 1798636318772424200,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_plugins)",
-      "size": 23893,
+      "size": 24035,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -641,12 +641,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "4b19b1d87b78ade2",
+      "blob": "4c9f35ddde6d3a9d",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798636265272247600,
+      "mtime_ns": 1798636318894332600,
       "purpose": "Config file states.json",
-      "size": 78039,
+      "size": 78158,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1307,6 +1307,16 @@
       "mtime_ns": 1798636194195377700,
       "purpose": "ADR-0025: Bounded Seek-Preview Thumbnail Worker (Slice 167)",
       "size": 1262,
+      "subsystem": "docs.decisions",
+      "symbols": []
+    },
+    "docs/decisions/0026-collections-vs-playlists.md": {
+      "blob": "ab9350de6f052ad1",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798636309671564300,
+      "purpose": "ADR-0026: Manual Collections vs Playlists (Slice 171)",
+      "size": 503,
       "subsystem": "docs.decisions",
       "symbols": []
     },
@@ -3062,6 +3072,19 @@
         "BoundParam"
       ]
     },
+    "src/catalog/CollectionsAndTags.cpp": {
+      "blob": "d12133a962f1425c",
+      "includes": [
+        "aurora/catalog/CollectionsAndTags.hpp",
+        "aurora/domain/errors/Error.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798636320611735700,
+      "purpose": "C++ source in src/catalog",
+      "size": 5161,
+      "subsystem": "src.catalog",
+      "symbols": []
+    },
     "src/catalog/DataPortability.cpp": {
       "blob": "3cd0cb9984babe33",
       "includes": [
@@ -3328,6 +3351,20 @@
         "HighlightSpan",
         "SearchResultItem",
         "CatalogSearchEngine"
+      ]
+    },
+    "src/catalog/include/aurora/catalog/CollectionsAndTags.hpp": {
+      "blob": "f694546c14772077",
+      "includes": [
+        "aurora/domain/errors/Result.hpp"
+      ],
+      "kind": "header",
+      "mtime_ns": 1798636320595612500,
+      "purpose": "Defines CollectionsAndTagsRepo",
+      "size": 1711,
+      "subsystem": "src.catalog",
+      "symbols": [
+        "CollectionsAndTagsRepo"
       ]
     },
     "src/catalog/include/aurora/catalog/DataPortability.hpp": {
@@ -7116,6 +7153,20 @@
         "SyntheticLargeTreeWalker",
         "Slice 088: real filesystem walk honors .nomedia, hidden dirs, and depth limit",
         "Slice 088: 100k-entry scan cap, cooperative cancellation latency, and DB consistency"
+      ]
+    },
+    "tests/catalog/test_tags.cpp": {
+      "blob": "1d27d339ec0847ce",
+      "includes": [
+        "aurora/catalog/CollectionsAndTags.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798636320625050800,
+      "purpose": "Defines Slice 171: Favorites, normalized tags, collections, and bulk ops",
+      "size": 1510,
+      "subsystem": "tests.catalog",
+      "symbols": [
+        "Slice 171: Favorites, normalized tags, collections, and bulk ops"
       ]
     },
     "tests/catalog/test_thumbnails.cpp": {

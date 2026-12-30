@@ -46,7 +46,7 @@
 | **Qt 6** (`Core`, `Gui`, `Qml`, `Quick`, `QuickControls2`) | `>= 6.5` *(pinned in Slice 027)* | `LGPL-3.0-only` *(verify per distribution)* | Dynamic | Yes *(LGPL-3.0)* | AUDITED *(pending counsel)* |
 | **libmpv** | `0.39.0` *(API 2.x; pinned in Slice 030)* | `LGPL-2.1-or-later` (with `-Dgpl=false`) **or** `GPL-2.0-or-later` (default) | Dynamic (`Aurora::mpv` PRIVATE in `src/playback/mpv/`) | Yes *(LGPL/GPL binary distribution)* | AUDITED — **GPL flag impacts app license choice** |
 | **FFmpeg** (via `libmpv`) | `>= 6.1` *(required by mpv 0.39.0)* | `LGPL-2.1-or-later` (default) **or** `GPL-2.0-or-later` (`--enable-gpl` / `x264`/`x265`) | Dynamic *(via `libmpv`)* | Yes *(source offer required)* | AUDITED — **verify build flags before release** |
-| **SQLite** | TBD (pinned in persistence slice) | Public Domain / `blessing` *(verify exact source)* | TBD (Static or Dynamic) | TBD | PENDING |
+| **SQLite** | `3.55.0` *(amalgamation pinned in Slice 084)* | `blessing` *(Public Domain)* | Static (`aurora_sqlite3`) | No *(Public Domain)* | AUDITED |
 | **Fonts & Icons** | TBD (see `docs/ASSETS.md`) | TBD (per asset) | Bundled resource | No *(attribution/license text as required)* | PENDING |
 | **Catch2** *(test-only)* | `3.7.1` | `BSL-1.0` | Static (`AURORA_BUILD_TESTS=ON` only) | No | AUDITED *(not shipped)* |
 | **Android `libmpv` + `FFmpeg`** *(Slice 063)* | `v0.42.0` / `n7.1` | `LGPL-2.1-or-later` (`--disable-gpl` / `-Dgpl=false`) or `GPL-2.0-or-later` | Dynamic (`.so` in `jniLibs/arm64-v8a`) | Yes *(APK binary distribution)* | PENDING on-device Go/No-Go (ADR-0012) |

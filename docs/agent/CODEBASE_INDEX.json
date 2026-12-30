@@ -1,5 +1,5 @@
 {
-  "file_count": 434,
+  "file_count": 440,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -98,12 +98,14 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "0bb1e15555a822d8",
+      "blob": "1a5cb6394e4573e0",
       "includes": [],
       "kind": "build",
-      "purpose": "CMake build definitions (aurora_core, aurora_playback_interface, aurora_app_interface, aurora_app_core)",
+      "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_core, aurora_playback_interface)",
       "subsystem": "root",
       "symbols": [
+        "aurora_sqlite3",
+        "aurora_persistence",
         "aurora_core",
         "aurora_playback_interface",
         "aurora_app_interface",
@@ -126,9 +128,7 @@
         "playback.mpv_props",
         "app.interfaces",
         "app.cli",
-        "app.single_instance",
-        "app.audio_controls",
-        "app.audio_devices"
+        "app.single_instance"
       ]
     },
     "CMakePresets.json": {
@@ -380,7 +380,7 @@
       "symbols": []
     },
     "docs/LICENSING.md": {
-      "blob": "f5571f39e27921b0",
+      "blob": "dbe3f70a7b150f52",
       "includes": [],
       "kind": "docs",
       "purpose": "Licensing Strategy & Dependency Audit (Decision Pending)",
@@ -464,7 +464,7 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "1009d545e0d19a49",
+      "blob": "1d58f61f3164cc7a",
       "includes": [],
       "kind": "config",
       "purpose": "Config file states.json",
@@ -828,6 +828,14 @@
       "includes": [],
       "kind": "docs",
       "purpose": "ADR-0017: Linux Packaging Format (Flatpak Primary, AppImage/Distro Secondary)",
+      "subsystem": "docs.decisions",
+      "symbols": []
+    },
+    "docs/decisions/0018-sqlite-amalgamation-pin.md": {
+      "blob": "26e0e52f9c048238",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "ADR-0018: Pinned SQLite 3.55.0 Amalgamation with FTS5",
       "subsystem": "docs.decisions",
       "symbols": []
     },
@@ -2116,6 +2124,16 @@
         "MiniJsonParser"
       ]
     },
+    "src/persistence/MigrationRunner.cpp": {
+      "blob": "855a90e169fe1bf4",
+      "includes": [
+        "aurora/persistence/MigrationRunner.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/persistence",
+      "subsystem": "persistence",
+      "symbols": []
+    },
     "src/persistence/README.md": {
       "blob": "99af68ca339e5346",
       "includes": [],
@@ -2123,6 +2141,46 @@
       "purpose": "src/persistence/",
       "subsystem": "persistence.README.md",
       "symbols": []
+    },
+    "src/persistence/SqliteDatabase.cpp": {
+      "blob": "0d0a51c3a6f5e20a",
+      "includes": [
+        "aurora/persistence/SqliteDatabase.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/persistence",
+      "subsystem": "persistence",
+      "symbols": []
+    },
+    "src/persistence/include/aurora/persistence/MigrationRunner.hpp": {
+      "blob": "f7859bd1d1769842",
+      "includes": [
+        "aurora/domain/errors/Result.hpp",
+        "aurora/persistence/SqliteDatabase.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines MigrationStep, MigrationRunner",
+      "subsystem": "persistence",
+      "symbols": [
+        "MigrationStep",
+        "MigrationRunner"
+      ]
+    },
+    "src/persistence/include/aurora/persistence/SqliteDatabase.hpp": {
+      "blob": "dd63d68464be78f0",
+      "includes": [
+        "aurora/domain/errors/Result.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines SqliteOpenMode, SqliteConfig, SqliteStatement, SqliteDatabase...",
+      "subsystem": "persistence",
+      "symbols": [
+        "SqliteOpenMode",
+        "SqliteConfig",
+        "SqliteStatement",
+        "SqliteDatabase",
+        "SqliteTransaction"
+      ]
     },
     "src/platform/AndroidAudioFocus.cpp": {
       "blob": "0c9e68300018da5c",
@@ -3974,6 +4032,21 @@
       "purpose": "Config file path_traversal.json",
       "subsystem": "tests.fixtures",
       "symbols": []
+    },
+    "tests/persistence/test_sqlite.cpp": {
+      "blob": "8daba1c2d87e0342",
+      "includes": [
+        "aurora/persistence/MigrationRunner.hpp",
+        "aurora/persistence/SqliteDatabase.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines Slice 084: pinned SQLite version, FTS5, and parameterized RAII queries, Slice 084: forward migrations, backup, rollback, and checksum tampering, Slice 084: corrupted file quarantine/rebuild and concurrent read/write",
+      "subsystem": "tests.persistence",
+      "symbols": [
+        "Slice 084: pinned SQLite version, FTS5, and parameterized RAII queries",
+        "Slice 084: forward migrations, backup, rollback, and checksum tampering",
+        "Slice 084: corrupted file quarantine/rebuild and concurrent read/write"
+      ]
     },
     "tests/platform/test_android_intents.cpp": {
       "blob": "d2f61176bb1643f1",

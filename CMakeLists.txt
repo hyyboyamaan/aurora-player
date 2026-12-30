@@ -6,7 +6,7 @@ string(STRIP "${AURORA_VERSION_RAW}" AURORA_VERSION)
 project(AuroraPlayer
     VERSION "${AURORA_VERSION}"
     DESCRIPTION "Aurora Player (provisional codename) - Offline-first media player"
-    LANGUAGES CXX
+    LANGUAGES C CXX
 )
 
 set(CMAKE_CXX_STANDARD 20)
@@ -29,6 +29,47 @@ option(AURORA_ENABLE_DEV_GALLERY "Include dev-only QML component gallery screen"
 
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 include(CompilerWarnings)
+
+include(FetchContent)
+FetchContent_Declare(
+    aurora_sqlite3_amalgamation
+    URL https://www.sqlite.org/2026/sqlite-amalgamation-3550000.zip
+    URL_HASH SHA256=c3408626159420e3096ff78825648787eb92e3e1250ecbae1ea096cfeb1fd782
+)
+FetchContent_MakeAvailable(aurora_sqlite3_amalgamation)
+
+add_library(aurora_sqlite3 STATIC
+    "${aurora_sqlite3_amalgamation_SOURCE_DIR}/sqlite3.c"
+)
+target_include_directories(aurora_sqlite3
+    PUBLIC
+        "${aurora_sqlite3_amalgamation_SOURCE_DIR}"
+)
+target_compile_definitions(aurora_sqlite3
+    PRIVATE
+        SQLITE_ENABLE_FTS5=1
+        SQLITE_THREADSAFE=1
+        SQLITE_DQS=0
+)
+if(UNIX AND NOT APPLE)
+    target_link_libraries(aurora_sqlite3 PRIVATE dl pthread)
+endif()
+
+add_library(aurora_persistence STATIC
+    src/persistence/MigrationRunner.cpp
+    src/persistence/SqliteDatabase.cpp
+)
+target_include_directories(aurora_persistence
+    PUBLIC
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/persistence/include"
+)
+target_link_libraries(aurora_persistence
+    PUBLIC
+        aurora_core
+    PRIVATE
+        aurora_sqlite3
+)
+aurora_set_compiler_warnings(aurora_persistence)
 
 add_library(aurora_core STATIC
     src/domain/BuildInfo.cpp
@@ -217,6 +258,7 @@ if(AURORA_BUILD_TESTS)
         tests/app/test_cli.cpp
         tests/app/test_single_instance.cpp
         tests/app/test_audio_devices.cpp
+        tests/persistence/test_sqlite.cpp
     )
     target_include_directories(aurora_core_tests
         PRIVATE
@@ -231,6 +273,7 @@ if(AURORA_BUILD_TESTS)
             aurora_playback_interface
             aurora_app_interface
             aurora_app_core
+            aurora_persistence
             Catch2::Catch2WithMain
     )
     aurora_set_compiler_warnings(aurora_core_tests)
@@ -278,6 +321,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME platform.linux_portals COMMAND aurora_core_tests "[linux_portals]")
     add_test(NAME platform.desktop_media_session COMMAND aurora_core_tests "[desktop_media_session]")
     add_test(NAME platform.power_inhibit COMMAND aurora_core_tests "[power_inhibit]")
+    add_test(NAME persistence.sqlite COMMAND aurora_core_tests "[sqlite]")
 
     find_package(Python3 COMPONENTS Interpreter QUIET)
     if(Python3_Interpreter_FOUND)

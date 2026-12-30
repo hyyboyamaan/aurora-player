@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 166,
-    "pending": 12,
+    "done": 167,
+    "pending": 11,
     "in_progress": 0,
     "blocked": 1
   },
@@ -2284,10 +2284,10 @@
         "044",
         "091"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending (Addendum; insert after Slice 091)."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added ADR-0025, PreviewThumbnailProvider (coalesced scrubbing, bounded LRU, privacy disk-cache toggle, negative cache, network exclusion), and catalog.preview_thumbs tests."
     },
     {
       "id": "168",
@@ -2389,7 +2389,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "7565a0c",
       "notes": "Added SleepTimerController (5 modes, clock-driven fade & volume restore, IPowerActions opt-in guard), SleepTimerMenu.qml, and app.sleep_timer tests."
     },
     {

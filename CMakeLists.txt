@@ -86,6 +86,7 @@ add_library(aurora_catalog STATIC
     src/catalog/BookmarkService.cpp
     src/catalog/NetworkLocations.cpp
     src/catalog/UpnpDiscovery.cpp
+    src/catalog/PreviewThumbnailProvider.cpp
 )
 target_include_directories(aurora_catalog
     PUBLIC
@@ -376,6 +377,7 @@ if(AURORA_BUILD_TESTS)
         tests/catalog/test_bookmarks.cpp
         tests/catalog/test_net_locations.cpp
         tests/catalog/test_upnp.cpp
+        tests/catalog/test_preview_thumbs.cpp
         tests/plugins/test_plugin_manifest.cpp
         tests/plugins/test_plugin_host.cpp
         tests/plugins/test_plugin_broker.cpp
@@ -493,6 +495,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME catalog.bookmarks COMMAND aurora_core_tests "[bookmarks]")
     add_test(NAME catalog.net_locations COMMAND aurora_core_tests "[net_locations]")
     add_test(NAME catalog.upnp COMMAND aurora_core_tests "[upnp]")
+    add_test(NAME catalog.preview_thumbs COMMAND aurora_core_tests "[preview_thumbs]")
     add_test(NAME plugins.plugin_manifest COMMAND aurora_core_tests "[plugin_manifest]")
     add_test(NAME plugins.plugin_host COMMAND aurora_core_tests "[plugin_host]")
     add_test(NAME plugins.plugin_broker COMMAND aurora_core_tests "[plugin_broker]")

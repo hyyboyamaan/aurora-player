@@ -1,5 +1,5 @@
 {
-  "file_count": 686,
+  "file_count": 690,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -202,12 +202,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "4812e2c792c1bcb5",
+      "blob": "9f3bc120ef292317",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798636060822488200,
+      "mtime_ns": 1798636202962546900,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_plugins)",
-      "size": 23543,
+      "size": 23721,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -641,12 +641,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "c43e03f912412670",
+      "blob": "5b21e353519a751c",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798636068948172800,
+      "mtime_ns": 1798636203096235600,
       "purpose": "Config file states.json",
-      "size": 77758,
+      "size": 77889,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1297,6 +1297,16 @@
       "mtime_ns": 1798634885249975800,
       "purpose": "ADR-0024: Opt-In Signed Update Notification (Slice 154)",
       "size": 1141,
+      "subsystem": "docs.decisions",
+      "symbols": []
+    },
+    "docs/decisions/0025-preview-thumbnail-worker.md": {
+      "blob": "967d7a6dcd774651",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798636194195377700,
+      "purpose": "ADR-0025: Bounded Seek-Preview Thumbnail Worker (Slice 167)",
+      "size": 1262,
       "subsystem": "docs.decisions",
       "symbols": []
     },
@@ -3129,6 +3139,19 @@
       "subsystem": "src.catalog",
       "symbols": []
     },
+    "src/catalog/PreviewThumbnailProvider.cpp": {
+      "blob": "2c658ad34d89b158",
+      "includes": [
+        "aurora/catalog/PreviewThumbnailProvider.hpp",
+        "aurora/domain/errors/Error.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798636204741378100,
+      "purpose": "C++ source in src/catalog",
+      "size": 4232,
+      "subsystem": "src.catalog",
+      "symbols": []
+    },
     "src/catalog/SqliteCatalogRepositories.cpp": {
       "blob": "5aaa84961547f43e",
       "includes": [
@@ -3394,6 +3417,25 @@
         "NetworkLocation",
         "NetworkDirectoryEntry",
         "NetworkLocationsManager"
+      ]
+    },
+    "src/catalog/include/aurora/catalog/PreviewThumbnailProvider.hpp": {
+      "blob": "7bf727bfbe459b38",
+      "includes": [
+        "aurora/domain/errors/Result.hpp",
+        "aurora/domain/perf/MemoryBudgets.hpp"
+      ],
+      "kind": "header",
+      "mtime_ns": 1798636204732999800,
+      "purpose": "Defines PreviewThumbRequest, PreviewThumbPolicy, PreviewThumbFrame, IPreviewFrameDecoder...",
+      "size": 2751,
+      "subsystem": "src.catalog",
+      "symbols": [
+        "PreviewThumbRequest",
+        "PreviewThumbPolicy",
+        "PreviewThumbFrame",
+        "IPreviewFrameDecoder",
+        "PreviewThumbnailProvider"
       ]
     },
     "src/catalog/include/aurora/catalog/SqlitePlaylistStore.hpp": {
@@ -6976,6 +7018,22 @@
       "symbols": [
         "Slice 094: SqlitePlaylistStore CRUD, gapped reorder, M3U, smart playlists, queue restore",
         "Slice 094: SqlitePlaylistStore 10k-entry playlist and repeated reorder stress"
+      ]
+    },
+    "tests/catalog/test_preview_thumbs.cpp": {
+      "blob": "61bcfbc5ec4ebfee",
+      "includes": [
+        "aurora/catalog/PreviewThumbnailProvider.hpp",
+        "aurora/domain/errors/Error.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798636204752946600,
+      "purpose": "Defines FakePreviewDecoder, Slice 167: Preview thumbnail coalescing, bounded LRU, and privacy controls",
+      "size": 2764,
+      "subsystem": "tests.catalog",
+      "symbols": [
+        "FakePreviewDecoder",
+        "Slice 167: Preview thumbnail coalescing, bounded LRU, and privacy controls"
       ]
     },
     "tests/catalog/test_rescan.cpp": {

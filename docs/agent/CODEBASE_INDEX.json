@@ -1,5 +1,5 @@
 {
-  "file_count": 449,
+  "file_count": 452,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -98,7 +98,7 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "df8d99987b4e7250",
+      "blob": "761faea9f121171e",
       "includes": [],
       "kind": "build",
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_core)",
@@ -464,7 +464,7 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "0a6f2c767e8baa12",
+      "blob": "9a1494297a091a3b",
       "includes": [],
       "kind": "config",
       "purpose": "Config file states.json",
@@ -1729,6 +1729,17 @@
       "subsystem": "src.catalog",
       "symbols": []
     },
+    "src/catalog/LibraryRoots.cpp": {
+      "blob": "c4b842c2ed5a6900",
+      "includes": [
+        "aurora/catalog/LibraryRoots.hpp",
+        "aurora/persistence/SqliteDatabase.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/catalog",
+      "subsystem": "src.catalog",
+      "symbols": []
+    },
     "src/catalog/MetadataExtractor.cpp": {
       "blob": "ce806655bdf84db2",
       "includes": [
@@ -1784,6 +1795,24 @@
       "purpose": "C++ header in src/catalog/include/aurora/catalog",
       "subsystem": "src.catalog",
       "symbols": []
+    },
+    "src/catalog/include/aurora/catalog/LibraryRoots.hpp": {
+      "blob": "4be346ebe63c9fda",
+      "includes": [
+        "aurora/catalog/CatalogRepositories.hpp",
+        "aurora/domain/errors/Result.hpp",
+        "aurora/persistence/SqliteDatabase.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines LibraryRootAddRequest, LibraryRootRemoveOptions, IRootPathValidator, StdRootPathValidator...",
+      "subsystem": "src.catalog",
+      "symbols": [
+        "LibraryRootAddRequest",
+        "LibraryRootRemoveOptions",
+        "IRootPathValidator",
+        "StdRootPathValidator",
+        "LibraryRoots"
+      ]
     },
     "src/catalog/include/aurora/catalog/MetadataExtractor.hpp": {
       "blob": "a00960badfc92c55",
@@ -3922,6 +3951,23 @@
       "symbols": [
         "Slice 085: schema v1 CRUD, cascade delete, Unicode, and history minimization",
         "Slice 085: EXPLAIN QUERY PLAN uses indexes and 100k-row insert/query benchmark"
+      ]
+    },
+    "tests/catalog/test_library_roots.cpp": {
+      "blob": "991efb8c0023d0b7",
+      "includes": [
+        "aurora/catalog/CatalogSchema.hpp",
+        "aurora/catalog/LibraryRoots.hpp",
+        "aurora/persistence/MigrationRunner.hpp",
+        "aurora/persistence/SqliteDatabase.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines MockRootPathValidator, Slice 087: consent enforcement, system dir & nested root rejection, unavailable media, Slice 087: root removal cancels active scan and honors keepWatchHistory",
+      "subsystem": "tests.catalog",
+      "symbols": [
+        "MockRootPathValidator",
+        "Slice 087: consent enforcement, system dir & nested root rejection, unavailable media",
+        "Slice 087: root removal cancels active scan and honors keepWatchHistory"
       ]
     },
     "tests/catalog/test_metadata.cpp": {

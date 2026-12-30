@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 86,
-    "pending": 93,
+    "done": 87,
+    "pending": 92,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1183,10 +1183,10 @@
         "085",
         "057"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending",
+      "notes": "Implemented LibraryRoots with explicit consent gate & consentNotice(), system-directory & nested-root validation, removable-media availability check, master Library-off switch, scan-cancelling removal with keepWatchHistory option, and catalog.library_roots."
     },
     {
       "id": "088",

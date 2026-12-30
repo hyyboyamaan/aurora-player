@@ -1,5 +1,5 @@
 {
-  "file_count": 627,
+  "file_count": 630,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -570,12 +570,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "0e1c4d6454018165",
+      "blob": "d818e0a4c4f3f91f",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798634651788364500,
+      "mtime_ns": 1798634665599849100,
       "purpose": "Config file states.json",
-      "size": 74900,
+      "size": 75045,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -896,6 +896,16 @@
       "mtime_ns": 1796567549066646900,
       "purpose": "Aurora Player \u2014 Developer Quickstart",
       "size": 2046,
+      "subsystem": "docs.contributor",
+      "symbols": []
+    },
+    "docs/contributor/README.md": {
+      "blob": "640233be1808a0c2",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798634665284368900,
+      "purpose": "Aurora Player Developer Guide (Slice 147)",
+      "size": 2132,
       "subsystem": "docs.contributor",
       "symbols": []
     },
@@ -8403,6 +8413,28 @@
         "scan_repo",
         "main"
       ]
+    },
+    "tools/scripts/doctor.py": {
+      "blob": "a06bdf39ce242f30",
+      "includes": [],
+      "kind": "script",
+      "mtime_ns": 1798634665388952400,
+      "purpose": "Environment doctor script for Aurora Player contributors (Slice 147).",
+      "size": 930,
+      "subsystem": "tools.scripts",
+      "symbols": [
+        "main"
+      ]
+    },
+    "tools/scripts/doctor.sh": {
+      "blob": "0b0a8bfd35d8567e",
+      "includes": [],
+      "kind": "script",
+      "mtime_ns": 1798634665478774900,
+      "purpose": "Script file doctor.sh",
+      "size": 151,
+      "subsystem": "tools.scripts",
+      "symbols": []
     },
     "tools/scripts/e2e-smoke.ps1": {
       "blob": "d6263c567ab78d12",

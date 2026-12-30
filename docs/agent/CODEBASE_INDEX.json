@@ -1,5 +1,5 @@
 {
-  "file_count": 637,
+  "file_count": 638,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -571,12 +571,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "524debfc5575b8e6",
+      "blob": "4aec0f492fe8ea71",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798634823059251900,
+      "mtime_ns": 1798634845606212000,
       "purpose": "Config file states.json",
-      "size": 75561,
+      "size": 75754,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1477,6 +1477,16 @@
       "mtime_ns": 1798634822878934300,
       "purpose": "Build Reproducibility & Verification (Slice 151)",
       "size": 1107,
+      "subsystem": "docs.release",
+      "symbols": []
+    },
+    "docs/release/SIGNING.md": {
+      "blob": "a1f2000d64077e6e",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798634838692556100,
+      "purpose": "Release Signing & Notarization Strategy (Slice 152)",
+      "size": 1752,
       "subsystem": "docs.release",
       "symbols": []
     },

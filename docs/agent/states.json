@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 151,
-    "pending": 28,
+    "done": 152,
+    "pending": 27,
     "in_progress": 0,
     "blocked": 0
   },
@@ -2061,7 +2061,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "266849b",
       "notes": "Added docs/release/REPRODUCIBILITY.md and tools/release/repro-check.sh verifying deterministic SOURCE_DATE_EPOCH archive builds."
     },
     {
@@ -2075,10 +2075,10 @@
         "077",
         "062"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added docs/release/SIGNING.md covering Windows/macOS/Linux/Android signing, key custody, protected CI OIDC rules, and leaked-key response (live production signing BLOCKED on maintainer certificates)."
     },
     {
       "id": "153",

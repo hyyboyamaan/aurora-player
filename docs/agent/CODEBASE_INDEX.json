@@ -1,5 +1,5 @@
 {
-  "file_count": 635,
+  "file_count": 637,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -571,12 +571,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "78a21238e33c78c4",
+      "blob": "524debfc5575b8e6",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798634810359671600,
+      "mtime_ns": 1798634823059251900,
       "purpose": "Config file states.json",
-      "size": 75439,
+      "size": 75561,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1468,6 +1468,16 @@
       "purpose": "Windows Packaging & Clean-VM Install Checklist (Slice 073)",
       "size": 706,
       "subsystem": "docs.qa",
+      "symbols": []
+    },
+    "docs/release/REPRODUCIBILITY.md": {
+      "blob": "81ed3010814223f4",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798634822878934300,
+      "purpose": "Build Reproducibility & Verification (Slice 151)",
+      "size": 1107,
+      "subsystem": "docs.release",
       "symbols": []
     },
     "docs/security/CREDENTIALS.md": {
@@ -8257,6 +8267,16 @@
       "purpose": "Script file verify-artifacts.sh",
       "size": 379,
       "subsystem": "tools.license-audit",
+      "symbols": []
+    },
+    "tools/release/repro-check.sh": {
+      "blob": "11d84a9f7bbbca99",
+      "includes": [],
+      "kind": "script",
+      "mtime_ns": 1798634822974021300,
+      "purpose": "Script file repro-check.sh",
+      "size": 858,
+      "subsystem": "tools.release",
       "symbols": []
     },
     "tools/sanitizers/lsan.supp": {

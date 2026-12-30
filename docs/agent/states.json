@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 150,
-    "pending": 29,
+    "done": 151,
+    "pending": 28,
     "in_progress": 0,
     "blocked": 0
   },
@@ -2048,7 +2048,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "ebac590",
       "notes": "Added tools/license-audit/{generate-sbom.py,verify-artifacts.sh} and THIRD_PARTY_NOTICES.md (CycloneDX 1.5 SBOM + supply-chain gate verified)."
     },
     {
@@ -2059,10 +2059,10 @@
       "depends_on": [
         "150"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added docs/release/REPRODUCIBILITY.md and tools/release/repro-check.sh verifying deterministic SOURCE_DATE_EPOCH archive builds."
     },
     {
       "id": "152",

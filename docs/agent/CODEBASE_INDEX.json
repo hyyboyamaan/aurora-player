@@ -1,5 +1,5 @@
 {
-  "file_count": 510,
+  "file_count": 514,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -122,12 +122,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "602db9a47cefdf32",
+      "blob": "bbd28c8b70ebf23c",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798609525596308100,
+      "mtime_ns": 1798609588675422100,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_core)",
-      "size": 18018,
+      "size": 18180,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -560,12 +560,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "9ef65d01f75dea2d",
+      "blob": "cf463604fa1687bf",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798609546607134400,
+      "mtime_ns": 1798609608169372700,
       "purpose": "Config file states.json",
-      "size": 67834,
+      "size": 68021,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1216,6 +1216,16 @@
       "mtime_ns": 1798131769553334700,
       "purpose": "Android SAF & Content-URI Provider Matrix (Slice 065)",
       "size": 863,
+      "subsystem": "docs.qa",
+      "symbols": []
+    },
+    "docs/qa/SUBTITLES.md": {
+      "blob": "888b1d5ffdaf4dee",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798609588211796700,
+      "purpose": "Subtitle Styling & Placement QA (`Slice 106`)",
+      "size": 1331,
       "subsystem": "docs.qa",
       "symbols": []
     },
@@ -2896,6 +2906,20 @@
         "ReplayGainModel"
       ]
     },
+    "src/domain/include/aurora/domain/playback/SubtitleStyle.hpp": {
+      "blob": "398c0f55c362b924",
+      "includes": [],
+      "kind": "header",
+      "mtime_ns": 1798609588316740300,
+      "purpose": "Defines SubtitleStylePreset, SubtitleStyle, SubtitleStyleModel",
+      "size": 1279,
+      "subsystem": "domain",
+      "symbols": [
+        "SubtitleStylePreset",
+        "SubtitleStyle",
+        "SubtitleStyleModel"
+      ]
+    },
     "src/domain/include/aurora/domain/playback/TrackInfo.hpp": {
       "blob": "de5a527b314373ec",
       "includes": [],
@@ -3157,6 +3181,18 @@
       "mtime_ns": 1798609525376146300,
       "purpose": "C++ source in src/domain/playback",
       "size": 2689,
+      "subsystem": "domain.playback",
+      "symbols": []
+    },
+    "src/domain/playback/SubtitleStyle.cpp": {
+      "blob": "617af0ee7d4d1768",
+      "includes": [
+        "aurora/domain/playback/SubtitleStyle.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798609590717540700,
+      "purpose": "C++ source in src/domain/playback",
+      "size": 4236,
       "subsystem": "domain.playback",
       "symbols": []
     },
@@ -6151,6 +6187,20 @@
       "subsystem": "tests.playback",
       "symbols": [
         "Slice 105: ReplayGainModel gain math, clipping prevention, and missing-tag fallback"
+      ]
+    },
+    "tests/playback/test_sub_style.cpp": {
+      "blob": "1213d6b793321ee9",
+      "includes": [
+        "aurora/domain/playback/SubtitleStyle.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798609588567576300,
+      "purpose": "Defines Slice 106: SubtitleStyleModel presets, sanitization, dynamic margin, and ASS override",
+      "size": 1383,
+      "subsystem": "tests.playback",
+      "symbols": [
+        "Slice 106: SubtitleStyleModel presets, sanitization, dynamic margin, and ASS override"
       ]
     },
     "tests/playback/test_video_adjust.cpp": {

@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 113,
-    "pending": 66,
+    "done": 114,
+    "pending": 65,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1556,10 +1556,10 @@
       "depends_on": [
         "113"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Implemented UpnpDiscoveryManager (off-by-default master switch closing sockets when off, private LAN IPv4 validation, DTD/ENTITY/depth/size XML guards, NetworkUrl re-validation for DIDL-Lite items)."
     },
     {
       "id": "115",

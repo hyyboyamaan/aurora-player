@@ -1,5 +1,5 @@
 {
-  "file_count": 539,
+  "file_count": 542,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -122,12 +122,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "79ffad1bbd91350d",
+      "blob": "1d6429d10462b7ac",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798610609472515500,
+      "mtime_ns": 1798610677466388000,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_core)",
-      "size": 19270,
+      "size": 19407,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -560,12 +560,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "a5b010949483e4ef",
+      "blob": "8ffd010409ba31e1",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798610625996675000,
+      "mtime_ns": 1798610698548341300,
       "purpose": "Config file states.json",
-      "size": 69492,
+      "size": 69691,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -2382,6 +2382,20 @@
       "subsystem": "src.catalog",
       "symbols": []
     },
+    "src/catalog/UpnpDiscovery.cpp": {
+      "blob": "3dc12ab46bbef879",
+      "includes": [
+        "aurora/catalog/UpnpDiscovery.hpp",
+        "aurora/domain/errors/Error.hpp",
+        "aurora/domain/playback/NetworkStream.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798610679272952000,
+      "purpose": "C++ source in src/catalog",
+      "size": 7984,
+      "subsystem": "src.catalog",
+      "symbols": []
+    },
     "src/catalog/WatchHistoryService.cpp": {
       "blob": "edf22e6b52a52fad",
       "includes": [
@@ -2631,6 +2645,22 @@
         "IThumbnailGenerator",
         "ThumbnailCache",
         "CacheEntry"
+      ]
+    },
+    "src/catalog/include/aurora/catalog/UpnpDiscovery.hpp": {
+      "blob": "1ceab4107ba98e09",
+      "includes": [
+        "aurora/domain/errors/Result.hpp"
+      ],
+      "kind": "header",
+      "mtime_ns": 1798610679264421600,
+      "purpose": "Defines UpnpDeviceInfo, UpnpMediaItem, UpnpDiscoveryManager",
+      "size": 1689,
+      "subsystem": "src.catalog",
+      "symbols": [
+        "UpnpDeviceInfo",
+        "UpnpMediaItem",
+        "UpnpDiscoveryManager"
       ]
     },
     "src/catalog/include/aurora/catalog/WatchHistoryService.hpp": {
@@ -5736,6 +5766,20 @@
         "FakeThumbnailGenerator",
         "Slice 091: LRU eviction, size limits, mtime invalidation, and clear",
         "Slice 091: disabled mode produces no files, cancellation, and negative cache"
+      ]
+    },
+    "tests/catalog/test_upnp.cpp": {
+      "blob": "6ad304e879e41b2c",
+      "includes": [
+        "aurora/catalog/UpnpDiscovery.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798610679288708000,
+      "purpose": "Defines Slice 114: UpnpDiscoveryManager opt-in, socket lifecycle, XML & URL safety",
+      "size": 2432,
+      "subsystem": "tests.catalog",
+      "symbols": [
+        "Slice 114: UpnpDiscoveryManager opt-in, socket lifecycle, XML & URL safety"
       ]
     },
     "tests/catalog/test_watch_history.cpp": {

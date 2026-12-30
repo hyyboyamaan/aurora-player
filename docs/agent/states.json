@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 152,
-    "pending": 27,
+    "done": 153,
+    "pending": 26,
     "in_progress": 0,
     "blocked": 0
   },
@@ -2077,7 +2077,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "e61cb57",
       "notes": "Added docs/release/SIGNING.md covering Windows/macOS/Linux/Android signing, key custody, protected CI OIDC rules, and leaked-key response (live production signing BLOCKED on maintainer certificates)."
     },
     {
@@ -2088,10 +2088,10 @@
       "depends_on": [
         "152"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added docs/qa/INSTALL_MATRIX.md with user-data retention policy, atomic migration rollback policy, and clean-VM install/upgrade/uninstall sign-off matrix."
     },
     {
       "id": "154",

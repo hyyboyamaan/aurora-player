@@ -1,5 +1,5 @@
 {
-  "file_count": 638,
+  "file_count": 639,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -571,12 +571,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "4aec0f492fe8ea71",
+      "blob": "c360fe47d3ee5fc0",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798634845606212000,
+      "mtime_ns": 1798634858488141100,
       "purpose": "Config file states.json",
-      "size": 75754,
+      "size": 75902,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1347,6 +1347,16 @@
       "mtime_ns": 1798609350986259100,
       "purpose": "HDR & Color Test Matrix",
       "size": 672,
+      "subsystem": "docs.qa",
+      "symbols": []
+    },
+    "docs/qa/INSTALL_MATRIX.md": {
+      "blob": "606c5d1ef8bb719a",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798634858409809800,
+      "purpose": "Installer Upgrade & Uninstall Matrix (Slice 153)",
+      "size": 1807,
       "subsystem": "docs.qa",
       "symbols": []
     },

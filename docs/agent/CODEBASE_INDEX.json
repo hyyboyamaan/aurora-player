@@ -291,7 +291,7 @@
       "blob": "22cd10340fc7e0b9",
       "includes": [],
       "kind": "docs",
-      "mtime_ns": 1798634812124985400,
+      "mtime_ns": 1798637245352515900,
       "purpose": "Third-Party Notices",
       "size": 754,
       "subsystem": "root",
@@ -1651,12 +1651,12 @@
       "symbols": []
     },
     "docs/release/MVP_RELEASE_CHECKLIST.md": {
-      "blob": "05f4620e1e195750",
+      "blob": "be1952e770fea187",
       "includes": [],
       "kind": "docs",
-      "mtime_ns": 1798635004819097200,
+      "mtime_ns": 1798637256630189500,
       "purpose": "Aurora Player MVP Release Checklist (Slice 157)",
-      "size": 1609,
+      "size": 2013,
       "subsystem": "docs.release",
       "symbols": []
     },

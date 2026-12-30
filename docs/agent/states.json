@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 84,
-    "pending": 95,
+    "done": 85,
+    "pending": 94,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1155,10 +1155,10 @@
         "084",
         "015"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending",
+      "notes": "Implemented schema v1 (docs/architecture/CATALOG_SCHEMA.md) with 8 tables & 6 documented indexes, repository interfaces & SQLite implementations in src/catalog/, history-off data minimization, EXPLAIN QUERY PLAN index verification, 100k-row benchmark, and catalog.catalog_repo."
     },
     {
       "id": "086",

@@ -71,6 +71,21 @@ target_link_libraries(aurora_persistence
 )
 aurora_set_compiler_warnings(aurora_persistence)
 
+add_library(aurora_catalog STATIC
+    src/catalog/CatalogSchema.cpp
+    src/catalog/SqliteCatalogRepositories.cpp
+)
+target_include_directories(aurora_catalog
+    PUBLIC
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/catalog/include"
+)
+target_link_libraries(aurora_catalog
+    PUBLIC
+        aurora_core
+        aurora_persistence
+)
+aurora_set_compiler_warnings(aurora_catalog)
+
 add_library(aurora_core STATIC
     src/domain/BuildInfo.cpp
     src/domain/errors/Error.cpp
@@ -259,6 +274,7 @@ if(AURORA_BUILD_TESTS)
         tests/app/test_single_instance.cpp
         tests/app/test_audio_devices.cpp
         tests/persistence/test_sqlite.cpp
+        tests/catalog/test_catalog_repo.cpp
     )
     target_include_directories(aurora_core_tests
         PRIVATE
@@ -274,6 +290,7 @@ if(AURORA_BUILD_TESTS)
             aurora_app_interface
             aurora_app_core
             aurora_persistence
+            aurora_catalog
             Catch2::Catch2WithMain
     )
     aurora_set_compiler_warnings(aurora_core_tests)
@@ -322,6 +339,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME platform.desktop_media_session COMMAND aurora_core_tests "[desktop_media_session]")
     add_test(NAME platform.power_inhibit COMMAND aurora_core_tests "[power_inhibit]")
     add_test(NAME persistence.sqlite COMMAND aurora_core_tests "[sqlite]")
+    add_test(NAME catalog.catalog_repo COMMAND aurora_core_tests "[catalog_repo]")
 
     find_package(Python3 COMPONENTS Interpreter QUIET)
     if(Python3_Interpreter_FOUND)

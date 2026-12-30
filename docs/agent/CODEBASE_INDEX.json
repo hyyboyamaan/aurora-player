@@ -1,5 +1,5 @@
 {
-  "file_count": 440,
+  "file_count": 446,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -98,14 +98,15 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "1a5cb6394e4573e0",
+      "blob": "ac6d768d498fdb5d",
       "includes": [],
       "kind": "build",
-      "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_core, aurora_playback_interface)",
+      "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_core)",
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
         "aurora_persistence",
+        "aurora_catalog",
         "aurora_core",
         "aurora_playback_interface",
         "aurora_app_interface",
@@ -127,8 +128,7 @@
         "playback.mpv_mapper",
         "playback.mpv_props",
         "app.interfaces",
-        "app.cli",
-        "app.single_instance"
+        "app.cli"
       ]
     },
     "CMakePresets.json": {
@@ -464,7 +464,7 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "1d58f61f3164cc7a",
+      "blob": "9edb0c643c7d5812",
       "includes": [],
       "kind": "config",
       "purpose": "Config file states.json",
@@ -492,6 +492,14 @@
       "includes": [],
       "kind": "docs",
       "purpose": "Application Service Interfaces \u2014 Aurora Player *(Provisional Codename)*",
+      "subsystem": "docs.architecture",
+      "symbols": []
+    },
+    "docs/architecture/CATALOG_SCHEMA.md": {
+      "blob": "782a8b6d7cfb91a6",
+      "includes": [],
+      "kind": "docs",
+      "purpose": "Catalog Schema v1 (`docs/architecture/CATALOG_SCHEMA.md`)",
       "subsystem": "docs.architecture",
       "symbols": []
     },
@@ -1709,6 +1717,62 @@
       "kind": "source",
       "purpose": "C++ source in src/app/storage",
       "subsystem": "app.storage",
+      "symbols": []
+    },
+    "src/catalog/CatalogSchema.cpp": {
+      "blob": "1ee1e75125765d45",
+      "includes": [
+        "aurora/catalog/CatalogSchema.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/catalog",
+      "subsystem": "src.catalog",
+      "symbols": []
+    },
+    "src/catalog/SqliteCatalogRepositories.cpp": {
+      "blob": "5aaa84961547f43e",
+      "includes": [
+        "aurora/catalog/CatalogRepositories.hpp"
+      ],
+      "kind": "source",
+      "purpose": "C++ source in src/catalog",
+      "subsystem": "src.catalog",
+      "symbols": []
+    },
+    "src/catalog/include/aurora/catalog/CatalogRepositories.hpp": {
+      "blob": "41a0d1342fc229b7",
+      "includes": [
+        "aurora/domain/errors/Result.hpp",
+        "aurora/persistence/SqliteDatabase.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines CatalogMediaKind, LibraryRootRecord, MediaItemRecord, MediaMetadataRecord...",
+      "subsystem": "src.catalog",
+      "symbols": [
+        "CatalogMediaKind",
+        "LibraryRootRecord",
+        "MediaItemRecord",
+        "MediaMetadataRecord",
+        "WatchStateRecord",
+        "BookmarkRecord",
+        "ILibraryRootRepository",
+        "IMediaRepository",
+        "IWatchStateRepository",
+        "IBookmarkRepository",
+        "SqliteLibraryRootRepository",
+        "SqliteMediaRepository",
+        "SqliteWatchStateRepository",
+        "SqliteBookmarkRepository"
+      ]
+    },
+    "src/catalog/include/aurora/catalog/CatalogSchema.hpp": {
+      "blob": "f49a0d36911cbdfa",
+      "includes": [
+        "aurora/persistence/MigrationRunner.hpp"
+      ],
+      "kind": "header",
+      "purpose": "C++ header in src/catalog/include/aurora/catalog",
+      "subsystem": "src.catalog",
       "symbols": []
     },
     "src/domain/BuildInfo.cpp": {
@@ -3811,6 +3875,22 @@
         "Per-item track preference persists only when privacy.recordHistory is enabled",
         "Track list changing while selectTrack is in flight invalidates stale selection safely",
         "TrackChangeDuringSelectEngine"
+      ]
+    },
+    "tests/catalog/test_catalog_repo.cpp": {
+      "blob": "1a2e2d0fed83f4b8",
+      "includes": [
+        "aurora/catalog/CatalogRepositories.hpp",
+        "aurora/catalog/CatalogSchema.hpp",
+        "aurora/persistence/MigrationRunner.hpp",
+        "aurora/persistence/SqliteDatabase.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines Slice 085: schema v1 CRUD, cascade delete, Unicode, and history minimization, Slice 085: EXPLAIN QUERY PLAN uses indexes and 100k-row insert/query benchmark",
+      "subsystem": "tests.catalog",
+      "symbols": [
+        "Slice 085: schema v1 CRUD, cascade delete, Unicode, and history minimization",
+        "Slice 085: EXPLAIN QUERY PLAN uses indexes and 100k-row insert/query benchmark"
       ]
     },
     "tests/domain/test_build_info.cpp": {

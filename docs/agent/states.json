@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 120,
-    "pending": 59,
+    "done": 121,
+    "pending": 58,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1638,7 +1638,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "7191c90",
       "notes": "Added docs/architecture/PLUGIN_HOST.md, IPluginRuntime, ScriptedSandboxRuntime, and PluginHost enforcing 16 MiB memory cap, 100k step / 50 ms budget, 60/s rate limit, 64 KiB output cap, and exponential restart backoff (plugins.plugin_host passed)."
     },
     {
@@ -1649,10 +1649,10 @@
       "depends_on": [
         "120"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Implemented versioned length-prefixed IPC frame codec, CapabilityBroker with deny-all mode, replay protection, immediate in-flight revocation, HTTPS/SSRF allowlist enforcement, and redacted audit log (plugins.plugin_broker passed)."
     },
     {
       "id": "122",

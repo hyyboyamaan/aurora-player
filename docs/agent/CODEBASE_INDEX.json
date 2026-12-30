@@ -1,5 +1,5 @@
 {
-  "file_count": 562,
+  "file_count": 565,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -122,12 +122,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "882555f40d93b150",
+      "blob": "14bd299b4b50580e",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798611808176093100,
+      "mtime_ns": 1798611877611081300,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_plugins)",
-      "size": 20336,
+      "size": 20503,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -560,12 +560,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "f10a3ce26c3d2e2a",
+      "blob": "f5034828272c8548",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798611808218023100,
+      "mtime_ns": 1798611886014347600,
       "purpose": "Config file states.json",
-      "size": 70960,
+      "size": 71185,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -4457,6 +4457,20 @@
       "subsystem": "playback.mpv",
       "symbols": []
     },
+    "src/plugins/CapabilityBroker.cpp": {
+      "blob": "32778fe6e6ed0822",
+      "includes": [
+        "aurora/plugins/CapabilityBroker.hpp",
+        "aurora/domain/errors/Error.hpp",
+        "aurora/plugins/PluginManifest.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798611895169578000,
+      "purpose": "C++ source in src/plugins",
+      "size": 15928,
+      "subsystem": "src.plugins",
+      "symbols": []
+    },
     "src/plugins/PluginHost.cpp": {
       "blob": "f830b3b9636e0cfa",
       "includes": [
@@ -4483,6 +4497,23 @@
       "subsystem": "src.plugins",
       "symbols": [
         "JsonCursor"
+      ]
+    },
+    "src/plugins/include/aurora/plugins/CapabilityBroker.hpp": {
+      "blob": "3b4f4340304c23c6",
+      "includes": [
+        "aurora/domain/errors/Result.hpp"
+      ],
+      "kind": "header",
+      "mtime_ns": 1798611895142629900,
+      "purpose": "Defines IpcFrame, CapabilityAuditEntry, CapabilityBroker, PluginBrokerState",
+      "size": 3424,
+      "subsystem": "src.plugins",
+      "symbols": [
+        "IpcFrame",
+        "CapabilityAuditEntry",
+        "CapabilityBroker",
+        "PluginBrokerState"
       ]
     },
     "src/plugins/include/aurora/plugins/PluginHost.hpp": {
@@ -6837,6 +6868,20 @@
       "subsystem": "tests.playback",
       "symbols": [
         "Slice 101: AudioVisualizer defaults Off, drops without blocking, and stops when hidden"
+      ]
+    },
+    "tests/plugins/test_plugin_broker.cpp": {
+      "blob": "3b0f583ef158c6dc",
+      "includes": [
+        "aurora/plugins/CapabilityBroker.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798611895182043900,
+      "purpose": "Defines Slice 121: Capability broker and audited IPC",
+      "size": 4694,
+      "subsystem": "tests.plugins",
+      "symbols": [
+        "Slice 121: Capability broker and audited IPC"
       ]
     },
     "tests/plugins/test_plugin_host.cpp": {

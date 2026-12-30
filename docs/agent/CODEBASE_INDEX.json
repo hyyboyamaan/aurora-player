@@ -1,5 +1,5 @@
 {
-  "file_count": 573,
+  "file_count": 574,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -122,12 +122,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "e96d1e814ede7dbd",
+      "blob": "7d3a93f665e74429",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798611965214960000,
+      "mtime_ns": 1798612449746853700,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_plugins)",
-      "size": 20650,
+      "size": 20790,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -143,6 +143,7 @@
         "domain.build_info",
         "domain.errors",
         "domain.logger",
+        "domain.logging_redaction",
         "domain.media_item",
         "domain.playback_models",
         "domain.playlist",
@@ -153,8 +154,7 @@
         "playback.chapters",
         "playback.abloop",
         "playback.equalizer",
-        "playback.video_adjust",
-        "playback.visualization"
+        "playback.video_adjust"
       ]
     },
     "CMakePresets.json": {
@@ -560,12 +560,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "8ca0a3250d97b11f",
+      "blob": "f08731cd1ea92a28",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798612372485525700,
+      "mtime_ns": 1798612449793026100,
       "purpose": "Config file states.json",
-      "size": 71915,
+      "size": 72090,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -2852,14 +2852,14 @@
       "symbols": []
     },
     "src/domain/errors/Redaction.cpp": {
-      "blob": "f4f3482f1a42fc2b",
+      "blob": "1cff6bd0ccbf50f1",
       "includes": [
         "aurora/domain/errors/Redaction.hpp"
       ],
       "kind": "source",
-      "mtime_ns": 1796549876389174600,
+      "mtime_ns": 1798612456267013900,
       "purpose": "C++ source in src/domain/errors",
-      "size": 3617,
+      "size": 6243,
       "subsystem": "domain.errors",
       "symbols": []
     },
@@ -2903,12 +2903,12 @@
       ]
     },
     "src/domain/include/aurora/domain/errors/Redaction.hpp": {
-      "blob": "110bb124f0f568ef",
+      "blob": "24f47ead00a5a438",
       "includes": [],
       "kind": "header",
-      "mtime_ns": 1796450652506478900,
+      "mtime_ns": 1798612402993566700,
       "purpose": "C++ header in src/domain/include/aurora/domain/errors",
-      "size": 371,
+      "size": 536,
       "subsystem": "domain",
       "symbols": []
     },
@@ -2956,19 +2956,22 @@
       ]
     },
     "src/domain/include/aurora/domain/logging/LogSinks.hpp": {
-      "blob": "c9ed9173f925903f",
+      "blob": "bfb9a157791b2471",
       "includes": [
         "aurora/domain/logging/ILogger.hpp"
       ],
       "kind": "header",
-      "mtime_ns": 1796535079896951600,
-      "purpose": "Defines NullLogger, InMemoryLogger, ConsoleLogger",
-      "size": 1702,
+      "mtime_ns": 1798612456285062000,
+      "purpose": "Defines NullLogger, InMemoryLogger, ConsoleLogger, RotatingJsonFileLogger...",
+      "size": 3990,
       "subsystem": "domain",
       "symbols": [
         "NullLogger",
         "InMemoryLogger",
-        "ConsoleLogger"
+        "ConsoleLogger",
+        "RotatingJsonFileLogger",
+        "DiagnosticBundlePreview",
+        "DiagnosticExportBuilder"
       ]
     },
     "src/domain/include/aurora/domain/logging/Sensitive.hpp": {
@@ -3392,14 +3395,15 @@
       ]
     },
     "src/domain/logging/LogSinks.cpp": {
-      "blob": "f3f3377f4cd59e16",
+      "blob": "5812a1a21447f0f3",
       "includes": [
-        "aurora/domain/logging/LogSinks.hpp"
+        "aurora/domain/logging/LogSinks.hpp",
+        "aurora/domain/errors/Redaction.hpp"
       ],
       "kind": "source",
-      "mtime_ns": 1796535080003559400,
+      "mtime_ns": 1798612456311104300,
       "purpose": "C++ source in src/domain/logging",
-      "size": 1351,
+      "size": 8571,
       "subsystem": "domain.logging",
       "symbols": []
     },
@@ -6201,6 +6205,21 @@
         "NullLogger drops all messages and reports Off",
         "InMemoryLogger filters by level and avoids disabled argument evaluation",
         "Sensitive<T> never leaks via operator<<, makeField, or ConsoleLogger"
+      ]
+    },
+    "tests/domain/test_logging_redaction.cpp": {
+      "blob": "c4722500eed3df89",
+      "includes": [
+        "aurora/domain/errors/Redaction.hpp",
+        "aurora/domain/logging/LogSinks.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798612456325660400,
+      "purpose": "Defines Slice 130: Redacting structured logging and diagnostic export",
+      "size": 4170,
+      "subsystem": "tests.domain",
+      "symbols": [
+        "Slice 130: Redacting structured logging and diagnostic export"
       ]
     },
     "tests/domain/test_media_item.cpp": {

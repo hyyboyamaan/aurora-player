@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 129,
-    "pending": 50,
+    "done": 130,
+    "pending": 49,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1758,7 +1758,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "f3aad48",
       "notes": "Completed living STRIDE threat model in docs/security/THREAT_MODEL.md with data-flow diagram, trust boundaries, severity/owner/slice table, and triage SLAs."
     },
     {
@@ -1770,10 +1770,10 @@
         "014",
         "129"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Enhanced redactSensitiveText + redactUrlToSchemeHost, added RotatingJsonFileLogger, DiagnosticExportBuilder, and routeMpvLogLine (domain.logging_redaction and domain.errors passed)."
     },
     {
       "id": "131",

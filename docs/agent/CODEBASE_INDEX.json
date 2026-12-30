@@ -1,5 +1,5 @@
 {
-  "file_count": 590,
+  "file_count": 593,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -570,12 +570,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "720532e097a40a14",
+      "blob": "959a3c0904868f1b",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798612794531255700,
+      "mtime_ns": 1798612849612243700,
       "purpose": "Config file states.json",
-      "size": 73065,
+      "size": 73211,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -7833,6 +7833,45 @@
       "mtime_ns": 1798177011632522500,
       "purpose": "Script file run.sh",
       "size": 845,
+      "subsystem": "tools.benchmarks",
+      "symbols": []
+    },
+    "tools/benchmarks/compare.py": {
+      "blob": "22b7ef3f46cfa88f",
+      "includes": [],
+      "kind": "script",
+      "mtime_ns": 1798612849513081700,
+      "purpose": "Compare two Aurora benchmark JSON reports with noise threshold tolerance.",
+      "size": 1672,
+      "subsystem": "tools.benchmarks",
+      "symbols": [
+        "main"
+      ]
+    },
+    "tools/benchmarks/run.py": {
+      "blob": "2eb1327090be42f3",
+      "includes": [],
+      "kind": "script",
+      "mtime_ns": 1798612849383549900,
+      "purpose": "Reproducible Aurora Player benchmark harness (measurements, not marketing).",
+      "size": 6227,
+      "subsystem": "tools.benchmarks",
+      "symbols": [
+        "percentile",
+        "git_commit",
+        "capture_metadata",
+        "run_micro_scenario",
+        "run_ctest_scenario",
+        "main"
+      ]
+    },
+    "tools/benchmarks/run.sh": {
+      "blob": "8b44e2d2542f1c42",
+      "includes": [],
+      "kind": "script",
+      "mtime_ns": 1798612849445784300,
+      "purpose": "Script file run.sh",
+      "size": 137,
       "subsystem": "tools.benchmarks",
       "symbols": []
     },

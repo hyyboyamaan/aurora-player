@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 135,
-    "pending": 44,
+    "done": 136,
+    "pending": 43,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1841,7 +1841,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "ff869a7",
       "notes": "Added EngineSupervisor (hang watchdog, bounded per-item/session retries, position restore, escalation) and atomic redacted LocalCrashReporter (app.fault_injection passed)."
     },
     {
@@ -1852,10 +1852,10 @@
       "depends_on": [
         "044"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added tools/benchmarks/{run.py,run.sh,compare.py} with warm-up, median/p95/p99/stddev, outlier counts, metadata capture, and noise-threshold comparison."
     },
     {
       "id": "137",

@@ -222,6 +222,15 @@ CREATE INDEX IF NOT EXISTS idx_saved_queue_order ON saved_queue_entry(position_i
 INSERT OR REPLACE INTO schema_meta(key, value) VALUES('schema_version', '3');
 )SQL",
         },
+        {
+            4,
+            "catalog_bookmark_note_v4",
+            R"SQL(
+ALTER TABLE bookmark ADD COLUMN note TEXT NOT NULL DEFAULT '';
+
+INSERT OR REPLACE INTO schema_meta(key, value) VALUES('schema_version', '4');
+)SQL",
+        },
     };
 }
 

@@ -1,5 +1,5 @@
 {
-  "file_count": 481,
+  "file_count": 484,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -122,12 +122,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "83be6e10d88945a7",
+      "blob": "83498c3f2a58a90f",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798608675176377900,
+      "mtime_ns": 1798608903179641900,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_core)",
-      "size": 16522,
+      "size": 16676,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -560,12 +560,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "a04c88c57f6c1623",
+      "blob": "197e0fdb69dfea6d",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798608876127618400,
+      "mtime_ns": 1798608923148412700,
       "purpose": "Config file states.json",
-      "size": 66027,
+      "size": 66216,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -2082,6 +2082,19 @@
       "subsystem": "app.storage",
       "symbols": []
     },
+    "src/catalog/BookmarkService.cpp": {
+      "blob": "3a5cadc7d5f65c99",
+      "includes": [
+        "aurora/catalog/BookmarkService.hpp",
+        "aurora/domain/errors/Error.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798608909357551000,
+      "purpose": "C++ source in src/catalog",
+      "size": 7266,
+      "subsystem": "src.catalog",
+      "symbols": []
+    },
     "src/catalog/CatalogScanner.cpp": {
       "blob": "fc227c6d9706d2b0",
       "includes": [
@@ -2095,14 +2108,14 @@
       "symbols": []
     },
     "src/catalog/CatalogSchema.cpp": {
-      "blob": "85acef1dff5ff0ca",
+      "blob": "b933be0a9d2d5ef9",
       "includes": [
         "aurora/catalog/CatalogSchema.hpp"
       ],
       "kind": "source",
-      "mtime_ns": 1798608200765994900,
+      "mtime_ns": 1798608902866757700,
       "purpose": "C++ source in src/catalog",
-      "size": 7471,
+      "size": 7715,
       "subsystem": "src.catalog",
       "symbols": []
     },
@@ -2238,6 +2251,23 @@
       "size": 16357,
       "subsystem": "src.catalog",
       "symbols": []
+    },
+    "src/catalog/include/aurora/catalog/BookmarkService.hpp": {
+      "blob": "d660c9b1db7ddae4",
+      "includes": [
+        "aurora/catalog/CatalogRepositories.hpp",
+        "aurora/domain/errors/Result.hpp",
+        "aurora/persistence/SqliteDatabase.hpp"
+      ],
+      "kind": "header",
+      "mtime_ns": 1798608909344529700,
+      "purpose": "Defines BookmarkItem, BookmarkService",
+      "size": 1625,
+      "subsystem": "src.catalog",
+      "symbols": [
+        "BookmarkItem",
+        "BookmarkService"
+      ]
     },
     "src/catalog/include/aurora/catalog/CatalogRepositories.hpp": {
       "blob": "41a0d1342fc229b7",
@@ -4955,6 +4985,24 @@
         "Mid-playback track list change keeps surviving selections and invalidates stale ones",
         "Per-item track preference persists only when privacy.recordHistory is enabled",
         "Track list changing while selectTrack is in flight invalidates stale selection safely"
+      ]
+    },
+    "tests/catalog/test_bookmarks.cpp": {
+      "blob": "e120e46b52c18667",
+      "includes": [
+        "aurora/catalog/BookmarkService.hpp",
+        "aurora/catalog/CatalogRepositories.hpp",
+        "aurora/catalog/CatalogSchema.hpp",
+        "aurora/persistence/MigrationRunner.hpp",
+        "aurora/persistence/SqliteDatabase.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798608909366528000,
+      "purpose": "Defines Slice 097: BookmarkService CRUD, duplicate positions, Unicode/length limits, cascade",
+      "size": 2492,
+      "subsystem": "tests.catalog",
+      "symbols": [
+        "Slice 097: BookmarkService CRUD, duplicate positions, Unicode/length limits, cascade"
       ]
     },
     "tests/catalog/test_catalog_repo.cpp": {

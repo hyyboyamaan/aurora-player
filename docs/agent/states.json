@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 96,
-    "pending": 83,
+    "done": 97,
+    "pending": 82,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1325,10 +1325,10 @@
         "085",
         "096"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added schema v4 (bookmark.note), BookmarkService with UTF-8/length-capped labels & notes, duplicate-position support, relocation lookup (hash fallback locator), and cascade deletion tests."
     },
     {
       "id": "098",

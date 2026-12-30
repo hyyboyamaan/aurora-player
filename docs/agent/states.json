@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 132,
-    "pending": 47,
+    "done": 133,
+    "pending": 46,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1800,7 +1800,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "c48dcff",
       "notes": "Added tests/fuzz/fuzz_targets.cpp (8 app-owned parser targets + 500-iter mutated smoke test), tests/fuzz/dictionaries/aurora.dict, docs/contributor/FUZZING.md, and fuzz preset in CMakePresets.json (security.fuzz_smoke passed; libFuzzer Clang run gated to Linux CI)."
     },
     {
@@ -1811,10 +1811,10 @@
       "depends_on": [
         "012"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Audited existing ci.yml ASan/TSan jobs and suppressions; added docs/qa/SANITIZERS.md and .github/workflows/nightly-sanitizers.yml with pinned actions."
     },
     {
       "id": "134",

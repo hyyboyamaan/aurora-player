@@ -1,0 +1,45 @@
+name: Nightly Extended Sanitizers
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  nightly-asan-extended:
+    name: Nightly Extended ASan + Fuzz Smoke
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Install toolchain and media dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            cmake ninja-build g++ pkg-config python3 \
+            libmpv-dev libgl1-mesa-dev libxkbcommon-dev
+
+      - name: Configure and build core ASan suite
+        run: |
+          cmake --preset asan -DAURORA_BUILD_UI=OFF -DAURORA_BUILD_MPV=OFF
+          cmake --build --preset asan --target aurora_core_tests
+
+      - name: Run extended ASan security and reliability suite
+        env:
+          ASAN_OPTIONS: "detect_leaks=1:abort_on_error=1:symbolize=1"
+          UBSAN_OPTIONS: "print_stacktrace=1:halt_on_error=1"
+        run: |
+          mkdir -p ci-logs
+          ctest --preset asan --output-on-failure --repeat until-fail:5 --output-junit ci-logs/nightly-asan.xml
+
+      - name: Upload nightly sanitizer artifacts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: nightly-sanitizer-logs
+          path: ci-logs/
+          if-no-files-found: warn

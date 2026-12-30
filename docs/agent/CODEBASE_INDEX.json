@@ -1,5 +1,5 @@
 {
-  "file_count": 582,
+  "file_count": 584,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -78,6 +78,16 @@
       "mtime_ns": 1798204271888018400,
       "purpose": "Config file ci.yml",
       "size": 21083,
+      "subsystem": "ci",
+      "symbols": []
+    },
+    ".github/workflows/nightly-sanitizers.yml": {
+      "blob": "eabeb04bad63698e",
+      "includes": [],
+      "kind": "config",
+      "mtime_ns": 1798612720081440000,
+      "purpose": "Config file nightly-sanitizers.yml",
+      "size": 1468,
       "subsystem": "ci",
       "symbols": []
     },
@@ -560,12 +570,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "e940a3b7e7c4028c",
+      "blob": "a487dd47ae1e8287",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798612654655326800,
+      "mtime_ns": 1798612720141750500,
       "purpose": "Config file states.json",
-      "size": 72572,
+      "size": 72716,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1306,6 +1316,16 @@
       "mtime_ns": 1798131769553334700,
       "purpose": "Android SAF & Content-URI Provider Matrix (Slice 065)",
       "size": 863,
+      "subsystem": "docs.qa",
+      "symbols": []
+    },
+    "docs/qa/SANITIZERS.md": {
+      "blob": "6eb2ea7efd861771",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798612720031293200,
+      "purpose": "Sanitizer Builds, Suppressions, and CI Policy (Slice 133)",
+      "size": 1528,
       "subsystem": "docs.qa",
       "symbols": []
     },

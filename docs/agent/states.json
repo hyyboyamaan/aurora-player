@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 155,
-    "pending": 24,
+    "done": 156,
+    "pending": 23,
     "in_progress": 0,
     "blocked": 0
   },
@@ -2120,7 +2120,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "af93cb5",
       "notes": "Added docs/release/RC_GATE.md, tools/release/rc-gate.py (with injected-failure verification), and .github/workflows/rc-gate.yml."
     },
     {
@@ -2132,10 +2132,10 @@
         "130",
         "107"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added .github/ISSUE_TEMPLATE/{bug_report,playback_compatibility,feature_request,translation_issue,config}.yml, PULL_REQUEST_TEMPLATE.md, and tools/release/draft-release-notes.py."
     },
     {
       "id": "157",

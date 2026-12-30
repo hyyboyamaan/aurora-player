@@ -1,0 +1,33 @@
+name: Bug Report
+description: Report a bug in Aurora Player (never paste personal paths, URLs, or credentials)
+title: "[Bug]: "
+labels: ["area/triage", "severity/needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: "Please scrub any personal file paths, URLs, or credentials before pasting logs."
+  - type: input
+    id: os
+    attributes:
+      label: OS and Version
+      placeholder: "Windows 11 24H2 / Ubuntu 24.04 / macOS 15 / Android 14"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Aurora Player Version / Commit
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Behavior
+    validations:
+      required: true

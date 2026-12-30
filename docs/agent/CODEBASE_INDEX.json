@@ -1,5 +1,5 @@
 {
-  "file_count": 646,
+  "file_count": 652,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -51,6 +51,26 @@
       "subsystem": "ci",
       "symbols": []
     },
+    ".github/ISSUE_TEMPLATE/bug_report.yml": {
+      "blob": "0bf87aea36a2d5cf",
+      "includes": [],
+      "kind": "config",
+      "mtime_ns": 1798634975250412200,
+      "purpose": "Config file bug_report.yml",
+      "size": 878,
+      "subsystem": "ci",
+      "symbols": []
+    },
+    ".github/ISSUE_TEMPLATE/config.yml": {
+      "blob": "8c7bb1cbdb5e55e7",
+      "includes": [],
+      "kind": "config",
+      "mtime_ns": 1798634975886992300,
+      "purpose": "Config file config.yml",
+      "size": 285,
+      "subsystem": "ci",
+      "symbols": []
+    },
     ".github/ISSUE_TEMPLATE/feature_request.md": {
       "blob": "67eae3990cea1f75",
       "includes": [],
@@ -61,13 +81,43 @@
       "subsystem": "ci",
       "symbols": []
     },
+    ".github/ISSUE_TEMPLATE/feature_request.yml": {
+      "blob": "7912bec62329ecb6",
+      "includes": [],
+      "kind": "config",
+      "mtime_ns": 1798634975488317300,
+      "purpose": "Config file feature_request.yml",
+      "size": 336,
+      "subsystem": "ci",
+      "symbols": []
+    },
+    ".github/ISSUE_TEMPLATE/playback_compatibility.yml": {
+      "blob": "0234c81a7ec66661",
+      "includes": [],
+      "kind": "config",
+      "mtime_ns": 1798634975357772000,
+      "purpose": "Config file playback_compatibility.yml",
+      "size": 968,
+      "subsystem": "ci",
+      "symbols": []
+    },
+    ".github/ISSUE_TEMPLATE/translation_issue.yml": {
+      "blob": "2cf215bdd835ebb5",
+      "includes": [],
+      "kind": "config",
+      "mtime_ns": 1798634975726104100,
+      "purpose": "Config file translation_issue.yml",
+      "size": 414,
+      "subsystem": "ci",
+      "symbols": []
+    },
     ".github/PULL_REQUEST_TEMPLATE.md": {
-      "blob": "32ff769dd1f3e2d4",
+      "blob": "7b1ac44bb1590de0",
       "includes": [],
       "kind": "docs",
-      "mtime_ns": 1796450163998944200,
+      "mtime_ns": 1798634976025986400,
       "purpose": "Markdown documentation PULL_REQUEST_TEMPLATE.md",
-      "size": 394,
+      "size": 658,
       "subsystem": "ci",
       "symbols": []
     },
@@ -581,12 +631,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "bc5d4b4059cab98d",
+      "blob": "8aa0ca4c665022a6",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798634940636059000,
+      "mtime_ns": 1798634976268915800,
       "purpose": "Config file states.json",
-      "size": 76167,
+      "size": 76339,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -8363,6 +8413,18 @@
       "size": 379,
       "subsystem": "tools.license-audit",
       "symbols": []
+    },
+    "tools/release/draft-release-notes.py": {
+      "blob": "a4016ef7e9544cb0",
+      "includes": [],
+      "kind": "script",
+      "mtime_ns": 1798634976152921200,
+      "purpose": "Draft release notes from Conventional Commits since last tag (Slice 156).",
+      "size": 1226,
+      "subsystem": "tools.release",
+      "symbols": [
+        "main"
+      ]
     },
     "tools/release/rc-gate.py": {
       "blob": "4d39ff6727675a05",

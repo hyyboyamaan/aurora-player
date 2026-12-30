@@ -265,6 +265,7 @@ ActionRegistry::ActionRegistry() {
         {"subtitles.delay_plus", "Subtitle Delay +100 ms", "Tracks & Subtitles", {"X"}, needsMedia},
         {"view.fullscreen", "Toggle Fullscreen", "View", {"F"}, always},
         {"view.exit_fullscreen", "Exit Fullscreen", "View", {"Esc"}, needsFullscreen},
+        {"view.toggle_stats", "Toggle Playback Stats", "View", {"I"}, always},
     };
 }
 

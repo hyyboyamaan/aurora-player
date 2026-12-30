@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 106,
-    "pending": 73,
+    "done": 107,
+    "pending": 72,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1460,10 +1460,10 @@
       "depends_on": [
         "103"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Implemented StatsOverlayModel (zero-overhead when hidden, 4Hz sampling throttle, dropped-frame start/reset counters, redacted plain-text report) and ActionRegistry shortcut I + SHORTCUTS.md."
     },
     {
       "id": "108",

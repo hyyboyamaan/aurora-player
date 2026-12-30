@@ -117,6 +117,7 @@ add_library(aurora_core STATIC
     src/domain/playback/HwdecFallbackPolicy.cpp
     src/domain/playback/ReplayGainModel.cpp
     src/domain/playback/SubtitleStyle.cpp
+    src/domain/playback/StatsOverlayModel.cpp
     src/domain/playlist/Playlist.cpp
     src/domain/playlist/PlaylistSerializer.cpp
     src/domain/queue/PlaybackQueue.cpp
@@ -264,6 +265,7 @@ if(AURORA_BUILD_TESTS)
         tests/playback/test_hwdec_fallback.cpp
         tests/playback/test_replaygain.cpp
         tests/playback/test_sub_style.cpp
+        tests/ui/test_stats_overlay.cpp
         tests/playback/test_header_leak.cpp
         tests/playback/test_mpv_events.cpp
         tests/playback/test_mpv_mapper.cpp
@@ -356,6 +358,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME playback.hwdec_fallback COMMAND aurora_core_tests "[hwdec_fallback]")
     add_test(NAME playback.replaygain COMMAND aurora_core_tests "[replaygain]")
     add_test(NAME playback.sub_style COMMAND aurora_core_tests "[sub_style]")
+    add_test(NAME ui.stats_overlay COMMAND aurora_core_tests "[stats_overlay]")
     add_test(NAME playback.engine_contract COMMAND aurora_core_tests "[engine_contract]")
     add_test(NAME playback.mpv_events COMMAND aurora_core_tests "[mpv_events]")
     add_test(NAME playback.mpv_mapper COMMAND aurora_core_tests "[mpv_mapper]")

@@ -1,5 +1,5 @@
 {
-  "file_count": 514,
+  "file_count": 517,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -122,12 +122,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "bbd28c8b70ebf23c",
+      "blob": "95dcbace584519be",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798609588675422100,
+      "mtime_ns": 1798609645223927300,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_core)",
-      "size": 18180,
+      "size": 18346,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -560,12 +560,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "cf463604fa1687bf",
+      "blob": "62176d8f724876aa",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798609608169372700,
+      "mtime_ns": 1798609664818630100,
       "purpose": "Config file states.json",
-      "size": 68021,
+      "size": 68212,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1270,12 +1270,12 @@
       "symbols": []
     },
     "docs/user/SHORTCUTS.md": {
-      "blob": "9ca9cf1e1243128a",
+      "blob": "28e38fdcf82e81fd",
       "includes": [],
       "kind": "docs",
-      "mtime_ns": 1798608989244064800,
+      "mtime_ns": 1798609645079789700,
       "purpose": "Keyboard Shortcuts",
-      "size": 1836,
+      "size": 1897,
       "subsystem": "docs.user",
       "symbols": []
     },
@@ -1728,15 +1728,15 @@
       "symbols": []
     },
     "src/app/playback/ActionRegistry.cpp": {
-      "blob": "7fac5f816bd5b34c",
+      "blob": "79813b532f6872f1",
       "includes": [
         "aurora/app/playback/ActionRegistry.hpp",
         "aurora/domain/errors/Error.hpp"
       ],
       "kind": "source",
-      "mtime_ns": 1798608989193775800,
+      "mtime_ns": 1798609645008514800,
       "purpose": "C++ source in src/app/playback",
-      "size": 15788,
+      "size": 15867,
       "subsystem": "app.playback",
       "symbols": []
     },
@@ -2906,6 +2906,21 @@
         "ReplayGainModel"
       ]
     },
+    "src/domain/include/aurora/domain/playback/StatsOverlayModel.hpp": {
+      "blob": "fd1dece4592edffa",
+      "includes": [
+        "aurora/domain/playback/DecodePathInfo.hpp"
+      ],
+      "kind": "header",
+      "mtime_ns": 1798609644734944500,
+      "purpose": "Defines PlaybackStatsSnapshot, StatsOverlayModel",
+      "size": 1663,
+      "subsystem": "domain",
+      "symbols": [
+        "PlaybackStatsSnapshot",
+        "StatsOverlayModel"
+      ]
+    },
     "src/domain/include/aurora/domain/playback/SubtitleStyle.hpp": {
       "blob": "398c0f55c362b924",
       "includes": [],
@@ -3181,6 +3196,18 @@
       "mtime_ns": 1798609525376146300,
       "purpose": "C++ source in src/domain/playback",
       "size": 2689,
+      "subsystem": "domain.playback",
+      "symbols": []
+    },
+    "src/domain/playback/StatsOverlayModel.cpp": {
+      "blob": "f72451529d9cc69b",
+      "includes": [
+        "aurora/domain/playback/StatsOverlayModel.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798609646403604500,
+      "purpose": "C++ source in src/domain/playback",
+      "size": 2335,
       "subsystem": "domain.playback",
       "symbols": []
     },
@@ -6677,7 +6704,7 @@
       ]
     },
     "tests/ui/test_shortcuts.cpp": {
-      "blob": "eaddb3a0cce5e7ff",
+      "blob": "eaa57c4435ebe781",
       "includes": [
         "aurora/app/IPlaybackService.hpp",
         "aurora/app/ISettingsStore.hpp",
@@ -6687,7 +6714,7 @@
         "aurora/ui/bridge/ShortcutController.hpp"
       ],
       "kind": "test",
-      "mtime_ns": 1798608989309859200,
+      "mtime_ns": 1798609645135352900,
       "purpose": "Defines InMemorySettingsStore, MockPlaybackService, ShortcutsTest",
       "size": 13608,
       "subsystem": "tests.ui",
@@ -6695,6 +6722,21 @@
         "InMemorySettingsStore",
         "MockPlaybackService",
         "ShortcutsTest"
+      ]
+    },
+    "tests/ui/test_stats_overlay.cpp": {
+      "blob": "b1a21a4945816732",
+      "includes": [
+        "aurora/app/playback/ActionRegistry.hpp",
+        "aurora/domain/playback/StatsOverlayModel.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798609646432880000,
+      "purpose": "Defines Slice 107: StatsOverlayModel zero-cost when hidden, 4Hz throttle, dropped counters, report",
+      "size": 2015,
+      "subsystem": "tests.ui",
+      "symbols": [
+        "Slice 107: StatsOverlayModel zero-cost when hidden, 4Hz throttle, dropped counters, report"
       ]
     },
     "tests/ui/test_theme.cpp": {

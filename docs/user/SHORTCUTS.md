@@ -29,3 +29,4 @@ _Generated from `aurora::app::playback::ActionRegistry`. Do not edit by hand._
 | Tracks & Subtitles | Subtitle Delay +100 ms | `subtitles.delay_plus` | `X` |
 | View | Toggle Fullscreen | `view.fullscreen` | `F` |
 | View | Exit Fullscreen | `view.exit_fullscreen` | `Esc` |
+| View | Toggle Playback Stats | `view.toggle_stats` | `I` |

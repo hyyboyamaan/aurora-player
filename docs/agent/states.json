@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 117,
-    "pending": 62,
+    "done": 118,
+    "pending": 61,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1610,10 +1610,10 @@
         "045",
         "109"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Drafted docs/security/THREAT_MODEL.md (Phase 9 entry gate), docs/security/PLUGINS.md, and ADR-0022 rejecting in-process native dlopen plugins in favor of capability-brokered sandboxed runtime."
     },
     {
       "id": "119",

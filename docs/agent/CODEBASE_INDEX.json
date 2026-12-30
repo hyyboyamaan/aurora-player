@@ -1,5 +1,5 @@
 {
-  "file_count": 552,
+  "file_count": 555,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -560,12 +560,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "f17607d0a67b5eda",
+      "blob": "6356afa9071f2567",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798610903063104700,
+      "mtime_ns": 1798611529481780000,
       "purpose": "Config file states.json",
-      "size": 70306,
+      "size": 70499,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1089,6 +1089,16 @@
       "subsystem": "docs.decisions",
       "symbols": []
     },
+    "docs/decisions/0022-plugin-isolation-runtime.md": {
+      "blob": "3b2917591ee9acca",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798611521514659200,
+      "purpose": "ADR-0022: Plugin Isolation Runtime (`Slice 118`)",
+      "size": 906,
+      "subsystem": "docs.decisions",
+      "symbols": []
+    },
     "docs/decisions/README.md": {
       "blob": "90f84104935bb215",
       "includes": [],
@@ -1306,6 +1316,26 @@
       "mtime_ns": 1798610608347007400,
       "purpose": "Network Locations Threat Model (`Slice 113`)",
       "size": 1190,
+      "subsystem": "docs.security",
+      "symbols": []
+    },
+    "docs/security/PLUGINS.md": {
+      "blob": "13ac4695eb9e5eaf",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798611521274867400,
+      "purpose": "Plugin System Threat Model & API Proposal (`Slice 118`)",
+      "size": 1657,
+      "subsystem": "docs.security",
+      "symbols": []
+    },
+    "docs/security/THREAT_MODEL.md": {
+      "blob": "656c8122b3fa497f",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798611521090107300,
+      "purpose": "Aurora Player Threat Model (Draft for Phase 9 Entry)",
+      "size": 694,
       "subsystem": "docs.security",
       "symbols": []
     },

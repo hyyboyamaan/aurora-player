@@ -1,5 +1,5 @@
 {
-  "file_count": 631,
+  "file_count": 633,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -571,12 +571,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "d50fb10ed729bae6",
+      "blob": "1f85e442b97480d6",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798634749163596600,
+      "mtime_ns": 1798634785727586300,
       "purpose": "Config file states.json",
-      "size": 75186,
+      "size": 75303,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1250,6 +1250,16 @@
       "subsystem": "docs.qa",
       "symbols": []
     },
+    "docs/qa/A11Y_AUDIT_2.md": {
+      "blob": "82c67edf4dca3201",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798634785519137100,
+      "purpose": "Accessibility Audit \u2014 Round 2 (Slice 149)",
+      "size": 1410,
+      "subsystem": "docs.qa",
+      "symbols": []
+    },
     "docs/qa/ANDROID_BENCHMARK_071.md": {
       "blob": "ebdc71eeceee092f",
       "includes": [],
@@ -1508,6 +1518,16 @@
       "purpose": "Aurora Player Threat Model (Slice 129)",
       "size": 5297,
       "subsystem": "docs.security",
+      "symbols": []
+    },
+    "docs/user/ACCESSIBILITY.md": {
+      "blob": "bf174e0d856dc4b9",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798634785626443900,
+      "purpose": "Accessibility in Aurora Player (Slice 149)",
+      "size": 916,
+      "subsystem": "docs.user",
       "symbols": []
     },
     "docs/user/CLI.md": {

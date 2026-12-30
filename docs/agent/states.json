@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 148,
-    "pending": 31,
+    "done": 149,
+    "pending": 30,
     "in_progress": 0,
     "blocked": 0
   },
@@ -2020,7 +2020,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "cefd019",
       "notes": "Completed UI & motion audit in docs/qa/UI_REVIEW.md and registered ui.reduced_motion CTest verifying zero animation durations under reduced-motion."
     },
     {
@@ -2032,10 +2032,10 @@
         "148",
         "117"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Completed Round 2 accessibility audit (docs/qa/A11Y_AUDIT_2.md) and published docs/user/ACCESSIBILITY.md; verified ui.a11y."
     },
     {
       "id": "150",

@@ -4,9 +4,9 @@
 
 - **Last Updated**: `2026-12-30`
 - **Current Branch**: `main`
-- **Latest Verified Commit**: `70a8413` *(Slice 122; Slice 123 follows)*
-- **Current Milestone**: **Phase 9 Complete (`118`–`123`)**; ready for **Phase 10** (`124+`)
-- **Current Phase**: `P9` (Phase 9 — Plugin system and extensibility) -> `P10` next
+- **Latest Verified Commit**: `feb4a8e` *(Slice 123; Phase 10 skipped via ADR-0023)*
+- **Current Milestone**: **Phase 10 Skipped (`124`–`128` via ADR-0023)**; executing **Phase 11 (`129`–`142`)**
+- **Current Phase**: `P11` (Phase 11 — Security, reliability, and performance)
 - **Current Slice**: `null` (no slice `in_progress`)
 
 ## 2. Overall Progress

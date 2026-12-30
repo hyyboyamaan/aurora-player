@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 123,
-    "pending": 56,
+    "done": 128,
+    "pending": 51,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1678,7 +1678,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "feb4a8e",
       "notes": "Added docs/contributor/PLUGIN_SDK.md and examples/plugins/now-playing-sample/{manifest.json,README.md}; Phase 9 complete."
     },
     {
@@ -1689,10 +1689,10 @@
       "depends_on": [
         "011"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Skipped per Phase 10 entry gate (ADR-0023): no profiling/safety justification and Rust toolchain absent."
     },
     {
       "id": "125",
@@ -1702,10 +1702,10 @@
       "depends_on": [
         "124"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Skipped per Phase 10 entry gate (ADR-0023)."
     },
     {
       "id": "126",
@@ -1717,10 +1717,10 @@
         "086",
         "136"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Skipped per Phase 10 entry gate (ADR-0023)."
     },
     {
       "id": "127",
@@ -1730,10 +1730,10 @@
       "depends_on": [
         "126"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Skipped per Phase 10 entry gate (ADR-0023)."
     },
     {
       "id": "128",
@@ -1743,10 +1743,10 @@
       "depends_on": [
         "124"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Skipped per Phase 10 entry gate (ADR-0023)."
     },
     {
       "id": "129",

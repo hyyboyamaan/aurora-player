@@ -1,5 +1,5 @@
 {
-  "file_count": 572,
+  "file_count": 573,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -516,12 +516,12 @@
       "symbols": []
     },
     "docs/agent/HANDOFF.md": {
-      "blob": "2832cb90efd0733b",
+      "blob": "32e4965aed455fd3",
       "includes": [],
       "kind": "docs",
-      "mtime_ns": 1798612113389792300,
+      "mtime_ns": 1798612340876366900,
       "purpose": "HANDOFF.md \u2014 Current Operational State & Continuity",
-      "size": 3228,
+      "size": 3255,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -560,12 +560,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "8ccd6f2fa48213a2",
+      "blob": "80de8b72df47bc78",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798612113320763800,
+      "mtime_ns": 1798612340823229200,
       "purpose": "Config file states.json",
-      "size": 71519,
+      "size": 71793,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1116,6 +1116,16 @@
       "mtime_ns": 1798611521514659200,
       "purpose": "ADR-0022: Plugin Isolation Runtime (`Slice 118`)",
       "size": 906,
+      "subsystem": "docs.decisions",
+      "symbols": []
+    },
+    "docs/decisions/0023-skip-optional-rust-services.md": {
+      "blob": "4c57445dbb8c1b43",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798612340751391100,
+      "purpose": "ADR-0023: Skip Optional Rust Services (Phase 10)",
+      "size": 1491,
       "subsystem": "docs.decisions",
       "symbols": []
     },

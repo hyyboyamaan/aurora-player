@@ -4,9 +4,9 @@
 
 - **Last Updated**: `2026-12-30`
 - **Current Branch**: `main`
-- **Latest Verified Commit**: `6efe910` *(Slice 116; Slice 117 + memory sync commit follows)*
-- **Current Milestone**: **Phase 8 Complete (`109`–`117`)**; ready for **Slice 118 — Plugin threat model and API proposal** (Phase 9)
-- **Current Phase**: `P8` (Phase 8 — Network, subtitles, and advanced I/O) -> `P9` next
+- **Latest Verified Commit**: `70a8413` *(Slice 122; Slice 123 follows)*
+- **Current Milestone**: **Phase 9 Complete (`118`–`123`)**; ready for **Phase 10** (`124+`)
+- **Current Phase**: `P9` (Phase 9 — Plugin system and extensibility) -> `P10` next
 - **Current Slice**: `null` (no slice `in_progress`)
 
 ## 2. Overall Progress
@@ -14,23 +14,20 @@
 Source of truth: `docs/agent/states.json`
 
 - **Total Slices**: `179` (`162` core + `17` addendum)
-- **Completed (`done`)**: `117` (`65.4%`) — Slices `001`–`117`
-- **Pending (`pending`)**: `62` — Slices `118`–`179`
+- **Completed (`done`)**: `123` (`68.7%`) — Slices `001`–`123`
+- **Pending (`pending`)**: `56` — Slices `124`–`179`
 - **In Progress (`in_progress`)**: `0`
 - **Blocked (`blocked`)**: `0`
 
 ## 3. Recently Completed Work
 
-Completed in the **Slices 109–117** Phase 8 batch (each slice committed individually):
-- **Slice 109 (`ec1f778`) — Credential store abstraction**: `SensitiveString`, `ICredentialStore`, `SessionOnlyCredentialStore`, `PlatformCredentialStore` (Win32 Credential Manager + session fallback), `docs/security/CREDENTIALS.md` (`platform.credentials`).
-- **Slice 110 (`adda6f8`) — Subtitle discovery design**: `docs/decisions/0019-subtitle-provider-abstraction.md` & `ISubtitleProvider.hpp`.
-- **Slice 111 (`729f450`) — Subtitle search and download**: `SubtitleProviderService` (master switch off by default, consent gate, key redaction, 2 MiB & extension trust caps) (`app.subtitle_provider`).
-- **Slice 112 (`e878e8a`) — Streaming protocol expansion**: `docs/architecture/PROTOCOLS.md` & `StreamingProtocolPolicy` (`protocol_whitelist`, RTSP opt-in, HLS live/variant) (`playback.protocols`).
-- **Slice 113 (`7fb3832`) — SMB/WebDAV network locations**: `docs/security/NETWORK_LOCATIONS.md`, `ADR-0020`, `NetworkLocationsManager` (`catalog.net_locations`).
-- **Slice 114 (`ed930ac`) — DLNA/UPnP discovery**: `UpnpDiscoveryManager` (off by default, private LAN IPv4 check, DTD/ENTITY XML guards, URL re-validation) (`catalog.upnp`).
-- **Slice 115 (`a6113bb`) — Casting feasibility spike**: `docs/decisions/0021-casting-feasibility.md` (`DEFER` decision, zero prototype code in release targets).
-- **Slice 116 (`6efe910`) — Remote-control input**: `RemoteInputMapper` & generated `docs/user/INPUT.md` (`app.input_mapping`).
-- **Slice 117 — Large-screen / TV-friendly mode**: `TvLayoutProfile`, `TvFocusNavigator`, `TvPlayerShell.qml`, `docs/qa/TV_FOCUS_MATRIX.md` (`ui.tv_focus`).
+Completed in the **Slices 118–123** Phase 9 batch (each slice committed individually):
+- **Slice 118 (`cd83ce7`) — Plugin threat model and API proposal**: `docs/security/THREAT_MODEL.md`, `docs/security/PLUGINS.md`, and `docs/decisions/0022-plugin-isolation-runtime.md` (rejecting `dlopen`/`LoadLibrary`).
+- **Slice 119 (`c7bb9a0`) — Plugin manifest and validation**: `PluginManifest` strict JSON parser/validator, SemVer & downgrade checks, SHA-256 content & signature verification, and safe archive entry checks (`plugins.plugin_manifest`).
+- **Slice 120 (`7191c90`) — Plugin host prototype**: `docs/architecture/PLUGIN_HOST.md`, `IPluginRuntime`, `ScriptedSandboxRuntime`, and `PluginHost` enforcing memory/step/time/rate/output caps and restart backoff (`plugins.plugin_host`).
+- **Slice 121 (`b2150a8`) — Capability broker and audited IPC**: Versioned length-prefixed IPC frame codec and `CapabilityBroker` with deny-all mode, replay protection, immediate in-flight revocation, HTTPS/SSRF allowlist, and redacted audit log (`plugins.plugin_broker`).
+- **Slice 122 (`70a8413`) — Plugin management UI**: `PluginManagerModel` (disabled by default, plain-language consent, faulted guard, attribution, data deletion) and `PluginsSettingsPage.qml` (`ui.plugin_ui`).
+- **Slice 123 — Plugin SDK docs and sample**: `docs/contributor/PLUGIN_SDK.md` and `examples/plugins/now-playing-sample/{manifest.json,README.md}`.
 
 ## 4. Current Work
 

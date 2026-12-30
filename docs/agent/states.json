@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 122,
-    "pending": 57,
+    "done": 123,
+    "pending": 56,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1665,7 +1665,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "70a8413",
       "notes": "Added PluginManagerModel (disabled by default, plain-language consent, faulted state guard, immediate revocation, data deletion, UI attribution) and PluginsSettingsPage.qml (Theme tokens + qmllint clean; ui.plugin_ui passed)."
     },
     {
@@ -1676,10 +1676,10 @@
       "depends_on": [
         "122"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added docs/contributor/PLUGIN_SDK.md and examples/plugins/now-playing-sample/{manifest.json,README.md}; Phase 9 complete."
     },
     {
       "id": "124",

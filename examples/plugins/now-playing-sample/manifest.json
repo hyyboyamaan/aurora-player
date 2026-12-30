@@ -1,0 +1,14 @@
+{
+  "id": "org.aurora.now_playing_sample",
+  "name": "Now Playing Sample",
+  "version": "1.0.0",
+  "author": "Aurora Contributors",
+  "apiVersion": 1,
+  "minAppVersion": "0.1.0",
+  "requestedCapabilities": [
+    "playback.read_state",
+    "ui.now_playing_badge"
+  ],
+  "entryPoint": "bin/now_playing_sample.wasm",
+  "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

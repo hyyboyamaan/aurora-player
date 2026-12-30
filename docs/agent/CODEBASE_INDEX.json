@@ -1,5 +1,5 @@
 {
-  "file_count": 569,
+  "file_count": 572,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -516,12 +516,12 @@
       "symbols": []
     },
     "docs/agent/HANDOFF.md": {
-      "blob": "7655e38248b3ef63",
+      "blob": "2832cb90efd0733b",
       "includes": [],
       "kind": "docs",
-      "mtime_ns": 1798610903173518300,
+      "mtime_ns": 1798612113389792300,
       "purpose": "HANDOFF.md \u2014 Current Operational State & Continuity",
-      "size": 3561,
+      "size": 3228,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -560,12 +560,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "d0eacebc7f9f9fce",
+      "blob": "8ccd6f2fa48213a2",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798611971620830900,
+      "mtime_ns": 1798612113320763800,
       "purpose": "Config file states.json",
-      "size": 71404,
+      "size": 71519,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -856,6 +856,16 @@
       "mtime_ns": 1798178096958515400,
       "purpose": "macOS Notarization Plan (Deferred Execution to Slice 152)",
       "size": 485,
+      "subsystem": "docs.contributor",
+      "symbols": []
+    },
+    "docs/contributor/PLUGIN_SDK.md": {
+      "blob": "5cd6febcd8e64852",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798612113192760100,
+      "purpose": "Aurora Player Plugin SDK (Slice 123)",
+      "size": 4077,
       "subsystem": "docs.contributor",
       "symbols": []
     },
@@ -1397,6 +1407,26 @@
       "purpose": "Keyboard Shortcuts",
       "size": 1897,
       "subsystem": "docs.user",
+      "symbols": []
+    },
+    "examples/plugins/now-playing-sample/README.md": {
+      "blob": "73deb7abf4a7e37b",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798612113277223900,
+      "purpose": "Now Playing Sample Plugin",
+      "size": 965,
+      "subsystem": "root",
+      "symbols": []
+    },
+    "examples/plugins/now-playing-sample/manifest.json": {
+      "blob": "099f65e460add240",
+      "includes": [],
+      "kind": "config",
+      "mtime_ns": 1798612113236132100,
+      "purpose": "Config file manifest.json",
+      "size": 402,
+      "subsystem": "root",
       "symbols": []
     },
     "packaging/README.md": {

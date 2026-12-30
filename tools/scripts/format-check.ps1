@@ -12,8 +12,10 @@ try {
         Where-Object { $_.Extension -in @(".cpp", ".hpp", ".h", ".cc") } |
         Select-Object -ExpandProperty FullName
 
-    if ($cppFiles.Count -gt 0) {
-        & clang-format --dry-run --Werror @cppFiles
+    for ($i = 0; $i -lt $cppFiles.Count; $i += 50) {
+        $end = [Math]::Min($i + 49, $cppFiles.Count - 1)
+        $batch = $cppFiles[$i..$end]
+        & clang-format --dry-run --Werror @batch
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     }
 

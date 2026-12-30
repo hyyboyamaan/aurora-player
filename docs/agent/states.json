@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 156,
-    "pending": 22,
+    "done": 157,
+    "pending": 21,
     "in_progress": 0,
     "blocked": 1
   },
@@ -2148,7 +2148,7 @@
       ],
       "status": "blocked",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "c98cbf4",
       "notes": "Prepared docs/release/MVP_RELEASE_CHECKLIST.md and tools/release/verify-published.sh; actual tag/sign/publish BLOCKED on maintainer signing certificates (Authenticode/Apple/Play), trademark sign-off, and shipped MSYS2/FFmpeg LGPL/GPL binary audit."
     },
     {
@@ -2159,10 +2159,10 @@
       "depends_on": [
         "157"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added CompatReportBuilder (user-action-only redacted diagnostic bundle + previewDiff), docs/user/COMPATIBILITY_DB.md, and app.compat_report tests."
     },
     {
       "id": "159",

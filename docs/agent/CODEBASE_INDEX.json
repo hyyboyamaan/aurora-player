@@ -1,5 +1,5 @@
 {
-  "file_count": 654,
+  "file_count": 658,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -192,12 +192,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "a1d0aa651d84d8ec",
+      "blob": "afc5c711541fe67c",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798634893560421400,
+      "mtime_ns": 1798635330454297400,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_plugins)",
-      "size": 22617,
+      "size": 22775,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -631,12 +631,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "c843ae5b22d2325c",
+      "blob": "77ba7779e303554f",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798635005043343300,
+      "mtime_ns": 1798635330589534400,
       "purpose": "Config file states.json",
-      "size": 76583,
+      "size": 76723,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1660,6 +1660,16 @@
       "subsystem": "docs.user",
       "symbols": []
     },
+    "docs/user/COMPATIBILITY_DB.md": {
+      "blob": "95f040da0f8dc018",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798635323177703200,
+      "purpose": "Compatibility Feedback & Anonymized Database Format (Slice 158)",
+      "size": 877,
+      "subsystem": "docs.user",
+      "symbols": []
+    },
     "docs/user/DATA_FORMAT.md": {
       "blob": "8b87f55c8d9cc64c",
       "includes": [],
@@ -1875,6 +1885,19 @@
       "subsystem": "app",
       "symbols": []
     },
+    "src/app/CompatReportBuilder.cpp": {
+      "blob": "0ed827e6499b58b0",
+      "includes": [
+        "aurora/app/CompatReportBuilder.hpp",
+        "aurora/domain/errors/Redaction.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798635341611671300,
+      "purpose": "C++ source in src/app",
+      "size": 2533,
+      "subsystem": "app",
+      "symbols": []
+    },
     "src/app/LocalizationManager.cpp": {
       "blob": "2d7f57f19d4ea352",
       "includes": [
@@ -2006,6 +2029,21 @@
         "CliOptions",
         "CliParseResult",
         "CliParser"
+      ]
+    },
+    "src/app/include/aurora/app/CompatReportBuilder.hpp": {
+      "blob": "ac0a2cf2aa0064b2",
+      "includes": [],
+      "kind": "header",
+      "mtime_ns": 1798635341605910300,
+      "purpose": "Defines CompatRedactionOptions, CompatReportInput, CompatReportBundle, CompatReportBuilder",
+      "size": 973,
+      "subsystem": "app",
+      "symbols": [
+        "CompatRedactionOptions",
+        "CompatReportInput",
+        "CompatReportBundle",
+        "CompatReportBuilder"
       ]
     },
     "src/app/include/aurora/app/IFileOpener.hpp": {
@@ -6157,6 +6195,20 @@
         "Slice 079: scheme validation and length limits"
       ]
     },
+    "tests/app/test_compat_report.cpp": {
+      "blob": "164149a45f2dc068",
+      "includes": [
+        "aurora/app/CompatReportBuilder.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798635341622558800,
+      "purpose": "Defines Slice 158: Privacy-respecting compatibility report redaction and preview",
+      "size": 1401,
+      "subsystem": "tests.app",
+      "symbols": [
+        "Slice 158: Privacy-respecting compatibility report redaction and preview"
+      ]
+    },
     "tests/app/test_composition.cpp": {
       "blob": "063a818678ea4e46",
       "includes": [
@@ -8722,12 +8774,12 @@
       ]
     },
     "tools/scripts/format-check.ps1": {
-      "blob": "7c787ffcd91de6ad",
+      "blob": "3dc2fe8d504402f0",
       "includes": [],
       "kind": "script",
-      "mtime_ns": 1796450456580647400,
+      "mtime_ns": 1798635376609492900,
       "purpose": "Script file format-check.ps1",
-      "size": 1383,
+      "size": 1494,
       "subsystem": "tools.scripts",
       "symbols": []
     },

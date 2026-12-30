@@ -1,5 +1,5 @@
 {
-  "file_count": 670,
+  "file_count": 674,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -202,12 +202,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "e3acec282037d681",
+      "blob": "1496e0e7fc24a61b",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798635737928050800,
+      "mtime_ns": 1798635869331087700,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_plugins)",
-      "size": 22924,
+      "size": 23070,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -641,12 +641,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "dcd0fee952ab88fa",
+      "blob": "a8ed5864689e702d",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798635746033040500,
+      "mtime_ns": 1798635869470402100,
       "purpose": "Config file states.json",
-      "size": 77360,
+      "size": 77357,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1780,6 +1780,16 @@
       "subsystem": "docs.user",
       "symbols": []
     },
+    "docs/user/THEMES.md": {
+      "blob": "1683db14b6a1be47",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798635860929136000,
+      "purpose": "User Themes, Accent Colors & Density (Slice 176)",
+      "size": 639,
+      "subsystem": "docs.user",
+      "symbols": []
+    },
     "examples/plugins/now-playing-sample/README.md": {
       "blob": "73deb7abf4a7e37b",
       "includes": [],
@@ -2005,6 +2015,19 @@
       "mtime_ns": 1798634895347509100,
       "purpose": "C++ source in src/app",
       "size": 7004,
+      "subsystem": "app",
+      "symbols": []
+    },
+    "src/app/UserThemeLoader.cpp": {
+      "blob": "bdc954c78404492c",
+      "includes": [
+        "aurora/app/UserThemeLoader.hpp",
+        "aurora/domain/errors/Error.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798635871497557100,
+      "purpose": "C++ source in src/app",
+      "size": 7553,
       "subsystem": "app",
       "symbols": []
     },
@@ -2297,6 +2320,22 @@
         "UpdateMetadata",
         "UpdateCheckPolicy",
         "UpdateMetadataVerifier"
+      ]
+    },
+    "src/app/include/aurora/app/UserThemeLoader.hpp": {
+      "blob": "720c9ccd4a631f4d",
+      "includes": [
+        "aurora/domain/errors/Result.hpp"
+      ],
+      "kind": "header",
+      "mtime_ns": 1798635871481339600,
+      "purpose": "Defines ThemeDensity, UserThemeSpec, UserThemeStore",
+      "size": 1415,
+      "subsystem": "app",
+      "symbols": [
+        "ThemeDensity",
+        "UserThemeSpec",
+        "UserThemeStore"
       ]
     },
     "src/app/include/aurora/app/WindowModeModel.hpp": {
@@ -8383,6 +8422,20 @@
       "subsystem": "tests.ui",
       "symbols": [
         "Slice 117: TvLayoutProfile overscan margins and D-pad focus navigation"
+      ]
+    },
+    "tests/ui/test_user_themes.cpp": {
+      "blob": "971a19d8d5108a01",
+      "includes": [
+        "aurora/app/UserThemeLoader.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798635871507663400,
+      "purpose": "Defines Slice 176: Data-only user themes, contrast gate, and density",
+      "size": 1637,
+      "subsystem": "tests.ui",
+      "symbols": [
+        "Slice 176: Data-only user themes, contrast gate, and density"
       ]
     },
     "tests/ui/test_viewmodel.cpp": {

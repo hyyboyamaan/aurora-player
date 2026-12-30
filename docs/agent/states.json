@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 162,
-    "pending": 16,
+    "done": 163,
+    "pending": 15,
     "in_progress": 0,
     "blocked": 1
   },
@@ -2244,7 +2244,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "ceba305",
       "notes": "Added WindowModeModel (normal/borderless/mini-player/always-on-top, per-mode geometry, render counter leak check), MiniPlayerBar.qml, docs/architecture/WINDOWING.md, and ui.window_modes tests."
     },
     {
@@ -2415,10 +2415,10 @@
         "046",
         "057"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending (Insert after: 057). Partial token override foundation landed in ead19af; JSON user themes, contrast gate, Preferences UI, and docs/user/THEMES.md remain."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added UserThemeLoader (data-only JSON parser, WCAG AA contrast gate, High-Contrast lock, density multipliers), docs/user/THEMES.md, and ui.user_themes tests."
     },
     {
       "id": "177",

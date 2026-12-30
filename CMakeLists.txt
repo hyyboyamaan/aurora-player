@@ -180,6 +180,7 @@ add_library(aurora_app_core STATIC
     src/app/UpdateMetadataVerifier.cpp
     src/app/CompatReportBuilder.cpp
     src/app/WindowModeModel.cpp
+    src/app/UserThemeLoader.cpp
     src/app/composition/AppComposition.cpp
     src/app/concurrency/ManualDispatcher.cpp
     src/app/playback/ActionRegistry.cpp
@@ -375,6 +376,7 @@ if(AURORA_BUILD_TESTS)
         tests/ui/test_plugin_ui.cpp
         tests/ui/test_onboarding.cpp
         tests/ui/test_window_modes.cpp
+        tests/ui/test_user_themes.cpp
     )
     target_include_directories(aurora_core_tests
         PRIVATE
@@ -488,6 +490,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME ui.plugin_ui COMMAND aurora_core_tests "[plugin_ui]")
     add_test(NAME ui.onboarding COMMAND aurora_core_tests "[onboarding]")
     add_test(NAME ui.window_modes COMMAND aurora_core_tests "[window_modes]")
+    add_test(NAME ui.user_themes COMMAND aurora_core_tests "[user_themes]")
 
     find_package(Python3 COMPONENTS Interpreter QUIET)
     if(Python3_Interpreter_FOUND)

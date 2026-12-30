@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 130,
-    "pending": 49,
+    "done": 131,
+    "pending": 48,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1772,7 +1772,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "c68208d",
       "notes": "Enhanced redactSensitiveText + redactUrlToSchemeHost, added RotatingJsonFileLogger, DiagnosticExportBuilder, and routeMpvLogLine (domain.logging_redaction and domain.errors passed)."
     },
     {
@@ -1783,10 +1783,10 @@
       "depends_on": [
         "129"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added central InputValidators (path traversal/reserved names/symlinks, URL scheme/userinfo/SSRF/IDN, archive zip-slip/zip-bomb), docs/security/INPUT_AUDIT.md, and tools/scripts/banned-patterns.sh (domain.input_validation passed)."
     },
     {
       "id": "132",

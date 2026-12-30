@@ -15,7 +15,8 @@ namespace {
 std::string escapeJson(std::string_view s) {
     std::string out;
     out.reserve(s.size() + 8);
-    for (unsigned char ch : s) {
+    for (char rawCh : s) {
+        const auto ch = static_cast<unsigned char>(rawCh);
         switch (ch) {
         case '"':
             out += "\\\"";

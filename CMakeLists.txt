@@ -118,6 +118,7 @@ add_library(aurora_core STATIC
     src/domain/BuildInfo.cpp
     src/domain/errors/Error.cpp
     src/domain/errors/Redaction.cpp
+    src/domain/security/InputValidators.cpp
     src/domain/logging/LogSinks.cpp
     src/domain/media/MediaItem.cpp
     src/domain/media/MediaLocator.cpp
@@ -270,6 +271,7 @@ if(AURORA_BUILD_TESTS)
         tests/domain/test_errors.cpp
         tests/domain/test_logger.cpp
         tests/domain/test_logging_redaction.cpp
+        tests/domain/test_input_validation.cpp
         tests/domain/test_media_item.cpp
         tests/domain/test_playback_models.cpp
         tests/domain/test_playlist.cpp
@@ -381,6 +383,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME domain.errors COMMAND aurora_core_tests "[errors]")
     add_test(NAME domain.logger COMMAND aurora_core_tests "[logger]")
     add_test(NAME domain.logging_redaction COMMAND aurora_core_tests "[logging_redaction]")
+    add_test(NAME domain.input_validation COMMAND aurora_core_tests "[input_validation]")
     add_test(NAME domain.media_item COMMAND aurora_core_tests "[media_item]")
     add_test(NAME domain.playback_models COMMAND aurora_core_tests "[playback_models]")
     add_test(NAME domain.playlist COMMAND aurora_core_tests "[playlist]")

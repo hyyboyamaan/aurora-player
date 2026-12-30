@@ -1,5 +1,5 @@
 {
-  "file_count": 574,
+  "file_count": 579,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -122,12 +122,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "7d3a93f665e74429",
+      "blob": "2ef6dc0e8f1fbd12",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798612449746853700,
+      "mtime_ns": 1798612563968081400,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_plugins)",
-      "size": 20790,
+      "size": 20971,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -144,6 +144,7 @@
         "domain.errors",
         "domain.logger",
         "domain.logging_redaction",
+        "domain.input_validation",
         "domain.media_item",
         "domain.playback_models",
         "domain.playlist",
@@ -153,8 +154,7 @@
         "playback.interface",
         "playback.chapters",
         "playback.abloop",
-        "playback.equalizer",
-        "playback.video_adjust"
+        "playback.equalizer"
       ]
     },
     "CMakePresets.json": {
@@ -560,12 +560,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "f08731cd1ea92a28",
+      "blob": "f386790595377417",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798612449793026100,
+      "mtime_ns": 1798612564079970700,
       "purpose": "Config file states.json",
-      "size": 72090,
+      "size": 72313,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1336,6 +1336,16 @@
       "mtime_ns": 1798610287656831500,
       "purpose": "Credential Storage Threat Model (`Slice 109`)",
       "size": 1403,
+      "subsystem": "docs.security",
+      "symbols": []
+    },
+    "docs/security/INPUT_AUDIT.md": {
+      "blob": "1838bed997c3fda5",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798612552393105600,
+      "purpose": "Untrusted-Input Security Audit (Slice 131)",
+      "size": 1120,
       "subsystem": "docs.security",
       "symbols": []
     },
@@ -3375,6 +3385,23 @@
         "PlaybackQueue"
       ]
     },
+    "src/domain/include/aurora/domain/security/InputValidators.hpp": {
+      "blob": "e114583c696c68b4",
+      "includes": [
+        "aurora/domain/errors/Result.hpp"
+      ],
+      "kind": "header",
+      "mtime_ns": 1798612574404591400,
+      "purpose": "Defines PathValidationOptions, UrlValidationOptions, UrlDisplaySafety, ArchiveEntryLimits",
+      "size": 1864,
+      "subsystem": "domain",
+      "symbols": [
+        "PathValidationOptions",
+        "UrlValidationOptions",
+        "UrlDisplaySafety",
+        "ArchiveEntryLimits"
+      ]
+    },
     "src/domain/include/aurora/domain/settings/Settings.hpp": {
       "blob": "d27e04f7ed4067f3",
       "includes": [],
@@ -3395,15 +3422,15 @@
       ]
     },
     "src/domain/logging/LogSinks.cpp": {
-      "blob": "5812a1a21447f0f3",
+      "blob": "5f224c176554e9f6",
       "includes": [
         "aurora/domain/logging/LogSinks.hpp",
         "aurora/domain/errors/Redaction.hpp"
       ],
       "kind": "source",
-      "mtime_ns": 1798612456311104300,
+      "mtime_ns": 1798612552635223800,
       "purpose": "C++ source in src/domain/logging",
-      "size": 8571,
+      "size": 8624,
       "subsystem": "domain.logging",
       "symbols": []
     },
@@ -3686,6 +3713,19 @@
       "purpose": "C++ source in src/domain/queue",
       "size": 11967,
       "subsystem": "domain.queue",
+      "symbols": []
+    },
+    "src/domain/security/InputValidators.cpp": {
+      "blob": "9142eb972411f246",
+      "includes": [
+        "aurora/domain/security/InputValidators.hpp",
+        "aurora/domain/errors/Error.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798612574437415400,
+      "purpose": "C++ source in src/domain/security",
+      "size": 12185,
+      "subsystem": "domain.security",
       "symbols": []
     },
     "src/domain/settings/Settings.cpp": {
@@ -6189,6 +6229,20 @@
         "redactSensitiveText handles home, forward-slash drive, and non-path tokens"
       ]
     },
+    "tests/domain/test_input_validation.cpp": {
+      "blob": "ec1db6814773e349",
+      "includes": [
+        "aurora/domain/security/InputValidators.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798612574463383700,
+      "purpose": "Defines Slice 131: Centralized input validators reject exploit patterns",
+      "size": 2576,
+      "subsystem": "tests.domain",
+      "symbols": [
+        "Slice 131: Centralized input validators reject exploit patterns"
+      ]
+    },
     "tests/domain/test_logger.cpp": {
       "blob": "04e71d2294c5d935",
       "includes": [
@@ -7729,6 +7783,16 @@
       "mtime_ns": 1798131769780379800,
       "purpose": "Script file android-stress.sh",
       "size": 892,
+      "subsystem": "tools.scripts",
+      "symbols": []
+    },
+    "tools/scripts/banned-patterns.sh": {
+      "blob": "c8602fa3dbecd6dc",
+      "includes": [],
+      "kind": "script",
+      "mtime_ns": 1798612552306669000,
+      "purpose": "Script file banned-patterns.sh",
+      "size": 558,
       "subsystem": "tools.scripts",
       "symbols": []
     },

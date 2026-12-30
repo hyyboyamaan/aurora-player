@@ -297,6 +297,7 @@ if(AURORA_BUILD_TESTS)
         src/platform/MacosBookmarks.cpp
         src/platform/PowerInhibitor.cpp
         src/platform/WindowsShellIntegration.cpp
+        src/platform/CredentialStore.cpp
         tests/platform/test_android_intents.cpp
         tests/platform/test_android_platform.cpp
         tests/platform/test_linux_portals.cpp
@@ -304,6 +305,7 @@ if(AURORA_BUILD_TESTS)
         tests/platform/test_media_session_desktop.cpp
         tests/platform/test_power_inhibit.cpp
         tests/platform/test_win_paths.cpp
+        tests/platform/test_credentials.cpp
         tests/app/test_cli.cpp
         tests/app/test_single_instance.cpp
         tests/app/test_audio_devices.cpp
@@ -391,6 +393,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME platform.android_surface COMMAND aurora_core_tests "[android_surface]")
     add_test(NAME platform.android_pip COMMAND aurora_core_tests "[android_pip]")
     add_test(NAME platform.win_paths COMMAND aurora_core_tests "[win_paths]")
+    add_test(NAME platform.credentials COMMAND aurora_core_tests "[credentials]")
     add_test(NAME platform.macos_bookmarks COMMAND aurora_core_tests "[macos_bookmarks]")
     add_test(NAME platform.linux_portals COMMAND aurora_core_tests "[linux_portals]")
     add_test(NAME platform.desktop_media_session COMMAND aurora_core_tests "[desktop_media_session]")

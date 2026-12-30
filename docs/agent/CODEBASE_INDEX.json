@@ -1,5 +1,5 @@
 {
-  "file_count": 520,
+  "file_count": 524,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -122,12 +122,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "30eaba449c323a8a",
+      "blob": "1acba56ba60e5aaa",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798609726046780800,
+      "mtime_ns": 1798610307447922700,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_core)",
-      "size": 18581,
+      "size": 18748,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -560,12 +560,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "8d7fd802a8be97cd",
+      "blob": "78ef13294a0b1b28",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798609750823649100,
+      "mtime_ns": 1798610324011850900,
       "purpose": "Config file states.json",
-      "size": 68504,
+      "size": 68735,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1237,6 +1237,16 @@
       "purpose": "Windows Packaging & Clean-VM Install Checklist (Slice 073)",
       "size": 706,
       "subsystem": "docs.qa",
+      "symbols": []
+    },
+    "docs/security/CREDENTIALS.md": {
+      "blob": "5160b1129f738d38",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798610287656831500,
+      "purpose": "Credential Storage Threat Model (`Slice 109`)",
+      "size": 1403,
+      "subsystem": "docs.security",
       "symbols": []
     },
     "docs/user/CLI.md": {
@@ -3483,6 +3493,19 @@
       "subsystem": "platform",
       "symbols": []
     },
+    "src/platform/CredentialStore.cpp": {
+      "blob": "2f260cdc498d494e",
+      "includes": [
+        "aurora/platform/CredentialStore.hpp",
+        "aurora/domain/errors/Error.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798610348648457300,
+      "purpose": "C++ source in src/platform",
+      "size": 6296,
+      "subsystem": "platform",
+      "symbols": []
+    },
     "src/platform/DesktopMediaSession.cpp": {
       "blob": "57c5fc205a15df5e",
       "includes": [
@@ -3674,6 +3697,23 @@
         "AndroidSurfaceMetrics",
         "AndroidSurfaceDecision",
         "AndroidSurfaceController"
+      ]
+    },
+    "src/platform/include/aurora/platform/CredentialStore.hpp": {
+      "blob": "c5e208df96de1889",
+      "includes": [
+        "aurora/domain/errors/Result.hpp"
+      ],
+      "kind": "header",
+      "mtime_ns": 1798610287752846600,
+      "purpose": "Defines SensitiveString, ICredentialStore, SessionOnlyCredentialStore, PlatformCredentialStore",
+      "size": 3207,
+      "subsystem": "platform",
+      "symbols": [
+        "SensitiveString",
+        "ICredentialStore",
+        "SessionOnlyCredentialStore",
+        "PlatformCredentialStore"
       ]
     },
     "src/platform/include/aurora/platform/DesktopMediaSession.hpp": {
@@ -5833,6 +5873,21 @@
         "Slice 067: MediaSessionPolicy gates foreground service and lock-screen privacy",
         "Slice 069: AndroidSurfaceController tracks attach/detach cycles and frame rate hint",
         "Slice 070: AndroidPipController enters PiP, clamps aspect, and handles dismiss vs expand"
+      ]
+    },
+    "tests/platform/test_credentials.cpp": {
+      "blob": "05ea66882adb06ef",
+      "includes": [
+        "aurora/platform/CredentialStore.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798610307346864100,
+      "purpose": "Defines Slice 109: SensitiveString redaction and SessionOnlyCredentialStore roundtrip, Slice 109: Windows Credential Manager roundtrip",
+      "size": 1745,
+      "subsystem": "tests.platform",
+      "symbols": [
+        "Slice 109: SensitiveString redaction and SessionOnlyCredentialStore roundtrip",
+        "Slice 109: Windows Credential Manager roundtrip"
       ]
     },
     "tests/platform/test_linux_portals.cpp": {

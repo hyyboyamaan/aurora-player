@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 169,
-    "pending": 9,
+    "done": 170,
+    "pending": 8,
     "in_progress": 0,
     "blocked": 1
   },
@@ -2329,10 +2329,10 @@
         "094",
         "169"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending (Addendum; insert after Slice 094)."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added ShowsAndAutoplay (bounded SxxExx/1x02 parser, natural numeric ordering, NextEpisodeAutoplay state machine), AutoplayOverlay.qml, and catalog.shows tests."
     },
     {
       "id": "171",
@@ -2345,7 +2345,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "83d7714",
       "notes": "Added ADR-0026, CollectionsAndTagsRepo (favorites, normalized case-insensitive unique tags, bulk tagging, manual collections, clear-all), and catalog.tags tests."
     },
     {

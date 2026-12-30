@@ -1,5 +1,5 @@
 {
-  "file_count": 697,
+  "file_count": 701,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -202,12 +202,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "b3d9af913071b586",
+      "blob": "a218bd0624afd811",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798636318772424200,
+      "mtime_ns": 1798636380055331100,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_plugins)",
-      "size": 24035,
+      "size": 24178,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -403,12 +403,12 @@
       ]
     },
     "apps/desktop/CMakeLists.txt": {
-      "blob": "00740fed51f3c5dd",
+      "blob": "c889e1485852c9f1",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798636060954768500,
+      "mtime_ns": 1798636380183884300,
       "purpose": "CMake build definitions (aurora_desktop, ui.shell_smoke, aurora_viewmodel_tests, ui.viewmodel)",
-      "size": 15612,
+      "size": 15810,
       "subsystem": "apps.desktop",
       "symbols": [
         "aurora_desktop",
@@ -641,12 +641,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "4c9f35ddde6d3a9d",
+      "blob": "a895d3810925af53",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798636318894332600,
+      "mtime_ns": 1798636380337359800,
       "purpose": "Config file states.json",
-      "size": 78158,
+      "size": 78276,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -3187,6 +3187,18 @@
       "subsystem": "src.catalog",
       "symbols": []
     },
+    "src/catalog/ShowsAndAutoplay.cpp": {
+      "blob": "b21dfd4949b9e1c0",
+      "includes": [
+        "aurora/catalog/ShowsAndAutoplay.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798636382002612600,
+      "purpose": "C++ source in src/catalog",
+      "size": 4529,
+      "subsystem": "src.catalog",
+      "symbols": []
+    },
     "src/catalog/SqliteCatalogRepositories.cpp": {
       "blob": "5aaa84961547f43e",
       "includes": [
@@ -3501,6 +3513,24 @@
         "PreviewThumbFrame",
         "IPreviewFrameDecoder",
         "PreviewThumbnailProvider"
+      ]
+    },
+    "src/catalog/include/aurora/catalog/ShowsAndAutoplay.hpp": {
+      "blob": "7337e1622b3f90bd",
+      "includes": [
+        "aurora/catalog/PerFilePreferences.hpp"
+      ],
+      "kind": "header",
+      "mtime_ns": 1798636381988330200,
+      "purpose": "Defines ParsedEpisode, EpisodeEntry, AutoplayMode, AutoplayState...",
+      "size": 1637,
+      "subsystem": "src.catalog",
+      "symbols": [
+        "ParsedEpisode",
+        "EpisodeEntry",
+        "AutoplayMode",
+        "AutoplayState",
+        "NextEpisodeAutoplay"
       ]
     },
     "src/catalog/include/aurora/catalog/SqlitePlaylistStore.hpp": {
@@ -5835,6 +5865,22 @@
         "WindowGeometryManager"
       ]
     },
+    "src/ui/qml/AutoplayOverlay.qml": {
+      "blob": "45f3219c9ecf794d",
+      "includes": [],
+      "kind": "qml",
+      "mtime_ns": 1798636369657658200,
+      "purpose": "QML component AutoplayOverlay (nextTitle, overlayVisible, secondsRemaining, cancelRequested)",
+      "size": 1447,
+      "subsystem": "ui.qml",
+      "symbols": [
+        "nextTitle",
+        "overlayVisible",
+        "secondsRemaining",
+        "cancelRequested",
+        "playNextRequested"
+      ]
+    },
     "src/ui/qml/ComponentGalleryScreen.qml": {
       "blob": "799f2bdd6ada4554",
       "includes": [],
@@ -7153,6 +7199,20 @@
         "SyntheticLargeTreeWalker",
         "Slice 088: real filesystem walk honors .nomedia, hidden dirs, and depth limit",
         "Slice 088: 100k-entry scan cap, cooperative cancellation latency, and DB consistency"
+      ]
+    },
+    "tests/catalog/test_shows.cpp": {
+      "blob": "2f32dd8aa022a931",
+      "includes": [
+        "aurora/catalog/ShowsAndAutoplay.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798636382016296400,
+      "purpose": "Defines Slice 170: Show episode parsing, natural ordering, and autoplay state machine",
+      "size": 2283,
+      "subsystem": "tests.catalog",
+      "symbols": [
+        "Slice 170: Show episode parsing, natural ordering, and autoplay state machine"
       ]
     },
     "tests/catalog/test_tags.cpp": {

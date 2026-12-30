@@ -1,5 +1,5 @@
 {
-  "file_count": 664,
+  "file_count": 665,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -597,12 +597,12 @@
       "symbols": []
     },
     "docs/agent/HANDOFF.md": {
-      "blob": "1901552053c503d6",
+      "blob": "a60094cb9dd61172",
       "includes": [],
       "kind": "docs",
-      "mtime_ns": 1798635005162093900,
+      "mtime_ns": 1798635455443911600,
       "purpose": "HANDOFF.md \u2014 Current Operational State & Continuity",
-      "size": 3463,
+      "size": 3457,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -641,12 +641,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "612974e03cb29d9a",
+      "blob": "1b6b4638b7e75213",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798635431025605300,
+      "mtime_ns": 1798635455289515700,
       "purpose": "Config file states.json",
-      "size": 77063,
+      "size": 77209,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1618,6 +1618,16 @@
       "purpose": "Release Signing & Notarization Strategy (Slice 152)",
       "size": 1752,
       "subsystem": "docs.release",
+      "symbols": []
+    },
+    "docs/roadmap/ROADMAP_REVIEW.md": {
+      "blob": "6b7fe50e802bec80",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798635455173242100,
+      "purpose": "Strategic Evidence-Based Roadmap Review (Slice 162)",
+      "size": 2342,
+      "subsystem": "docs.roadmap",
       "symbols": []
     },
     "docs/security/CREDENTIALS.md": {

@@ -4,18 +4,18 @@
 
 - **Last Updated**: `2026-12-30`
 - **Current Branch**: `main`
-- **Latest Verified Commit**: `5a58677` *(Slice 156; Slice 157 prep follows)*
-- **Current Milestone**: **Phase 12 Complete (`143`–`149`) & Phase 13 (`150`–`156` done, `157` blocked on release signing certs/legal sign-off)**; ready for **Phase 14 (`158+`)**
-- **Current Phase**: `P13` (Phase 13 — Release engineering) -> `P14` next
-- **Current Slice**: `null` (Slice `157` marked `blocked` on maintainer signing credentials/legal audit)
+- **Latest Verified Commit**: `0a1b2bc` *(Slice 161; Slice 162 follows)*
+- **Current Milestone**: **Phase 14 Complete (`158`–`162`)**; ready for **Addendum Slices (`163`–`179`)** (and Slice `157` once signing certs/legal audit are provided)
+- **Current Phase**: `P14` Complete -> Addendum (`163`–`179`) next
+- **Current Slice**: `null` (Slice `157` `blocked` on maintainer signing credentials/legal audit)
 
 ## 2. Overall Progress
 
 Source of truth: `docs/agent/states.json`
 
 - **Total Slices**: `179` (`162` core + `17` addendum)
-- **Completed (`done`)**: `156` (`87.2%`) — Slices `001`–`156` (with `124`–`128` skipped via ADR-0023)
-- **Pending (`pending`)**: `22` — Slices `158`–`179`
+- **Completed (`done`)**: `161` (`89.9%`) — Slices `001`–`162` (with `124`–`128` skipped via ADR-0023, `157` blocked)
+- **Pending (`pending`)**: `17` — Addendum Slices `163`–`179`
 - **In Progress (`in_progress`)**: `0`
 - **Blocked (`blocked`)**: `1` — Slice `157` (external signing certs & legal sign-off)
 

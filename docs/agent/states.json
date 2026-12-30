@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 136,
-    "pending": 43,
+    "done": 137,
+    "pending": 42,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1854,7 +1854,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "ebbb34c",
       "notes": "Added tools/benchmarks/{run.py,run.sh,compare.py} with warm-up, median/p95/p99/stddev, outlier counts, metadata capture, and noise-threshold comparison."
     },
     {
@@ -1866,10 +1866,10 @@
         "136",
         "090"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Recorded UI baseline (820.31 ms ui_shell_and_layout) and verified QML virtualization/a11y/layout in docs/perf/UI_PROFILE.md without speculative micro-optimizations."
     },
     {
       "id": "138",

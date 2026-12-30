@@ -1,5 +1,5 @@
 {
-  "file_count": 593,
+  "file_count": 594,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -570,12 +570,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "959a3c0904868f1b",
+      "blob": "4476fe7809dd13f6",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798612849612243700,
+      "mtime_ns": 1798613001186573800,
       "purpose": "Config file states.json",
-      "size": 73211,
+      "size": 73369,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1167,6 +1167,16 @@
       "purpose": "Architecture Decision Records (ADRs)",
       "size": 1691,
       "subsystem": "docs.decisions",
+      "symbols": []
+    },
+    "docs/perf/UI_PROFILE.md": {
+      "blob": "969f40f00f762d6b",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798613001103133500,
+      "purpose": "QML / UI Profiling & Optimization Report (Slice 137)",
+      "size": 1407,
+      "subsystem": "docs.perf",
       "symbols": []
     },
     "docs/qa/A11Y_AUDIT_1.md": {

@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 141,
-    "pending": 38,
+    "done": 142,
+    "pending": 37,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1925,7 +1925,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "4cf41d1",
       "notes": "Added seeded soak test runner (tests/reliability/test_soak_runner.cpp), tools/scripts/soak.sh, and docs/qa/SOAK.md (reliability.soak_smoke passed)."
     },
     {
@@ -1938,10 +1938,10 @@
         "030",
         "128"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added tools/scripts/supply-chain-gate.py, tools/security/cve-waivers.json, docs/contributor/SUPPLY_CHAIN.md, and policy.supply_chain_gate CTest (with injected-CVE fail-closed verification)."
     },
     {
       "id": "143",

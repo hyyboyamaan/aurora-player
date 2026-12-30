@@ -1,5 +1,5 @@
 {
-  "file_count": 606,
+  "file_count": 609,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -132,12 +132,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "f12959ee7cccdb18",
+      "blob": "e2b9ed4f94e7a10e",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798613166725653000,
+      "mtime_ns": 1798613299157042000,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_plugins)",
-      "size": 21715,
+      "size": 21894,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -526,12 +526,12 @@
       "symbols": []
     },
     "docs/agent/HANDOFF.md": {
-      "blob": "32e4965aed455fd3",
+      "blob": "f517c1210f083e43",
       "includes": [],
       "kind": "docs",
-      "mtime_ns": 1798612340876366900,
+      "mtime_ns": 1798613299486072300,
       "purpose": "HANDOFF.md \u2014 Current Operational State & Continuity",
-      "size": 3255,
+      "size": 3328,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -570,12 +570,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "aa2e0456b591ab9b",
+      "blob": "bfee0a92621208a8",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798613166825550700,
+      "mtime_ns": 1798613299374761000,
       "purpose": "Config file states.json",
-      "size": 74024,
+      "size": 74207,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -906,6 +906,16 @@
       "mtime_ns": 1798612755490767900,
       "purpose": "Static Analysis & Warnings Policy (Slice 134)",
       "size": 1370,
+      "subsystem": "docs.contributor",
+      "symbols": []
+    },
+    "docs/contributor/SUPPLY_CHAIN.md": {
+      "blob": "384ad25d05182143",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798613298614348900,
+      "purpose": "Supply-Chain Vulnerability & License Gate (Slice 142)",
+      "size": 1344,
       "subsystem": "docs.contributor",
       "symbols": []
     },
@@ -8335,6 +8345,19 @@
       "subsystem": "tools.scripts",
       "symbols": []
     },
+    "tools/scripts/supply-chain-gate.py": {
+      "blob": "3b1a34f7f16a1c45",
+      "includes": [],
+      "kind": "script",
+      "mtime_ns": 1798613298996807500,
+      "purpose": "Supply-chain license, pin, and CVE waiver gate (Slice 142).",
+      "size": 2505,
+      "subsystem": "tools.scripts",
+      "symbols": [
+        "check_waivers",
+        "main"
+      ]
+    },
     "tools/scripts/verify-action-pins.py": {
       "blob": "88ec95caf7e37241",
       "includes": [],
@@ -8370,6 +8393,16 @@
         "verify_archive_hash",
         "main"
       ]
+    },
+    "tools/security/cve-waivers.json": {
+      "blob": "1a53dacac2848b1e",
+      "includes": [],
+      "kind": "config",
+      "mtime_ns": 1798613298749321300,
+      "purpose": "Config file cve-waivers.json",
+      "size": 43,
+      "subsystem": "tools.security",
+      "symbols": []
     },
     "ui/README.md": {
       "blob": "d3193802b5622e78",

@@ -4,9 +4,9 @@
 
 - **Last Updated**: `2026-12-30`
 - **Current Branch**: `main`
-- **Latest Verified Commit**: `feb4a8e` *(Slice 123; Phase 10 skipped via ADR-0023)*
-- **Current Milestone**: **Phase 10 Skipped (`124`–`128` via ADR-0023)**; executing **Phase 11 (`129`–`142`)**
-- **Current Phase**: `P11` (Phase 11 — Security, reliability, and performance)
+- **Latest Verified Commit**: `4cf41d1` *(Slice 141; Slice 142 follows)*
+- **Current Milestone**: **Phase 10 Skipped (`124`–`128` via ADR-0023) & Phase 11 Complete (`129`–`142`)**; ready for **Phase 12 (`143+`)**
+- **Current Phase**: `P11` (Phase 11 — Security, reliability, and performance) -> `P12` next
 - **Current Slice**: `null` (no slice `in_progress`)
 
 ## 2. Overall Progress
@@ -14,8 +14,8 @@
 Source of truth: `docs/agent/states.json`
 
 - **Total Slices**: `179` (`162` core + `17` addendum)
-- **Completed (`done`)**: `123` (`68.7%`) — Slices `001`–`123`
-- **Pending (`pending`)**: `56` — Slices `124`–`179`
+- **Completed (`done`)**: `142` (`79.3%`) — Slices `001`–`142` (with `124`–`128` skipped via ADR-0023)
+- **Pending (`pending`)**: `37` — Slices `143`–`179`
 - **In Progress (`in_progress`)**: `0`
 - **Blocked (`blocked`)**: `0`
 

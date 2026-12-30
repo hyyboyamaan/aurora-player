@@ -486,6 +486,10 @@ if(AURORA_BUILD_TESTS)
             NAME policy.lint_qml_tokens
             COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/scripts/lint-qml-tokens.py"
         )
+        add_test(
+            NAME policy.supply_chain_gate
+            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/scripts/supply-chain-gate.py"
+        )
         add_custom_target(fixtures
             COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/fixtures/generate.py"
                     --out "${CMAKE_BINARY_DIR}/fixtures"

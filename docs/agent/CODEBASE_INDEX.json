@@ -1,5 +1,5 @@
 {
-  "file_count": 455,
+  "file_count": 458,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -98,7 +98,7 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "c69836932075e748",
+      "blob": "8f8832e5b413ad24",
       "includes": [],
       "kind": "build",
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_core)",
@@ -464,7 +464,7 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "afcc2b044b5d1de0",
+      "blob": "61046ed4810fe37c",
       "includes": [],
       "kind": "config",
       "purpose": "Config file states.json",
@@ -1739,6 +1739,18 @@
       "subsystem": "src.catalog",
       "symbols": []
     },
+    "src/catalog/IncrementalRescanner.cpp": {
+      "blob": "bc99f469935c8c92",
+      "includes": [
+        "aurora/catalog/IncrementalRescanner.hpp"
+      ],
+      "kind": "source",
+      "purpose": "Defines ExistingRow",
+      "subsystem": "src.catalog",
+      "symbols": [
+        "ExistingRow"
+      ]
+    },
     "src/catalog/LibraryRoots.cpp": {
       "blob": "c4b842c2ed5a6900",
       "includes": [
@@ -1825,6 +1837,26 @@
       "purpose": "C++ header in src/catalog/include/aurora/catalog",
       "subsystem": "src.catalog",
       "symbols": []
+    },
+    "src/catalog/include/aurora/catalog/IncrementalRescanner.hpp": {
+      "blob": "a5937584209422ce",
+      "includes": [
+        "aurora/catalog/CatalogRepositories.hpp",
+        "aurora/catalog/CatalogScanner.hpp",
+        "aurora/catalog/LibraryRoots.hpp",
+        "aurora/persistence/SqliteDatabase.hpp"
+      ],
+      "kind": "header",
+      "purpose": "Defines RescanEntry, RescanStats, RescanConfig, IChangeWatcher...",
+      "subsystem": "src.catalog",
+      "symbols": [
+        "RescanEntry",
+        "RescanStats",
+        "RescanConfig",
+        "IChangeWatcher",
+        "IncrementalRescanner",
+        "PendingNotification"
+      ]
     },
     "src/catalog/include/aurora/catalog/LibraryRoots.hpp": {
       "blob": "4be346ebe63c9fda",
@@ -4015,6 +4047,24 @@
         "FakeProbeBackend",
         "Slice 086: normalizes Unicode, strips control chars, caps tags and cover art",
         "Slice 086: enforces probe timeout and records typed error without re-probing"
+      ]
+    },
+    "tests/catalog/test_rescan.cpp": {
+      "blob": "9d34ccd996b13335",
+      "includes": [
+        "aurora/catalog/CatalogSchema.hpp",
+        "aurora/catalog/IncrementalRescanner.hpp",
+        "aurora/persistence/MigrationRunner.hpp",
+        "aurora/persistence/SqliteDatabase.hpp"
+      ],
+      "kind": "test",
+      "purpose": "Defines FakeValidator, FakeWatcher, Slice 089: unchanged skip, rename, cross-root move, modify, tombstone & purge, Slice 089: debounce storm, still-writing file, unavailable drive, and watcher stop",
+      "subsystem": "tests.catalog",
+      "symbols": [
+        "FakeValidator",
+        "FakeWatcher",
+        "Slice 089: unchanged skip, rename, cross-root move, modify, tombstone & purge",
+        "Slice 089: debounce storm, still-writing file, unavailable drive, and watcher stop"
       ]
     },
     "tests/catalog/test_scanner.cpp": {

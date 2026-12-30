@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 88,
-    "pending": 91,
+    "done": 89,
+    "pending": 90,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1211,10 +1211,10 @@
       "depends_on": [
         "088"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending",
+      "notes": "Implemented IncrementalRescanner with fingerprint change detection, rename & cross-root move reconciliation preserving watch_state, tombstone grace-period & purge, write-settle deferral, notification storm debouncing, unavailable-root protection, IChangeWatcher stopAll, and catalog.rescan."
     },
     {
       "id": "090",

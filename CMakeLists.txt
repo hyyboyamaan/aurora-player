@@ -74,6 +74,7 @@ aurora_set_compiler_warnings(aurora_persistence)
 add_library(aurora_catalog STATIC
     src/catalog/CatalogScanner.cpp
     src/catalog/CatalogSchema.cpp
+    src/catalog/IncrementalRescanner.cpp
     src/catalog/LibraryRoots.cpp
     src/catalog/MetadataExtractor.cpp
     src/catalog/SqliteCatalogRepositories.cpp
@@ -281,6 +282,7 @@ if(AURORA_BUILD_TESTS)
         tests/catalog/test_metadata.cpp
         tests/catalog/test_library_roots.cpp
         tests/catalog/test_scanner.cpp
+        tests/catalog/test_rescan.cpp
     )
     target_include_directories(aurora_core_tests
         PRIVATE
@@ -349,6 +351,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME catalog.metadata COMMAND aurora_core_tests "[metadata]")
     add_test(NAME catalog.library_roots COMMAND aurora_core_tests "[library_roots]")
     add_test(NAME catalog.scanner COMMAND aurora_core_tests "[scanner]")
+    add_test(NAME catalog.rescan COMMAND aurora_core_tests "[rescan]")
 
     find_package(Python3 COMPONENTS Interpreter QUIET)
     if(Python3_Interpreter_FOUND)

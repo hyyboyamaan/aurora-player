@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 170,
-    "pending": 8,
+    "done": 171,
+    "pending": 7,
     "in_progress": 0,
     "blocked": 1
   },
@@ -2299,10 +2299,10 @@
         "096",
         "167"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending (Addendum; insert after Slice 096)."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added SeekPreviewModel (edge clamping, chapter lookup, timestamp-only fallback), SeekPreviewPopup.qml (Token-only + qmllint clean), and ui.seek_preview tests."
     },
     {
       "id": "169",
@@ -2331,7 +2331,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "0adfd57",
       "notes": "Added ShowsAndAutoplay (bounded SxxExx/1x02 parser, natural numeric ordering, NextEpisodeAutoplay state machine), AutoplayOverlay.qml, and catalog.shows tests."
     },
     {

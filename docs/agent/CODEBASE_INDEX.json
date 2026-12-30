@@ -1,5 +1,5 @@
 {
-  "file_count": 701,
+  "file_count": 705,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -202,12 +202,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "a218bd0624afd811",
+      "blob": "469e1f2d313acdde",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798636380055331100,
+      "mtime_ns": 1798636509132761400,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_plugins)",
-      "size": 24178,
+      "size": 24328,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -403,12 +403,12 @@
       ]
     },
     "apps/desktop/CMakeLists.txt": {
-      "blob": "c889e1485852c9f1",
+      "blob": "6e3e4128e163475e",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798636380183884300,
+      "mtime_ns": 1798636509250465700,
       "purpose": "CMake build definitions (aurora_desktop, ui.shell_smoke, aurora_viewmodel_tests, ui.viewmodel)",
-      "size": 15810,
+      "size": 16011,
       "subsystem": "apps.desktop",
       "symbols": [
         "aurora_desktop",
@@ -641,12 +641,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "a895d3810925af53",
+      "blob": "780e036318074032",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798636380337359800,
+      "mtime_ns": 1798636509432360200,
       "purpose": "Config file states.json",
-      "size": 78276,
+      "size": 78393,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -2032,6 +2032,18 @@
       "subsystem": "app",
       "symbols": []
     },
+    "src/app/SeekPreviewModel.cpp": {
+      "blob": "c8d0fa881145b74c",
+      "includes": [
+        "aurora/app/SeekPreviewModel.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798636511066230100,
+      "purpose": "C++ source in src/app",
+      "size": 1356,
+      "subsystem": "app",
+      "symbols": []
+    },
     "src/app/SingleInstanceGuard.cpp": {
       "blob": "3b63145fc7624147",
       "includes": [
@@ -2338,6 +2350,20 @@
         "OnboardingStep",
         "HelpSection",
         "OnboardingModel"
+      ]
+    },
+    "src/app/include/aurora/app/SeekPreviewModel.hpp": {
+      "blob": "d96133745581f83a",
+      "includes": [],
+      "kind": "header",
+      "mtime_ns": 1798636511057254600,
+      "purpose": "Defines SeekPreviewChapter, SeekPreviewState, SeekPreviewModel",
+      "size": 1301,
+      "subsystem": "app",
+      "symbols": [
+        "SeekPreviewChapter",
+        "SeekPreviewState",
+        "SeekPreviewModel"
       ]
     },
     "src/app/include/aurora/app/SingleInstanceGuard.hpp": {
@@ -6022,6 +6048,21 @@
         "pluginsEnabledToggled"
       ]
     },
+    "src/ui/qml/SeekPreviewPopup.qml": {
+      "blob": "397910a18f02895b",
+      "includes": [],
+      "kind": "qml",
+      "mtime_ns": 1798636498921942200,
+      "purpose": "QML component SeekPreviewPopup (chapterTitle, hasThumbnail, previewVisible, timestampText)",
+      "size": 1665,
+      "subsystem": "ui.qml",
+      "symbols": [
+        "chapterTitle",
+        "hasThumbnail",
+        "previewVisible",
+        "timestampText"
+      ]
+    },
     "src/ui/qml/SettingsScreen.qml": {
       "blob": "76997370128f0c98",
       "includes": [],
@@ -8717,6 +8758,20 @@
       "subsystem": "tests.ui",
       "symbols": [
         "LocalStressFs"
+      ]
+    },
+    "tests/ui/test_seek_preview.cpp": {
+      "blob": "3e1e8d2fc38949c2",
+      "includes": [
+        "aurora/app/SeekPreviewModel.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798636511075248400,
+      "purpose": "Defines Slice 168: Seek preview edge clamping, chapters, and timestamp-only fallback",
+      "size": 1267,
+      "subsystem": "tests.ui",
+      "symbols": [
+        "Slice 168: Seek preview edge clamping, chapters, and timestamp-only fallback"
       ]
     },
     "tests/ui/test_shortcuts.cpp": {

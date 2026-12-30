@@ -67,6 +67,10 @@ set_source_files_properties(
     ${CMAKE_SOURCE_DIR}/src/ui/qml/AutoplayOverlay.qml
     PROPERTIES QT_RESOURCE_ALIAS AutoplayOverlay.qml
 )
+set_source_files_properties(
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/SeekPreviewPopup.qml
+    PROPERTIES QT_RESOURCE_ALIAS SeekPreviewPopup.qml
+)
 
 set(AURORA_UI_COMPONENT_QML_FILES
     ${CMAKE_SOURCE_DIR}/src/ui/qml/components/AuroraIcon.qml
@@ -157,6 +161,7 @@ qt_add_qml_module(aurora_desktop
         ${CMAKE_SOURCE_DIR}/src/ui/qml/MiniPlayerBar.qml
         ${CMAKE_SOURCE_DIR}/src/ui/qml/SleepTimerMenu.qml
         ${CMAKE_SOURCE_DIR}/src/ui/qml/AutoplayOverlay.qml
+        ${CMAKE_SOURCE_DIR}/src/ui/qml/SeekPreviewPopup.qml
         ${AURORA_UI_COMPONENT_QML_FILES}
         ${AURORA_UI_EXTRA_QML_FILES}
     RESOURCES

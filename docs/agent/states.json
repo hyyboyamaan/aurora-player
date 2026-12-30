@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 128,
-    "pending": 51,
+    "done": 129,
+    "pending": 50,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1691,7 +1691,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "1f8127a",
       "notes": "Skipped per Phase 10 entry gate (ADR-0023): no profiling/safety justification and Rust toolchain absent."
     },
     {
@@ -1704,7 +1704,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "1f8127a",
       "notes": "Skipped per Phase 10 entry gate (ADR-0023)."
     },
     {
@@ -1719,7 +1719,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "1f8127a",
       "notes": "Skipped per Phase 10 entry gate (ADR-0023)."
     },
     {
@@ -1732,7 +1732,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "1f8127a",
       "notes": "Skipped per Phase 10 entry gate (ADR-0023)."
     },
     {
@@ -1745,7 +1745,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "1f8127a",
       "notes": "Skipped per Phase 10 entry gate (ADR-0023)."
     },
     {
@@ -1756,10 +1756,10 @@
       "depends_on": [
         "045"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Completed living STRIDE threat model in docs/security/THREAT_MODEL.md with data-flow diagram, trust boundaries, severity/owner/slice table, and triage SLAs."
     },
     {
       "id": "130",

@@ -560,12 +560,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "80de8b72df47bc78",
+      "blob": "8ca0a3250d97b11f",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798612340823229200,
+      "mtime_ns": 1798612372485525700,
       "purpose": "Config file states.json",
-      "size": 71793,
+      "size": 71915,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1360,12 +1360,12 @@
       "symbols": []
     },
     "docs/security/THREAT_MODEL.md": {
-      "blob": "656c8122b3fa497f",
+      "blob": "673a221469b83f5a",
       "includes": [],
       "kind": "docs",
-      "mtime_ns": 1798611521090107300,
-      "purpose": "Aurora Player Threat Model (Draft for Phase 9 Entry)",
-      "size": 694,
+      "mtime_ns": 1798612372440075500,
+      "purpose": "Aurora Player Threat Model (Slice 129)",
+      "size": 5297,
       "subsystem": "docs.security",
       "symbols": []
     },

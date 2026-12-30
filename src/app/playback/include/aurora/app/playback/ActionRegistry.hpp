@@ -19,6 +19,7 @@ struct ActionContext {
     bool seekSupported{true};
     bool speedSupported{true};
     bool isFullscreen{false};
+    bool hasChapters{false};
 };
 
 struct ActionSpec {

@@ -6,6 +6,7 @@
 #include "aurora/domain/errors/Result.hpp"
 #include "aurora/domain/media/MediaItem.hpp"
 #include "aurora/domain/media/MediaLocator.hpp"
+#include "aurora/domain/playback/ChapterInfo.hpp"
 #include "aurora/domain/playback/PlaybackCapabilities.hpp"
 #include "aurora/domain/playback/PlaybackPosition.hpp"
 #include "aurora/domain/playback/PlaybackState.hpp"
@@ -79,6 +80,19 @@ class IPlaybackService {
     [[nodiscard]] virtual domain::playback::PlaybackPosition position() const noexcept = 0;
     [[nodiscard]] virtual domain::playback::PlaybackCapabilities capabilities() const noexcept = 0;
     [[nodiscard]] virtual std::vector<domain::playback::TrackInfo> tracks() const = 0;
+    [[nodiscard]] virtual std::vector<domain::playback::ChapterInfo> chapters() const {
+        return {};
+    }
+    virtual domain::errors::Result<void> jumpToChapter(std::size_t index) {
+        (void)index;
+        return domain::errors::Result<void>::ok();
+    }
+    virtual domain::errors::Result<void> nextChapter() {
+        return domain::errors::Result<void>::ok();
+    }
+    virtual domain::errors::Result<void> previousChapter() {
+        return domain::errors::Result<void>::ok();
+    }
 };
 
 } // namespace aurora::app

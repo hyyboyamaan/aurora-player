@@ -159,6 +159,40 @@ std::vector<MpvNodeTrack> extractTrackListNodes(const mpv_node* root) {
     return out;
 }
 
+std::vector<MpvNodeChapter> extractChapterListNodes(const mpv_node* root) {
+    std::vector<MpvNodeChapter> out;
+    if (root == nullptr || root->format != MPV_FORMAT_NODE_ARRAY || root->u.list == nullptr) {
+        return out;
+    }
+    const mpv_node_list* arr = root->u.list;
+    const std::size_t count = static_cast<std::size_t>(std::max(0, arr->num));
+    out.reserve(std::min(count, kMaxChapterListEntries));
+    for (std::size_t i = 0; i < count && out.size() < kMaxChapterListEntries; ++i) {
+        const mpv_node& item = arr->values[i];
+        if (item.format != MPV_FORMAT_NODE_MAP || item.u.list == nullptr) {
+            continue;
+        }
+        const mpv_node_list* map = item.u.list;
+        MpvNodeChapter ch{};
+        for (int k = 0; k < map->num; ++k) {
+            if (map->keys == nullptr || map->keys[k] == nullptr) {
+                continue;
+            }
+            const std::string_view key(map->keys[k]);
+            const mpv_node& val = map->values[k];
+            if (key == "title" && val.format == MPV_FORMAT_STRING && val.u.string != nullptr) {
+                ch.title = std::string(val.u.string);
+            } else if (key == "time" && val.format == MPV_FORMAT_DOUBLE) {
+                ch.timeSec = val.u.double_;
+            } else if (key == "time" && val.format == MPV_FORMAT_INT64) {
+                ch.timeSec = static_cast<double>(val.u.int64);
+            }
+        }
+        out.push_back(std::move(ch));
+    }
+    return out;
+}
+
 } // namespace
 
 struct MpvEngine::Impl {
@@ -343,6 +377,12 @@ struct MpvEngine::Impl {
                                 const auto rawNodes =
                                     extractTrackListNodes(static_cast<const mpv_node*>(prop->data));
                                 snap.tracks = parseTrackListNodes(rawNodes, nodeLogger);
+                            } else if (prop->format == MPV_FORMAT_NODE &&
+                                       snap.propertyName == "chapter-list") {
+                                domain::logging::NullLogger nodeLogger;
+                                const auto rawNodes = extractChapterListNodes(
+                                    static_cast<const mpv_node*>(prop->data));
+                                snap.chapters = parseChapterListNodes(rawNodes, nodeLogger);
                             }
                         }
                     }

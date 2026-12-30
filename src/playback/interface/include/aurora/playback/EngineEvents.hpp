@@ -1,5 +1,6 @@
 #pragma once
 
+#include "aurora/domain/playback/ChapterInfo.hpp"
 #include "aurora/domain/playback/PlaybackError.hpp"
 #include "aurora/domain/playback/PlaybackPosition.hpp"
 #include "aurora/domain/playback/PlaybackState.hpp"
@@ -41,6 +42,10 @@ struct TracksChanged {
     std::vector<domain::playback::TrackInfo> tracks{};
 };
 
+struct ChaptersChanged {
+    std::vector<domain::playback::ChapterInfo> chapters{};
+};
+
 struct EndOfFile {
     EndOfFileReason reason{EndOfFileReason::Natural};
 };
@@ -61,9 +66,10 @@ struct BufferingChanged {
 
 } // namespace events
 
-using EngineEvent = std::variant<events::StateChanged, events::PositionChanged,
-                                 events::DurationChanged, events::TracksChanged, events::EndOfFile,
-                                 events::Error, events::PropertyChanged, events::BufferingChanged>;
+using EngineEvent =
+    std::variant<events::StateChanged, events::PositionChanged, events::DurationChanged,
+                 events::TracksChanged, events::ChaptersChanged, events::EndOfFile, events::Error,
+                 events::PropertyChanged, events::BufferingChanged>;
 
 class IEngineEventListener {
   public:

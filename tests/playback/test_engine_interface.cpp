@@ -69,7 +69,7 @@ class StubMockEngine final : public IPlaybackEngine {
 TEST_CASE("IPlaybackEngine is abstract, mockable, and exposes closed EngineEvent variant",
           "[playback][interface]") {
     static_assert(std::is_abstract_v<IPlaybackEngine>);
-    static_assert(std::variant_size_v<EngineEvent> == 8);
+    static_assert(std::variant_size_v<EngineEvent> == 9);
 
     StubMockEngine engine;
     IPlaybackEngine& iface = engine;

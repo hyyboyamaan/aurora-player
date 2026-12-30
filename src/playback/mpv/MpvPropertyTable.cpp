@@ -1,6 +1,7 @@
 #include "MpvPropertyTable.hpp"
 
 #include <algorithm>
+#include <cmath>
 #include <utility>
 
 namespace aurora::playback::mpv {
@@ -158,6 +159,30 @@ bool applyMpvSubAdd(IMpvPropertyBackend& backend, std::string_view path, bool se
         return false;
     }
     return backend.executeCommandArgs(buildMpvSubAddCommand(path, selectNow));
+}
+
+std::vector<ChapterInfo> parseChapterListNodes(const std::vector<MpvNodeChapter>& nodes,
+                                               ILogger& logger) {
+    std::vector<ChapterInfo> chapters;
+    const std::size_t count = std::min(nodes.size(), kMaxChapterListEntries);
+    if (nodes.size() > kMaxChapterListEntries) {
+        AURORA_LOG_WARN(logger, "mpv.props", "chapter-list exceeded maximum cap; truncating",
+                        makeField("raw_count", nodes.size()),
+                        makeField("cap", kMaxChapterListEntries));
+    }
+    chapters.reserve(count);
+    for (std::size_t i = 0; i < count; ++i) {
+        const auto& node = nodes[i];
+        if (!node.timeSec.has_value() || !std::isfinite(*node.timeSec)) {
+            continue;
+        }
+        ChapterInfo ch;
+        ch.index = chapters.size();
+        ch.title = node.title.value_or("");
+        ch.startTime = std::chrono::milliseconds{static_cast<std::int64_t>(*node.timeSec * 1000.0)};
+        chapters.push_back(std::move(ch));
+    }
+    return chapters;
 }
 
 } // namespace aurora::playback::mpv

@@ -67,6 +67,18 @@ std::optional<std::string> normalizeKeyToken(std::string_view token) {
     if (lower == "]" || lower == "bracketright") {
         return std::string("]");
     }
+    if (lower == "pgup" || lower == "pageup") {
+        return std::string("PgUp");
+    }
+    if (lower == "pgdown" || lower == "pagedown" || lower == "pgdn") {
+        return std::string("PgDown");
+    }
+    if (lower == "," || lower == "comma") {
+        return std::string(",");
+    }
+    if (lower == "." || lower == "period") {
+        return std::string(".");
+    }
     if (lower.size() == 1 && std::isalnum(static_cast<unsigned char>(lower[0]))) {
         return std::string(1,
                            static_cast<char>(std::toupper(static_cast<unsigned char>(lower[0]))));
@@ -209,6 +221,7 @@ ActionRegistry::ActionRegistry() {
     auto needsSeek = [](const ActionContext& ctx) { return ctx.hasMedia && ctx.seekSupported; };
     auto needsSpeed = [](const ActionContext& ctx) { return ctx.speedSupported; };
     auto needsFullscreen = [](const ActionContext& ctx) { return ctx.isFullscreen; };
+    auto needsChapters = [](const ActionContext& ctx) { return ctx.hasMedia && ctx.hasChapters; };
 
     actions_ = {
         {"playback.play_pause", "Play / Pause", "Playback", {"Space"}, needsMedia},
@@ -234,6 +247,8 @@ ActionRegistry::ActionRegistry() {
         {"playback.speed_up", "Increase Speed", "Playback", {"]"}, needsSpeed},
         {"queue.previous", "Previous Item", "Navigation", {"P"}, needsMedia},
         {"queue.next", "Next Item", "Navigation", {"N"}, needsMedia},
+        {"playback.chapter_previous", "Previous Chapter", "Navigation", {"PgUp"}, needsChapters},
+        {"playback.chapter_next", "Next Chapter", "Navigation", {"PgDown"}, needsChapters},
         {"audio.volume_up", "Volume Up", "Audio", {"Up"}, always},
         {"audio.volume_down", "Volume Down", "Audio", {"Down"}, always},
         {"audio.mute", "Mute / Unmute", "Audio", {"M"}, always},

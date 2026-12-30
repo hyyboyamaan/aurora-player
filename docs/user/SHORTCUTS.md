@@ -15,6 +15,8 @@ _Generated from `aurora::app::playback::ActionRegistry`. Do not edit by hand._
 | Playback | Increase Speed | `playback.speed_up` | `]` |
 | Navigation | Previous Item | `queue.previous` | `P` |
 | Navigation | Next Item | `queue.next` | `N` |
+| Navigation | Previous Chapter | `playback.chapter_previous` | `PgUp` |
+| Navigation | Next Chapter | `playback.chapter_next` | `PgDown` |
 | Audio | Volume Up | `audio.volume_up` | `Up` |
 | Audio | Volume Down | `audio.volume_down` | `Down` |
 | Audio | Mute / Unmute | `audio.mute` | `M` |

@@ -164,6 +164,7 @@ void PlaybackService::openInternal(const PlaybackOpenRequest& request, bool from
         state_ = tr.value().to;
         pendingSeek_.reset();
         tracks_.clear();
+        chapters_.clear();
         selectedAudioTrackId_.reset();
         selectedSubtitleTrackId_.reset();
         selectedVideoTrackId_.reset();
@@ -341,6 +342,7 @@ void PlaybackService::stop(CompletionCallback onDone) {
         queuePlaybackActive_ = false;
         consecutiveQueueFailures_ = 0;
         tracks_.clear();
+        chapters_.clear();
         selectedAudioTrackId_.reset();
         selectedSubtitleTrackId_.reset();
         selectedVideoTrackId_.reset();
@@ -1356,6 +1358,63 @@ std::vector<TrackInfo> PlaybackService::tracks() const {
     return tracks_;
 }
 
+std::vector<ChapterInfo> PlaybackService::chapters() const {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return chapters_;
+}
+
+domain::errors::Result<void> PlaybackService::jumpToChapter(std::size_t index) {
+    std::chrono::milliseconds targetMs{0};
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (index >= chapters_.size()) {
+            return Result<void>::err(makeError(ErrorCode::InternalInvalidState,
+                                               "error.playback.no_chapter",
+                                               "Chapter index out of range", false));
+        }
+        targetMs = chapters_[index].startTime;
+    }
+    seek(PlaybackSeekTarget{false, true, targetMs}, [](Result<void>) {});
+    return Result<void>::ok();
+}
+
+domain::errors::Result<void> PlaybackService::nextChapter() {
+    std::size_t targetIdx = 0;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (chapters_.empty()) {
+            return Result<void>::err(makeError(ErrorCode::InternalInvalidState,
+                                               "error.playback.no_chapter", "No chapters available",
+                                               false));
+        }
+        const auto cur = currentChapterIndex(chapters_, position_.position);
+        targetIdx = cur.has_value() ? std::min(*cur + 1, chapters_.size() - 1) : 0;
+    }
+    return jumpToChapter(targetIdx);
+}
+
+domain::errors::Result<void> PlaybackService::previousChapter() {
+    std::size_t targetIdx = 0;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (chapters_.empty()) {
+            return Result<void>::err(makeError(ErrorCode::InternalInvalidState,
+                                               "error.playback.no_chapter", "No chapters available",
+                                               false));
+        }
+        const auto cur = currentChapterIndex(chapters_, position_.position);
+        if (!cur.has_value()) {
+            targetIdx = 0;
+        } else if (*cur > 0 &&
+                   (position_.position - chapters_[*cur].startTime) <= std::chrono::seconds{3}) {
+            targetIdx = *cur - 1;
+        } else {
+            targetIdx = *cur;
+        }
+    }
+    return jumpToChapter(targetIdx);
+}
+
 std::uint64_t PlaybackService::currentLoadGeneration() const noexcept {
     std::lock_guard<std::mutex> lock(mutex_);
     return loadGeneration_;
@@ -1492,6 +1551,7 @@ void PlaybackService::handleEventLocked(
         }
         ++trackListGeneration_;
         tracks_.clear();
+        chapters_.clear();
         tracks_.reserve(tc->tracks.size());
         for (const auto& t : tc->tracks) {
             if (t.isExternal && removedExternalTrackIds_.count(t.id) > 0) {
@@ -1561,6 +1621,9 @@ void PlaybackService::handleEventLocked(
         syncSelectedFlagsLocked();
         notifyTracks(tracks_);
         notifySelectedTracks();
+    } else if (const auto* cc = std::get_if<aurora::playback::events::ChaptersChanged>(&event)) {
+        chapters_ = cc->chapters;
+        notifyChapters(chapters_);
     } else if (const auto* propChanged =
                    std::get_if<aurora::playback::events::PropertyChanged>(&event)) {
         if (propChanged->name == "volume") {
@@ -1747,6 +1810,17 @@ void PlaybackService::notifyTracks(const std::vector<TrackInfo>& trackList) {
         for (auto* obs : obsCopy) {
             if (obs != nullptr) {
                 obs->onPlaybackTracksChanged(trackList);
+            }
+        }
+    });
+}
+
+void PlaybackService::notifyChapters(const std::vector<ChapterInfo>& chapterList) {
+    const auto obsCopy = observers_;
+    uiDispatcher_.post([obsCopy, chapterList]() {
+        for (auto* obs : obsCopy) {
+            if (obs != nullptr) {
+                obs->onPlaybackChaptersChanged(chapterList);
             }
         }
     });

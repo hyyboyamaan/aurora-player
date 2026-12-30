@@ -52,6 +52,7 @@ struct MpvEventSnapshot {
     std::string propertyName{};
     std::optional<PropertyValue> propertyValue{};
     std::optional<std::vector<domain::playback::TrackInfo>> tracks{};
+    std::optional<std::vector<domain::playback::ChapterInfo>> chapters{};
     std::string logPrefix{};
     std::string logText{};
     std::vector<std::string> clientArgs{};

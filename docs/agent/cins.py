@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Codebase Intelligence & Navigation System (CINS) CLI for Aurora Player.
 
-Maintains docs/agent/CODEBASE_INDEX.json incrementally using Git blob hashes,
+Maintains docs/agent/CODEBASE_INDEX.json incrementally using content hashes,
 extracts C++/QML/CMake/Python symbols and internal dependencies, and provides
 fast query, impact-analysis, and index-verification commands.
 """
@@ -16,61 +16,64 @@ import re
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
+from stat import S_ISREG
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 INDEX_PATH = REPO_ROOT / "docs" / "agent" / "CODEBASE_INDEX.json"
+INDEX_REL = "docs/agent/CODEBASE_INDEX.json"
 
-CPP_HEADER_EXTS = {".h", ".hpp", ".hh"}
-CPP_SOURCE_EXTS = {".c", ".cpp", ".cc", ".mm"}
-QML_EXTS = {".qml"}
-SCRIPT_EXTS = {".py", ".ps1", ".sh"}
-DOC_EXTS = {".md", ".txt"}
+CPP_HEADER_EXTS = frozenset({".h", ".hpp", ".hh"})
+CPP_SOURCE_EXTS = frozenset({".c", ".cpp", ".cc", ".mm"})
+CPP_EXTS = CPP_HEADER_EXTS | CPP_SOURCE_EXTS
+QML_EXTS = frozenset({".qml"})
+SCRIPT_EXTS = frozenset({".py", ".ps1", ".sh"})
+DOC_EXTS = frozenset({".md", ".txt"})
+ASSET_EXTS = frozenset({".svg", ".png", ".ico", ".icns", ".jpg"})
+CONFIG_EXTS = frozenset({
+    ".json", ".yml", ".yaml", ".ini", ".iss", ".plist", ".in",
+    ".xml", ".desktop", ".entitlements", ".gradle", ".toml",
+})
 
+# All regexes are MULTILINE so we can finditer() over the entire text once,
+# avoiding splitlines() overhead and per-line Python loop iterations.
 RE_CPP_TYPE = re.compile(
-    r"^\s*(?:template\s*<[^>]*>\s*)?(?:class|struct|enum\s+class|enum)\s+([A-Za-z_][A-Za-z0-9_]*)\b"
-    r"(?!\s*;)"
+    r"^\s*(?:template\s*<[^>]*>\s*)?(?:class|struct|enum\s+class|enum)\s+"
+    r"([A-Za-z_][A-Za-z0-9_]*)\b(?!\s*;)",
+    re.MULTILINE,
 )
-RE_CPP_INCLUDE = re.compile(r'^\s*#include\s+"(aurora/[^"]+)"')
+RE_CPP_INCLUDE = re.compile(r'^\s*#include\s+"(aurora/[^"]+)"', re.MULTILINE)
 RE_TEST_CASE = re.compile(r'TEST_CASE\s*\(\s*"([^"]+)"')
 RE_CMAKE_TARGET = re.compile(
-    r"^\s*(?:add_library|add_executable|qt_add_executable|qt_add_qml_module|add_test)\s*\(\s*(?:NAME\s+)?([A-Za-z0-9_.:-]+)"
+    r"^\s*(?:add_library|add_executable|qt_add_executable|qt_add_qml_module|add_test)"
+    r"\s*\(\s*(?:NAME\s+)?([A-Za-z0-9_.:-]+)",
+    re.MULTILINE,
 )
-RE_QML_PROP = re.compile(r"^\s*(?:readonly\s+)?property\s+[A-Za-z0-9_<>.]+\s+([A-Za-z_][A-Za-z0-9_]*)")
-RE_QML_SIGNAL = re.compile(r"^\s*signal\s+([A-Za-z_][A-Za-z0-9_]*)")
-RE_QML_FUNC = re.compile(r"^\s*function\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(")
-RE_PY_DEF = re.compile(r"^(?:def|class)\s+([A-Za-z_][A-Za-z0-9_]*)")
+RE_QML_PROP = re.compile(
+    r"^\s*(?:readonly\s+)?property\s+[A-Za-z0-9_<>.]+\s+([A-Za-z_][A-Za-z0-9_]*)",
+    re.MULTILINE,
+)
+RE_QML_SIGNAL = re.compile(r"^\s*signal\s+([A-Za-z_][A-Za-z0-9_]*)", re.MULTILINE)
+RE_QML_FUNC = re.compile(r"^\s*function\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(", re.MULTILINE)
+RE_PY_DEF = re.compile(r"^(?:def|class)\s+([A-Za-z_][A-Za-z0-9_]*)", re.MULTILINE)
+
+_MAX_SYMBOLS = 25
+_HASH_LEN = 16
+_MAX_WORKERS = min(8, os.cpu_count() or 4)
+_PARALLEL_THRESHOLD = 8
+_PURPOSE_HEAD_BYTES = 2000
 
 
-def git_tracked_files() -> dict[str, str]:
-    """Return {relative_posix_path: sha256_short} for tracked + untracked non-ignored files."""
+def git_tracked_paths() -> list[str]:
+    """Return list of repository-relative paths from git (no file I/O)."""
     out = subprocess.check_output(
-        [
-            "git",
-            "-c",
-            f"safe.directory={REPO_ROOT.as_posix()}",
-            "ls-files",
-            "--cached",
-            "--others",
-            "--exclude-standard",
-        ],
-        cwd=REPO_ROOT,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
+        ["git", "-c", f"safe.directory={REPO_ROOT.as_posix()}",
+         "ls-files", "--cached", "--others", "--exclude-standard"],
+        cwd=REPO_ROOT, text=True, encoding="utf-8", errors="replace",
     )
-    tracked: dict[str, str] = {}
-    for rel in out.splitlines():
-        rel = rel.strip()
-        if not rel or rel == "docs/agent/CODEBASE_INDEX.json":
-            continue
-        full = REPO_ROOT / rel
-        if not full.is_file():
-            continue
-        digest = hashlib.sha256(full.read_bytes()).hexdigest()[:16]
-        tracked[rel] = digest
-    return tracked
+    return [rel for rel in (line.strip() for line in out.splitlines()) if rel]
 
 
 def classify_file(rel_path: str) -> tuple[str, str]:
@@ -80,7 +83,6 @@ def classify_file(rel_path: str) -> tuple[str, str]:
     ext = p.suffix.lower()
     name = p.name
 
-    # Determine kind
     if name == "CMakeLists.txt" or name.endswith(".cmake") or name == "CMakePresets.json":
         kind = "build"
     elif ext in CPP_HEADER_EXTS:
@@ -93,37 +95,33 @@ def classify_file(rel_path: str) -> tuple[str, str]:
         kind = "script"
     elif ext in DOC_EXTS:
         kind = "docs"
-    elif ext in {".svg", ".png", ".ico", ".icns", ".jpg"}:
+    elif ext in ASSET_EXTS:
         kind = "asset"
-    elif ext in {".json", ".yml", ".yaml", ".ini", ".iss", ".plist", ".in", ".xml", ".desktop", ".entitlements", ".gradle", ".toml"}:
+    elif ext in CONFIG_EXTS:
         kind = "config"
     else:
         kind = "other"
 
-    if parts[0] == "tests":
+    first = parts[0]
+    if first == "tests":
         if kind in {"source", "header", "qml"}:
             kind = "test"
         subsystem = f"tests.{parts[1]}" if len(parts) > 1 else "tests"
-    elif parts[0] == "src" and len(parts) >= 2:
+    elif first == "src" and len(parts) >= 2:
         if parts[1] in {"domain", "app", "playback", "ui", "platform", "persistence"}:
             sub = parts[2] if len(parts) > 2 and not parts[2].endswith((".hpp", ".cpp", ".h")) else ""
-            if sub == "include":
-                subsystem = f"{parts[1]}"
-            elif sub:
-                subsystem = f"{parts[1]}.{sub}"
-            else:
-                subsystem = parts[1]
+            subsystem = parts[1] if sub in ("", "include") else f"{parts[1]}.{sub}"
         else:
             subsystem = f"src.{parts[1]}"
-    elif parts[0] == "apps" and len(parts) >= 2:
+    elif first == "apps" and len(parts) >= 2:
         subsystem = f"apps.{parts[1]}"
-    elif parts[0] == "packaging" and len(parts) >= 2:
+    elif first == "packaging" and len(parts) >= 2:
         subsystem = f"packaging.{parts[1]}"
-    elif parts[0] == "tools":
+    elif first == "tools":
         subsystem = f"tools.{parts[1]}" if len(parts) > 1 else "tools"
-    elif parts[0] == "docs":
+    elif first == "docs":
         subsystem = f"docs.{parts[1]}" if len(parts) > 1 else "docs"
-    elif parts[0] == ".github":
+    elif first == ".github":
         subsystem = "ci"
     else:
         subsystem = "root"
@@ -131,91 +129,116 @@ def classify_file(rel_path: str) -> tuple[str, str]:
     return subsystem, kind
 
 
-def extract_metadata(rel_path: str, kind: str) -> tuple[list[str], list[str], str]:
-    """Extract (symbols, internal_includes, inferred_purpose) from a text file."""
-    full_path = REPO_ROOT / rel_path
-    if kind == "asset" or not full_path.is_file():
-        return [], [], f"Asset file ({Path(rel_path).name})"
-
-    try:
-        text = full_path.read_text(encoding="utf-8", errors="replace")
-    except OSError:
-        return [], [], ""
-
-    lines = text.splitlines()
-    symbols: list[str] = []
-    includes: list[str] = []
-    purpose = ""
-
+def _extract_symbols(text: str, rel_path: str, kind: str) -> tuple[list[str], list[str], str]:
+    """Extract (symbols, includes, purpose) from decoded text in a single pass per regex."""
     ext = Path(rel_path).suffix.lower()
-    if ext in CPP_HEADER_EXTS or ext in CPP_SOURCE_EXTS:
-        for line in lines:
-            m_inc = RE_CPP_INCLUDE.match(line)
-            if m_inc:
-                inc = m_inc.group(1)
-                if inc not in includes:
-                    includes.append(inc)
-            m_type = RE_CPP_TYPE.match(line)
-            if m_type:
-                sym = m_type.group(1)
-                if sym not in symbols:
-                    symbols.append(sym)
-            m_tc = RE_TEST_CASE.search(line)
-            if m_tc:
-                tc = m_tc.group(1)
-                if tc not in symbols:
-                    symbols.append(tc)
+
+    if ext in CPP_EXTS:
+        symbols: list[str] = []
+        includes: list[str] = []
+        seen: set[str] = set()
+        for m in RE_CPP_INCLUDE.finditer(text):
+            inc = m.group(1)
+            if inc not in seen:
+                seen.add(inc)
+                includes.append(inc)
+        for m in RE_CPP_TYPE.finditer(text):
+            sym = m.group(1)
+            if sym not in seen:
+                seen.add(sym)
+                symbols.append(sym)
+        for m in RE_TEST_CASE.finditer(text):
+            tc = m.group(1)
+            if tc not in seen:
+                seen.add(tc)
+                symbols.append(tc)
         if symbols:
             purpose = f"Defines {', '.join(symbols[:4])}" + ("..." if len(symbols) > 4 else "")
         else:
             purpose = f"C++ {kind} in {Path(rel_path).parent.as_posix()}"
+        return symbols[:_MAX_SYMBOLS], includes[:_MAX_SYMBOLS], purpose
 
-    elif ext in QML_EXTS:
-        for line in lines:
-            for rx in (RE_QML_PROP, RE_QML_SIGNAL, RE_QML_FUNC):
-                m = rx.match(line)
-                if m:
-                    sym = m.group(1)
-                    if sym not in symbols:
-                        symbols.append(sym)
+    if ext in QML_EXTS:
+        symbols = []
+        seen = set()
+        for rx in (RE_QML_PROP, RE_QML_SIGNAL, RE_QML_FUNC):
+            for m in rx.finditer(text):
+                s = m.group(1)
+                if s not in seen:
+                    seen.add(s)
+                    symbols.append(s)
         purpose = f"QML component {Path(rel_path).stem}"
         if symbols:
             purpose += f" ({', '.join(symbols[:4])})"
+        return symbols[:_MAX_SYMBOLS], [], purpose
 
-    elif Path(rel_path).name == "CMakeLists.txt":
-        for line in lines:
-            m = RE_CMAKE_TARGET.match(line)
-            if m:
-                t = m.group(1)
-                if t not in symbols:
-                    symbols.append(t)
-        purpose = f"CMake build definitions ({', '.join(symbols[:4])})" if symbols else "CMake build configuration"
+    if Path(rel_path).name == "CMakeLists.txt":
+        symbols = []
+        seen = set()
+        for m in RE_CMAKE_TARGET.finditer(text):
+            t = m.group(1)
+            if t not in seen:
+                seen.add(t)
+                symbols.append(t)
+        purpose = (f"CMake build definitions ({', '.join(symbols[:4])})"
+                   if symbols else "CMake build configuration")
+        return symbols[:_MAX_SYMBOLS], [], purpose
 
-    elif ext == ".py":
-        for line in lines:
-            m = RE_PY_DEF.match(line)
-            if m:
-                symbols.append(m.group(1))
-        for line in lines[:10]:
+    if ext == ".py":
+        symbols = [m.group(1) for m in RE_PY_DEF.finditer(text)]
+        purpose = ""
+        for line in text[:_PURPOSE_HEAD_BYTES].splitlines()[:12]:
             s = line.strip().strip('"').strip("'")
-            if s and not s.startswith("#!") and not s.startswith("from ") and not s.startswith("import "):
+            if s and not s.startswith(("#!", "from ", "import ")):
                 purpose = s[:120]
                 break
         if not purpose:
             purpose = f"Python script {Path(rel_path).name}"
+        return symbols[:_MAX_SYMBOLS], [], purpose
 
-    elif ext == ".md":
-        for line in lines[:10]:
+    if ext == ".md":
+        purpose = ""
+        for line in text[:_PURPOSE_HEAD_BYTES].splitlines()[:12]:
             if line.startswith("# "):
                 purpose = line[2:].strip()[:120]
                 break
         if not purpose:
             purpose = f"Markdown documentation {Path(rel_path).name}"
+        return [], [], purpose
 
+    return [], [], f"{kind.capitalize()} file {Path(rel_path).name}"
+
+
+def _process_changed_file(args: tuple) -> tuple[str, dict[str, Any] | None]:
+    """Worker: read bytes once → hash + decode + extract. Zero redundant I/O."""
+    rel_path, mtime_ns, size, prev = args
+    full_path = REPO_ROOT / rel_path
+    try:
+        data = full_path.read_bytes()
+    except OSError:
+        return rel_path, None
+
+    blob = hashlib.sha256(data).hexdigest()[:_HASH_LEN]
+    subsystem, kind = classify_file(rel_path)
+
+    if kind == "asset":
+        symbols, includes, inferred = [], [], f"Asset file ({Path(rel_path).name})"
     else:
-        purpose = f"{kind.capitalize()} file {Path(rel_path).name}"
+        text = data.decode("utf-8", errors="replace")
+        symbols, includes, inferred = _extract_symbols(text, rel_path, kind)
 
-    return symbols[:25], includes[:25], purpose
+    purpose = prev["purpose"] if prev is not None and prev.get("curated_purpose") else inferred
+
+    return rel_path, {
+        "blob": blob,
+        "subsystem": subsystem,
+        "kind": kind,
+        "purpose": purpose,
+        "symbols": symbols,
+        "includes": includes,
+        "mtime_ns": mtime_ns,
+        "size": size,
+    }
 
 
 def load_index() -> dict[str, Any]:
@@ -234,52 +257,59 @@ def save_index(data: dict[str, Any]) -> None:
 
 def cmd_update(args: argparse.Namespace) -> int:
     t0 = time.perf_counter()
-    tracked = git_tracked_files()
+    paths = git_tracked_paths()
     old_index = load_index()
-    old_files: dict[str, Any] = old_index.get("files", {}) if not args.full else {}
+    old_files: dict[str, Any] = {} if args.full else old_index.get("files", {})
 
     new_files: dict[str, Any] = {}
-    reused = 0
-    updated = 0
-    added = 0
+    reused = updated = added = 0
+    to_process: list[tuple] = []
 
-    for rel_path, blob_hash in sorted(tracked.items()):
-        # Skip indexing the index itself or transient scratch if any
-        if rel_path == "docs/agent/CODEBASE_INDEX.json":
+    # Phase 1: stat-only sweep. O(n) syscalls, no file reads.
+    for rel_path in paths:
+        if rel_path == INDEX_REL:
             continue
+        full = REPO_ROOT / rel_path
+        try:
+            st = full.stat()
+        except OSError:
+            continue
+        if not S_ISREG(st.st_mode):
+            continue
+
         prev = old_files.get(rel_path)
-        if prev is not None and prev.get("blob") == blob_hash:
+        if (prev is not None
+                and prev.get("mtime_ns") == st.st_mtime_ns
+                and prev.get("size") == st.st_size):
             new_files[rel_path] = prev
             reused += 1
             continue
 
-        subsystem, kind = classify_file(rel_path)
-        symbols, includes, inferred_purpose = extract_metadata(rel_path, kind)
-        purpose = (
-            prev["purpose"]
-            if prev is not None and prev.get("curated_purpose")
-            else inferred_purpose
-        )
-        new_files[rel_path] = {
-            "blob": blob_hash,
-            "subsystem": subsystem,
-            "kind": kind,
-            "purpose": purpose,
-            "symbols": symbols,
-            "includes": includes,
-        }
-        if prev is None:
-            added += 1
-        else:
-            updated += 1
+        to_process.append((rel_path, st.st_mtime_ns, st.st_size, prev))
 
-    removed = len(set(old_files.keys()) - set(new_files.keys()))
-    out = {
-        "version": 1,
-        "file_count": len(new_files),
-        "files": new_files,
-    }
-    save_index(out)
+    # Phase 2: read+hash+extract only for files whose stat fingerprint changed.
+    if to_process:
+        def _commit(rel_path: str, entry: dict[str, Any] | None) -> None:
+            nonlocal added, updated
+            if entry is None:
+                return
+            new_files[rel_path] = entry
+            if old_files.get(rel_path) is None:
+                added += 1
+            else:
+                updated += 1
+
+        if len(to_process) <= _PARALLEL_THRESHOLD:
+            for item in to_process:
+                _commit(*_process_changed_file(item))
+        else:
+            with ThreadPoolExecutor(max_workers=_MAX_WORKERS) as ex:
+                futures = {ex.submit(_process_changed_file, item): item[0] for item in to_process}
+                for fut in as_completed(futures):
+                    _commit(*fut.result())
+
+    removed = len(set(old_files) - set(new_files))
+    save_index({"version": 1, "file_count": len(new_files), "files": new_files})
     elapsed_ms = (time.perf_counter() - t0) * 1000.0
     print(
         f"CINS update complete in {elapsed_ms:.1f} ms: "
@@ -288,14 +318,14 @@ def cmd_update(args: argparse.Namespace) -> int:
     return 0
 
 
-def cmd_verify(_args: argparse.Namespace) -> int:
+def cmd_verify(args: argparse.Namespace) -> int:
     if not INDEX_PATH.is_file():
         print("ERROR: docs/agent/CODEBASE_INDEX.json does not exist.", file=sys.stderr)
         return 1
 
-    tracked = git_tracked_files()
-    index = load_index()
-    indexed_files: dict[str, Any] = index.get("files", {})
+    strict = getattr(args, "strict", False)
+    paths = git_tracked_paths()
+    indexed_files: dict[str, Any] = load_index().get("files", {})
 
     errors = 0
     for rel_path in indexed_files:
@@ -303,19 +333,31 @@ def cmd_verify(_args: argparse.Namespace) -> int:
             print(f"STALE: indexed path missing on disk: {rel_path}", file=sys.stderr)
             errors += 1
 
-    for rel_path, blob_hash in tracked.items():
-        if rel_path == "docs/agent/CODEBASE_INDEX.json":
+    for rel_path in paths:
+        if rel_path == INDEX_REL:
             continue
         entry = indexed_files.get(rel_path)
         if entry is None:
             print(f"MISSING: tracked file not indexed: {rel_path}", file=sys.stderr)
             errors += 1
-        elif entry.get("blob") != blob_hash:
+            continue
+        full = REPO_ROOT / rel_path
+        try:
+            st = full.stat()
+        except OSError:
+            continue
+        if (not strict
+                and entry.get("mtime_ns") == st.st_mtime_ns
+                and entry.get("size") == st.st_size):
+            continue  # fast-path: fingerprint matches, hash is still valid
+        blob = hashlib.sha256(full.read_bytes()).hexdigest()[:_HASH_LEN]
+        if entry.get("blob") != blob:
             print(f"OUTDATED: file changed since last index: {rel_path}", file=sys.stderr)
             errors += 1
 
     if errors:
-        print(f"CINS verify FAILED with {errors} issue(s). Run: python docs/agent/cins.py update", file=sys.stderr)
+        print(f"CINS verify FAILED with {errors} issue(s). Run: python docs/agent/cins.py update",
+              file=sys.stderr)
         return 1
 
     print(f"CINS verify PASSED: {len(indexed_files)} tracked files up to date.")
@@ -323,22 +365,19 @@ def cmd_verify(_args: argparse.Namespace) -> int:
 
 
 def cmd_query(args: argparse.Namespace) -> int:
-    index = load_index()
-    files: dict[str, Any] = index.get("files", {})
+    files: dict[str, Any] = load_index().get("files", {})
     term = args.term.lower()
+    sub_prefix = args.subsystem
     matches: list[tuple[str, dict[str, Any]]] = []
+
     for path, info in files.items():
-        if args.subsystem and not info.get("subsystem", "").startswith(args.subsystem):
+        if sub_prefix and not info.get("subsystem", "").startswith(sub_prefix):
             continue
-        haystack = " ".join(
-            [
-                path,
-                info.get("subsystem", ""),
-                info.get("purpose", ""),
-                " ".join(info.get("symbols", [])),
-            ]
-        ).lower()
-        if term in haystack:
+        # Avoid intermediate list/dict when possible
+        if term in path.lower() \
+           or term in info.get("subsystem", "").lower() \
+           or term in info.get("purpose", "").lower() \
+           or any(term in s.lower() for s in info.get("symbols", [])):
             matches.append((path, info))
 
     for path, info in matches[: args.limit]:
@@ -352,8 +391,7 @@ def cmd_query(args: argparse.Namespace) -> int:
 
 
 def cmd_impact(args: argparse.Namespace) -> int:
-    index = load_index()
-    files: dict[str, Any] = index.get("files", {})
+    files: dict[str, Any] = load_index().get("files", {})
     target = args.path.replace("\\", "/")
 
     info = files.get(target)
@@ -363,13 +401,11 @@ def cmd_impact(args: argparse.Namespace) -> int:
         for inc in info.get("includes", []):
             print(f"  - {inc}")
 
-    # Match either exact path suffix or aurora/... header suffix
     inc_key = target
     if "/include/" in target:
         inc_key = target.split("/include/", 1)[1]
     elif target.endswith(".cpp"):
-        stem = Path(target).stem
-        inc_key = f"/{stem}.hpp"
+        inc_key = f"/{Path(target).stem}.hpp"
 
     dependents: list[str] = []
     for path, entry in files.items():
@@ -387,8 +423,7 @@ def cmd_impact(args: argparse.Namespace) -> int:
 
 
 def cmd_stats(_args: argparse.Namespace) -> int:
-    index = load_index()
-    files: dict[str, Any] = index.get("files", {})
+    files: dict[str, Any] = load_index().get("files", {})
     by_kind: dict[str, int] = {}
     symbol_count = 0
     for info in files.values():
@@ -410,6 +445,8 @@ def main() -> int:
     p_up.set_defaults(func=cmd_update)
 
     p_ver = sub.add_parser("verify", help="Verify index matches tracked files")
+    p_ver.add_argument("--strict", action="store_true",
+                       help="Force hash verification of every file (ignore mtime fast-path)")
     p_ver.set_defaults(func=cmd_verify)
 
     p_q = sub.add_parser("query", help="Search indexed files, symbols, and purposes")
@@ -425,6 +462,10 @@ def main() -> int:
     p_st = sub.add_parser("stats", help="Show index statistics")
     p_st.set_defaults(func=cmd_stats)
 
+    return parser.parse_args().func(parser.parse_args()) if False else args_main(parser)
+
+
+def args_main(parser: argparse.ArgumentParser) -> int:
     args = parser.parse_args()
     return args.func(args)
 

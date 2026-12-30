@@ -1,6 +1,7 @@
 #pragma once
 
 #include "aurora/domain/logging/ILogger.hpp"
+#include "aurora/domain/playback/ChapterInfo.hpp"
 #include "aurora/domain/playback/PlaybackCapabilities.hpp"
 #include "aurora/domain/playback/TrackInfo.hpp"
 
@@ -90,6 +91,12 @@ struct MpvNodeTrack {
 };
 
 inline constexpr std::size_t kMaxTrackListEntries = 256;
+inline constexpr std::size_t kMaxChapterListEntries = 512;
+
+struct MpvNodeChapter {
+    std::optional<std::string> title{};
+    std::optional<double> timeSec{};
+};
 
 class MpvObservationSession final {
   public:
@@ -117,6 +124,9 @@ class MpvObservationSession final {
 
 [[nodiscard]] std::vector<domain::playback::TrackInfo>
 parseTrackListNodes(const std::vector<MpvNodeTrack>& nodes, domain::logging::ILogger& logger);
+
+[[nodiscard]] std::vector<domain::playback::ChapterInfo>
+parseChapterListNodes(const std::vector<MpvNodeChapter>& nodes, domain::logging::ILogger& logger);
 
 struct MpvTrackPropertyAssignment {
     std::string_view propertyName{};

@@ -34,6 +34,8 @@ class IPlaybackServiceObserver {
     virtual void onPlaybackPitchCorrectionChanged(bool /*enabled*/) {}
     virtual void
     onPlaybackTracksChanged(const std::vector<domain::playback::TrackInfo>& /*tracks*/) {}
+    virtual void
+    onPlaybackChaptersChanged(const std::vector<domain::playback::ChapterInfo>& /*chapters*/) {}
     virtual void onPlaybackSelectedTracksChanged(std::optional<std::int64_t> /*audioTrackId*/,
                                                  std::optional<std::int64_t> /*subtitleTrackId*/,
                                                  std::optional<std::int64_t> /*videoTrackId*/
@@ -140,6 +142,10 @@ class PlaybackService final : public IPlaybackService,
     [[nodiscard]] domain::playback::PlaybackPosition position() const noexcept override;
     [[nodiscard]] domain::playback::PlaybackCapabilities capabilities() const noexcept override;
     [[nodiscard]] std::vector<domain::playback::TrackInfo> tracks() const override;
+    [[nodiscard]] std::vector<domain::playback::ChapterInfo> chapters() const override;
+    domain::errors::Result<void> jumpToChapter(std::size_t index) override;
+    domain::errors::Result<void> nextChapter() override;
+    domain::errors::Result<void> previousChapter() override;
 
     [[nodiscard]] std::uint64_t currentLoadGeneration() const noexcept;
     [[nodiscard]] bool reentrantDeliveryDetected() const noexcept;
@@ -207,6 +213,7 @@ class PlaybackService final : public IPlaybackService,
     void notifySpeed(double speed);
     void notifyPitchCorrection(bool enabled);
     void notifyTracks(const std::vector<domain::playback::TrackInfo>& tracks);
+    void notifyChapters(const std::vector<domain::playback::ChapterInfo>& chapters);
     void notifySelectedTracks();
     void notifyAudioDelay(std::int64_t delayMs);
     void notifySubDelay(std::int64_t delayMs);
@@ -233,6 +240,7 @@ class PlaybackService final : public IPlaybackService,
     domain::playback::PlaybackState state_{domain::playback::PlaybackState::Idle};
     domain::playback::PlaybackPosition position_{};
     std::vector<domain::playback::TrackInfo> tracks_{};
+    std::vector<domain::playback::ChapterInfo> chapters_{};
     std::uint64_t loadGeneration_{0};
     std::optional<PlaybackSeekTarget> pendingSeek_{};
     double volume_{1.0};

@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 95,
-    "pending": 84,
+    "done": 96,
+    "pending": 83,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1311,10 +1311,10 @@
         "034",
         "049"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Implemented ChapterInfo model + malformed normalization, live mpv chapter-list node parsing (MpvEngine, MpvPropertyTable, MpvEventMapper), EngineEvents::ChaptersChanged, PlaybackService next/prev/jumpToChapter, PgUp/PgDown in ActionRegistry + SHORTCUTS.md."
     },
     {
       "id": "097",

@@ -1,5 +1,5 @@
 {
-  "file_count": 493,
+  "file_count": 496,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -122,12 +122,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "091dc1d01d7603f8",
+      "blob": "f5a90566a777eb30",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798609241904171500,
+      "mtime_ns": 1798609295165556200,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_core)",
-      "size": 17164,
+      "size": 17340,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -153,8 +153,8 @@
         "playback.abloop",
         "playback.equalizer",
         "playback.video_adjust",
-        "playback.engine_contract",
-        "playback.mpv_events"
+        "playback.visualization",
+        "playback.engine_contract"
       ]
     },
     "CMakePresets.json": {
@@ -560,12 +560,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "9fbd59facc11ad26",
+      "blob": "1923cdf00aa85dc5",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798609263007172500,
+      "mtime_ns": 1798609310269114800,
       "purpose": "Config file states.json",
-      "size": 66868,
+      "size": 67122,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -2705,6 +2705,20 @@
         "AbLoopModel"
       ]
     },
+    "src/domain/include/aurora/domain/playback/AudioVisualizer.hpp": {
+      "blob": "f1291ab9386e28e5",
+      "includes": [],
+      "kind": "header",
+      "mtime_ns": 1798609294726423300,
+      "purpose": "Defines VisualizationMode, VisualizationConfig, AudioVisualizer",
+      "size": 2074,
+      "subsystem": "domain",
+      "symbols": [
+        "VisualizationMode",
+        "VisualizationConfig",
+        "AudioVisualizer"
+      ]
+    },
     "src/domain/include/aurora/domain/playback/ChapterInfo.hpp": {
       "blob": "7fa4caf19ddae640",
       "includes": [
@@ -2956,6 +2970,18 @@
       "mtime_ns": 1798608953875354600,
       "purpose": "C++ source in src/domain/playback",
       "size": 3252,
+      "subsystem": "domain.playback",
+      "symbols": []
+    },
+    "src/domain/playback/AudioVisualizer.cpp": {
+      "blob": "4237bc17b7e3083f",
+      "includes": [
+        "aurora/domain/playback/AudioVisualizer.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798609294830679600,
+      "purpose": "C++ source in src/domain/playback",
+      "size": 3216,
       "subsystem": "domain.playback",
       "symbols": []
     },
@@ -5956,6 +5982,20 @@
       "subsystem": "tests.playback",
       "symbols": [
         "Slice 100: VideoAdjustModel enforces capability matrix, bounds, and resets"
+      ]
+    },
+    "tests/playback/test_visualization.cpp": {
+      "blob": "4c76d955a2204960",
+      "includes": [
+        "aurora/domain/playback/AudioVisualizer.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798609296906058200,
+      "purpose": "Defines Slice 101: AudioVisualizer defaults Off, drops without blocking, and stops when hidden",
+      "size": 1528,
+      "subsystem": "tests.playback",
+      "symbols": [
+        "Slice 101: AudioVisualizer defaults Off, drops without blocking, and stops when hidden"
       ]
     },
     "tests/ui/CMakeLists.txt": {

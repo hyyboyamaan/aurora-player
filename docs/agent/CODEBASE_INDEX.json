@@ -1,5 +1,5 @@
 {
-  "file_count": 496,
+  "file_count": 501,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -122,12 +122,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "f5a90566a777eb30",
+      "blob": "5c25e0271d387aeb",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798609295165556200,
+      "mtime_ns": 1798609351642855200,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_core)",
-      "size": 17340,
+      "size": 17502,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -154,7 +154,7 @@
         "playback.equalizer",
         "playback.video_adjust",
         "playback.visualization",
-        "playback.engine_contract"
+        "playback.hdr_color"
       ]
     },
     "CMakePresets.json": {
@@ -560,12 +560,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "1923cdf00aa85dc5",
+      "blob": "9901c7bd79abceec",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798609310269114800,
+      "mtime_ns": 1798609371762526100,
       "purpose": "Config file states.json",
-      "size": 67122,
+      "size": 67295,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -656,6 +656,16 @@
       "mtime_ns": 1796529005353551400,
       "purpose": "Gapless Playback & Prefetch \u2014 Design Note (Slice 041)",
       "size": 676,
+      "subsystem": "docs.architecture",
+      "symbols": []
+    },
+    "docs/architecture/HDR_COLOR.md": {
+      "blob": "03652665137e2491",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798609350916106600,
+      "purpose": "HDR & Color Pipeline Architecture",
+      "size": 1011,
       "subsystem": "docs.architecture",
       "symbols": []
     },
@@ -1136,6 +1146,16 @@
       "mtime_ns": 1796713801195423000,
       "purpose": "Display & HiDPI Manual Test Matrix (Slice 054)",
       "size": 3096,
+      "subsystem": "docs.qa",
+      "symbols": []
+    },
+    "docs/qa/HDR_MATRIX.md": {
+      "blob": "fe82aa5d973765a7",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798609350986259100,
+      "purpose": "HDR & Color Test Matrix",
+      "size": 672,
       "subsystem": "docs.qa",
       "symbols": []
     },
@@ -2733,6 +2753,21 @@
         "ChapterInfo"
       ]
     },
+    "src/domain/include/aurora/domain/playback/ColorPipeline.hpp": {
+      "blob": "c1262a398b7e153c",
+      "includes": [],
+      "kind": "header",
+      "mtime_ns": 1798609351224568700,
+      "purpose": "Defines HdrToneMapMode, ColorRange, SourceColorInfo, ColorPipeline",
+      "size": 859,
+      "subsystem": "domain",
+      "symbols": [
+        "HdrToneMapMode",
+        "ColorRange",
+        "SourceColorInfo",
+        "ColorPipeline"
+      ]
+    },
     "src/domain/include/aurora/domain/playback/EqualizerModel.hpp": {
       "blob": "816d869f3629b68d",
       "includes": [],
@@ -2994,6 +3029,18 @@
       "mtime_ns": 1798608820378562500,
       "purpose": "C++ source in src/domain/playback",
       "size": 4571,
+      "subsystem": "domain.playback",
+      "symbols": []
+    },
+    "src/domain/playback/ColorPipeline.cpp": {
+      "blob": "9b159078430cead3",
+      "includes": [
+        "aurora/domain/playback/ColorPipeline.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798609353779775600,
+      "purpose": "C++ source in src/domain/playback",
+      "size": 1996,
       "subsystem": "domain.playback",
       "symbols": []
     },
@@ -5839,6 +5886,20 @@
       "subsystem": "tests.playback",
       "symbols": [
         "Slice 099: EqualizerModel bounds, presets, clipping safeguard, and filter generation"
+      ]
+    },
+    "tests/playback/test_hdr_color.cpp": {
+      "blob": "b678f8827e24decf",
+      "includes": [
+        "aurora/domain/playback/ColorPipeline.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798609351416382900,
+      "purpose": "Defines Slice 102: ColorPipeline HDR detection, SDR tone-mapping, and color range",
+      "size": 1455,
+      "subsystem": "tests.playback",
+      "symbols": [
+        "Slice 102: ColorPipeline HDR detection, SDR tone-mapping, and color range"
       ]
     },
     "tests/playback/test_header_leak.cpp": {

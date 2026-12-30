@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 101,
-    "pending": 78,
+    "done": 102,
+    "pending": 77,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1393,10 +1393,10 @@
         "043",
         "069"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added docs/architecture/HDR_COLOR.md, docs/qa/HDR_MATRIX.md, and ColorPipeline (HDR10/HLG detection, Auto/Force SDR bt.2446a tone-mapping, limited/full range preservation)."
     },
     {
       "id": "103",

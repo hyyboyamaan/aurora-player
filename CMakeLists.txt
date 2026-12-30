@@ -182,6 +182,7 @@ add_library(aurora_app_core STATIC
     src/app/CompatReportBuilder.cpp
     src/app/WindowModeModel.cpp
     src/app/UserThemeLoader.cpp
+    src/app/SleepTimer.cpp
     src/app/composition/AppComposition.cpp
     src/app/concurrency/ManualDispatcher.cpp
     src/app/playback/ActionRegistry.cpp
@@ -334,6 +335,7 @@ if(AURORA_BUILD_TESTS)
         tests/app/test_locale.cpp
         tests/app/test_update_metadata.cpp
         tests/app/test_compat_report.cpp
+        tests/app/test_sleep_timer.cpp
         src/platform/AndroidAudioFocus.cpp
         src/platform/AndroidIntentSanitizer.cpp
         src/platform/AndroidLifecycle.cpp
@@ -462,6 +464,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME app.locale COMMAND aurora_core_tests "[locale]")
     add_test(NAME app.update_metadata COMMAND aurora_core_tests "[update_metadata]")
     add_test(NAME app.compat_report COMMAND aurora_core_tests "[compat_report]")
+    add_test(NAME app.sleep_timer COMMAND aurora_core_tests "[sleep_timer]")
     add_test(NAME platform.android_lifecycle COMMAND aurora_core_tests "[android_lifecycle]")
     add_test(NAME platform.android_intents COMMAND aurora_core_tests "[android_intents]")
     add_test(NAME platform.android_saf COMMAND aurora_core_tests "[android_saf]")

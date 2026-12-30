@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 165,
-    "pending": 13,
+    "done": 166,
+    "pending": 12,
     "in_progress": 0,
     "blocked": 1
   },
@@ -2258,7 +2258,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "d226ed4",
       "notes": "Added AudioOutputConfig (stereo/5.1/7.1 downmix, spdif passthrough, conflict notices, PCM fallback), docs/qa/AUDIO_PASSTHROUGH.md (live receiver BLOCKED on hardware), and playback.audio_output tests."
     },
     {
@@ -2387,10 +2387,10 @@
         "037",
         "083"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending (Addendum; insert after Slice 083)."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added SleepTimerController (5 modes, clock-driven fade & volume restore, IPowerActions opt-in guard), SleepTimerMenu.qml, and app.sleep_timer tests."
     },
     {
       "id": "175",

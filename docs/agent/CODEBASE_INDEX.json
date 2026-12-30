@@ -1,5 +1,5 @@
 {
-  "file_count": 682,
+  "file_count": 686,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -202,12 +202,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "7887a606c1768a43",
+      "blob": "4812e2c792c1bcb5",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798636008718306500,
+      "mtime_ns": 1798636060822488200,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_plugins)",
-      "size": 23400,
+      "size": 23543,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -403,12 +403,12 @@
       ]
     },
     "apps/desktop/CMakeLists.txt": {
-      "blob": "ff93cc8bf52e6b02",
+      "blob": "00740fed51f3c5dd",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798635738032337300,
+      "mtime_ns": 1798636060954768500,
       "purpose": "CMake build definitions (aurora_desktop, ui.shell_smoke, aurora_viewmodel_tests, ui.viewmodel)",
-      "size": 15417,
+      "size": 15612,
       "subsystem": "apps.desktop",
       "symbols": [
         "aurora_desktop",
@@ -641,12 +641,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "6143aedc75431d9d",
+      "blob": "c43e03f912412670",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798636008838392200,
+      "mtime_ns": 1798636068948172800,
       "purpose": "Config file states.json",
-      "size": 77651,
+      "size": 77758,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -2024,6 +2024,18 @@
       "subsystem": "app",
       "symbols": []
     },
+    "src/app/SleepTimer.cpp": {
+      "blob": "64ba70938db7cac7",
+      "includes": [
+        "aurora/app/SleepTimer.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798636070791118700,
+      "purpose": "C++ source in src/app",
+      "size": 3163,
+      "subsystem": "app",
+      "symbols": []
+    },
     "src/app/UpdateMetadataVerifier.cpp": {
       "blob": "0457ec0a0810b08b",
       "includes": [
@@ -2323,6 +2335,23 @@
         "ILocalIpcChannel",
         "SingleInstanceOutcome",
         "SingleInstanceGuard"
+      ]
+    },
+    "src/app/include/aurora/app/SleepTimer.hpp": {
+      "blob": "078da45d02aa5046",
+      "includes": [],
+      "kind": "header",
+      "mtime_ns": 1798636070780792400,
+      "purpose": "Defines SleepTimerMode, SleepEndAction, OptionalPowerAction, IPowerActions...",
+      "size": 2542,
+      "subsystem": "app",
+      "symbols": [
+        "SleepTimerMode",
+        "SleepEndAction",
+        "OptionalPowerAction",
+        "IPowerActions",
+        "SleepTimerTickResult",
+        "SleepTimerController"
       ]
     },
     "src/app/include/aurora/app/UpdateMetadataVerifier.hpp": {
@@ -5853,6 +5882,22 @@
         "sections"
       ]
     },
+    "src/ui/qml/SleepTimerMenu.qml": {
+      "blob": "e40fe3fad1ec8e7d",
+      "includes": [],
+      "kind": "qml",
+      "mtime_ns": 1798636053798586600,
+      "purpose": "QML component SleepTimerMenu (countdownText, timerActive, cancelTimerRequested, start15MinRequested)",
+      "size": 1063,
+      "subsystem": "ui.qml",
+      "symbols": [
+        "countdownText",
+        "timerActive",
+        "cancelTimerRequested",
+        "start15MinRequested",
+        "startEndOfItemRequested"
+      ]
+    },
     "src/ui/qml/TvPlayerShell.qml": {
       "blob": "50c4938d66fbe498",
       "includes": [],
@@ -6711,6 +6756,21 @@
         "Slice 080: --new-instance bypasses single-instance forwarding",
         "Slice 080: stale lock and hung primary recovery",
         "Slice 080: malformed or oversized forwarded messages are rejected"
+      ]
+    },
+    "tests/app/test_sleep_timer.cpp": {
+      "blob": "3b8790c17fedd4b6",
+      "includes": [
+        "aurora/app/SleepTimer.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798636070797066800,
+      "purpose": "Defines FakePowerActions, Slice 174: Sleep timer modes, fade ramp, volume restore, and power-action guard",
+      "size": 2054,
+      "subsystem": "tests.app",
+      "symbols": [
+        "FakePowerActions",
+        "Slice 174: Sleep timer modes, fade ramp, volume restore, and power-action guard"
       ]
     },
     "tests/app/test_subtitle_provider.cpp": {

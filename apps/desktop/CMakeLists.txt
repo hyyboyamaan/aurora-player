@@ -59,6 +59,10 @@ set_source_files_properties(
     ${CMAKE_SOURCE_DIR}/src/ui/qml/MiniPlayerBar.qml
     PROPERTIES QT_RESOURCE_ALIAS MiniPlayerBar.qml
 )
+set_source_files_properties(
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/SleepTimerMenu.qml
+    PROPERTIES QT_RESOURCE_ALIAS SleepTimerMenu.qml
+)
 
 set(AURORA_UI_COMPONENT_QML_FILES
     ${CMAKE_SOURCE_DIR}/src/ui/qml/components/AuroraIcon.qml
@@ -147,6 +151,7 @@ qt_add_qml_module(aurora_desktop
         ${CMAKE_SOURCE_DIR}/src/ui/qml/PluginsSettingsPage.qml
         ${CMAKE_SOURCE_DIR}/src/ui/qml/OnboardingSheet.qml
         ${CMAKE_SOURCE_DIR}/src/ui/qml/MiniPlayerBar.qml
+        ${CMAKE_SOURCE_DIR}/src/ui/qml/SleepTimerMenu.qml
         ${AURORA_UI_COMPONENT_QML_FILES}
         ${AURORA_UI_EXTRA_QML_FILES}
     RESOURCES

@@ -189,6 +189,39 @@ END;
 INSERT OR REPLACE INTO schema_meta(key, value) VALUES('schema_version', '2');
 )SQL",
         },
+        {
+            3,
+            "catalog_playlists_queue_v3",
+            R"SQL(
+CREATE TABLE IF NOT EXISTS smart_playlist (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    filter_json TEXT NOT NULL DEFAULT '{}',
+    created_at_ms INTEGER NOT NULL,
+    updated_at_ms INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS saved_queue_state (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    active_index INTEGER NOT NULL DEFAULT 0,
+    position_ms INTEGER NOT NULL DEFAULT 0,
+    updated_at_ms INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS saved_queue_entry (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    media_id INTEGER REFERENCES media_item(id) ON DELETE SET NULL,
+    locator_value TEXT NOT NULL,
+    locator_hash TEXT NOT NULL DEFAULT '',
+    title TEXT NOT NULL DEFAULT '',
+    position_index INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_saved_queue_order ON saved_queue_entry(position_index);
+
+INSERT OR REPLACE INTO schema_meta(key, value) VALUES('schema_version', '3');
+)SQL",
+        },
     };
 }
 

@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 93,
-    "pending": 86,
+    "done": 94,
+    "pending": 85,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1283,10 +1283,10 @@
         "018",
         "060"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added schema v3 (smart_playlist, saved_queue_state, saved_queue_entry) and SqlitePlaylistStore with gapped ordering keys + compaction, batch insert, M3U export/import, smart playlists, queue restore with unavailable-item marking, and 10k-entry stress tests."
     },
     {
       "id": "095",

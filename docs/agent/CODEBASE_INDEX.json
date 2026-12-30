@@ -1,5 +1,5 @@
 {
-  "file_count": 471,
+  "file_count": 474,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -122,12 +122,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "23287af4e9c2688b",
+      "blob": "b860316517ce2a05",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798608082637391100,
+      "mtime_ns": 1798608201013208600,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_core)",
-      "size": 16017,
+      "size": 16190,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -560,12 +560,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "ea9056d2cc15916c",
+      "blob": "3c1f7a2ec7215386",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798608129231180300,
+      "mtime_ns": 1798608235749297400,
       "purpose": "Config file states.json",
-      "size": 65276,
+      "size": 65534,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -2084,14 +2084,14 @@
       "symbols": []
     },
     "src/catalog/CatalogSchema.cpp": {
-      "blob": "28ff94d5e4a7b862",
+      "blob": "85acef1dff5ff0ca",
       "includes": [
         "aurora/catalog/CatalogSchema.hpp"
       ],
       "kind": "source",
-      "mtime_ns": 1798608076747634100,
+      "mtime_ns": 1798608200765994900,
       "purpose": "C++ source in src/catalog",
-      "size": 6436,
+      "size": 7471,
       "subsystem": "src.catalog",
       "symbols": []
     },
@@ -2161,6 +2161,22 @@
       "size": 19153,
       "subsystem": "src.catalog",
       "symbols": []
+    },
+    "src/catalog/SqlitePlaylistStore.cpp": {
+      "blob": "1157990af919c411",
+      "includes": [
+        "aurora/catalog/SqlitePlaylistStore.hpp",
+        "aurora/catalog/CatalogRepositories.hpp",
+        "aurora/domain/errors/Error.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798608205294867800,
+      "purpose": "Defines RowPos",
+      "size": 25382,
+      "subsystem": "src.catalog",
+      "symbols": [
+        "RowPos"
+      ]
     },
     "src/catalog/ThumbnailCache.cpp": {
       "blob": "425628c1e78e9075",
@@ -2332,6 +2348,26 @@
         "IMetadataExtractor",
         "SafeMetadataExtractor",
         "CatalogMetadataSync"
+      ]
+    },
+    "src/catalog/include/aurora/catalog/SqlitePlaylistStore.hpp": {
+      "blob": "ade2419b0c9ce916",
+      "includes": [
+        "aurora/domain/errors/Result.hpp",
+        "aurora/persistence/SqliteDatabase.hpp"
+      ],
+      "kind": "header",
+      "mtime_ns": 1798608200802475700,
+      "purpose": "Defines CatalogPlaylistSummary, CatalogPlaylistEntry, SmartPlaylistRecord, SavedQueueEntry...",
+      "size": 3568,
+      "subsystem": "src.catalog",
+      "symbols": [
+        "CatalogPlaylistSummary",
+        "CatalogPlaylistEntry",
+        "SmartPlaylistRecord",
+        "SavedQueueEntry",
+        "SavedQueueState",
+        "SqlitePlaylistStore"
       ]
     },
     "src/catalog/include/aurora/catalog/ThumbnailCache.hpp": {
@@ -4909,6 +4945,25 @@
         "FakeProbeBackend",
         "Slice 086: normalizes Unicode, strips control chars, caps tags and cover art",
         "Slice 086: enforces probe timeout and records typed error without re-probing"
+      ]
+    },
+    "tests/catalog/test_playlist_store.cpp": {
+      "blob": "a81ed40b2f9ad264",
+      "includes": [
+        "aurora/catalog/CatalogRepositories.hpp",
+        "aurora/catalog/CatalogSchema.hpp",
+        "aurora/catalog/SqlitePlaylistStore.hpp",
+        "aurora/persistence/MigrationRunner.hpp",
+        "aurora/persistence/SqliteDatabase.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798608205318803600,
+      "purpose": "Defines Slice 094: SqlitePlaylistStore CRUD, gapped reorder, M3U, smart playlists, queue restore, Slice 094: SqlitePlaylistStore 10k-entry playlist and repeated reorder stress",
+      "size": 5952,
+      "subsystem": "tests.catalog",
+      "symbols": [
+        "Slice 094: SqlitePlaylistStore CRUD, gapped reorder, M3U, smart playlists, queue restore",
+        "Slice 094: SqlitePlaylistStore 10k-entry playlist and repeated reorder stress"
       ]
     },
     "tests/catalog/test_rescan.cpp": {

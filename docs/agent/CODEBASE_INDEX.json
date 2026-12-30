@@ -1,5 +1,5 @@
 {
-  "file_count": 725,
+  "file_count": 726,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -597,12 +597,12 @@
       "symbols": []
     },
     "docs/agent/HANDOFF.md": {
-      "blob": "a60094cb9dd61172",
+      "blob": "00754e0a7f6e681e",
       "includes": [],
       "kind": "docs",
-      "mtime_ns": 1798635455443911600,
+      "mtime_ns": 1798637045284877400,
       "purpose": "HANDOFF.md \u2014 Current Operational State & Continuity",
-      "size": 3457,
+      "size": 3484,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -641,12 +641,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "2d26fed898da480e",
+      "blob": "770e5106e146e226",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798636967929310000,
+      "mtime_ns": 1798637039703862400,
       "purpose": "Config file states.json",
-      "size": 79242,
+      "size": 79353,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1317,6 +1317,16 @@
       "mtime_ns": 1798636309671564300,
       "purpose": "ADR-0026: Manual Collections vs Playlists (Slice 171)",
       "size": 503,
+      "subsystem": "docs.decisions",
+      "symbols": []
+    },
+    "docs/decisions/0027-multiple-windows-design.md": {
+      "blob": "d1990a20e2c7c839",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798637039647624300,
+      "purpose": "ADR-0027: Multiple Windows Design Record (Slice 179)",
+      "size": 4172,
       "subsystem": "docs.decisions",
       "symbols": []
     },

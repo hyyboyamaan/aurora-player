@@ -4,9 +4,9 @@
 
 - **Last Updated**: `2026-12-30`
 - **Current Branch**: `main`
-- **Latest Verified Commit**: `0a1b2bc` *(Slice 161; Slice 162 follows)*
-- **Current Milestone**: **Phase 14 Complete (`158`–`162`)**; ready for **Addendum Slices (`163`–`179`)** (and Slice `157` once signing certs/legal audit are provided)
-- **Current Phase**: `P14` Complete -> Addendum (`163`–`179`) next
+- **Latest Verified Commit**: `30c674a` *(Slice 173; Slice 179 follows)*
+- **Current Milestone**: **All 17 Addendum Slices (`163`–`179`) Complete** (only Slice `157` remains `blocked` on signing certs/legal audit)
+- **Current Phase**: `Addendum` Complete
 - **Current Slice**: `null` (Slice `157` `blocked` on maintainer signing credentials/legal audit)
 
 ## 2. Overall Progress
@@ -14,8 +14,8 @@
 Source of truth: `docs/agent/states.json`
 
 - **Total Slices**: `179` (`162` core + `17` addendum)
-- **Completed (`done`)**: `161` (`89.9%`) — Slices `001`–`162` (with `124`–`128` skipped via ADR-0023, `157` blocked)
-- **Pending (`pending`)**: `17` — Addendum Slices `163`–`179`
+- **Completed (`done`)**: `178` (`99.4%`) — Core `001`–`162` (`124`–`128` skipped via ADR-0023, `157` blocked) + Addendum `163`–`179`
+- **Pending (`pending`)**: `0`
 - **In Progress (`in_progress`)**: `0`
 - **Blocked (`blocked`)**: `1` — Slice `157` (external signing certs & legal sign-off)
 
@@ -35,7 +35,8 @@ No slice is currently in progress (`current_slice: null`).
 
 ## 5. Next Action
 
-1. **Next eligible slice**: **Slice 118 — Plugin threat model and API proposal** (`docs/AI_AGENT_SLICES.md`, Phase 9 — Plugin system and extensibility; note entry condition requires threat model Slice 129 drafted and explicit gate review).
+1. **Remaining blocked slice**: **Slice 157 — Release checklist & signing** (requires maintainer code-signing certificates and legal audit sign-off).
+2. **Hardware/Interactive QA**: Run `needs-hw;interactive-session-only` checks (`docs/qa/DISPLAY_MATRIX.md`, `docs/qa/AUDIO_PASSTHROUGH.md`, `docs/perf/RENDER_PROFILES.md`) on target hardware.
 
 ## 6. Outstanding Issues
 

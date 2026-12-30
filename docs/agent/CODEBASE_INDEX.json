@@ -1,5 +1,5 @@
 {
-  "file_count": 615,
+  "file_count": 620,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -132,12 +132,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "58777426032d6717",
+      "blob": "2bef69b99ea2cce5",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798634346736094600,
+      "mtime_ns": 1798634463783441600,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_plugins)",
-      "size": 22025,
+      "size": 22307,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -570,12 +570,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "02366903d75f282d",
+      "blob": "6155e26711b269d5",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798634346841100600,
+      "mtime_ns": 1798634463880538900,
       "purpose": "Config file states.json",
-      "size": 74444,
+      "size": 74600,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -926,6 +926,16 @@
       "mtime_ns": 1796451595812459900,
       "purpose": "Testing Guide \u2014 Aurora Player *(Provisional Codename)*",
       "size": 1409,
+      "subsystem": "docs.contributor",
+      "symbols": []
+    },
+    "docs/contributor/TRANSLATING.md": {
+      "blob": "e465a210a7bdde09",
+      "includes": [],
+      "kind": "docs",
+      "mtime_ns": 1798634456957567900,
+      "purpose": "Translating Aurora Player (Slice 144)",
+      "size": 984,
       "subsystem": "docs.contributor",
       "symbols": []
     },
@@ -6030,6 +6040,21 @@
         "Slice 116: RemoteInputMapper defaults, repeats, debouncing, conflicts, and INPUT.md"
       ]
     },
+    "tests/app/test_locale.cpp": {
+      "blob": "04c08f63188547f6",
+      "includes": [
+        "aurora/app/LocalizationManager.hpp",
+        "aurora/domain/media/MediaLocator.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798634470957524000,
+      "purpose": "Defines Slice 144: Translations, RTL layout policy, and Unicode paths",
+      "size": 1504,
+      "subsystem": "tests.app",
+      "symbols": [
+        "Slice 144: Translations, RTL layout policy, and Unicode paths"
+      ]
+    },
     "tests/app/test_m3u.cpp": {
       "blob": "4bf2b1b2afd8b9c2",
       "includes": [
@@ -8254,6 +8279,18 @@
         "main"
       ]
     },
+    "tools/scripts/check-translations.py": {
+      "blob": "e2e01dab4e2ef228",
+      "includes": [],
+      "kind": "script",
+      "mtime_ns": 1798634456848165700,
+      "purpose": "Validate Qt .ts translation files: XML syntax, placeholders, and plural forms (Slice 144).",
+      "size": 2185,
+      "subsystem": "tools.scripts",
+      "symbols": [
+        "main"
+      ]
+    },
     "tools/scripts/check_boundaries.ps1": {
       "blob": "2cbfc1cd699d7979",
       "includes": [],
@@ -8466,6 +8503,16 @@
       "subsystem": "tools.security",
       "symbols": []
     },
+    "translations/aurora_de.ts": {
+      "blob": "0849a0ac9f860860",
+      "includes": [],
+      "kind": "other",
+      "mtime_ns": 1798634456593148800,
+      "purpose": "Other file aurora_de.ts",
+      "size": 784,
+      "subsystem": "root",
+      "symbols": []
+    },
     "translations/aurora_en.ts": {
       "blob": "acc1ce7fc9b3a917",
       "includes": [],
@@ -8473,6 +8520,16 @@
       "mtime_ns": 1798634338753274500,
       "purpose": "Other file aurora_en.ts",
       "size": 767,
+      "subsystem": "root",
+      "symbols": []
+    },
+    "translations/aurora_pseudo.ts": {
+      "blob": "68e8e9242cb3ae9f",
+      "includes": [],
+      "kind": "other",
+      "mtime_ns": 1798634456671485700,
+      "purpose": "Other file aurora_pseudo.ts",
+      "size": 810,
       "subsystem": "root",
       "symbols": []
     },

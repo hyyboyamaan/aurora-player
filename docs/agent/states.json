@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 143,
-    "pending": 36,
+    "done": 144,
+    "pending": 35,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1953,7 +1953,7 @@
       ],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "e8128d9",
       "notes": "Added LocalizationManager (system/en/de/ar/pseudo, error-key routing, 3-locale date/number/size/duration formatting), translations/aurora_en.ts, check-hardcoded-strings.{py,sh}, and app.i18n test. (lupdate/lrelease unavailable in local MSYS2)."
     },
     {
@@ -1964,10 +1964,10 @@
       "depends_on": [
         "143"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added German & pseudo-locale .ts translations, check-translations.py CI check, docs/contributor/TRANSLATING.md, and app.locale RTL/Unicode/width regression tests."
     },
     {
       "id": "145",

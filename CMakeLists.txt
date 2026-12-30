@@ -324,6 +324,7 @@ if(AURORA_BUILD_TESTS)
         tests/app/test_fault_injection.cpp
         tests/app/test_activity_policy.cpp
         tests/app/test_i18n.cpp
+        tests/app/test_locale.cpp
         src/platform/AndroidAudioFocus.cpp
         src/platform/AndroidIntentSanitizer.cpp
         src/platform/AndroidLifecycle.cpp
@@ -443,6 +444,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME app.fault_injection COMMAND aurora_core_tests "[fault_injection]")
     add_test(NAME app.activity_policy COMMAND aurora_core_tests "[activity_policy]")
     add_test(NAME app.i18n COMMAND aurora_core_tests "[i18n]")
+    add_test(NAME app.locale COMMAND aurora_core_tests "[locale]")
     add_test(NAME platform.android_lifecycle COMMAND aurora_core_tests "[android_lifecycle]")
     add_test(NAME platform.android_intents COMMAND aurora_core_tests "[android_intents]")
     add_test(NAME platform.android_saf COMMAND aurora_core_tests "[android_saf]")
@@ -492,6 +494,10 @@ if(AURORA_BUILD_TESTS)
         add_test(
             NAME policy.supply_chain_gate
             COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/scripts/supply-chain-gate.py"
+        )
+        add_test(
+            NAME policy.check_translations
+            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/scripts/check-translations.py"
         )
         add_custom_target(fixtures
             COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/fixtures/generate.py"

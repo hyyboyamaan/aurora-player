@@ -155,6 +155,7 @@ add_library(aurora_app_core STATIC
     src/app/composition/AppComposition.cpp
     src/app/concurrency/ManualDispatcher.cpp
     src/app/playback/ActionRegistry.cpp
+    src/app/playback/SubtitleProviderService.cpp
     src/app/playback/AudioControlsModel.cpp
     src/app/playback/AudioDeviceManager.cpp
     src/app/playback/DropProcessor.cpp
@@ -285,6 +286,7 @@ if(AURORA_BUILD_TESTS)
         tests/app/test_seek.cpp
         tests/app/test_settings_store.cpp
         tests/app/test_tracks.cpp
+        tests/app/test_subtitle_provider.cpp
         src/platform/AndroidAudioFocus.cpp
         src/platform/AndroidIntentSanitizer.cpp
         src/platform/AndroidLifecycle.cpp
@@ -385,6 +387,7 @@ if(AURORA_BUILD_TESTS)
     add_test(NAME app.seek COMMAND aurora_core_tests "[seek]")
     add_test(NAME app.settings_store COMMAND aurora_core_tests "[settings_store]")
     add_test(NAME app.tracks COMMAND aurora_core_tests "[tracks]")
+    add_test(NAME app.subtitle_provider COMMAND aurora_core_tests "[subtitle_provider]")
     add_test(NAME platform.android_lifecycle COMMAND aurora_core_tests "[android_lifecycle]")
     add_test(NAME platform.android_intents COMMAND aurora_core_tests "[android_intents]")
     add_test(NAME platform.android_saf COMMAND aurora_core_tests "[android_saf]")

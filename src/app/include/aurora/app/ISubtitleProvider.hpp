@@ -1,7 +1,7 @@
 #pragma once
 
 #include "aurora/domain/errors/Result.hpp"
-#include "aurora/platform/CredentialStore.hpp"
+#include "aurora/domain/errors/SensitiveString.hpp"
 
 #include <cstddef>
 #include <cstdint>
@@ -49,10 +49,10 @@ class ISubtitleProvider {
     [[nodiscard]] virtual SubtitleRateLimitHint rateLimitHint() const noexcept = 0;
 
     [[nodiscard]] virtual domain::errors::Result<std::vector<SubtitleSearchResult>>
-    search(const SubtitleSearchQuery& query, const platform::SensitiveString& apiKey) = 0;
+    search(const SubtitleSearchQuery& query, const domain::errors::SensitiveString& apiKey) = 0;
 
     [[nodiscard]] virtual domain::errors::Result<SubtitleDownloadPayload>
-    download(const SubtitleSearchResult& item, const platform::SensitiveString& apiKey) = 0;
+    download(const SubtitleSearchResult& item, const domain::errors::SensitiveString& apiKey) = 0;
 };
 
 } // namespace aurora::app

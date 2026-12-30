@@ -1,5 +1,5 @@
 {
-  "file_count": 526,
+  "file_count": 530,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -122,12 +122,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "1acba56ba60e5aaa",
+      "blob": "1507e2da86caa5ff",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798610307447922700,
+      "mtime_ns": 1798610425410446100,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_core)",
-      "size": 18748,
+      "size": 18931,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -560,12 +560,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "173a6817c42c6afc",
+      "blob": "8b9fa5fd6dc08c42",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798610393140133500,
+      "mtime_ns": 1798610441000398100,
       "purpose": "Config file states.json",
-      "size": 68911,
+      "size": 69135,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1600,15 +1600,15 @@
       ]
     },
     "src/app/include/aurora/app/ISubtitleProvider.hpp": {
-      "blob": "2fbadcfe4586986c",
+      "blob": "a422d8460abb6ffe",
       "includes": [
         "aurora/domain/errors/Result.hpp",
-        "aurora/platform/CredentialStore.hpp"
+        "aurora/domain/errors/SensitiveString.hpp"
       ],
       "kind": "header",
-      "mtime_ns": 1798610392989892200,
+      "mtime_ns": 1798610473495894900,
       "purpose": "Defines SubtitleSearchQuery, SubtitleSearchResult, SubtitleRateLimitHint, SubtitleDownloadPayload...",
-      "size": 1622,
+      "size": 1639,
       "subsystem": "app",
       "symbols": [
         "SubtitleSearchQuery",
@@ -1893,6 +1893,19 @@
       "subsystem": "app.playback",
       "symbols": []
     },
+    "src/app/playback/SubtitleProviderService.cpp": {
+      "blob": "ecc01e55ec15219f",
+      "includes": [
+        "aurora/app/playback/SubtitleProviderService.hpp",
+        "aurora/domain/errors/Error.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798610458984615900,
+      "purpose": "C++ source in src/app/playback",
+      "size": 5308,
+      "subsystem": "app.playback",
+      "symbols": []
+    },
     "src/app/playback/include/aurora/app/playback/ActionRegistry.hpp": {
       "blob": "1145944caaf072aa",
       "includes": [
@@ -2062,6 +2075,23 @@
       "symbols": [
         "SubtitleEncoding",
         "SubtitleEncodingResult"
+      ]
+    },
+    "src/app/playback/include/aurora/app/playback/SubtitleProviderService.hpp": {
+      "blob": "4ce5c1530190094c",
+      "includes": [
+        "aurora/app/ISubtitleProvider.hpp",
+        "aurora/domain/errors/Result.hpp",
+        "aurora/domain/errors/SensitiveString.hpp",
+        "aurora/domain/logging/ILogger.hpp"
+      ],
+      "kind": "header",
+      "mtime_ns": 1798610473508693900,
+      "purpose": "Defines SubtitleProviderService",
+      "size": 1733,
+      "subsystem": "app.playback",
+      "symbols": [
+        "SubtitleProviderService"
       ]
     },
     "src/app/qt/QtDispatcher.cpp": {
@@ -2661,6 +2691,18 @@
       "subsystem": "domain",
       "symbols": [
         "Result"
+      ]
+    },
+    "src/domain/include/aurora/domain/errors/SensitiveString.hpp": {
+      "blob": "52dec0ca7a798a81",
+      "includes": [],
+      "kind": "header",
+      "mtime_ns": 1798610458188431500,
+      "purpose": "Defines SensitiveString",
+      "size": 1711,
+      "subsystem": "domain",
+      "symbols": [
+        "SensitiveString"
       ]
     },
     "src/domain/include/aurora/domain/logging/ILogger.hpp": {
@@ -3523,15 +3565,15 @@
       "symbols": []
     },
     "src/platform/CredentialStore.cpp": {
-      "blob": "2f260cdc498d494e",
+      "blob": "1a1c82501469227e",
       "includes": [
         "aurora/platform/CredentialStore.hpp",
         "aurora/domain/errors/Error.hpp"
       ],
       "kind": "source",
-      "mtime_ns": 1798610348648457300,
+      "mtime_ns": 1798610472001604700,
       "purpose": "C++ source in src/platform",
-      "size": 6296,
+      "size": 5442,
       "subsystem": "platform",
       "symbols": []
     },
@@ -3729,17 +3771,17 @@
       ]
     },
     "src/platform/include/aurora/platform/CredentialStore.hpp": {
-      "blob": "c5e208df96de1889",
+      "blob": "a1e35804dacd2700",
       "includes": [
-        "aurora/domain/errors/Result.hpp"
+        "aurora/domain/errors/Result.hpp",
+        "aurora/domain/errors/SensitiveString.hpp"
       ],
       "kind": "header",
-      "mtime_ns": 1798610287752846600,
-      "purpose": "Defines SensitiveString, ICredentialStore, SessionOnlyCredentialStore, PlatformCredentialStore",
-      "size": 3207,
+      "mtime_ns": 1798610458275128600,
+      "purpose": "Defines ICredentialStore, SessionOnlyCredentialStore, PlatformCredentialStore",
+      "size": 2340,
       "subsystem": "platform",
       "symbols": [
-        "SensitiveString",
         "ICredentialStore",
         "SessionOnlyCredentialStore",
         "PlatformCredentialStore"
@@ -5360,6 +5402,25 @@
         "Slice 080: --new-instance bypasses single-instance forwarding",
         "Slice 080: stale lock and hung primary recovery",
         "Slice 080: malformed or oversized forwarded messages are rejected"
+      ]
+    },
+    "tests/app/test_subtitle_provider.cpp": {
+      "blob": "5d0aed76f89c3632",
+      "includes": [
+        "aurora/app/playback/SubtitleProviderService.hpp",
+        "aurora/domain/errors/Error.hpp",
+        "aurora/domain/logging/LogSinks.hpp",
+        "aurora/platform/CredentialStore.hpp"
+      ],
+      "kind": "test",
+      "mtime_ns": 1798610487233991800,
+      "purpose": "Defines MockSubtitleProvider, CapturingLogger, Slice 111: SubtitleProviderService consent, credential redaction, and trust caps",
+      "size": 4416,
+      "subsystem": "tests.app",
+      "symbols": [
+        "MockSubtitleProvider",
+        "CapturingLogger",
+        "Slice 111: SubtitleProviderService consent, credential redaction, and trust caps"
       ]
     },
     "tests/app/test_tracks.cpp": {

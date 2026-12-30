@@ -1,6 +1,7 @@
 #pragma once
 
 #include "aurora/domain/errors/Result.hpp"
+#include "aurora/domain/errors/SensitiveString.hpp"
 
 #include <cstdint>
 #include <map>
@@ -10,37 +11,7 @@
 
 namespace aurora::platform {
 
-/// RAII wrapper for secret strings that zeroes memory on destruction and redacts formatting.
-class SensitiveString {
-  public:
-    SensitiveString() = default;
-    explicit SensitiveString(std::string value) : value_(std::move(value)) {}
-    ~SensitiveString();
-
-    SensitiveString(const SensitiveString& other) = default;
-    SensitiveString& operator=(const SensitiveString& other);
-    SensitiveString(SensitiveString&& other) noexcept;
-    SensitiveString& operator=(SensitiveString&& other) noexcept;
-
-    [[nodiscard]] std::string_view expose() const noexcept {
-        return value_;
-    }
-    [[nodiscard]] bool empty() const noexcept {
-        return value_.empty();
-    }
-    [[nodiscard]] static constexpr std::string_view redactedPlaceholder() noexcept {
-        return "[REDACTED]";
-    }
-
-    void clear() noexcept;
-
-    bool operator==(const SensitiveString& other) const noexcept {
-        return value_ == other.value_;
-    }
-
-  private:
-    std::string value_;
-};
+using SensitiveString = aurora::domain::errors::SensitiveString;
 
 class ICredentialStore {
   public:

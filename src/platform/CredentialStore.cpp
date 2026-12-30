@@ -22,16 +22,6 @@ using aurora::domain::errors::Result;
 
 namespace {
 
-void secureZero(std::string& s) noexcept {
-    if (!s.empty()) {
-        volatile char* p = s.data();
-        for (std::size_t i = 0; i < s.size(); ++i) {
-            p[i] = 0;
-        }
-    }
-    s.clear();
-}
-
 #ifdef _WIN32
 std::wstring utf8ToWide(std::string_view utf8) {
     if (utf8.empty()) {
@@ -49,36 +39,6 @@ std::wstring utf8ToWide(std::string_view utf8) {
 #endif
 
 } // namespace
-
-SensitiveString::~SensitiveString() {
-    clear();
-}
-
-SensitiveString& SensitiveString::operator=(const SensitiveString& other) {
-    if (this != &other) {
-        clear();
-        value_ = other.value_;
-    }
-    return *this;
-}
-
-SensitiveString::SensitiveString(SensitiveString&& other) noexcept
-    : value_(std::move(other.value_)) {
-    other.clear();
-}
-
-SensitiveString& SensitiveString::operator=(SensitiveString&& other) noexcept {
-    if (this != &other) {
-        clear();
-        value_ = std::move(other.value_);
-        other.clear();
-    }
-    return *this;
-}
-
-void SensitiveString::clear() noexcept {
-    secureZero(value_);
-}
 
 Result<void> SessionOnlyCredentialStore::put(std::string_view key, const SensitiveString& secret) {
     if (key.empty()) {

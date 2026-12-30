@@ -6,8 +6,8 @@
   "last_updated": "2026-12-25",
   "stats": {
     "total": 179,
-    "done": 110,
-    "pending": 69,
+    "done": 111,
+    "pending": 68,
     "in_progress": 0,
     "blocked": 0
   },
@@ -1516,10 +1516,10 @@
         "110",
         "109"
       ],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending."
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Implemented SubtitleProviderService (off-by-default master switch, explicit consent gate, transmission preview, ICredentialStore key lookup with redacted logging, 2 MiB & extension trust validation) and mock provider tests."
     },
     {
       "id": "112",

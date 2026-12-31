@@ -6,8 +6,8 @@
   "last_updated": "2026-12-31",
   "stats": {
     "total": 192,
-    "done": 189,
-    "pending": 2,
+    "done": 190,
+    "pending": 1,
     "in_progress": 0,
     "blocked": 1
   },
@@ -2580,7 +2580,7 @@
       "depends_on": ["188"],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "0c621ba",
       "notes": "Added android-arm64-release configure/build presets in CMakePresets.json and tools/scripts/sign-android-apk.sh (zipalign + apksigner env-secret signing + verify); validated via cmake --list-presets and bash -n."
     },
     {
@@ -2589,10 +2589,10 @@
       "title": "Tag-triggered GitHub Actions release workflow for Windows .exe, Android .apk, and macOS .dmg",
       "file": "docs/agent/HANDOFF.md",
       "depends_on": ["189", "190"],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending (test/fix)"
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Created .github/workflows/release.yml with validate-secrets gate, independent windows-release/android-release/macos-release jobs, SHA256SUMS, and gh release create; verified all 32 action SHA pins and secret hygiene."
     },
     {
       "id": "192",

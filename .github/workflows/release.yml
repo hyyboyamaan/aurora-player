@@ -1,0 +1,306 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      allow_unsigned:
+        description: 'Allow unsigned dry-run build (workflow_dispatch only; ignored on v* tags)'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  validate-secrets:
+    name: Validate Production Signing Secrets
+    runs-on: ubuntu-24.04
+    env:
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      WINDOWS_CERT_PFX_BASE64: ${{ secrets.WINDOWS_CERT_PFX_BASE64 }}
+      WINDOWS_CERT_PASSWORD: ${{ secrets.WINDOWS_CERT_PASSWORD }}
+      APPLE_DEVELOPER_ID: ${{ secrets.APPLE_DEVELOPER_ID }}
+      APPLE_CERT_P12_BASE64: ${{ secrets.APPLE_CERT_P12_BASE64 }}
+      APPLE_CERT_PASSWORD: ${{ secrets.APPLE_CERT_PASSWORD }}
+      APPLE_NOTARY_KEY_ID: ${{ secrets.APPLE_NOTARY_KEY_ID }}
+      APPLE_NOTARY_ISSUER_ID: ${{ secrets.APPLE_NOTARY_ISSUER_ID }}
+      APPLE_NOTARY_KEY_P8: ${{ secrets.APPLE_NOTARY_KEY_P8 }}
+    outputs:
+      require_signed: ${{ steps.check.outputs.require_signed }}
+    steps:
+      - name: Verify required release credentials
+        id: check
+        run: |
+          set -euo pipefail
+          IS_TAG=false
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            IS_TAG=true
+          fi
+          ALLOW_UNSIGNED="${{ inputs.allow_unsigned }}"
+          if [[ "${IS_TAG}" == "true" || "${ALLOW_UNSIGNED}" != "true" ]]; then
+            echo "require_signed=true" >> "${GITHUB_OUTPUT}"
+            MISSING=()
+            for var in \
+              ANDROID_KEYSTORE_BASE64 ANDROID_KEY_ALIAS ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_PASSWORD \
+              WINDOWS_CERT_PFX_BASE64 WINDOWS_CERT_PASSWORD \
+              APPLE_DEVELOPER_ID APPLE_CERT_P12_BASE64 APPLE_CERT_PASSWORD \
+              APPLE_NOTARY_KEY_ID APPLE_NOTARY_ISSUER_ID APPLE_NOTARY_KEY_P8; do
+              if [[ -z "${!var:-}" ]]; then
+                MISSING+=("${var}")
+              fi
+            done
+            if (( ${#MISSING[@]} > 0 )); then
+              echo "ERROR: Missing required production signing secrets: ${MISSING[*]}" >&2
+              echo "Refusing to publish unsigned development builds for production release." >&2
+              exit 1
+            fi
+          else
+            echo "require_signed=false" >> "${GITHUB_OUTPUT}"
+            echo "Dry-run workflow_dispatch with allow_unsigned=true (never used for v* tags)."
+          fi
+
+  windows-release:
+    name: Windows Release (.exe Installer)
+    needs: validate-secrets
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Set up MSYS2 UCRT64
+        uses: msys2/setup-msys2@f84a36b4009b96413f91c01441130855db9392e5 # v2.9.0
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-qt6-base
+            mingw-w64-ucrt-x86_64-qt6-declarative
+            mingw-w64-ucrt-x86_64-qt6-svg
+            mingw-w64-ucrt-x86_64-mpv
+            mingw-w64-ucrt-x86_64-python-jinja
+
+      - name: Ensure Inno Setup 6 is installed
+        shell: pwsh
+        run: |
+          if (-not (Get-Command iscc.exe -ErrorAction SilentlyContinue) -and -not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup -y --no-progress
+          }
+
+      - name: Configure and build Windows Release
+        shell: msys2 {0}
+        run: |
+          export PATH="/ucrt64/bin:$PATH"
+          cmake --preset ci-windows
+          cmake --build --preset ci-windows -j 2
+
+      - name: Package and Authenticode-sign Windows Installer
+        shell: pwsh
+        env:
+          WINDOWS_CERT_PFX_BASE64: ${{ secrets.WINDOWS_CERT_PFX_BASE64 }}
+          WINDOWS_CERT_PASSWORD: ${{ secrets.WINDOWS_CERT_PASSWORD }}
+          REQUIRE_SIGNED: ${{ needs.validate-secrets.outputs.require_signed }}
+        run: |
+          $env:Path = "C:\msys64\ucrt64\bin;" + $env:Path
+          $pfxPath = ""
+          try {
+            if ($env:WINDOWS_CERT_PFX_BASE64) {
+              $pfxPath = Join-Path $env:RUNNER_TEMP "aurora-win-signing.pfx"
+              [IO.File]::WriteAllBytes($pfxPath, [Convert]::FromBase64String($env:WINDOWS_CERT_PFX_BASE64))
+              $env:WINDOWS_CERT_PFX_PATH = $pfxPath
+            }
+            if ($env:REQUIRE_SIGNED -eq "true") {
+              powershell -NoProfile -File tools/scripts/package-windows.ps1 -BuildDir build/ci-windows -RequireInstaller -RequireSigned
+            } else {
+              powershell -NoProfile -File tools/scripts/package-windows.ps1 -BuildDir build/ci-windows -RequireInstaller
+            }
+          } finally {
+            if ($pfxPath -and (Test-Path $pfxPath)) { Remove-Item -Force $pfxPath }
+          }
+
+      - name: Upload Windows Release Artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: aurora-release-windows
+          path: |
+            build/windows-installer/*.exe
+            build/aurora-player-windows-x64-portable.zip
+          if-no-files-found: error
+
+  android-release:
+    name: Android Release (.apk)
+    needs: validate-secrets
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Cache Qt 6.6.3 for Android
+        uses: actions/cache@0c907a75c2c80ebcb7f088228285e798b750cf8f # v4.2.1
+        with:
+          path: ${{ runner.temp }}/Qt
+          key: ${{ runner.os }}-qt6.6.3-android-arm64
+
+      - name: Install Android SDK/NDK and Qt 6.6.3
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cmake ninja-build openjdk-17-jdk python3-venv python3-jinja2
+          export JAVA_HOME="/usr/lib/jvm/java-17-openjdk-amd64"
+          export ANDROID_SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          yes | "${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+          "${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018"
+          if [[ ! -d "${RUNNER_TEMP}/Qt/6.6.3/android_arm64_v8a" ]]; then
+            python3 -m venv "${RUNNER_TEMP}/aqt-venv"
+            "${RUNNER_TEMP}/aqt-venv/bin/pip" install --quiet aqtinstall
+            "${RUNNER_TEMP}/aqt-venv/bin/aqt" install-qt linux desktop 6.6.3 gcc_64 -O "${RUNNER_TEMP}/Qt"
+            "${RUNNER_TEMP}/aqt-venv/bin/aqt" install-qt linux android 6.6.3 android_arm64_v8a -O "${RUNNER_TEMP}/Qt"
+          fi
+
+      - name: Configure, build, and sign Android Release APK
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          REQUIRE_SIGNED: ${{ needs.validate-secrets.outputs.require_signed }}
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="/usr/lib/jvm/java-17-openjdk-amd64"
+          export ANDROID_SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          export ANDROID_HOME="${ANDROID_SDK_ROOT}"
+          export ANDROID_NDK_ROOT="${ANDROID_SDK_ROOT}/ndk/27.2.12479018"
+          "${RUNNER_TEMP}/Qt/6.6.3/android_arm64_v8a/bin/qt-cmake" \
+            --preset android-arm64-release \
+            -DQT_HOST_PATH="${RUNNER_TEMP}/Qt/6.6.3/gcc_64" \
+            -DANDROID_SDK_ROOT="${ANDROID_SDK_ROOT}" \
+            -DANDROID_NDK_ROOT="${ANDROID_NDK_ROOT}"
+          cmake --build --preset android-arm64-release --target apk -j 2
+          UNSIGNED_APK="build/android-arm64-release/apps/android/android-build/build/outputs/apk/release/android-build-release-unsigned.apk"
+          mkdir -p build/release-artifacts
+          if [[ "${REQUIRE_SIGNED}" == "true" ]]; then
+            KEYSTORE_FILE="${RUNNER_TEMP}/aurora-release.keystore"
+            trap 'rm -f "${KEYSTORE_FILE}"' EXIT
+            echo "${ANDROID_KEYSTORE_BASE64}" | base64 --decode > "${KEYSTORE_FILE}"
+            export ANDROID_KEYSTORE_PATH="${KEYSTORE_FILE}"
+            bash tools/scripts/sign-android-apk.sh "${UNSIGNED_APK}" "build/release-artifacts/aurora-player-android-arm64-release.apk"
+          else
+            cp "${UNSIGNED_APK}" "build/release-artifacts/aurora-player-android-arm64-release-unsigned.apk"
+          fi
+
+      - name: Upload Android Release APK
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: aurora-release-android
+          path: build/release-artifacts/*.apk
+          if-no-files-found: error
+
+  macos-release:
+    name: macOS Release (.dmg)
+    needs: validate-secrets
+    runs-on: macos-14
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Install Qt 6, mpv, and Ninja via Homebrew
+        run: |
+          brew install qt@6 mpv ninja
+          echo "$(brew --prefix qt@6)/bin" >> "$GITHUB_PATH"
+
+      - name: Configure, build, sign, notarize, and package macOS DMG
+        env:
+          APPLE_DEVELOPER_ID: ${{ secrets.APPLE_DEVELOPER_ID }}
+          APPLE_CERT_P12_BASE64: ${{ secrets.APPLE_CERT_P12_BASE64 }}
+          APPLE_CERT_PASSWORD: ${{ secrets.APPLE_CERT_PASSWORD }}
+          APPLE_NOTARY_KEY_ID: ${{ secrets.APPLE_NOTARY_KEY_ID }}
+          APPLE_NOTARY_ISSUER_ID: ${{ secrets.APPLE_NOTARY_ISSUER_ID }}
+          APPLE_NOTARY_KEY_P8: ${{ secrets.APPLE_NOTARY_KEY_P8 }}
+          REQUIRE_SIGNED: ${{ needs.validate-secrets.outputs.require_signed }}
+        run: |
+          set -euo pipefail
+          export CMAKE_PREFIX_PATH="$(brew --prefix qt@6):$(brew --prefix mpv)"
+          cmake --preset ci-macos
+          cmake --build --preset ci-macos -j 4
+          bash packaging/macos/bundle-macos.sh build/ci-macos/aurora_desktop.app
+
+          KEYCHAIN_PATH="${RUNNER_TEMP}/aurora-signing.keychain-db"
+          NOTARY_KEY_FILE="${RUNNER_TEMP}/notary-key.p8"
+          cleanup() {
+            security delete-keychain "${KEYCHAIN_PATH}" >/dev/null 2>&1 || true
+            rm -f "${NOTARY_KEY_FILE}" "${RUNNER_TEMP}/aurora-cert.p12"
+          }
+          trap cleanup EXIT
+
+          if [[ -n "${APPLE_CERT_P12_BASE64:-}" ]]; then
+            echo "${APPLE_CERT_P12_BASE64}" | base64 --decode > "${RUNNER_TEMP}/aurora-cert.p12"
+            security create-keychain -p "temp-pass" "${KEYCHAIN_PATH}"
+            security set-keychain-settings -lut 21600 "${KEYCHAIN_PATH}"
+            security unlock-keychain -p "temp-pass" "${KEYCHAIN_PATH}"
+            security import "${RUNNER_TEMP}/aurora-cert.p12" -P "${APPLE_CERT_PASSWORD}" -A -t cert -f pkcs12 -k "${KEYCHAIN_PATH}"
+            security list-keychain -d user -s "${KEYCHAIN_PATH}" login.keychain-db
+            security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "temp-pass" "${KEYCHAIN_PATH}"
+          fi
+          if [[ -n "${APPLE_NOTARY_KEY_P8:-}" ]]; then
+            printf '%s\n' "${APPLE_NOTARY_KEY_P8}" > "${NOTARY_KEY_FILE}"
+            export APPLE_NOTARY_KEY_PATH="${NOTARY_KEY_FILE}"
+          fi
+
+          if [[ "${REQUIRE_SIGNED}" == "true" ]]; then
+            export REQUIRE_SIGNED=1
+          else
+            export REQUIRE_SIGNED=0
+          fi
+          bash packaging/macos/create-dmg.sh build/ci-macos/aurora_desktop.app build/release-artifacts/aurora-player-macos-arm64.dmg
+
+      - name: Upload macOS DMG
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: aurora-release-macos
+          path: build/release-artifacts/*.dmg
+          if-no-files-found: error
+
+  publish-release:
+    name: Publish GitHub Release
+    needs:
+      - windows-release
+      - android-release
+      - macos-release
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Download release artifacts
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Generate and verify SHA-256 checksums
+        run: |
+          set -euo pipefail
+          cd dist
+          sha256sum * > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Upload assets to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release create "${GITHUB_REF_NAME}" dist/* \
+            --title "Aurora Player ${GITHUB_REF_NAME}" \
+            --generate-notes

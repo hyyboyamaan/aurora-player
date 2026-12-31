@@ -1,5 +1,5 @@
 {
-  "file_count": 732,
+  "file_count": 733,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -158,6 +158,16 @@
       "mtime_ns": 1798634933375558800,
       "purpose": "Config file rc-gate.yml",
       "size": 852,
+      "subsystem": "ci",
+      "symbols": []
+    },
+    ".github/workflows/release.yml": {
+      "blob": "6e4ca8fd85ef563c",
+      "includes": [],
+      "kind": "config",
+      "mtime_ns": 1798703613884030700,
+      "purpose": "Config file release.yml",
+      "size": 13238,
       "subsystem": "ci",
       "symbols": []
     },
@@ -599,12 +609,12 @@
       "symbols": []
     },
     "docs/agent/HANDOFF.md": {
-      "blob": "a800873c2e22638f",
+      "blob": "dd70431f37e85fdb",
       "includes": [],
       "kind": "docs",
-      "mtime_ns": 1798703577434288000,
+      "mtime_ns": 1798703656379261300,
       "purpose": "HANDOFF.md \u2014 Current Operational State & Continuity",
-      "size": 3459,
+      "size": 3445,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -643,12 +653,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "618be80b2b618cff",
+      "blob": "d511f9ec68c9728e",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798703577244403200,
+      "mtime_ns": 1798703656235122400,
       "purpose": "Config file states.json",
-      "size": 86244,
+      "size": 86444,
       "subsystem": "docs.agent",
       "symbols": []
     },

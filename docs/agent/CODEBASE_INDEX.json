@@ -1,5 +1,5 @@
 {
-  "file_count": 731,
+  "file_count": 732,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -238,12 +238,12 @@
       ]
     },
     "CMakePresets.json": {
-      "blob": "5780e06fc22cd2cb",
+      "blob": "6a0f6036f74071b1",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798612654266115300,
+      "mtime_ns": 1798703550970791900,
       "purpose": "Build file CMakePresets.json",
-      "size": 6293,
+      "size": 6656,
       "subsystem": "root",
       "symbols": []
     },
@@ -599,12 +599,12 @@
       "symbols": []
     },
     "docs/agent/HANDOFF.md": {
-      "blob": "a111d322849caf2b",
+      "blob": "a800873c2e22638f",
       "includes": [],
       "kind": "docs",
-      "mtime_ns": 1798703504108289600,
+      "mtime_ns": 1798703577434288000,
       "purpose": "HANDOFF.md \u2014 Current Operational State & Continuity",
-      "size": 3471,
+      "size": 3459,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -643,12 +643,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "18ecbbf6daab5473",
+      "blob": "618be80b2b618cff",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798703503969051400,
+      "mtime_ns": 1798703577244403200,
       "purpose": "Config file states.json",
-      "size": 86050,
+      "size": 86244,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -9844,6 +9844,16 @@
       "mtime_ns": 1798131592515858900,
       "purpose": "path = Path(sys.argv[1])",
       "size": 300,
+      "subsystem": "tools.scripts",
+      "symbols": []
+    },
+    "tools/scripts/sign-android-apk.sh": {
+      "blob": "bdd0350edfe3c887",
+      "includes": [],
+      "kind": "script",
+      "mtime_ns": 1798703532239319000,
+      "purpose": "Script file sign-android-apk.sh",
+      "size": 1909,
       "subsystem": "tools.scripts",
       "symbols": []
     },

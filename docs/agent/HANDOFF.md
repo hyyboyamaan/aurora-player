@@ -7,7 +7,7 @@
 - **Latest Verified Commit**: `e748f0d` *(Slice 157 MSYS2 binary audit & RC gate)*
 - **Current Milestone**: **Post-Implementation Audit `test/fix` Batch (`180`–`192`)**
 - **Current Phase**: `test/fix`
-- **Current Slice**: `190` — Android Release APK build & secret-driven release signing *(Slice `189` complete)*
+- **Current Slice**: `191` — Tag-triggered GitHub Actions Release Pipeline *(Slice `190` complete)*
 
 ## 2. Overall Progress
 

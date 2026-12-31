@@ -6,8 +6,8 @@
   "last_updated": "2026-12-31",
   "stats": {
     "total": 192,
-    "done": 188,
-    "pending": 3,
+    "done": 189,
+    "pending": 2,
     "in_progress": 0,
     "blocked": 1
   },
@@ -2569,7 +2569,7 @@
       "depends_on": ["188"],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "f750335",
       "notes": "Added -RequireInstaller/-RequireSigned and signtool Authenticode signing to package-windows.ps1; added packaging/macos/create-dmg.sh with hdiutil + optional codesign/notarytool; verified locally (bash -n, package-windows.ps1 staging, secret/banned checks)."
     },
     {
@@ -2578,10 +2578,10 @@
       "title": "Android Release APK build and secret-driven release signing",
       "file": "docs/agent/HANDOFF.md",
       "depends_on": ["188"],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending (test/fix)"
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added android-arm64-release configure/build presets in CMakePresets.json and tools/scripts/sign-android-apk.sh (zipalign + apksigner env-secret signing + verify); validated via cmake --list-presets and bash -n."
     },
     {
       "id": "191",

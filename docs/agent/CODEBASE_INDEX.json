@@ -599,12 +599,12 @@
       "symbols": []
     },
     "docs/agent/HANDOFF.md": {
-      "blob": "4a7013895c9c8a39",
+      "blob": "d4d5330257593d21",
       "includes": [],
       "kind": "docs",
-      "mtime_ns": 1798702322819115900,
+      "mtime_ns": 1798703398137925000,
       "purpose": "HANDOFF.md \u2014 Current Operational State & Continuity",
-      "size": 3451,
+      "size": 3449,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -643,12 +643,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "2dac3428cd4cb5ce",
+      "blob": "07252ed118a2f14b",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798702322692796400,
+      "mtime_ns": 1798703397857638900,
       "purpose": "Config file states.json",
-      "size": 85693,
+      "size": 85810,
       "subsystem": "docs.agent",
       "symbols": []
     },

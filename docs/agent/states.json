@@ -6,8 +6,8 @@
   "last_updated": "2026-12-31",
   "stats": {
     "total": 192,
-    "done": 186,
-    "pending": 5,
+    "done": 187,
+    "pending": 4,
     "in_progress": 0,
     "blocked": 1
   },
@@ -2547,7 +2547,7 @@
       "depends_on": ["183"],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "a1f026c",
       "notes": "Forwarded ab-loop-a/ab-loop-b from PlaybackService to IPlaybackEngine (and cleared on load/stop); exposed abLoop properties/actions on PlaybackViewModel; wired ShortcutController playback.ab_loop_cycle; added abLoopButton/abLoopBadge/menu items in PlayerScreen.qml; verified with playback.mpv_integration, ui.{transport_ui,menus,fullscreen}, and qmllint."
     },
     {
@@ -2556,10 +2556,10 @@
       "title": "Desktop Integration & Regression Gate for Slices 180-187",
       "file": "docs/agent/HANDOFF.md",
       "depends_on": ["180", "181", "182", "183", "184", "185", "186", "187"],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending (test/fix)"
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Full dev-debug build + 141/141 CTest passed + qmllint (0 warnings) + boundary, format, pin, secret, and banned-pattern checks passed."
     },
     {
       "id": "189",

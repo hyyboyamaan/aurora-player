@@ -11,6 +11,7 @@ ApplicationWindow {
     property ShortcutController shortcutController: ShortcutController {}
     property PreferencesViewModel preferencesViewModel: PreferencesViewModel {}
     property LibraryListModel libraryModel: LibraryListModel {}
+    property var seekPreviewBridge: null
     property string activeTab: "player"
     property bool devGalleryOpen: false
     property int savedX: 100
@@ -112,6 +113,7 @@ ApplicationWindow {
         PlayerScreen {
             id: playerScreen
             objectName: "playerScreen"
+            seekPreviewBridge: root.seekPreviewBridge
             shortcutController: root.shortcutController
             viewModel: root.playbackViewModel
         }

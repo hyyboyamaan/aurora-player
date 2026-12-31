@@ -10,30 +10,38 @@ Item {
     property string chapterTitle: ""
     property bool hasThumbnail: false
     property bool previewVisible: false
+    property url thumbnailSource: ""
     property string timestampText: qsTr("0:00")
 
     Accessible.name: qsTr("Seek Preview")
     Accessible.role: Accessible.ToolTip
+    implicitHeight: contentCol.implicitHeight + Theme.spacingSm * 2
+    implicitWidth: Math.max(Theme.minTargetSize * 3, Theme.spacingLg * 7)
     visible: root.previewVisible
 
     Rectangle {
         anchors.fill: parent
-        color: Theme.surfaceVariant
-        radius: Theme.radiusSm
         border.color: Theme.focusRing
         border.width: 1
+        color: Theme.surfaceVariant
+        radius: Theme.radiusSm
 
         ColumnLayout {
+            id: contentCol
+
             anchors.fill: parent
             anchors.margins: Theme.spacingSm
             spacing: Theme.spacingXs
 
-            Rectangle {
+            Image {
                 Layout.fillWidth: true
-                Layout.preferredHeight: 90
-                color: Theme.surface
-                radius: Theme.radiusSm
-                visible: root.hasThumbnail
+                Layout.preferredHeight: Theme.minTargetSize * 2
+                asynchronous: true
+                cache: false
+                fillMode: Image.PreserveAspectFit
+                objectName: "seekPreviewImage"
+                source: root.thumbnailSource
+                visible: root.hasThumbnail && root.thumbnailSource.toString() !== ""
             }
 
             Text {
@@ -42,16 +50,17 @@ Item {
                 font.family: Theme.fontFamily
                 font.pixelSize: Theme.fontSizeSm
                 font.weight: Theme.fontWeightBold
+                objectName: "seekPreviewTimestamp"
                 text: root.timestampText
             }
 
             Text {
                 Layout.fillWidth: true
-                horizontalAlignment: Text.AlignHCenter
                 color: Theme.onSurface
+                elide: Text.ElideRight
                 font.family: Theme.fontFamily
                 font.pixelSize: Theme.fontSizeXs
-                elide: Text.ElideRight
+                horizontalAlignment: Text.AlignHCenter
                 text: root.chapterTitle
                 visible: root.chapterTitle !== ""
             }

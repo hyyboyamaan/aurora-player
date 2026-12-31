@@ -6,8 +6,8 @@
   "last_updated": "2026-12-31",
   "stats": {
     "total": 192,
-    "done": 184,
-    "pending": 7,
+    "done": 185,
+    "pending": 6,
     "in_progress": 0,
     "blocked": 1
   },
@@ -2525,7 +2525,7 @@
       "depends_on": ["181", "182"],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "c268a08",
       "notes": "Exposed shortcutItems, remapFromQtKey, resetShortcut, clearConflictMessage on ShortcutController; passed shortcutController to SettingsScreen and implemented interactive key-capture, conflict banner, per-action reset, and Reset All Shortcuts; verified with ui.{shortcuts,preferences}."
     },
     {
@@ -2534,10 +2534,10 @@
       "title": "Integrate SeekPreviewPopup, SeekPreviewModel, QQuickImageProvider, and async decoder",
       "file": "docs/agent/HANDOFF.md",
       "depends_on": ["181"],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending (test/fix)"
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added MpvPreviewDecoder (isolated offscreen libmpv handle), SeekPreviewBridge (PreviewImageStore LRU + PreviewImageProvider + bounded worker + generation cancellation), wired SeekPreviewPopup above seekSlider in PlayerScreen.qml; verified with ui.{seek_preview,transport_ui,shell_smoke}, catalog.preview_thumbs, qmllint, and boundary check."
     },
     {
       "id": "187",

@@ -43,6 +43,7 @@ set_source_files_properties(
 )
 
 set(AURORA_UI_COMPONENT_QML_FILES
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/SeekPreviewPopup.qml
     ${CMAKE_SOURCE_DIR}/src/ui/qml/components/AuroraIcon.qml
     ${CMAKE_SOURCE_DIR}/src/ui/qml/components/AuroraIconButton.qml
     ${CMAKE_SOURCE_DIR}/src/ui/qml/components/AuroraButton.qml

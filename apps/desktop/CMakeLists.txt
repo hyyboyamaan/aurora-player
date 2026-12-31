@@ -67,12 +67,9 @@ set_source_files_properties(
     ${CMAKE_SOURCE_DIR}/src/ui/qml/AutoplayOverlay.qml
     PROPERTIES QT_RESOURCE_ALIAS AutoplayOverlay.qml
 )
-set_source_files_properties(
-    ${CMAKE_SOURCE_DIR}/src/ui/qml/SeekPreviewPopup.qml
-    PROPERTIES QT_RESOURCE_ALIAS SeekPreviewPopup.qml
-)
 
 set(AURORA_UI_COMPONENT_QML_FILES
+    ${CMAKE_SOURCE_DIR}/src/ui/qml/SeekPreviewPopup.qml
     ${CMAKE_SOURCE_DIR}/src/ui/qml/components/AuroraIcon.qml
     ${CMAKE_SOURCE_DIR}/src/ui/qml/components/AuroraIconButton.qml
     ${CMAKE_SOURCE_DIR}/src/ui/qml/components/AuroraButton.qml
@@ -144,6 +141,8 @@ qt_add_qml_module(aurora_desktop
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/QueueListModel.cpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/ShortcutController.hpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/ShortcutController.cpp
+        ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/SeekPreviewBridge.hpp
+        ${CMAKE_SOURCE_DIR}/src/ui/bridge/SeekPreviewBridge.cpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/Theme.hpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/Theme.cpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/VideoSurface.hpp
@@ -161,7 +160,6 @@ qt_add_qml_module(aurora_desktop
         ${CMAKE_SOURCE_DIR}/src/ui/qml/MiniPlayerBar.qml
         ${CMAKE_SOURCE_DIR}/src/ui/qml/SleepTimerMenu.qml
         ${CMAKE_SOURCE_DIR}/src/ui/qml/AutoplayOverlay.qml
-        ${CMAKE_SOURCE_DIR}/src/ui/qml/SeekPreviewPopup.qml
         ${AURORA_UI_COMPONENT_QML_FILES}
         ${AURORA_UI_EXTRA_QML_FILES}
     RESOURCES
@@ -180,6 +178,7 @@ target_include_directories(aurora_desktop
 target_link_libraries(aurora_desktop
     PRIVATE
         aurora_app_core
+        aurora_catalog
         Qt6::Core
         Qt6::Gui
         Qt6::Network

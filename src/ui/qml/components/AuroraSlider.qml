@@ -17,6 +17,7 @@ Item {
     property string accessibleName: ""
     property string accessibleDescription: ""
     property bool pressed: mouseArea.pressed
+    readonly property bool hovered: mouseArea.containsMouse
 
     signal moved(real newValue)
     signal beginScrub(real ratio01)

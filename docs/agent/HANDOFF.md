@@ -7,7 +7,7 @@
 - **Latest Verified Commit**: `e748f0d` *(Slice 157 MSYS2 binary audit & RC gate)*
 - **Current Milestone**: **Post-Implementation Audit `test/fix` Batch (`180`–`192`)**
 - **Current Phase**: `test/fix`
-- **Current Slice**: `186` — Integrate SeekPreviewPopup, SeekPreviewModel, QQuickImageProvider & async decoder *(Slice `185` complete)*
+- **Current Slice**: `187` — End-to-end libmpv A-B loop integration *(Slice `186` complete)*
 
 ## 2. Overall Progress
 

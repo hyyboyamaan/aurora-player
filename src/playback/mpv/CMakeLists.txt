@@ -5,10 +5,12 @@ add_library(aurora_mpv STATIC
     MpvPropertyTable.cpp
     MpvVideoRenderer.cpp
     MpvEngine.cpp
+    MpvPreviewDecoder.cpp
 )
 target_include_directories(aurora_mpv
     PUBLIC
         "${CMAKE_CURRENT_SOURCE_DIR}/include"
+        "${CMAKE_SOURCE_DIR}/src/catalog/include"
 )
 # PRIVATE linkage ensures <mpv/client.h> never leaks outside src/playback/mpv/.
 target_link_libraries(aurora_mpv

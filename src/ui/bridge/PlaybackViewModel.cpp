@@ -274,6 +274,7 @@ void PlaybackViewModel::openLocalFiles(const QStringList& pathsOrUrls) {
 
         const QString title = QFileInfo(localPath).fileName();
         if (playFirstEnqueueRest_ && !openedFirst) {
+            currentMediaPath_ = localPath;
             openSingleValidatedLocator(locatorRes.value(), title);
             openedFirst = true;
         } else {

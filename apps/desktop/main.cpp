@@ -14,7 +14,10 @@
 
 #ifdef AURORA_HAS_MPV
 #include "aurora/playback/mpv/MpvEngine.hpp"
+#include "aurora/playback/mpv/MpvPreviewDecoder.hpp"
 #endif
+
+#include "aurora/ui/bridge/SeekPreviewBridge.hpp"
 
 #include <QCoreApplication>
 #include <QElapsedTimer>
@@ -279,10 +282,39 @@ int main(int argc, char* argv[]) {
 
     aurora::ui::bridge::ShortcutController shortcutController(viewModel.get(),
                                                               &composition->settingsStore());
+#ifdef AURORA_HAS_MPV
+    aurora::playback::mpv::MpvPreviewDecoder previewDecoder;
+    aurora::ui::bridge::SeekPreviewBridge seekPreviewBridge(
+        smokeExit || e2eSmoke ? nullptr : &previewDecoder);
+#else
+    aurora::ui::bridge::SeekPreviewBridge seekPreviewBridge(nullptr);
+#endif
+
+    QObject::connect(
+        viewModel.get(), &aurora::ui::bridge::PlaybackViewModel::durationMsChanged,
+        &seekPreviewBridge, [&seekPreviewBridge, vmPtr = viewModel.get()]() {
+            const QString mediaPath = vmPtr->currentMediaPath();
+            if (!mediaPath.isEmpty() && vmPtr->durationMs() > 0) {
+                const bool isNet =
+                    mediaPath.startsWith(QStringLiteral("http://"), Qt::CaseInsensitive) ||
+                    mediaPath.startsWith(QStringLiteral("https://"), Qt::CaseInsensitive);
+                seekPreviewBridge.setMediaSource(mediaPath, vmPtr->durationMs(), isNet);
+            } else {
+                seekPreviewBridge.clearMediaSource();
+            }
+        });
+    QObject::connect(viewModel.get(), &aurora::ui::bridge::PlaybackViewModel::playbackStateChanged,
+                     &seekPreviewBridge, [&seekPreviewBridge, vmPtr = viewModel.get()]() {
+                         if (vmPtr->playbackState() == QStringLiteral("Idle")) {
+                             seekPreviewBridge.clearMediaSource();
+                         }
+                     });
 
     int exitCode = 0;
     {
         QQmlApplicationEngine engine;
+        engine.addImageProvider(QStringLiteral("aurora-preview"),
+                                seekPreviewBridge.createImageProvider());
         engine.rootContext()->setContextProperty(QStringLiteral("appPlaybackViewModel"),
                                                  viewModel.get());
         engine.rootContext()->setContextProperty(QStringLiteral("appFileOpener"), &fileOpener);
@@ -320,6 +352,8 @@ int main(int argc, char* argv[]) {
                                                   QVariant::fromValue(viewModel.get()));
         engine.rootObjects().first()->setProperty("shortcutController",
                                                   QVariant::fromValue(&shortcutController));
+        engine.rootObjects().first()->setProperty("seekPreviewBridge",
+                                                  QVariant::fromValue(&seekPreviewBridge));
         if (auto* playerScreen =
                 engine.rootObjects().first()->findChild<QObject*>(QStringLiteral("playerScreen"))) {
             QObject::connect(&fileOpener, &aurora::platform::QtFileOpener::dialogRequested,

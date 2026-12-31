@@ -1,5 +1,5 @@
 {
-  "file_count": 726,
+  "file_count": 730,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -202,12 +202,12 @@
       "symbols": []
     },
     "CMakeLists.txt": {
-      "blob": "5e99b76ecd0745b5",
+      "blob": "dc17e7d8103389ce",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798636967874575300,
+      "mtime_ns": 1798699231775985200,
       "purpose": "CMake build definitions (aurora_sqlite3, aurora_persistence, aurora_catalog, aurora_plugins)",
-      "size": 25357,
+      "size": 25638,
       "subsystem": "root",
       "symbols": [
         "aurora_sqlite3",
@@ -318,12 +318,12 @@
       "symbols": []
     },
     "apps/android/CMakeLists.txt": {
-      "blob": "99ff087dd1d997b8",
+      "blob": "dcde7d24b9e930d7",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798177178080224600,
+      "mtime_ns": 1798698843045606900,
       "purpose": "CMake build definitions (aurora_android)",
-      "size": 7392,
+      "size": 7448,
       "subsystem": "apps.android",
       "symbols": [
         "aurora_android"
@@ -403,12 +403,12 @@
       ]
     },
     "apps/desktop/CMakeLists.txt": {
-      "blob": "6e3e4128e163475e",
+      "blob": "0d0f487ecf20d416",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798636509250465700,
+      "mtime_ns": 1798699236370806700,
       "purpose": "CMake build definitions (aurora_desktop, ui.shell_smoke, aurora_viewmodel_tests, ui.viewmodel)",
-      "size": 16011,
+      "size": 16042,
       "subsystem": "apps.desktop",
       "symbols": [
         "aurora_desktop",
@@ -428,7 +428,7 @@
       ]
     },
     "apps/desktop/main.cpp": {
-      "blob": "b8f6ce74894a3b8a",
+      "blob": "4cbdb158b996fa89",
       "includes": [
         "aurora/app/CliParser.hpp",
         "aurora/app/SingleInstanceGuard.hpp",
@@ -443,12 +443,14 @@
         "aurora/ui/bridge/Theme.hpp",
         "aurora/ui/bridge/VideoSurface.hpp",
         "aurora/ui/bridge/WindowGeometry.hpp",
-        "aurora/playback/mpv/MpvEngine.hpp"
+        "aurora/playback/mpv/MpvEngine.hpp",
+        "aurora/playback/mpv/MpvPreviewDecoder.hpp",
+        "aurora/ui/bridge/SeekPreviewBridge.hpp"
       ],
       "kind": "source",
-      "mtime_ns": 1798638815399023800,
+      "mtime_ns": 1798698904454503500,
       "purpose": "Defines QtMainThreadDispatcher, PlaybackObserverBridge, FileOpenEventFilter",
-      "size": 26369,
+      "size": 28179,
       "subsystem": "apps.desktop",
       "symbols": [
         "QtMainThreadDispatcher",
@@ -597,12 +599,12 @@
       "symbols": []
     },
     "docs/agent/HANDOFF.md": {
-      "blob": "bff9cfbd87fa6b95",
+      "blob": "ca3b2ff0ac186820",
       "includes": [],
       "kind": "docs",
-      "mtime_ns": 1798698735222599800,
+      "mtime_ns": 1798701802699775400,
       "purpose": "HANDOFF.md \u2014 Current Operational State & Continuity",
-      "size": 3495,
+      "size": 3452,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -641,12 +643,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "191be1f7de248503",
+      "blob": "057d09c4cbd14226",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798698735120875200,
+      "mtime_ns": 1798701802600459500,
       "purpose": "Config file states.json",
-      "size": 85031,
+      "size": 85355,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -5387,12 +5389,12 @@
       ]
     },
     "src/playback/mpv/CMakeLists.txt": {
-      "blob": "e15220e85481c6d0",
+      "blob": "8b4259632e8ec49e",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1796703837822561700,
+      "mtime_ns": 1798698842883991000,
       "purpose": "CMake build definitions (aurora_mpv, mpv_link_test, playback.mpv_link, aurora_mpv_tests)",
-      "size": 3245,
+      "size": 3321,
       "subsystem": "playback.mpv",
       "symbols": [
         "aurora_mpv",
@@ -5516,6 +5518,20 @@
         "MpvHandle"
       ]
     },
+    "src/playback/mpv/MpvPreviewDecoder.cpp": {
+      "blob": "f76be2f6e39105ed",
+      "includes": [
+        "aurora/playback/mpv/MpvPreviewDecoder.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798698904320206700,
+      "purpose": "Defines MpvHandleDeleter",
+      "size": 6824,
+      "subsystem": "playback.mpv",
+      "symbols": [
+        "MpvHandleDeleter"
+      ]
+    },
     "src/playback/mpv/MpvPropertyTable.cpp": {
       "blob": "62231b9a8398e58a",
       "includes": [],
@@ -5597,6 +5613,20 @@
       "symbols": [
         "MpvEngineConfig",
         "MpvEngine"
+      ]
+    },
+    "src/playback/mpv/include/aurora/playback/mpv/MpvPreviewDecoder.hpp": {
+      "blob": "a049f6b20305e26f",
+      "includes": [
+        "aurora/catalog/PreviewThumbnailProvider.hpp"
+      ],
+      "kind": "header",
+      "mtime_ns": 1798698835142546000,
+      "purpose": "Defines MpvPreviewDecoder",
+      "size": 647,
+      "subsystem": "playback.mpv",
+      "symbols": [
+        "MpvPreviewDecoder"
       ]
     },
     "src/playback/mpv/mpv_link_test.cpp": {
@@ -5805,7 +5835,7 @@
       ]
     },
     "src/ui/bridge/PlaybackViewModel.cpp": {
-      "blob": "9c0f12244266fdcb",
+      "blob": "687250053d724cd2",
       "includes": [
         "aurora/ui/bridge/PlaybackViewModel.hpp",
         "aurora/app/playback/MediaFileFilters.hpp",
@@ -5813,9 +5843,9 @@
         "aurora/domain/media/MediaLocator.hpp"
       ],
       "kind": "source",
-      "mtime_ns": 1798034816354563700,
+      "mtime_ns": 1798698898728435900,
       "purpose": "Defines SteadySystemClock",
-      "size": 50368,
+      "size": 50411,
       "subsystem": "ui.bridge",
       "symbols": [
         "SteadySystemClock"
@@ -5844,6 +5874,18 @@
       "mtime_ns": 1798035242673758600,
       "purpose": "C++ source in src/ui/bridge",
       "size": 7206,
+      "subsystem": "ui.bridge",
+      "symbols": []
+    },
+    "src/ui/bridge/SeekPreviewBridge.cpp": {
+      "blob": "8d30d63e58561e34",
+      "includes": [
+        "aurora/ui/bridge/SeekPreviewBridge.hpp"
+      ],
+      "kind": "source",
+      "mtime_ns": 1798698904330559700,
+      "purpose": "C++ source in src/ui/bridge",
+      "size": 8186,
       "subsystem": "ui.bridge",
       "symbols": []
     },
@@ -5960,7 +6002,7 @@
       ]
     },
     "src/ui/bridge/include/aurora/ui/bridge/PlaybackViewModel.hpp": {
-      "blob": "377963a39d417fcf",
+      "blob": "4f0c79673f21ad62",
       "includes": [
         "aurora/app/IFileOpener.hpp",
         "aurora/app/IPlaybackService.hpp",
@@ -5973,9 +6015,9 @@
         "aurora/playback/IVideoRenderer.hpp"
       ],
       "kind": "header",
-      "mtime_ns": 1798034816258347700,
+      "mtime_ns": 1798698889999569600,
       "purpose": "Defines PlaybackViewModel",
-      "size": 21412,
+      "size": 21547,
       "subsystem": "ui.bridge",
       "symbols": [
         "PlaybackViewModel"
@@ -6015,6 +6057,23 @@
       "symbols": [
         "QueueListModel",
         "Roles"
+      ]
+    },
+    "src/ui/bridge/include/aurora/ui/bridge/SeekPreviewBridge.hpp": {
+      "blob": "88a1ae3acb3dfa0f",
+      "includes": [
+        "aurora/app/SeekPreviewModel.hpp",
+        "aurora/catalog/PreviewThumbnailProvider.hpp"
+      ],
+      "kind": "header",
+      "mtime_ns": 1798698904328205500,
+      "purpose": "Defines PreviewImageStore, PreviewImageProvider, SeekPreviewBridge",
+      "size": 3690,
+      "subsystem": "ui.bridge",
+      "symbols": [
+        "PreviewImageStore",
+        "PreviewImageProvider",
+        "SeekPreviewBridge"
       ]
     },
     "src/ui/bridge/include/aurora/ui/bridge/ShortcutController.hpp": {
@@ -6116,18 +6175,19 @@
       ]
     },
     "src/ui/qml/Main.qml": {
-      "blob": "9cc8e2d344dd2a2e",
+      "blob": "b1fbd1e6375bb744",
       "includes": [],
       "kind": "qml",
-      "mtime_ns": 1798698480272309200,
+      "mtime_ns": 1798698872856551600,
       "purpose": "QML component Main (playbackViewModel, shortcutController, preferencesViewModel, libraryModel)",
-      "size": 4836,
+      "size": 4931,
       "subsystem": "ui.qml",
       "symbols": [
         "playbackViewModel",
         "shortcutController",
         "preferencesViewModel",
         "libraryModel",
+        "seekPreviewBridge",
         "activeTab",
         "devGalleryOpen",
         "savedX",
@@ -6185,16 +6245,17 @@
       "symbols": []
     },
     "src/ui/qml/PlayerScreen.qml": {
-      "blob": "733054be390641f3",
+      "blob": "7ef9f28b2ab0b10a",
       "includes": [],
       "kind": "qml",
-      "mtime_ns": 1798698182706788400,
-      "purpose": "QML component PlayerScreen (viewModel, shortcutController, platformOpenerActive, sidePanelOpen)",
-      "size": 54237,
+      "mtime_ns": 1798698872745554500,
+      "purpose": "QML component PlayerScreen (viewModel, shortcutController, seekPreviewBridge, platformOpenerActive)",
+      "size": 56740,
       "subsystem": "ui.qml",
       "symbols": [
         "viewModel",
         "shortcutController",
+        "seekPreviewBridge",
         "platformOpenerActive",
         "sidePanelOpen",
         "customSpeedError",
@@ -6238,17 +6299,18 @@
       ]
     },
     "src/ui/qml/SeekPreviewPopup.qml": {
-      "blob": "397910a18f02895b",
+      "blob": "c0ef79bf759c1e7b",
       "includes": [],
       "kind": "qml",
-      "mtime_ns": 1798636498921942200,
-      "purpose": "QML component SeekPreviewPopup (chapterTitle, hasThumbnail, previewVisible, timestampText)",
-      "size": 1665,
+      "mtime_ns": 1798698843254851500,
+      "purpose": "QML component SeekPreviewPopup (chapterTitle, hasThumbnail, previewVisible, thumbnailSource)",
+      "size": 2112,
       "subsystem": "ui.qml",
       "symbols": [
         "chapterTitle",
         "hasThumbnail",
         "previewVisible",
+        "thumbnailSource",
         "timestampText"
       ]
     },
@@ -6609,12 +6671,12 @@
       ]
     },
     "src/ui/qml/components/AuroraSlider.qml": {
-      "blob": "5a5a7b0edf02e8fd",
+      "blob": "dca818b0872c59e5",
       "includes": [],
       "kind": "qml",
-      "mtime_ns": 1796645669810154700,
+      "mtime_ns": 1798698872627910600,
       "purpose": "QML component AuroraSlider (variant, from, to, value)",
-      "size": 8088,
+      "size": 8148,
       "subsystem": "ui.qml",
       "symbols": [
         "variant",
@@ -6629,6 +6691,7 @@
         "accessibleName",
         "accessibleDescription",
         "pressed",
+        "hovered",
         "markerRatio",
         "visualRatio",
         "visualHoverRatio",
@@ -9038,17 +9101,20 @@
       ]
     },
     "tests/ui/test_seek_preview.cpp": {
-      "blob": "3e1e8d2fc38949c2",
+      "blob": "2e9a2322389874aa",
       "includes": [
-        "aurora/app/SeekPreviewModel.hpp"
+        "aurora/app/SeekPreviewModel.hpp",
+        "aurora/ui/bridge/SeekPreviewBridge.hpp"
       ],
       "kind": "test",
-      "mtime_ns": 1798636511075248400,
-      "purpose": "Defines Slice 168: Seek preview edge clamping, chapters, and timestamp-only fallback",
-      "size": 1267,
+      "mtime_ns": 1798698904462507400,
+      "purpose": "Defines FakePreviewDecoder, Slice 168: Seek preview edge clamping, chapters, and timestamp-only fallback, Slice 186: SeekPreviewBridge decodes asynchronously, coalesces scrubs, and cancels on ",
+      "size": 3314,
       "subsystem": "tests.ui",
       "symbols": [
-        "Slice 168: Seek preview edge clamping, chapters, and timestamp-only fallback"
+        "FakePreviewDecoder",
+        "Slice 168: Seek preview edge clamping, chapters, and timestamp-only fallback",
+        "Slice 186: SeekPreviewBridge decodes asynchronously, coalesces scrubs, and cancels on "
       ]
     },
     "tests/ui/test_shortcuts.cpp": {

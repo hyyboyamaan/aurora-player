@@ -11,6 +11,7 @@ Item {
     }
     property ShortcutController shortcutController: ShortcutController {
     }
+    property var seekPreviewBridge: null
     property bool platformOpenerActive: false
     property bool sidePanelOpen: false
 
@@ -779,13 +780,58 @@ Item {
                     onEndScrub: function(ratio01) {
                         root.viewModel.endScrub(ratio01)
                     }
+                    onHoveredChanged: {
+                        if (!seekSlider.hovered && !seekSlider.pressed
+                                && root.seekPreviewBridge !== null) {
+                            root.seekPreviewBridge.hidePreview()
+                        }
+                    }
                     onHoverPositionChanged: function(ratio01) {
                         if (root.viewModel.durationKnown && root.viewModel.durationMs > 0) {
-                            seekSlider.hoverPreviewText = root.viewModel.formatPositionMs(
+                            const formatted = root.viewModel.formatPositionMs(
                                         Math.round(ratio01 * root.viewModel.durationMs))
+                            if (root.seekPreviewBridge !== null) {
+                                seekSlider.hoverPreviewText = ""
+                                root.seekPreviewBridge.updateHover(
+                                            ratio01 * seekSlider.width,
+                                            seekPreviewPopup.width,
+                                            seekSlider.width,
+                                            ratio01,
+                                            formatted)
+                            } else {
+                                seekSlider.hoverPreviewText = formatted
+                            }
                         } else {
                             seekSlider.hoverPreviewText = ""
+                            if (root.seekPreviewBridge !== null) {
+                                root.seekPreviewBridge.hidePreview()
+                            }
                         }
+                    }
+
+                    SeekPreviewPopup {
+                        id: seekPreviewPopup
+
+                        chapterTitle: root.seekPreviewBridge !== null
+                                      ? root.seekPreviewBridge.chapterTitle
+                                      : ""
+                        hasThumbnail: root.seekPreviewBridge !== null
+                                      && root.seekPreviewBridge.hasThumbnail
+                        objectName: "seekPreviewPopup"
+                        previewVisible: root.seekPreviewBridge !== null
+                                        && root.seekPreviewBridge.previewVisible
+                                        && (seekSlider.hovered || seekSlider.pressed)
+                        thumbnailSource: root.seekPreviewBridge !== null
+                                         ? root.seekPreviewBridge.thumbnailSource
+                                         : ""
+                        timestampText: root.seekPreviewBridge !== null
+                                       ? root.seekPreviewBridge.timestampText
+                                       : ""
+                        x: root.seekPreviewBridge !== null
+                           ? root.seekPreviewBridge.popupX
+                           : 0
+                        y: -height - Theme.spacingSm
+                        z: 100
                     }
                     onMoved: function(newValue) {
                         if (!root.viewModel.scrubbing) {

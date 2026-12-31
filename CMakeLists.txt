@@ -400,6 +400,8 @@ if(AURORA_BUILD_TESTS)
         tests/ui/test_window_modes.cpp
         tests/ui/test_user_themes.cpp
         tests/ui/test_seek_preview.cpp
+        src/ui/bridge/include/aurora/ui/bridge/SeekPreviewBridge.hpp
+        src/ui/bridge/SeekPreviewBridge.cpp
         tests/playback/test_audio_only.cpp
         tests/playback/test_geometry.cpp
         tests/playback/test_render_profiles.cpp
@@ -410,6 +412,7 @@ if(AURORA_BUILD_TESTS)
         PRIVATE
             "${CMAKE_CURRENT_SOURCE_DIR}/src/platform/include"
             "${CMAKE_CURRENT_SOURCE_DIR}/src/playback/mpv"
+            "${CMAKE_CURRENT_SOURCE_DIR}/src/ui/bridge/include"
             "${CMAKE_CURRENT_SOURCE_DIR}/tests/playback"
             "${CMAKE_CURRENT_SOURCE_DIR}/tests/app"
     )
@@ -423,6 +426,8 @@ if(AURORA_BUILD_TESTS)
             aurora_catalog
             aurora_plugins
             $<$<TARGET_EXISTS:Qt6::Network>:Qt6::Network>
+            $<$<TARGET_EXISTS:Qt6::Gui>:Qt6::Gui>
+            $<$<TARGET_EXISTS:Qt6::Quick>:Qt6::Quick>
             Catch2::Catch2WithMain
     )
     aurora_set_compiler_warnings(aurora_core_tests)

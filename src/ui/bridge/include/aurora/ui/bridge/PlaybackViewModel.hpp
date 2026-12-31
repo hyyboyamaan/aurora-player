@@ -176,6 +176,9 @@ class PlaybackViewModel : public QObject {
     [[nodiscard]] QString mediaTitle() const noexcept {
         return mediaTitle_;
     }
+    [[nodiscard]] QString currentMediaPath() const noexcept {
+        return currentMediaPath_;
+    }
     void setMediaTitle(const QString& title) {
         if (mediaTitle_ != title) {
             mediaTitle_ = title;
@@ -502,6 +505,7 @@ class PlaybackViewModel : public QObject {
     QString surfaceNotice_{};
     bool hasVideo_{true};
     QString mediaTitle_{};
+    QString currentMediaPath_{};
     double videoAspectRatio_{16.0 / 9.0};
 };
 

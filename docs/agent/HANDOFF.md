@@ -7,7 +7,7 @@
 - **Latest Verified Commit**: `e748f0d` *(Slice 157 MSYS2 binary audit & RC gate)*
 - **Current Milestone**: **Post-Implementation Audit `test/fix` Batch (`180`–`192`)**
 - **Current Phase**: `test/fix`
-- **Current Slice**: `184` — Connect LibraryScreen Open Folder and item activation *(Slice `183` complete)*
+- **Current Slice**: `185` — Wire SettingsScreen Shortcuts tab to ShortcutController *(Slice `184` complete)*
 
 ## 2. Overall Progress
 

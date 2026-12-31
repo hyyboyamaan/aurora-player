@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Dialogs
 import QtQuick.Layouts
 import Aurora.Ui 1.0
 
@@ -12,6 +13,15 @@ Item {
 
     signal addFolderRequested
     signal itemActivated(int index, string title)
+
+    onAddFolderRequested: libraryFolderDialog.open()
+
+    FolderDialog {
+        id: libraryFolderDialog
+
+        title: qsTr("Add Library Folder")
+        onAccepted: root.libraryModel.addFolderUrl(libraryFolderDialog.selectedFolder)
+    }
 
     Accessible.name: qsTr("Media Library")
     Accessible.role: Accessible.Pane
@@ -109,6 +119,14 @@ Item {
 
                     Item {
                         Layout.fillWidth: true
+                    }
+
+                    AuroraButton {
+                        accessibleName: qsTr("Add library folder")
+                        objectName: "toolbarAddFolderButton"
+                        text: qsTr("Add Folder")
+
+                        onClicked: root.addFolderRequested()
                     }
 
                     AuroraButton {

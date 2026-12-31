@@ -10,6 +10,7 @@ ApplicationWindow {
     property PlaybackViewModel playbackViewModel: PlaybackViewModel {}
     property ShortcutController shortcutController: ShortcutController {}
     property PreferencesViewModel preferencesViewModel: PreferencesViewModel {}
+    property LibraryListModel libraryModel: LibraryListModel {}
     property string activeTab: "player"
     property bool devGalleryOpen: false
     property int savedX: 100
@@ -118,6 +119,14 @@ ApplicationWindow {
         LibraryScreen {
             id: libraryScreen
             objectName: "libraryScreen"
+            libraryModel: root.libraryModel
+            onItemActivated: function(index, _title) {
+                const path = root.libraryModel.pathForIndex(index)
+                if (path !== "") {
+                    root.playbackViewModel.openLocalFile(path)
+                    root.selectTab("player")
+                }
+            }
         }
 
         SettingsScreen {

@@ -597,12 +597,12 @@
       "symbols": []
     },
     "docs/agent/HANDOFF.md": {
-      "blob": "9310d0c2e6d88136",
+      "blob": "6b3851ec228ddc81",
       "includes": [],
       "kind": "docs",
-      "mtime_ns": 1798698259698347900,
+      "mtime_ns": 1798698439118483400,
       "purpose": "HANDOFF.md \u2014 Current Operational State & Continuity",
-      "size": 3467,
+      "size": 3469,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -641,12 +641,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "3934584034d88e70",
+      "blob": "79207bb90d67c990",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798698259612071000,
+      "mtime_ns": 1798698439022313800,
       "purpose": "Config file states.json",
-      "size": 84499,
+      "size": 84763,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -5791,16 +5791,18 @@
       "symbols": []
     },
     "src/ui/bridge/LibraryListModel.cpp": {
-      "blob": "3227532bfba395c2",
+      "blob": "bfd410edfcfa72ab",
       "includes": [
         "aurora/ui/bridge/LibraryListModel.hpp"
       ],
       "kind": "source",
-      "mtime_ns": 1798607260442656100,
-      "purpose": "C++ source in src/ui/bridge",
-      "size": 4443,
+      "mtime_ns": 1798698330588061800,
+      "purpose": "Defines LocalFolderPageSource",
+      "size": 9787,
       "subsystem": "ui.bridge",
-      "symbols": []
+      "symbols": [
+        "LocalFolderPageSource"
+      ]
     },
     "src/ui/bridge/PlaybackViewModel.cpp": {
       "blob": "9c0f12244266fdcb",
@@ -5943,12 +5945,12 @@
       ]
     },
     "src/ui/bridge/include/aurora/ui/bridge/LibraryListModel.hpp": {
-      "blob": "e2c7496a6f9b7859",
+      "blob": "e79f300af5bcaac4",
       "includes": [],
       "kind": "header",
-      "mtime_ns": 1798607308135123700,
+      "mtime_ns": 1798698324685377500,
       "purpose": "Defines LibraryEntryItem, ILibraryPageSource, LibraryListModel, Roles",
-      "size": 5025,
+      "size": 5204,
       "subsystem": "ui.bridge",
       "symbols": [
         "LibraryEntryItem",
@@ -6099,12 +6101,12 @@
       "symbols": []
     },
     "src/ui/qml/LibraryScreen.qml": {
-      "blob": "4151d42a24906eab",
+      "blob": "52497d481ec603d6",
       "includes": [],
       "kind": "qml",
-      "mtime_ns": 1798607511626874300,
+      "mtime_ns": 1798698324844662900,
       "purpose": "QML component LibraryScreen (libraryModel, compactLayout, addFolderRequested, itemActivated)",
-      "size": 12451,
+      "size": 13013,
       "subsystem": "ui.qml",
       "symbols": [
         "libraryModel",
@@ -6114,17 +6116,18 @@
       ]
     },
     "src/ui/qml/Main.qml": {
-      "blob": "2cf051b281e60dab",
+      "blob": "1c9083f5a36570f4",
       "includes": [],
       "kind": "qml",
-      "mtime_ns": 1798638815328175600,
-      "purpose": "QML component Main (playbackViewModel, shortcutController, preferencesViewModel, activeTab)",
-      "size": 4375,
+      "mtime_ns": 1798698324909576200,
+      "purpose": "QML component Main (playbackViewModel, shortcutController, preferencesViewModel, libraryModel)",
+      "size": 4780,
       "subsystem": "ui.qml",
       "symbols": [
         "playbackViewModel",
         "shortcutController",
         "preferencesViewModel",
+        "libraryModel",
         "activeTab",
         "devGalleryOpen",
         "savedX",
@@ -8820,14 +8823,14 @@
       ]
     },
     "tests/ui/test_library_ui.cpp": {
-      "blob": "13c74ede2448b002",
+      "blob": "37d91d092074cd95",
       "includes": [
         "aurora/ui/bridge/LibraryListModel.hpp"
       ],
       "kind": "test",
-      "mtime_ns": 1798607260459393300,
+      "mtime_ns": 1798698324974350500,
       "purpose": "Defines LargeCatalogPageSource, LibraryUiTests",
-      "size": 3884,
+      "size": 4848,
       "subsystem": "tests.ui",
       "symbols": [
         "LargeCatalogPageSource",

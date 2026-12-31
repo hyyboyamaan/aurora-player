@@ -1,8 +1,97 @@
 #include "aurora/ui/bridge/LibraryListModel.hpp"
 
+#include <QDir>
+#include <QDirIterator>
+#include <QFileInfo>
+#include <QSet>
 #include <algorithm>
 
 namespace aurora::ui::bridge {
+
+namespace {
+
+bool isAudioExtension(const QString& ext) {
+    static const QSet<QString> kAudioExts = {
+        QStringLiteral("mp3"), QStringLiteral("flac"), QStringLiteral("aac"),
+        QStringLiteral("ogg"), QStringLiteral("opus"), QStringLiteral("wav"),
+        QStringLiteral("m4a"), QStringLiteral("wma"),  QStringLiteral("alac"),
+    };
+    return kAudioExts.contains(ext);
+}
+
+bool isVideoExtension(const QString& ext) {
+    static const QSet<QString> kVideoExts = {
+        QStringLiteral("mp4"),  QStringLiteral("mkv"), QStringLiteral("webm"),
+        QStringLiteral("avi"),  QStringLiteral("mov"), QStringLiteral("flv"),
+        QStringLiteral("wmv"),  QStringLiteral("m4v"), QStringLiteral("ts"),
+        QStringLiteral("m2ts"),
+    };
+    return kVideoExts.contains(ext);
+}
+
+class LocalFolderPageSource final : public ILibraryPageSource {
+  public:
+    void addFolderEntries(const QString& folderPath, std::vector<LibraryEntryItem> entries) {
+        if (!folders_.contains(folderPath)) {
+            folders_.append(folderPath);
+        }
+        for (auto& e : entries) {
+            if (!seenPaths_.contains(e.path)) {
+                seenPaths_.insert(e.path);
+                e.id = nextId_++;
+                allItems_.push_back(std::move(e));
+            }
+        }
+    }
+
+    [[nodiscard]] int totalCount(const QString& tab, const QString&,
+                                 const QString& sortBy) const override {
+        return static_cast<int>(filtered(tab, sortBy).size());
+    }
+
+    [[nodiscard]] std::vector<LibraryEntryItem> fetchPage(const QString& tab, const QString&,
+                                                          const QString& sortBy, int offset,
+                                                          int limit) const override {
+        auto list = filtered(tab, sortBy);
+        if (offset < 0 || offset >= static_cast<int>(list.size()) || limit <= 0) {
+            return {};
+        }
+        const int end = std::min(static_cast<int>(list.size()), offset + limit);
+        return {list.begin() + offset, list.begin() + end};
+    }
+
+  private:
+    [[nodiscard]] std::vector<LibraryEntryItem> filtered(const QString& tab,
+                                                         const QString& sortBy) const {
+        std::vector<LibraryEntryItem> out;
+        if (tab == QStringLiteral("playlists")) {
+            return out;
+        }
+        for (const auto& item : allItems_) {
+            if (tab == QStringLiteral("videos") && item.mediaKind != QStringLiteral("video")) {
+                continue;
+            }
+            if (tab == QStringLiteral("music") && item.mediaKind != QStringLiteral("audio")) {
+                continue;
+            }
+            out.push_back(item);
+        }
+        if (sortBy == QStringLiteral("title")) {
+            std::sort(out.begin(), out.end(),
+                      [](const LibraryEntryItem& a, const LibraryEntryItem& b) {
+                          return a.title.compare(b.title, Qt::CaseInsensitive) < 0;
+                      });
+        }
+        return out;
+    }
+
+    QStringList folders_;
+    QSet<QString> seenPaths_;
+    std::vector<LibraryEntryItem> allItems_;
+    std::int64_t nextId_{1};
+};
+
+} // namespace
 
 LibraryListModel::LibraryListModel(QObject* parent) : QAbstractListModel(parent) {}
 
@@ -39,6 +128,8 @@ QVariant LibraryListModel::data(const QModelIndex& index, int role) const {
         return static_cast<qint64>(item.durationMs);
     case MediaKindRole:
         return item.mediaKind;
+    case PathRole:
+        return item.path;
     default:
         return {};
     }
@@ -48,7 +139,7 @@ QHash<int, QByteArray> LibraryListModel::roleNames() const {
     return {
         {IdRole, "itemId"},           {TitleRole, "title"},
         {SubtitleRole, "subtitle"},   {DurationMsRole, "durationMs"},
-        {MediaKindRole, "mediaKind"},
+        {MediaKindRole, "mediaKind"}, {PathRole, "itemPath"},
     };
 }
 
@@ -167,6 +258,66 @@ void LibraryListModel::saveScrollOffset(const QString& tab, double offset) {
 
 double LibraryListModel::scrollOffsetForTab(const QString& tab) const {
     return scrollOffsets_.value(tab, 0.0);
+}
+
+bool LibraryListModel::addFolderUrl(const QUrl& folderUrl) {
+    if (folderUrl.isEmpty()) {
+        return false;
+    }
+    const QString localPath =
+        folderUrl.isLocalFile() ? folderUrl.toLocalFile() : folderUrl.toString();
+    const QFileInfo info(localPath);
+    if (!info.exists() || !info.isDir() || !info.isReadable()) {
+        setErrorMessage(tr("Cannot open folder: directory does not exist or is not readable."));
+        return false;
+    }
+
+    setErrorMessage({});
+    setScanActive(true);
+    setScanProgressText(tr("Scanning folder..."));
+
+    std::vector<LibraryEntryItem> found;
+    QDirIterator it(localPath, QDir::Files | QDir::NoDotAndDotDot | QDir::NoSymLinks,
+                    QDirIterator::Subdirectories);
+    while (it.hasNext()) {
+        it.next();
+        const QFileInfo fi = it.fileInfo();
+        const QString ext = fi.suffix().toLower();
+        QString kind;
+        if (isVideoExtension(ext)) {
+            kind = QStringLiteral("video");
+        } else if (isAudioExtension(ext)) {
+            kind = QStringLiteral("audio");
+        } else {
+            continue;
+        }
+        found.push_back(LibraryEntryItem{
+            .id = 0,
+            .title = fi.completeBaseName(),
+            .subtitle = fi.dir().dirName(),
+            .durationMs = 0,
+            .mediaKind = kind,
+            .path = fi.absoluteFilePath(),
+        });
+    }
+
+    auto localSource = std::dynamic_pointer_cast<LocalFolderPageSource>(source_);
+    if (!localSource) {
+        localSource = std::make_shared<LocalFolderPageSource>();
+        source_ = localSource;
+    }
+    localSource->addFolderEntries(info.absoluteFilePath(), std::move(found));
+    setScanActive(false);
+    setScanProgressText({});
+    reload();
+    return true;
+}
+
+QString LibraryListModel::pathForIndex(int index) const {
+    if (index < 0 || index >= static_cast<int>(items_.size())) {
+        return {};
+    }
+    return items_[static_cast<std::size_t>(index)].path;
 }
 
 } // namespace aurora::ui::bridge

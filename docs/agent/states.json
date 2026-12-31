@@ -6,8 +6,8 @@
   "last_updated": "2026-12-31",
   "stats": {
     "total": 192,
-    "done": 182,
-    "pending": 9,
+    "done": 183,
+    "pending": 8,
     "in_progress": 0,
     "blocked": 1
   },
@@ -2503,7 +2503,7 @@
       "depends_on": ["182"],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "cb832bc",
       "notes": "Added closeAllMenusExcept and menuDismissBackdrop (z:35) with z:40 menus in PlayerScreen.qml; verified with ui.{menus,fullscreen}, qmllint, and token lint."
     },
     {
@@ -2512,10 +2512,10 @@
       "title": "Connect LibraryScreen Open Folder and item activation to QtFileOpener and PlaybackViewModel",
       "file": "docs/agent/HANDOFF.md",
       "depends_on": ["181"],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending (test/fix)"
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added LocalFolderPageSource, addFolderUrl, pathForIndex in LibraryListModel; added FolderDialog and toolbar Add Folder button in LibraryScreen.qml; wired itemActivated -> PlaybackViewModel.openLocalFile + selectTab('player') in Main.qml. Verified with ui.{library_ui,shell_smoke}."
     },
     {
       "id": "185",

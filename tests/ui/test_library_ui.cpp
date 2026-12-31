@@ -111,6 +111,28 @@ class LibraryUiTests final : public QObject {
         std::unique_ptr<QObject> obj(component.create());
         QVERIFY(obj != nullptr);
     }
+
+    void addFolderUrlScansMediaAndHandlesInvalidPaths() {
+        QTemporaryDir tempDir;
+        QVERIFY(tempDir.isValid());
+        QFile mediaFile(tempDir.filePath(QStringLiteral("sample_clip.mp4")));
+        QVERIFY(mediaFile.open(QIODevice::WriteOnly));
+        mediaFile.write("dummy");
+        mediaFile.close();
+
+        LibraryListModel model;
+        QVERIFY(model.addFolderUrl(QUrl::fromLocalFile(tempDir.path())));
+        QCOMPARE(model.rowCount(), 1);
+        QCOMPARE(model.data(model.index(0, 0), LibraryListModel::TitleRole).toString(),
+                 QStringLiteral("sample_clip"));
+        QVERIFY(model.pathForIndex(0).endsWith(QStringLiteral("sample_clip.mp4")));
+        QVERIFY(model.errorMessage().isEmpty());
+
+        QVERIFY(!model.addFolderUrl(QUrl()));
+        QVERIFY(!model.addFolderUrl(
+            QUrl::fromLocalFile(tempDir.filePath(QStringLiteral("nonexistent_dir")))));
+        QVERIFY(!model.errorMessage().isEmpty());
+    }
 };
 
 QTEST_MAIN(LibraryUiTests)

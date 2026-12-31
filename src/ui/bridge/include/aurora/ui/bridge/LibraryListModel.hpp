@@ -3,6 +3,7 @@
 #include <QAbstractListModel>
 #include <QHash>
 #include <QString>
+#include <QUrl>
 #include <QtQml/qqmlregistration.h>
 #include <cstdint>
 #include <memory>
@@ -16,6 +17,7 @@ struct LibraryEntryItem {
     QString subtitle;
     std::int64_t durationMs{0};
     QString mediaKind;
+    QString path;
 };
 
 class ILibraryPageSource {
@@ -53,6 +55,7 @@ class LibraryListModel : public QAbstractListModel {
         SubtitleRole,
         DurationMsRole,
         MediaKindRole,
+        PathRole,
     };
 
     explicit LibraryListModel(QObject* parent = nullptr);
@@ -115,6 +118,8 @@ class LibraryListModel : public QAbstractListModel {
     }
 
     Q_INVOKABLE void reload();
+    Q_INVOKABLE bool addFolderUrl(const QUrl& folderUrl);
+    [[nodiscard]] Q_INVOKABLE QString pathForIndex(int index) const;
     Q_INVOKABLE void saveScrollOffset(const QString& tab, double offset);
     [[nodiscard]] Q_INVOKABLE double scrollOffsetForTab(const QString& tab) const;
 

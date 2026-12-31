@@ -244,5 +244,15 @@ Item {
             verify(obj !== null)
             obj.destroy()
         }
+
+        function test_pointer_click_vs_keyboard_focus() {
+            mouseClick(textBtn)
+            verify(!textBtn.keyboardFocus)
+            mouseClick(iconBtn)
+            verify(!iconBtn.keyboardFocus)
+            textBtn.forceActiveFocus()
+            verify(textBtn.activeFocus)
+            verify(textBtn.keyboardFocus)
+        }
     }
 }

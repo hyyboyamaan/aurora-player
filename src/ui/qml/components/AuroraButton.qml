@@ -11,6 +11,8 @@ Item {
     property string accessibleDescription: ""
     property bool primary: false
     property bool keyPressed: false
+    property bool keyboardFocus: false
+    property bool pointerPressed: false
     property string tooltipText: ""
 
     signal clicked
@@ -20,6 +22,15 @@ Item {
     activeFocusOnTab: root.enabled
     focus: true
     opacity: root.enabled ? 1.0 : 0.6
+
+    onActiveFocusChanged: {
+        if (root.activeFocus && !root.pointerPressed) {
+            root.keyboardFocus = true
+        } else if (!root.activeFocus) {
+            root.keyboardFocus = false
+            root.pointerPressed = false
+        }
+    }
 
     Accessible.role: Accessible.Button
     Accessible.name: root.accessibleName
@@ -62,8 +73,8 @@ Item {
         id: background
 
         anchors.fill: root
-        border.color: root.activeFocus ? Theme.focusRing : Theme.surfaceVariant
-        border.width: root.activeFocus ? 2 : 1
+        border.color: (root.activeFocus && root.keyboardFocus) ? Theme.focusRing : Theme.surfaceVariant
+        border.width: (root.activeFocus && root.keyboardFocus) ? 2 : 1
         color: !root.enabled
                ? Theme.surfaceVariant
                : ((mouseArea.pressed || root.keyPressed)
@@ -108,8 +119,12 @@ Item {
         enabled: root.enabled
         hoverEnabled: true
 
+        onPressed: {
+            root.pointerPressed = true
+            root.keyboardFocus = false
+        }
+        onReleased: root.pointerPressed = false
         onClicked: {
-            root.forceActiveFocus()
             root.clicked()
         }
     }

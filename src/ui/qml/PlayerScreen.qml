@@ -431,8 +431,11 @@ Item {
                     onClicked: function(mouse) {
                         if (mouse.button === Qt.RightButton) {
                             videoContextMenu.showMenu()
-                        } else if (videoContextMenu.open) {
-                            videoContextMenu.closeMenu()
+                        } else {
+                            if (videoContextMenu.open) {
+                                videoContextMenu.closeMenu()
+                            }
+                            root.forceActiveFocus()
                         }
                     }
                     onDoubleClicked: function(mouse) {

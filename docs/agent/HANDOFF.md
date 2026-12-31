@@ -7,7 +7,7 @@
 - **Latest Verified Commit**: `e748f0d` *(Slice 157 MSYS2 binary audit & RC gate)*
 - **Current Milestone**: **Post-Implementation Audit `test/fix` Batch (`180`–`192`)**
 - **Current Phase**: `test/fix`
-- **Current Slice**: `182` — Qt 6.12.1 pointer vs keyboard focus hygiene *(Slice `181` complete)*
+- **Current Slice**: `183` — Enforce single active control menu & outside-click dismissal *(Slice `182` complete)*
 
 ## 2. Overall Progress
 

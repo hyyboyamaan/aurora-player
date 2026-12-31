@@ -3,11 +3,11 @@
   "project": "Aurora Player (Provisional Codename)",
   "max_attempts_per_slice": 3,
   "current_slice": null,
-  "last_updated": "2026-12-30",
+  "last_updated": "2026-12-31",
   "stats": {
     "total": 192,
-    "done": 180,
-    "pending": 11,
+    "done": 181,
+    "pending": 10,
     "in_progress": 0,
     "blocked": 1
   },
@@ -2481,7 +2481,7 @@
       "depends_on": [],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "1377b66",
       "notes": "Replaced StackView.replace with persistent StackLayout and selectTab activeTab guard in Main.qml; verified with ui.shell_smoke, ui.render_lifecycle, qmllint, and token lint."
     },
     {
@@ -2490,10 +2490,10 @@
       "title": "Qt 6.12.1 pointer vs keyboard focus hygiene and background tap dismissal",
       "file": "docs/agent/HANDOFF.md",
       "depends_on": ["181"],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending (test/fix)"
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Separated keyboardFocus from pointer clicks in AuroraButton/AuroraIconButton and cleared focus on empty stage click; verified with ui.{qml_components,fullscreen,a11y}, qmllint, and token lint."
     },
     {
       "id": "183",

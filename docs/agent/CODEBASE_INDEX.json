@@ -597,12 +597,12 @@
       "symbols": []
     },
     "docs/agent/HANDOFF.md": {
-      "blob": "269af38f7dee779f",
+      "blob": "c7ea87e0ec5c9abb",
       "includes": [],
       "kind": "docs",
-      "mtime_ns": 1798638858312744400,
+      "mtime_ns": 1798698127141498900,
       "purpose": "HANDOFF.md \u2014 Current Operational State & Continuity",
-      "size": 3457,
+      "size": 3474,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -641,12 +641,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "cee080a10ec1e23a",
+      "blob": "61cdcd296fab2686",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798638858199411900,
+      "mtime_ns": 1798698127086320200,
       "purpose": "Config file states.json",
-      "size": 84185,
+      "size": 84361,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -6182,12 +6182,12 @@
       "symbols": []
     },
     "src/ui/qml/PlayerScreen.qml": {
-      "blob": "c2dad1560b578fc5",
+      "blob": "a276f8f09611e3ec",
       "includes": [],
       "kind": "qml",
-      "mtime_ns": 1798634364819957100,
+      "mtime_ns": 1798638880362258400,
       "purpose": "QML component PlayerScreen (viewModel, shortcutController, platformOpenerActive, sidePanelOpen)",
-      "size": 52732,
+      "size": 52848,
       "subsystem": "ui.qml",
       "symbols": [
         "viewModel",
@@ -6456,12 +6456,12 @@
       ]
     },
     "src/ui/qml/components/AuroraButton.qml": {
-      "blob": "5e279f203b0f1079",
+      "blob": "dc9026ef1ace49d8",
       "includes": [],
       "kind": "qml",
-      "mtime_ns": 1796645449360425000,
+      "mtime_ns": 1798638880239530500,
       "purpose": "QML component AuroraButton (text, iconSource, accessibleName, accessibleDescription)",
-      "size": 3663,
+      "size": 4169,
       "subsystem": "ui.qml",
       "symbols": [
         "text",
@@ -6470,6 +6470,8 @@
         "accessibleDescription",
         "primary",
         "keyPressed",
+        "keyboardFocus",
+        "pointerPressed",
         "tooltipText",
         "clicked"
       ]
@@ -6513,12 +6515,12 @@
       ]
     },
     "src/ui/qml/components/AuroraIconButton.qml": {
-      "blob": "5c48a2056b7332ad",
+      "blob": "6d8d80e91ff27454",
       "includes": [],
       "kind": "qml",
-      "mtime_ns": 1796645449349884800,
+      "mtime_ns": 1798638880307801800,
       "purpose": "QML component AuroraIconButton (iconSource, iconSize, accessibleName, accessibleDescription)",
-      "size": 2994,
+      "size": 3500,
       "subsystem": "ui.qml",
       "symbols": [
         "iconSource",
@@ -6527,6 +6529,8 @@
         "accessibleDescription",
         "primary",
         "keyPressed",
+        "keyboardFocus",
+        "pointerPressed",
         "tooltipText",
         "clicked"
       ]
@@ -9201,12 +9205,12 @@
       ]
     },
     "tests/ui/tst_qml_components.qml": {
-      "blob": "a68ee51e559a5a15",
+      "blob": "c89502d28293000a",
       "includes": [],
       "kind": "test",
-      "mtime_ns": 1796639793519123200,
+      "mtime_ns": 1798698097313401300,
       "purpose": "QML component tst_qml_components (iconClicks, buttonClicks, menuTriggers, bannerDismissals)",
-      "size": 7158,
+      "size": 7498,
       "subsystem": "tests.ui",
       "symbols": [
         "iconClicks",
@@ -9220,7 +9224,8 @@
         "test_minimum_target_sizes_and_accessible_names",
         "test_keyboard_activation_and_tab_traversal",
         "test_menu_tooltip_toast_and_dialog_keyboard",
-        "test_missing_accessible_name_warns"
+        "test_missing_accessible_name_warns",
+        "test_pointer_click_vs_keyboard_focus"
       ]
     },
     "tests/ui/window_geometry/CMakeLists.txt": {

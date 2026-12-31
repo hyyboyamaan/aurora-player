@@ -1,4 +1,4 @@
-# AGENTS.md — Aurora Player *(Provisional Codename)* Standing Agent Instructions
+# AGENTS.md — Kivora Player Standing Agent Instruction
 
 ## 1. Non-Negotiable Architecture
 

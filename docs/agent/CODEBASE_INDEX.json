@@ -609,12 +609,12 @@
       "symbols": []
     },
     "docs/agent/HANDOFF.md": {
-      "blob": "dd70431f37e85fdb",
+      "blob": "c6f89e14019493f5",
       "includes": [],
       "kind": "docs",
-      "mtime_ns": 1798703656379261300,
+      "mtime_ns": 1798704106808311600,
       "purpose": "HANDOFF.md \u2014 Current Operational State & Continuity",
-      "size": 3445,
+      "size": 3442,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -653,12 +653,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "d511f9ec68c9728e",
+      "blob": "7559b74b4a98c444",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798703656235122400,
+      "mtime_ns": 1798704106475022000,
       "purpose": "Config file states.json",
-      "size": 86444,
+      "size": 86796,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -9838,12 +9838,12 @@
       "symbols": []
     },
     "tools/scripts/package-windows.ps1": {
-      "blob": "329fed1a05553c8a",
+      "blob": "8d28cc247e1882f5",
       "includes": [],
       "kind": "script",
-      "mtime_ns": 1798703428846366900,
+      "mtime_ns": 1798703862613188600,
       "purpose": "Script file package-windows.ps1",
-      "size": 4243,
+      "size": 4873,
       "subsystem": "tools.scripts",
       "symbols": []
     },

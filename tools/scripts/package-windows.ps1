@@ -31,7 +31,7 @@ if (-not $windeploy) {
     throw "windeployqt6.exe / windeployqt.exe not found in PATH"
 }
 
-& $windeploy.Source --qmldir "src/ui/qml" --no-translations --no-system-d3d-compiler --no-opengl-sw (Join-Path $StageDir "aurora_desktop.exe")
+& $windeploy.Source --qmldir "src/ui/qml" --plugindir (Join-Path $StageDir "plugins") --no-translations --no-system-d3d-compiler --no-opengl-sw (Join-Path $StageDir "aurora_desktop.exe")
 if ($LASTEXITCODE -ne 0) {
     throw "windeployqt failed with exit code $LASTEXITCODE"
 }
@@ -47,17 +47,30 @@ Set-Content -Path (Join-Path $StageDir "qt.conf") -Value $qtConf -Encoding ASCII
 
 # Bundle libmpv and non-system runtime DLLs from MSYS2 UCRT64 if present.
 $binDir = Split-Path $windeploy.Source -Parent
+$ucrtRoot = Split-Path $binDir -Parent
+$offscreenSrc = Join-Path $ucrtRoot "share\qt6\plugins\platforms\qoffscreen.dll"
+$platformsDst = Join-Path $StageDir "plugins\platforms"
+if ((Test-Path $offscreenSrc) -and (Test-Path $platformsDst)) {
+    Copy-Item $offscreenSrc -Destination $platformsDst -Force
+}
+
 $ldd = Get-Command ldd -ErrorAction SilentlyContinue
+if (-not $ldd -and (Test-Path "C:\msys64\usr\bin\ldd.exe")) {
+    $ldd = Get-Command "C:\msys64\usr\bin\ldd.exe"
+}
 if ($ldd) {
     $deps = & $ldd.Source $exe | ForEach-Object {
         if ($_ -match "=>\s+([^\s]+)\s+\(") { $matches[1] }
-    } | Where-Object { $_ -like "/ucrt64/*" -or $_ -like "C:\msys64\ucrt64*" }
+    } | Where-Object { $_ -like "/ucrt64/*" -or $_ -like "C:\msys64\ucrt64*" -or $_ -like "C:/msys64/ucrt64*" }
+    $ucrtPrefix = ($ucrtRoot -replace "\\", "/") + "/"
     foreach ($d in $deps) {
-        $winPath = $d -replace "^/ucrt64/", "C:/msys64/ucrt64/"
+        $winPath = $d -replace "^/ucrt64/", $ucrtPrefix
         if (Test-Path $winPath) {
             Copy-Item $winPath -Destination $StageDir -Force
         }
     }
+} else {
+    Write-Warning "ldd not found; transitive MSYS2 DLLs may not be bundled."
 }
 
 $zipParent = Split-Path $ZipOut -Parent

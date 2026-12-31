@@ -6,8 +6,8 @@
   "last_updated": "2026-12-31",
   "stats": {
     "total": 192,
-    "done": 190,
-    "pending": 1,
+    "done": 191,
+    "pending": 0,
     "in_progress": 0,
     "blocked": 1
   },
@@ -2591,7 +2591,7 @@
       "depends_on": ["189", "190"],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "ddf9951",
       "notes": "Created .github/workflows/release.yml with validate-secrets gate, independent windows-release/android-release/macos-release jobs, SHA256SUMS, and gh release create; verified all 32 action SHA pins and secret hygiene."
     },
     {
@@ -2600,10 +2600,10 @@
       "title": "Final Release Verification Gate (checksums, install/launch smoke, dependency integrity)",
       "file": "docs/agent/HANDOFF.md",
       "depends_on": ["189", "190", "191"],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending (test/fix)"
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Fixed windeployqt6 --plugindir plugins + ldd MSYS2 path in package-windows.ps1; verified staged zip extraction, Qt/libmpv DLLs, AURORA_SMOKE_TEST_EXIT=1 launch (exit 0), SHA-256 checksum, rc-gate.py, verify-action-pins.py (32/32), check-pins.py, boundaries, and qmllint (0 warnings). Remote signed tag CI remains external until maintainer secrets & quota are supplied."
     }
   ]
 }

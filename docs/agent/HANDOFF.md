@@ -4,19 +4,19 @@
 
 - **Last Updated**: `2026-12-30`
 - **Current Branch**: `main`
-- **Latest Verified Commit**: `e748f0d` *(Slice 157 MSYS2 binary audit & RC gate)*
-- **Current Milestone**: **Post-Implementation Audit `test/fix` Batch (`180`–`192`)**
-- **Current Phase**: `test/fix`
-- **Current Slice**: `192` — Final Release Verification Gate *(Slice `191` complete)*
+- **Latest Verified Commit**: `ddf9951` *(Slice 191; Slice 192 follows)*
+- **Current Milestone**: **Post-Implementation Audit `test/fix` Batch (`180`–`192`) Complete**
+- **Current Phase**: `test/fix` Complete
+- **Current Slice**: `null` (Slice `157` remains `blocked` on external signing certs & legal sign-off)
 
 ## 2. Overall Progress
 
 Source of truth: `docs/agent/states.json`
 
 - **Total Slices**: `192` (`162` core + `17` addendum + `13` `test/fix`)
-- **Completed (`done`)**: `178` — Core `001`–`162` (`157` blocked) + Addendum `163`–`179`
-- **Pending (`pending`)**: `12` — `test/fix` Slices `181`–`192`
-- **In Progress (`in_progress`)**: `1` — Slice `180`
+- **Completed (`done`)**: `191` — Core `001`–`162` (`157` blocked) + Addendum `163`–`179` + `test/fix` `180`–`192`
+- **Pending (`pending`)**: `0`
+- **In Progress (`in_progress`)**: `0`
 - **Blocked (`blocked`)**: `1` — Slice `157` (external signing certs & legal sign-off)
 
 ## 3. Recently Completed Work

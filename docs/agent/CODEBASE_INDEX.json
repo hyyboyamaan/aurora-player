@@ -1,5 +1,5 @@
 {
-  "file_count": 730,
+  "file_count": 731,
   "files": {
     ".clang-format": {
       "blob": "c14978b5e7d53592",
@@ -599,12 +599,12 @@
       "symbols": []
     },
     "docs/agent/HANDOFF.md": {
-      "blob": "d4d5330257593d21",
+      "blob": "a111d322849caf2b",
       "includes": [],
       "kind": "docs",
-      "mtime_ns": 1798703398137925000,
+      "mtime_ns": 1798703504108289600,
       "purpose": "HANDOFF.md \u2014 Current Operational State & Continuity",
-      "size": 3449,
+      "size": 3471,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -643,12 +643,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "07252ed118a2f14b",
+      "blob": "18ecbbf6daab5473",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798703397857638900,
+      "mtime_ns": 1798703503969051400,
       "purpose": "Config file states.json",
-      "size": 85810,
+      "size": 86050,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -1959,6 +1959,16 @@
       "mtime_ns": 1798178096773205500,
       "purpose": "Script file bundle-macos.sh",
       "size": 678,
+      "subsystem": "packaging.macos",
+      "symbols": []
+    },
+    "packaging/macos/create-dmg.sh": {
+      "blob": "4a0a3e88d52aeb6c",
+      "includes": [],
+      "kind": "script",
+      "mtime_ns": 1798703428959504800,
+      "purpose": "Script file create-dmg.sh",
+      "size": 1860,
       "subsystem": "packaging.macos",
       "symbols": []
     },
@@ -9818,12 +9828,12 @@
       "symbols": []
     },
     "tools/scripts/package-windows.ps1": {
-      "blob": "5ba8057bc4f34880",
+      "blob": "329fed1a05553c8a",
       "includes": [],
       "kind": "script",
-      "mtime_ns": 1798177932046744700,
+      "mtime_ns": 1798703428846366900,
       "purpose": "Script file package-windows.ps1",
-      "size": 2757,
+      "size": 4243,
       "subsystem": "tools.scripts",
       "symbols": []
     },

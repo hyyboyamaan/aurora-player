@@ -6,8 +6,8 @@
   "last_updated": "2026-12-31",
   "stats": {
     "total": 192,
-    "done": 187,
-    "pending": 4,
+    "done": 188,
+    "pending": 3,
     "in_progress": 0,
     "blocked": 1
   },
@@ -2558,7 +2558,7 @@
       "depends_on": ["180", "181", "182", "183", "184", "185", "186", "187"],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "18f46df",
       "notes": "Full dev-debug build + 141/141 CTest passed + qmllint (0 warnings) + boundary, format, pin, secret, and banned-pattern checks passed."
     },
     {
@@ -2567,10 +2567,10 @@
       "title": "Windows .exe installer (Authenticode-ready) and macOS .dmg (codesign/notarize-ready) packaging",
       "file": "docs/agent/HANDOFF.md",
       "depends_on": ["188"],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending (test/fix)"
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added -RequireInstaller/-RequireSigned and signtool Authenticode signing to package-windows.ps1; added packaging/macos/create-dmg.sh with hdiutil + optional codesign/notarytool; verified locally (bash -n, package-windows.ps1 staging, secret/banned checks)."
     },
     {
       "id": "190",

@@ -112,7 +112,8 @@ void SeekPreviewBridge::updateHover(double pointerX, double popupWidth, double w
         return;
     }
     const double clampedRatio = std::clamp(ratio01, 0.0, 1.0);
-    const std::int64_t targetMs = static_cast<std::int64_t>(clampedRatio * currentDurationMs_);
+    const std::int64_t targetMs =
+        static_cast<std::int64_t>(clampedRatio * static_cast<double>(currentDurationMs_));
     const std::int64_t bucketMs =
         aurora::catalog::PreviewThumbnailProvider::computeBucketMs(targetMs, currentDurationMs_);
     const std::uint64_t gen = generation_.load(std::memory_order_acquire);

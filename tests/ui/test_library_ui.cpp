@@ -42,6 +42,7 @@ class LargeCatalogPageSource final : public ILibraryPageSource {
                 subTab,
                 90000,
                 tab,
+                QString{},
             });
         }
         return page;

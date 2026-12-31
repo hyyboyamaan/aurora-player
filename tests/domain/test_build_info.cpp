@@ -7,6 +7,6 @@ TEST_CASE("BuildInfo exposes non-empty version and telemetry disabled by default
 
     REQUIRE(BuildInfo::appName() == "Aurora Player");
     REQUIRE(!BuildInfo::version().empty());
-    REQUIRE(BuildInfo::version() == "0.1.0");
+    REQUIRE(BuildInfo::version() == "1.0.0");
     REQUIRE_FALSE(BuildInfo::telemetryEnabledByDefault());
 }

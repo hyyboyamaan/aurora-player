@@ -1,4 +1,4 @@
-# Contributing to Aurora Player *(Provisional Codename)*
+# Contributing to Kivora player
 
 Thank you for your interest in contributing. Before opening a pull request, please review [`AGENTS.md`](AGENTS.md), [`docs/architecture/OVERVIEW.md`](docs/architecture/OVERVIEW.md), [`docs/IDENTITY.md`](docs/IDENTITY.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), and [`SECURITY.md`](SECURITY.md).
 

@@ -6,8 +6,8 @@
   "last_updated": "2026-12-31",
   "stats": {
     "total": 192,
-    "done": 181,
-    "pending": 10,
+    "done": 182,
+    "pending": 9,
     "in_progress": 0,
     "blocked": 1
   },
@@ -2492,7 +2492,7 @@
       "depends_on": ["181"],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "92cbee7",
       "notes": "Separated keyboardFocus from pointer clicks in AuroraButton/AuroraIconButton and cleared focus on empty stage click; verified with ui.{qml_components,fullscreen,a11y}, qmllint, and token lint."
     },
     {
@@ -2501,10 +2501,10 @@
       "title": "Enforce single active control menu and outside-click dismissal in PlayerScreen",
       "file": "docs/agent/HANDOFF.md",
       "depends_on": ["182"],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending (test/fix)"
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Added closeAllMenusExcept and menuDismissBackdrop (z:35) with z:40 menus in PlayerScreen.qml; verified with ui.{menus,fullscreen}, qmllint, and token lint."
     },
     {
       "id": "184",

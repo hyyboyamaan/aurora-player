@@ -597,12 +597,12 @@
       "symbols": []
     },
     "docs/agent/HANDOFF.md": {
-      "blob": "c7ea87e0ec5c9abb",
+      "blob": "9310d0c2e6d88136",
       "includes": [],
       "kind": "docs",
-      "mtime_ns": 1798698127141498900,
+      "mtime_ns": 1798698259698347900,
       "purpose": "HANDOFF.md \u2014 Current Operational State & Continuity",
-      "size": 3474,
+      "size": 3467,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -641,12 +641,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "61cdcd296fab2686",
+      "blob": "3934584034d88e70",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798698127086320200,
+      "mtime_ns": 1798698259612071000,
       "purpose": "Config file states.json",
-      "size": 84361,
+      "size": 84499,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -6182,12 +6182,12 @@
       "symbols": []
     },
     "src/ui/qml/PlayerScreen.qml": {
-      "blob": "a276f8f09611e3ec",
+      "blob": "733054be390641f3",
       "includes": [],
       "kind": "qml",
-      "mtime_ns": 1798638880362258400,
+      "mtime_ns": 1798698182706788400,
       "purpose": "QML component PlayerScreen (viewModel, shortcutController, platformOpenerActive, sidePanelOpen)",
-      "size": 52848,
+      "size": 54237,
       "subsystem": "ui.qml",
       "symbols": [
         "viewModel",
@@ -6204,6 +6204,7 @@
         "platformSelectionCancelled",
         "isDescendantOf",
         "syncOverlayInteractionState",
+        "closeAllMenusExcept",
         "syncSubtitleMargin",
         "formatTime",
         "applyCustomSpeedText",
@@ -8834,7 +8835,7 @@
       ]
     },
     "tests/ui/test_menus.cpp": {
-      "blob": "31efcc7fe8e52deb",
+      "blob": "4a26b813f750c805",
       "includes": [
         "aurora/app/IPlaybackService.hpp",
         "aurora/app/concurrency/ManualDispatcher.hpp",
@@ -8842,9 +8843,9 @@
         "aurora/ui/bridge/ShortcutController.hpp"
       ],
       "kind": "test",
-      "mtime_ns": 1798035242857133200,
+      "mtime_ns": 1798698189469601800,
       "purpose": "Defines MenusMockPlaybackService, MenusTests",
-      "size": 7195,
+      "size": 8727,
       "subsystem": "tests.ui",
       "symbols": [
         "MenusMockPlaybackService",

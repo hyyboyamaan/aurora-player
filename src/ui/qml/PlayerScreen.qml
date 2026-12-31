@@ -43,6 +43,24 @@ Item {
                                                                       titleStrip)
     }
 
+    function closeAllMenusExcept(activeMenu: var): void {
+        if (activeMenu !== speedMenu && speedMenu.open) {
+            speedMenu.closeMenu()
+        }
+        if (activeMenu !== audioTrackMenu && audioTrackMenu.open) {
+            audioTrackMenu.closeMenu()
+        }
+        if (activeMenu !== subtitleTrackMenu && subtitleTrackMenu.open) {
+            subtitleTrackMenu.closeMenu()
+        }
+        if (activeMenu !== overflowMenu && overflowMenu.open) {
+            overflowMenu.closeMenu()
+        }
+        if (activeMenu !== videoContextMenu && videoContextMenu.open) {
+            videoContextMenu.closeMenu()
+        }
+    }
+
     function syncSubtitleMargin() {
         // TODO(106): Slice 106 will wire userMarginPx to a settings value and may
         // change the composition rule to max(user, overlay) or user + overlay
@@ -430,11 +448,10 @@ Item {
 
                     onClicked: function(mouse) {
                         if (mouse.button === Qt.RightButton) {
+                            root.closeAllMenusExcept(videoContextMenu)
                             videoContextMenu.showMenu()
                         } else {
-                            if (videoContextMenu.open) {
-                                videoContextMenu.closeMenu()
-                            }
+                            root.closeAllMenusExcept(null)
                             root.forceActiveFocus()
                         }
                     }
@@ -811,6 +828,7 @@ Item {
                         if (speedMenu.open) {
                             speedMenu.closeMenu()
                         } else {
+                            root.closeAllMenusExcept(speedMenu)
                             root.customSpeedError = ""
                             speedMenu.showMenu()
                         }
@@ -863,6 +881,7 @@ Item {
                         if (audioTrackMenu.open) {
                             audioTrackMenu.closeMenu()
                         } else {
+                            root.closeAllMenusExcept(audioTrackMenu)
                             audioTrackMenu.showMenu()
                         }
                     }
@@ -882,6 +901,7 @@ Item {
                         if (subtitleTrackMenu.open) {
                             subtitleTrackMenu.closeMenu()
                         } else {
+                            root.closeAllMenusExcept(subtitleTrackMenu)
                             subtitleTrackMenu.showMenu()
                         }
                     }
@@ -919,6 +939,7 @@ Item {
                         if (overflowMenu.open) {
                             overflowMenu.closeMenu()
                         } else {
+                            root.closeAllMenusExcept(overflowMenu)
                             overflowMenu.showMenu()
                         }
                     }
@@ -926,11 +947,27 @@ Item {
             }
         }
 
+    MouseArea {
+        id: menuDismissBackdrop
+
+        anchors.fill: root
+        objectName: "menuDismissBackdrop"
+        visible: speedMenu.open || overflowMenu.open || audioTrackMenu.open
+                 || subtitleTrackMenu.open || videoContextMenu.open
+        z: 35
+
+        onClicked: {
+            root.closeAllMenusExcept(null)
+            root.forceActiveFocus()
+        }
+    }
+
     AuroraMenu {
         id: speedMenu
 
         accessibleName: qsTr("Playback speed and seek settings")
         anchors.bottom: root.bottom
+        z: 40
         anchors.bottomMargin: Theme.minTargetSize + Theme.spacingLg
         anchors.right: root.right
         anchors.rightMargin: Theme.spacingMd
@@ -1054,6 +1091,7 @@ Item {
 
         accessibleName: qsTr("Overflow playback controls")
         anchors.bottom: root.bottom
+        z: 40
         anchors.bottomMargin: Theme.minTargetSize + Theme.spacingLg
         anchors.right: root.right
         anchors.rightMargin: Theme.spacingSm
@@ -1197,6 +1235,7 @@ Item {
 
         accessibleName: qsTr("Audio tracks")
         anchors.bottom: root.bottom
+        z: 40
         anchors.bottomMargin: Theme.minTargetSize + Theme.spacingLg
         anchors.right: root.right
         anchors.rightMargin: Theme.spacingLg
@@ -1232,6 +1271,7 @@ Item {
 
         accessibleName: qsTr("Subtitle tracks and delay")
         anchors.bottom: root.bottom
+        z: 40
         anchors.bottomMargin: Theme.minTargetSize + Theme.spacingLg
         anchors.right: root.right
         anchors.rightMargin: Theme.spacingMd
@@ -1313,6 +1353,7 @@ Item {
 
         accessibleName: qsTr("Video player context menu")
         anchors.centerIn: root
+        z: 40
         objectName: "videoContextMenu"
         onClosed: {
             if (root.isDescendantOf(root.trackedFocusItem, videoContextMenu)) {
@@ -1360,7 +1401,7 @@ Item {
                       "tracks.cycle_audio", qsTr("Audio Tracks..."))
 
             onTriggered: {
-                videoContextMenu.closeMenu()
+                root.closeAllMenusExcept(audioTrackMenu)
                 audioTrackMenu.showMenu()
             }
         }
@@ -1370,7 +1411,7 @@ Item {
                       "tracks.cycle_subtitle", qsTr("Subtitles & Delay..."))
 
             onTriggered: {
-                videoContextMenu.closeMenu()
+                root.closeAllMenusExcept(subtitleTrackMenu)
                 subtitleTrackMenu.showMenu()
             }
         }

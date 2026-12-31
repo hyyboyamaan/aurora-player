@@ -189,6 +189,35 @@ class MenusTests final : public QObject {
         QTest::keyClick(&view, Qt::Key_Escape);
         QCoreApplication::processEvents();
         QVERIFY(!contextMenu->property("open").toBool());
+
+        // Slice 183: Opening Subtitles while Speed is open closes Speed; backdrop click dismisses.
+        auto* speedButton = rootItem->findChild<QQuickItem*>(QStringLiteral("speedButton"));
+        auto* subButton = rootItem->findChild<QQuickItem*>(QStringLiteral("subtitleTracksButton"));
+        auto* speedMenu = rootItem->findChild<QObject*>(QStringLiteral("speedMenu"));
+        auto* subMenu = rootItem->findChild<QObject*>(QStringLiteral("subtitleTrackMenu"));
+        auto* backdrop = rootItem->findChild<QQuickItem*>(QStringLiteral("menuDismissBackdrop"));
+        QVERIFY(speedButton != nullptr);
+        QVERIFY(subButton != nullptr);
+        QVERIFY(speedMenu != nullptr);
+        QVERIFY(subMenu != nullptr);
+        QVERIFY(backdrop != nullptr);
+
+        QTest::mouseClick(&view, Qt::LeftButton, Qt::NoModifier,
+                          speedButton->mapToScene(QPointF(10, 10)).toPoint());
+        QCoreApplication::processEvents();
+        QVERIFY(speedMenu->property("open").toBool());
+        QVERIFY(!subMenu->property("open").toBool());
+
+        QMetaObject::invokeMethod(subButton, "clicked");
+        QCoreApplication::processEvents();
+        QVERIFY(!speedMenu->property("open").toBool());
+        QVERIFY(subMenu->property("open").toBool());
+        QVERIFY(backdrop->isVisible());
+
+        QTest::mouseClick(&view, Qt::LeftButton, Qt::NoModifier, QPoint(20, 20));
+        QCoreApplication::processEvents();
+        QVERIFY(!subMenu->property("open").toBool());
+        QVERIFY(!backdrop->isVisible());
     }
 };
 

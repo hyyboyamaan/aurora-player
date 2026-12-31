@@ -246,6 +246,76 @@ bool ShortcutController::remapShortcut(const QString& actionId, const QString& n
     return true;
 }
 
+QVariantList ShortcutController::shortcutItems() const {
+    QVariantList list;
+    for (const auto& spec : registry_.actions()) {
+        const auto active = registry_.sequencesFor(spec.id);
+        QString activeStr;
+        for (std::size_t i = 0; i < active.size(); ++i) {
+            if (i > 0) {
+                activeStr += QStringLiteral(", ");
+            }
+            activeStr +=
+                QString::fromUtf8(active[i].data(), static_cast<qsizetype>(active[i].size()));
+        }
+        QString defaultStr;
+        for (std::size_t i = 0; i < spec.defaultSequences.size(); ++i) {
+            if (i > 0) {
+                defaultStr += QStringLiteral(", ");
+            }
+            defaultStr +=
+                QString::fromUtf8(spec.defaultSequences[i].data(),
+                                  static_cast<qsizetype>(spec.defaultSequences[i].size()));
+        }
+        QVariantMap row;
+        row.insert(QStringLiteral("id"),
+                   QString::fromUtf8(spec.id.data(), static_cast<qsizetype>(spec.id.size())));
+        row.insert(QStringLiteral("label"),
+                   QString::fromUtf8(spec.label.data(), static_cast<qsizetype>(spec.label.size())));
+        row.insert(
+            QStringLiteral("category"),
+            QString::fromUtf8(spec.category.data(), static_cast<qsizetype>(spec.category.size())));
+        row.insert(QStringLiteral("keys"), activeStr);
+        row.insert(QStringLiteral("defaultKeys"), defaultStr);
+        row.insert(QStringLiteral("isModified"), active != spec.defaultSequences);
+        list.push_back(row);
+    }
+    return list;
+}
+
+bool ShortcutController::remapFromQtKey(const QString& actionId, int qtKey, int qtModifiers) {
+    const QString seq = sequenceFromQtKey(qtKey, qtModifiers);
+    if (seq.isEmpty()) {
+        return false;
+    }
+    return remapShortcut(actionId, seq);
+}
+
+bool ShortcutController::resetShortcut(const QString& actionId) {
+    const auto* spec = registry_.findAction(actionId.toUtf8().toStdString());
+    if (spec == nullptr) {
+        return false;
+    }
+    const auto res = registry_.remapAction(spec->id, spec->defaultSequences, settingsStore_);
+    if (res.isErr()) {
+        const auto& detail = res.error().diagnosticDetail;
+        lastConflictMessage_ =
+            QString::fromUtf8(detail.data(), static_cast<qsizetype>(detail.size()));
+        emit shortcutsChanged();
+        return false;
+    }
+    lastConflictMessage_.clear();
+    emit shortcutsChanged();
+    return true;
+}
+
+void ShortcutController::clearConflictMessage() {
+    if (!lastConflictMessage_.isEmpty()) {
+        lastConflictMessage_.clear();
+        emit shortcutsChanged();
+    }
+}
+
 void ShortcutController::resetToDefaults() {
     registry_.resetToDefaults(settingsStore_);
     lastConflictMessage_.clear();

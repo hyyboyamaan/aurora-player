@@ -597,12 +597,12 @@
       "symbols": []
     },
     "docs/agent/HANDOFF.md": {
-      "blob": "6b3851ec228ddc81",
+      "blob": "bff9cfbd87fa6b95",
       "includes": [],
       "kind": "docs",
-      "mtime_ns": 1798698439118483400,
+      "mtime_ns": 1798698735222599800,
       "purpose": "HANDOFF.md \u2014 Current Operational State & Continuity",
-      "size": 3469,
+      "size": 3495,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -641,12 +641,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "79207bb90d67c990",
+      "blob": "191be1f7de248503",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798698439022313800,
+      "mtime_ns": 1798698735120875200,
       "purpose": "Config file states.json",
-      "size": 84763,
+      "size": 85031,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -5848,14 +5848,14 @@
       "symbols": []
     },
     "src/ui/bridge/ShortcutController.cpp": {
-      "blob": "66279f7941c53690",
+      "blob": "9146dabc21f26013",
       "includes": [
         "aurora/ui/bridge/ShortcutController.hpp"
       ],
       "kind": "source",
-      "mtime_ns": 1796653012460930400,
+      "mtime_ns": 1798698497010225000,
       "purpose": "C++ source in src/ui/bridge",
-      "size": 8021,
+      "size": 10690,
       "subsystem": "ui.bridge",
       "symbols": []
     },
@@ -6018,16 +6018,16 @@
       ]
     },
     "src/ui/bridge/include/aurora/ui/bridge/ShortcutController.hpp": {
-      "blob": "31835010acdee4cc",
+      "blob": "266b8cb858e0f5ea",
       "includes": [
         "aurora/app/ISettingsStore.hpp",
         "aurora/app/playback/ActionRegistry.hpp",
         "aurora/ui/bridge/PlaybackViewModel.hpp"
       ],
       "kind": "header",
-      "mtime_ns": 1796652516880513900,
+      "mtime_ns": 1798698480106945400,
       "purpose": "Defines ShortcutController",
-      "size": 2869,
+      "size": 3427,
       "subsystem": "ui.bridge",
       "symbols": [
         "ShortcutController"
@@ -6116,12 +6116,12 @@
       ]
     },
     "src/ui/qml/Main.qml": {
-      "blob": "1c9083f5a36570f4",
+      "blob": "9cc8e2d344dd2a2e",
       "includes": [],
       "kind": "qml",
-      "mtime_ns": 1798698324909576200,
+      "mtime_ns": 1798698480272309200,
       "purpose": "QML component Main (playbackViewModel, shortcutController, preferencesViewModel, libraryModel)",
-      "size": 4780,
+      "size": 4836,
       "subsystem": "ui.qml",
       "symbols": [
         "playbackViewModel",
@@ -6253,16 +6253,19 @@
       ]
     },
     "src/ui/qml/SettingsScreen.qml": {
-      "blob": "76997370128f0c98",
+      "blob": "67b1162f35232f21",
       "includes": [],
       "kind": "qml",
-      "mtime_ns": 1798034514256001800,
-      "purpose": "QML component SettingsScreen (viewModel, sections)",
-      "size": 8878,
+      "mtime_ns": 1798698491209766600,
+      "purpose": "QML component SettingsScreen (viewModel, shortcutController, capturingActionId, sections)",
+      "size": 16080,
       "subsystem": "ui.qml",
       "symbols": [
         "viewModel",
-        "sections"
+        "shortcutController",
+        "capturingActionId",
+        "sections",
+        "matchesSearch"
       ]
     },
     "src/ui/qml/SleepTimerMenu.qml": {
@@ -8691,12 +8694,12 @@
       ]
     },
     "tests/ui/preferences/CMakeLists.txt": {
-      "blob": "3c54c811eb633a04",
+      "blob": "da37263aa6a2f308",
       "includes": [],
       "kind": "build",
-      "mtime_ns": 1798034317417466100,
+      "mtime_ns": 1798698480353593800,
       "purpose": "CMake build definitions (aurora_preferences_tests, ui.preferences)",
-      "size": 2306,
+      "size": 2461,
       "subsystem": "tests.ui",
       "symbols": [
         "aurora_preferences_tests",
@@ -8926,15 +8929,16 @@
       ]
     },
     "tests/ui/test_preferences.cpp": {
-      "blob": "d15692490eaf4c6b",
+      "blob": "68bf29f1e7779f41",
       "includes": [
         "aurora/app/ISettingsStore.hpp",
-        "aurora/ui/bridge/PreferencesViewModel.hpp"
+        "aurora/ui/bridge/PreferencesViewModel.hpp",
+        "aurora/ui/bridge/ShortcutController.hpp"
       ],
       "kind": "test",
-      "mtime_ns": 1798035242821211500,
+      "mtime_ns": 1798698694052667000,
       "purpose": "Defines PrefsMemoryStore, PreferencesTests",
-      "size": 4950,
+      "size": 6060,
       "subsystem": "tests.ui",
       "symbols": [
         "PrefsMemoryStore",

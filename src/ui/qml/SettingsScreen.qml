@@ -8,6 +8,8 @@ Item {
     id: root
 
     property PreferencesViewModel viewModel: PreferencesViewModel {}
+    property ShortcutController shortcutController: ShortcutController {}
+    property string capturingActionId: ""
     readonly property var sections: ["Playback", "Appearance", "Shortcuts", "Privacy", "Library", "Advanced"]
 
     Rectangle {
@@ -73,6 +75,16 @@ Item {
             tone: "danger"
 
             onDismissed: root.viewModel.clearValidationError()
+        }
+
+        AuroraBanner {
+            Layout.fillWidth: true
+            accessibleName: qsTr("Shortcut conflict error")
+            objectName: "shortcutConflictBanner"
+            text: root.shortcutController.lastConflictMessage
+            tone: "danger"
+
+            onDismissed: root.shortcutController.clearConflictMessage()
         }
 
         RowLayout {
@@ -166,6 +178,137 @@ Item {
                                 onActivated: function(idx) {
                                     root.viewModel.setSettingValue(rowRect.modelData.key,
                                                                    rowRect.modelData.choices[idx])
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Shortcuts section backed by ShortcutController
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    objectName: "shortcutsSectionContainer"
+                    spacing: Theme.spacingSm
+                    visible: root.viewModel.selectedSection === "Shortcuts"
+
+                    RowLayout {
+                        Layout.fillWidth: true
+                        spacing: Theme.spacingSm
+
+                        Text {
+                            Layout.fillWidth: true
+                            color: Theme.onSurface
+                            font.family: Theme.fontFamily
+                            font.pixelSize: Theme.fontSizeMd
+                            font.weight: Theme.fontWeightBold
+                            text: qsTr("Keyboard Shortcuts")
+                        }
+
+                        AuroraButton {
+                            accessibleName: qsTr("Reset all keyboard shortcuts")
+                            objectName: "resetAllShortcutsButton"
+                            text: qsTr("Reset All Shortcuts")
+
+                            onClicked: {
+                                root.capturingActionId = ""
+                                root.shortcutController.resetToDefaults()
+                            }
+                        }
+                    }
+
+                    Repeater {
+                        model: root.shortcutController.shortcutItems
+
+                        delegate: Rectangle {
+                            id: shortcutRow
+
+                            required property var modelData
+                            readonly property bool matchesSearch: root.viewModel.searchQuery === ""
+                                || String(modelData.label).toLowerCase().indexOf(
+                                    root.viewModel.searchQuery.toLowerCase()) >= 0
+                                || String(modelData.keys).toLowerCase().indexOf(
+                                    root.viewModel.searchQuery.toLowerCase()) >= 0
+
+                            Layout.fillWidth: true
+                            color: Theme.surfaceVariant
+                            implicitHeight: Theme.minTargetSize + Theme.spacingSm
+                            radius: Theme.radiusMd
+                            visible: matchesSearch
+
+                            RowLayout {
+                                anchors.fill: shortcutRow
+                                anchors.leftMargin: Theme.spacingMd
+                                anchors.rightMargin: Theme.spacingMd
+                                spacing: Theme.spacingMd
+
+                                ColumnLayout {
+                                    Layout.fillWidth: true
+                                    spacing: Theme.spacingXs
+
+                                    Text {
+                                        color: Theme.onSurface
+                                        font.family: Theme.fontFamily
+                                        font.pixelSize: Theme.fontSizeMd
+                                        text: String(shortcutRow.modelData.label)
+                                    }
+
+                                    Text {
+                                        color: Theme.disabled
+                                        font.family: Theme.fontFamily
+                                        font.pixelSize: Theme.fontSizeXs
+                                        text: String(shortcutRow.modelData.category)
+                                    }
+                                }
+
+                                AuroraButton {
+                                    id: captureButton
+
+                                    accessibleName: qsTr("Change shortcut for %1").arg(
+                                                        String(shortcutRow.modelData.label))
+                                    objectName: "shortcutBind_" + String(shortcutRow.modelData.id)
+                                    primary: root.capturingActionId === String(shortcutRow.modelData.id)
+                                    text: root.capturingActionId === String(shortcutRow.modelData.id)
+                                          ? qsTr("Press key...")
+                                          : (String(shortcutRow.modelData.keys) !== ""
+                                             ? String(shortcutRow.modelData.keys)
+                                             : qsTr("Unbound"))
+
+                                    onClicked: {
+                                        root.capturingActionId = String(shortcutRow.modelData.id)
+                                        captureButton.forceActiveFocus()
+                                    }
+
+                                    Keys.onPressed: function(event) {
+                                        if (root.capturingActionId !== String(shortcutRow.modelData.id)) {
+                                            return
+                                        }
+                                        if (event.key === Qt.Key_Escape) {
+                                            root.capturingActionId = ""
+                                            event.accepted = true
+                                            return
+                                        }
+                                        if (root.shortcutController.remapFromQtKey(
+                                                String(shortcutRow.modelData.id),
+                                                event.key,
+                                                event.modifiers)) {
+                                            root.capturingActionId = ""
+                                        }
+                                        event.accepted = true
+                                    }
+                                }
+
+                                AuroraButton {
+                                    accessibleName: qsTr("Reset shortcut for %1").arg(
+                                                        String(shortcutRow.modelData.label))
+                                    enabled: Boolean(shortcutRow.modelData.isModified)
+                                    objectName: "shortcutReset_" + String(shortcutRow.modelData.id)
+                                    text: qsTr("Reset")
+
+                                    onClicked: {
+                                        root.capturingActionId = ""
+                                        root.shortcutController.resetShortcut(
+                                            String(shortcutRow.modelData.id))
+                                    }
                                 }
                             }
                         }

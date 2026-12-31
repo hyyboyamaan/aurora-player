@@ -6,6 +6,7 @@
 
 #include <QObject>
 #include <QString>
+#include <QVariantList>
 #include <QtQml/qqmlregistration.h>
 
 namespace aurora::ui::bridge {
@@ -17,6 +18,7 @@ class ShortcutController : public QObject {
     QML_ELEMENT
 
     Q_PROPERTY(QString lastConflictMessage READ lastConflictMessage NOTIFY shortcutsChanged)
+    Q_PROPERTY(QVariantList shortcutItems READ shortcutItems NOTIFY shortcutsChanged)
 
   public:
     explicit ShortcutController(PlaybackViewModel* viewModel = nullptr,
@@ -33,6 +35,8 @@ class ShortcutController : public QObject {
     [[nodiscard]] QString lastConflictMessage() const noexcept {
         return lastConflictMessage_;
     }
+
+    [[nodiscard]] QVariantList shortcutItems() const;
 
     /// Converts a Qt::Key + Qt::KeyboardModifiers pair into a normalized shortcut string
     /// using key codes so non-US keyboard layouts remain consistent.
@@ -53,6 +57,15 @@ class ShortcutController : public QObject {
 
     /// Attempts to remap actionId to newSequence; blocks conflicts and sets lastConflictMessage.
     Q_INVOKABLE bool remapShortcut(const QString& actionId, const QString& newSequence);
+
+    /// Captures a Qt key + modifiers pair and remaps actionId.
+    Q_INVOKABLE bool remapFromQtKey(const QString& actionId, int qtKey, int qtModifiers);
+
+    /// Resets a single action to its default shortcut sequence(s).
+    Q_INVOKABLE bool resetShortcut(const QString& actionId);
+
+    /// Clears lastConflictMessage without changing bindings.
+    Q_INVOKABLE void clearConflictMessage();
 
     /// Resets all shortcuts to registry defaults and persists if a settings store is attached.
     Q_INVOKABLE void resetToDefaults();

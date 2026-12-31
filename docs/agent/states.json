@@ -6,8 +6,8 @@
   "last_updated": "2026-12-31",
   "stats": {
     "total": 192,
-    "done": 183,
-    "pending": 8,
+    "done": 184,
+    "pending": 7,
     "in_progress": 0,
     "blocked": 1
   },
@@ -2514,7 +2514,7 @@
       "depends_on": ["181"],
       "status": "done",
       "attempts": 1,
-      "commit": "pending-commit",
+      "commit": "6500dae",
       "notes": "Added LocalFolderPageSource, addFolderUrl, pathForIndex in LibraryListModel; added FolderDialog and toolbar Add Folder button in LibraryScreen.qml; wired itemActivated -> PlaybackViewModel.openLocalFile + selectTab('player') in Main.qml. Verified with ui.{library_ui,shell_smoke}."
     },
     {
@@ -2523,10 +2523,10 @@
       "title": "Implement functional Shortcuts tab in SettingsScreen backed by ShortcutController",
       "file": "docs/agent/HANDOFF.md",
       "depends_on": ["181", "182"],
-      "status": "pending",
-      "attempts": 0,
-      "commit": null,
-      "notes": "Pending (test/fix)"
+      "status": "done",
+      "attempts": 1,
+      "commit": "pending-commit",
+      "notes": "Exposed shortcutItems, remapFromQtKey, resetShortcut, clearConflictMessage on ShortcutController; passed shortcutController to SettingsScreen and implemented interactive key-capture, conflict banner, per-action reset, and Reset All Shortcuts; verified with ui.{shortcuts,preferences}."
     },
     {
       "id": "186",

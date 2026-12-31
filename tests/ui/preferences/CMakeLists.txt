@@ -25,6 +25,8 @@ qt_add_qml_module(aurora_preferences_tests
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/PlaybackViewModel.cpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/PreferencesViewModel.hpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/PreferencesViewModel.cpp
+        ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/ShortcutController.hpp
+        ${CMAKE_SOURCE_DIR}/src/ui/bridge/ShortcutController.cpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/include/aurora/ui/bridge/Theme.hpp
         ${CMAKE_SOURCE_DIR}/src/ui/bridge/Theme.cpp
     QML_FILES

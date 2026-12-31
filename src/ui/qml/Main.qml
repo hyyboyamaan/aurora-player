@@ -132,6 +132,7 @@ ApplicationWindow {
         SettingsScreen {
             id: settingsScreen
             objectName: "settingsScreen"
+            shortcutController: root.shortcutController
             viewModel: root.preferencesViewModel
         }
 

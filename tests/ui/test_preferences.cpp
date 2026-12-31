@@ -1,5 +1,6 @@
 #include "aurora/app/ISettingsStore.hpp"
 #include "aurora/ui/bridge/PreferencesViewModel.hpp"
+#include "aurora/ui/bridge/ShortcutController.hpp"
 
 #include <QQmlComponent>
 #include <QQmlEngine>
@@ -102,6 +103,8 @@ class PreferencesTests final : public QObject {
     void settingsScreenQmlLoadsAndSwitchesSections() {
         PrefsMemoryStore store;
         PreferencesViewModel vm(&store);
+        ShortcutController sc;
+        QVERIFY(!sc.shortcutItems().isEmpty());
         QQuickView view;
         view.resize(900, 620);
         QQmlComponent component(view.engine(),
@@ -127,6 +130,22 @@ class PreferencesTests final : public QObject {
         auto* summary = findQuickItem(rootItem, QStringLiteral("privacySummaryText"));
         QVERIFY(summary != nullptr);
         QVERIFY(summary->isVisible());
+
+        // Slice 185: Shortcuts section displays ShortcutController bindings, remaps, and resets.
+        rootItem->setProperty("shortcutController", QVariant::fromValue(&sc));
+        vm.setSelectedSection(QStringLiteral("Shortcuts"));
+        QCoreApplication::processEvents();
+        auto* shortcutsBox = findQuickItem(rootItem, QStringLiteral("shortcutsSectionContainer"));
+        QVERIFY(shortcutsBox != nullptr);
+        QVERIFY(shortcutsBox->isVisible());
+
+        QVERIFY(
+            sc.remapFromQtKey(QStringLiteral("playback.play_pause"), Qt::Key_K, Qt::NoModifier));
+        QCOMPARE(sc.shortcutFor(QStringLiteral("playback.play_pause")), QStringLiteral("K"));
+        QVERIFY(!sc.remapShortcut(QStringLiteral("audio.mute"), QStringLiteral("K")));
+        QVERIFY(!sc.lastConflictMessage().isEmpty());
+        sc.resetShortcut(QStringLiteral("playback.play_pause"));
+        QCOMPARE(sc.shortcutFor(QStringLiteral("playback.play_pause")), QStringLiteral("Space"));
     }
 };
 

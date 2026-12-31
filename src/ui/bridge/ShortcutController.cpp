@@ -148,6 +148,10 @@ bool ShortcutController::executeAction(const std::string& actionId) {
         viewModel_->skipForward();
         return true;
     }
+    if (actionId == "playback.ab_loop_cycle") {
+        viewModel_->cycleAbLoop();
+        return true;
+    }
     if (actionId == "playback.seek_back_short") {
         viewModel_->seekRelativeMs(-kShortSeekMs);
         return true;

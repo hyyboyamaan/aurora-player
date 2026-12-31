@@ -317,6 +317,26 @@ Item {
                           : qsTr("Aurora Player")
                 }
 
+                Rectangle {
+                    color: Theme.surfaceVariant
+                    implicitHeight: abBadgeLabel.implicitHeight + Theme.spacingXs * 2
+                    implicitWidth: abBadgeLabel.implicitWidth + Theme.spacingMd * 2
+                    objectName: "abLoopBadge"
+                    radius: Theme.radiusPill
+                    visible: root.viewModel.abLoopBadgeText !== ""
+
+                    Text {
+                        id: abBadgeLabel
+
+                        anchors.centerIn: parent
+                        color: Theme.accent
+                        font.family: Theme.fontFamily
+                        font.pixelSize: Theme.fontSizeXs
+                        font.weight: Theme.fontWeightBold
+                        text: root.viewModel.abLoopBadgeText
+                    }
+                }
+
                 Text {
                     Accessible.name: qsTr("Playback state: %1").arg(root.viewModel.playbackState)
                     Accessible.role: Accessible.StaticText
@@ -326,6 +346,23 @@ Item {
                     objectName: "statusLabel"
                     text: root.viewModel.playbackState
                     visible: !root.isCompact
+                }
+
+                AuroraButton {
+                    id: abLoopButton
+
+                    accessibleName: qsTr("Cycle A-B loop")
+                    enabled: root.viewModel.playbackState !== "Idle" && root.viewModel.seekSupported
+                    objectName: "abLoopButton"
+                    primary: root.viewModel.abLoopActive || root.viewModel.abLoopHasA
+                    text: root.viewModel.abLoopActive
+                          ? qsTr("A-B On")
+                          : (root.viewModel.abLoopHasA ? qsTr("Set B") : qsTr("A-B"))
+                    tooltipText: root.shortcutController.tooltipWithShortcut(
+                                     "playback.ab_loop_cycle", qsTr("Cycle A-B Loop"))
+                    visible: root.isExpanded
+
+                    onClicked: root.viewModel.cycleAbLoop()
                 }
 
                 AuroraButton {
@@ -1150,6 +1187,39 @@ Item {
         onOpenChanged: root.syncOverlayInteractionState()
 
         AuroraMenuItem {
+            enabled: root.viewModel.playbackState !== "Idle" && root.viewModel.seekSupported
+            objectName: "abLoopSetAMenuItem"
+            text: qsTr("Set Loop A (%1)").arg(root.viewModel.abLoopAText)
+
+            onTriggered: {
+                root.viewModel.setAbLoopA()
+                overflowMenu.closeMenu()
+            }
+        }
+
+        AuroraMenuItem {
+            enabled: root.viewModel.playbackState !== "Idle" && root.viewModel.seekSupported
+            objectName: "abLoopSetBMenuItem"
+            text: qsTr("Set Loop B (%1)").arg(root.viewModel.abLoopBText)
+
+            onTriggered: {
+                root.viewModel.setAbLoopB()
+                overflowMenu.closeMenu()
+            }
+        }
+
+        AuroraMenuItem {
+            enabled: root.viewModel.abLoopHasA || root.viewModel.abLoopActive
+            objectName: "abLoopClearMenuItem"
+            text: qsTr("Clear A-B Loop")
+
+            onTriggered: {
+                root.viewModel.clearAbLoop()
+                overflowMenu.closeMenu()
+            }
+        }
+
+        AuroraMenuItem {
             iconSource: "qrc:/qt/qml/Aurora/Ui/src/ui/qml/assets/icons/folder.svg"
             objectName: "openFolderMenuItem"
             text: qsTr("Open Folder")
@@ -1168,6 +1238,39 @@ Item {
 
             onTriggered: {
                 root.viewModel.previous()
+                overflowMenu.closeMenu()
+            }
+        }
+
+        AuroraMenuItem {
+            enabled: root.viewModel.playbackState !== "Idle" && root.viewModel.seekSupported
+            objectName: "abLoopSetAMenuItem"
+            text: qsTr("Set Loop A (%1)").arg(root.viewModel.abLoopAText)
+
+            onTriggered: {
+                root.viewModel.setAbLoopA()
+                overflowMenu.closeMenu()
+            }
+        }
+
+        AuroraMenuItem {
+            enabled: root.viewModel.playbackState !== "Idle" && root.viewModel.seekSupported
+            objectName: "abLoopSetBMenuItem"
+            text: qsTr("Set Loop B (%1)").arg(root.viewModel.abLoopBText)
+
+            onTriggered: {
+                root.viewModel.setAbLoopB()
+                overflowMenu.closeMenu()
+            }
+        }
+
+        AuroraMenuItem {
+            enabled: root.viewModel.abLoopHasA || root.viewModel.abLoopActive
+            objectName: "abLoopClearMenuItem"
+            text: qsTr("Clear A-B Loop")
+
+            onTriggered: {
+                root.viewModel.clearAbLoop()
                 overflowMenu.closeMenu()
             }
         }
@@ -1196,6 +1299,39 @@ Item {
         }
 
         AuroraMenuItem {
+            enabled: root.viewModel.playbackState !== "Idle" && root.viewModel.seekSupported
+            objectName: "abLoopSetAMenuItem"
+            text: qsTr("Set Loop A (%1)").arg(root.viewModel.abLoopAText)
+
+            onTriggered: {
+                root.viewModel.setAbLoopA()
+                overflowMenu.closeMenu()
+            }
+        }
+
+        AuroraMenuItem {
+            enabled: root.viewModel.playbackState !== "Idle" && root.viewModel.seekSupported
+            objectName: "abLoopSetBMenuItem"
+            text: qsTr("Set Loop B (%1)").arg(root.viewModel.abLoopBText)
+
+            onTriggered: {
+                root.viewModel.setAbLoopB()
+                overflowMenu.closeMenu()
+            }
+        }
+
+        AuroraMenuItem {
+            enabled: root.viewModel.abLoopHasA || root.viewModel.abLoopActive
+            objectName: "abLoopClearMenuItem"
+            text: qsTr("Clear A-B Loop")
+
+            onTriggered: {
+                root.viewModel.clearAbLoop()
+                overflowMenu.closeMenu()
+            }
+        }
+
+        AuroraMenuItem {
             iconSource: "qrc:/qt/qml/Aurora/Ui/src/ui/qml/assets/icons/folder.svg"
             objectName: "openFolderMenuItem"
             text: qsTr("Open Folder")
@@ -1214,6 +1350,39 @@ Item {
 
             onTriggered: {
                 root.viewModel.skipBackward()
+                overflowMenu.closeMenu()
+            }
+        }
+
+        AuroraMenuItem {
+            enabled: root.viewModel.playbackState !== "Idle" && root.viewModel.seekSupported
+            objectName: "abLoopSetAMenuItem"
+            text: qsTr("Set Loop A (%1)").arg(root.viewModel.abLoopAText)
+
+            onTriggered: {
+                root.viewModel.setAbLoopA()
+                overflowMenu.closeMenu()
+            }
+        }
+
+        AuroraMenuItem {
+            enabled: root.viewModel.playbackState !== "Idle" && root.viewModel.seekSupported
+            objectName: "abLoopSetBMenuItem"
+            text: qsTr("Set Loop B (%1)").arg(root.viewModel.abLoopBText)
+
+            onTriggered: {
+                root.viewModel.setAbLoopB()
+                overflowMenu.closeMenu()
+            }
+        }
+
+        AuroraMenuItem {
+            enabled: root.viewModel.abLoopHasA || root.viewModel.abLoopActive
+            objectName: "abLoopClearMenuItem"
+            text: qsTr("Clear A-B Loop")
+
+            onTriggered: {
+                root.viewModel.clearAbLoop()
                 overflowMenu.closeMenu()
             }
         }

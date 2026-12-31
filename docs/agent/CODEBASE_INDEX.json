@@ -599,12 +599,12 @@
       "symbols": []
     },
     "docs/agent/HANDOFF.md": {
-      "blob": "ca3b2ff0ac186820",
+      "blob": "4a7013895c9c8a39",
       "includes": [],
       "kind": "docs",
-      "mtime_ns": 1798701802699775400,
+      "mtime_ns": 1798702322819115900,
       "purpose": "HANDOFF.md \u2014 Current Operational State & Continuity",
-      "size": 3452,
+      "size": 3451,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -643,12 +643,12 @@
       ]
     },
     "docs/agent/states.json": {
-      "blob": "057d09c4cbd14226",
+      "blob": "2dac3428cd4cb5ce",
       "includes": [],
       "kind": "config",
-      "mtime_ns": 1798701802600459500,
+      "mtime_ns": 1798702322692796400,
       "purpose": "Config file states.json",
-      "size": 85355,
+      "size": 85693,
       "subsystem": "docs.agent",
       "symbols": []
     },
@@ -2711,14 +2711,14 @@
       "symbols": []
     },
     "src/app/playback/PlaybackService.cpp": {
-      "blob": "bf0b5161662f01ea",
+      "blob": "b73f4262a930d2ee",
       "includes": [
         "aurora/app/playback/PlaybackService.hpp"
       ],
       "kind": "source",
-      "mtime_ns": 1798609071684437100,
+      "mtime_ns": 1798701857254547900,
       "purpose": "Defines EngineCallScope",
-      "size": 80315,
+      "size": 83175,
       "subsystem": "app.playback",
       "symbols": [
         "EngineCallScope"
@@ -2945,7 +2945,7 @@
       ]
     },
     "src/app/playback/include/aurora/app/playback/PlaybackService.hpp": {
-      "blob": "857d5fa6d919227f",
+      "blob": "5ec5a14d05627f1f",
       "includes": [
         "aurora/app/IPlaybackService.hpp",
         "aurora/app/ISettingsStore.hpp",
@@ -2960,9 +2960,9 @@
         "aurora/playback/IPlaybackEngine.hpp"
       ],
       "kind": "header",
-      "mtime_ns": 1798608979878029600,
+      "mtime_ns": 1798701871948030800,
       "purpose": "Defines IPlaybackServiceObserver, PlaybackService, PendingTrackSelection, PendingQueueAction",
-      "size": 15229,
+      "size": 15302,
       "subsystem": "app.playback",
       "symbols": [
         "IPlaybackServiceObserver",
@@ -5835,7 +5835,7 @@
       ]
     },
     "src/ui/bridge/PlaybackViewModel.cpp": {
-      "blob": "687250053d724cd2",
+      "blob": "1a54ff0b54f9bd79",
       "includes": [
         "aurora/ui/bridge/PlaybackViewModel.hpp",
         "aurora/app/playback/MediaFileFilters.hpp",
@@ -5843,9 +5843,9 @@
         "aurora/domain/media/MediaLocator.hpp"
       ],
       "kind": "source",
-      "mtime_ns": 1798698898728435900,
+      "mtime_ns": 1798701857590036000,
       "purpose": "Defines SteadySystemClock",
-      "size": 50411,
+      "size": 53048,
       "subsystem": "ui.bridge",
       "symbols": [
         "SteadySystemClock"
@@ -5890,14 +5890,14 @@
       "symbols": []
     },
     "src/ui/bridge/ShortcutController.cpp": {
-      "blob": "9146dabc21f26013",
+      "blob": "bba1b58e9de3e334",
       "includes": [
         "aurora/ui/bridge/ShortcutController.hpp"
       ],
       "kind": "source",
-      "mtime_ns": 1798698497010225000,
+      "mtime_ns": 1798701857726536200,
       "purpose": "C++ source in src/ui/bridge",
-      "size": 10690,
+      "size": 10800,
       "subsystem": "ui.bridge",
       "symbols": []
     },
@@ -6002,7 +6002,7 @@
       ]
     },
     "src/ui/bridge/include/aurora/ui/bridge/PlaybackViewModel.hpp": {
-      "blob": "4f0c79673f21ad62",
+      "blob": "b2fd54636e91f371",
       "includes": [
         "aurora/app/IFileOpener.hpp",
         "aurora/app/IPlaybackService.hpp",
@@ -6015,9 +6015,9 @@
         "aurora/playback/IVideoRenderer.hpp"
       ],
       "kind": "header",
-      "mtime_ns": 1798698889999569600,
+      "mtime_ns": 1798701872047817100,
       "purpose": "Defines PlaybackViewModel",
-      "size": 21547,
+      "size": 22747,
       "subsystem": "ui.bridge",
       "symbols": [
         "PlaybackViewModel"
@@ -6245,12 +6245,12 @@
       "symbols": []
     },
     "src/ui/qml/PlayerScreen.qml": {
-      "blob": "7ef9f28b2ab0b10a",
+      "blob": "96c4eda4e232502b",
       "includes": [],
       "kind": "qml",
-      "mtime_ns": 1798698872745554500,
+      "mtime_ns": 1798702198031817600,
       "purpose": "QML component PlayerScreen (viewModel, shortcutController, seekPreviewBridge, platformOpenerActive)",
-      "size": 56740,
+      "size": 62729,
       "subsystem": "ui.qml",
       "symbols": [
         "viewModel",
@@ -8374,7 +8374,7 @@
       ]
     },
     "tests/playback/test_mpv_integration.cpp": {
-      "blob": "ca00e29ea520eccf",
+      "blob": "d21d4eb4d74f77b5",
       "includes": [
         "aurora/app/concurrency/ManualDispatcher.hpp",
         "aurora/app/playback/PlaybackService.hpp",
@@ -8383,9 +8383,9 @@
         "aurora/playback/mpv/MpvEngine.hpp"
       ],
       "kind": "test",
-      "mtime_ns": 1796700467159385200,
+      "mtime_ns": 1798702121471958400,
       "purpose": "Defines RealFixtureFs, RecordingServiceObserver, CapturingLogger, IntegrationHarness...",
-      "size": 35749,
+      "size": 37931,
       "subsystem": "tests.playback",
       "symbols": [
         "RealFixtureFs",
@@ -8396,6 +8396,7 @@
         "Slice 044: PlaybackService + MpvEngine fails cleanly on corrupt/truncated media and recovers",
         "Slice 044: PlaybackService + MpvEngine real-media seeks (MP4, MKV, audio-only, ",
         "Slice 044: PlaybackService + MpvEngine volume, mute, speed, and pitch correction",
+        "Slice 187: PlaybackService + MpvEngine A-B loop property round-trip and clear",
         "Slice 044: PlaybackService + MpvEngine multi-track MKV enumeration and live aid/sid/vid ",
         "Slice 044: PlaybackService + MpvEngine external subtitle loading (SRT, ASS) and removal",
         "Slice 044: PlaybackService + MpvEngine audio/subtitle delays and pre-load reapplication",
@@ -9168,16 +9169,16 @@
       ]
     },
     "tests/ui/test_transport_ui.cpp": {
-      "blob": "86c66063c1f45351",
+      "blob": "4add19b2a7f685b3",
       "includes": [
         "aurora/app/IPlaybackService.hpp",
         "aurora/app/concurrency/ManualDispatcher.hpp",
         "aurora/ui/bridge/PlaybackViewModel.hpp"
       ],
       "kind": "test",
-      "mtime_ns": 1796645449408487000,
+      "mtime_ns": 1798702208536072100,
       "purpose": "Defines MockPlaybackService, ScreenHarness, TransportUiTest",
-      "size": 14324,
+      "size": 16353,
       "subsystem": "tests.ui",
       "symbols": [
         "MockPlaybackService",

@@ -39,6 +39,8 @@ class MockPlaybackService final : public IPlaybackService {
     int pauseCount{0};
     int previousCount{0};
     int nextCount{0};
+    AbLoopModel abLoop{};
+    PlaybackPosition lastPos{};
 
     void open(const PlaybackOpenRequest& /*request*/, CompletionCallback onDone) override {
         if (onDone) {
@@ -113,6 +115,21 @@ class MockPlaybackService final : public IPlaybackService {
     }
     PlaybackState state() const noexcept override {
         return currentState;
+    }
+    Result<void> setAbLoopA() override {
+        return abLoop.setA(lastPos.position, lastPos.duration);
+    }
+    Result<void> setAbLoopB() override {
+        return abLoop.setB(lastPos.position, lastPos.duration);
+    }
+    Result<void> cycleAbLoop() override {
+        return abLoop.cycle(lastPos.position, lastPos.duration);
+    }
+    void clearAbLoop() override {
+        abLoop.clear();
+    }
+    AbLoopState abLoopState() const override {
+        return abLoop.state();
     }
     PlaybackPosition position() const noexcept override {
         return currentPosition;
@@ -370,6 +387,44 @@ class TransportUiTest final : public QObject {
 
         QVERIFY(!h.service.seeks.empty());
         QCOMPARE(h.service.seeks.back().offset.count(), 20000);
+    }
+
+    void abLoopControlsUpdateBadgeAndCycle() {
+        ScreenHarness h;
+        h.init();
+
+        h.vm.postStateUpdate(PlaybackState::Playing);
+        const auto posA = PlaybackPosition::create(std::chrono::milliseconds{2000},
+                                                   std::chrono::milliseconds{10000});
+        h.service.lastPos = posA;
+        h.vm.postPositionUpdate(posA);
+        QCoreApplication::processEvents();
+
+        auto* abBtn = h.rootItem->findChild<QQuickItem*>(QStringLiteral("abLoopButton"));
+        auto* abBadge = h.rootItem->findChild<QQuickItem*>(QStringLiteral("abLoopBadge"));
+        QVERIFY(abBtn != nullptr);
+        QVERIFY(abBadge != nullptr);
+        QVERIFY(!abBadge->isVisible());
+
+        h.vm.setAbLoopA();
+        QVERIFY(h.vm.abLoopHasA());
+        QVERIFY(!h.vm.abLoopActive());
+        QCoreApplication::processEvents();
+        QVERIFY(abBadge->isVisible());
+
+        const auto posB = PlaybackPosition::create(std::chrono::milliseconds{5000},
+                                                   std::chrono::milliseconds{10000});
+        h.service.lastPos = posB;
+        h.vm.postPositionUpdate(posB);
+        h.vm.setAbLoopB();
+        QVERIFY(h.vm.abLoopActive());
+        QVERIFY(h.vm.abLoopBadgeText().contains(QStringLiteral("A-B:")));
+
+        h.vm.clearAbLoop();
+        QVERIFY(!h.vm.abLoopHasA());
+        QVERIFY(!h.vm.abLoopActive());
+        QCoreApplication::processEvents();
+        QVERIFY(!abBadge->isVisible());
     }
 };
 

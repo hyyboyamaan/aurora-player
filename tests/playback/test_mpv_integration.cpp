@@ -552,6 +552,56 @@ TEST_CASE("Slice 044: PlaybackService + MpvEngine volume, mute, speed, and pitch
          }});
 }
 
+TEST_CASE("Slice 187: PlaybackService + MpvEngine A-B loop property round-trip and clear",
+          "[playback][mpv_integration]") {
+    if (!requireFixture("h264_aac.mp4")) {
+        SKIP("h264_aac.mp4 not present");
+    }
+
+    aurora::tests::playback::runPlaybackScenario(
+        {.name = "ab_loop_mpv_roundtrip",
+         .timeout = 12s,
+         .needsHw = false,
+         .body = [](aurora::tests::playback::ScenarioContext& ctx) {
+             IntegrationHarness h(&ctx);
+             bool opened = false;
+             h.service.open(
+                 PlaybackOpenRequest{
+                     .locator =
+                         MediaLocator::fromLocalPath(fixturePath("h264_aac.mp4").string()).value(),
+                     .startPaused = true},
+                 [&](Result<void> r) {
+                     REQUIRE(r.isOk());
+                     opened = true;
+                 });
+             REQUIRE(h.waitUntil(
+                 [&]() { return opened && h.service.state() == PlaybackState::Paused; }));
+
+             h.service.seek(PlaybackSeekTarget{.relative = false, .exact = true, .offset = 500ms},
+                            {});
+             REQUIRE(h.waitUntil([&]() { return h.service.position().position >= 400ms; }));
+             REQUIRE(h.service.setAbLoopA().isOk());
+
+             // Invalid B <= A is rejected.
+             REQUIRE(h.service.setAbLoopB().isErr());
+
+             h.service.seek(PlaybackSeekTarget{.relative = false, .exact = true, .offset = 1500ms},
+                            {});
+             REQUIRE(h.waitUntil([&]() { return h.service.position().position >= 1400ms; }));
+             REQUIRE(h.service.setAbLoopB().isOk());
+             REQUIRE(h.service.abLoopState().phase == AbLoopPhase::Active);
+
+             const auto propA = h.engine.getProperty("ab-loop-a");
+             const auto propB = h.engine.getProperty("ab-loop-b");
+             REQUIRE(propA.isOk());
+             REQUIRE(propB.isOk());
+             REQUIRE(std::get<double>(propB.value()) > std::get<double>(propA.value()));
+
+             h.service.clearAbLoop();
+             REQUIRE(h.service.abLoopState().phase == AbLoopPhase::Inactive);
+         }});
+}
+
 TEST_CASE("Slice 044: PlaybackService + MpvEngine multi-track MKV enumeration and live aid/sid/vid "
           "switching",
           "[playback][mpv_integration]") {

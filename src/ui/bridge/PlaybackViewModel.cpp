@@ -1242,7 +1242,90 @@ void PlaybackViewModel::dispatchToUi(aurora::app::concurrency::Task fn) {
 }
 
 void PlaybackViewModel::postStateUpdate(PlaybackState state) {
-    dispatchToUi([this, state]() { applyState(state); });
+    dispatchToUi([this, state]() {
+        applyState(state);
+        if (state == PlaybackState::Idle || state == PlaybackState::Loading) {
+            syncAbLoopState();
+        }
+    });
+}
+
+void PlaybackViewModel::syncAbLoopState() {
+    int phase = 0;
+    QString aText = QStringLiteral("--:--");
+    QString bText = QStringLiteral("--:--");
+    QString badge;
+    if (service_ != nullptr) {
+        const auto st = service_->abLoopState();
+        phase = static_cast<int>(st.phase);
+        if (st.pointA.has_value()) {
+            aText = formatPositionMs(static_cast<qint64>(st.pointA->count()));
+        }
+        if (st.pointB.has_value()) {
+            bText = formatPositionMs(static_cast<qint64>(st.pointB->count()));
+        }
+        if (st.phase == aurora::domain::playback::AbLoopPhase::PointASet) {
+            badge = QStringLiteral("A: %1").arg(aText);
+        } else if (st.phase == aurora::domain::playback::AbLoopPhase::Active) {
+            badge = QStringLiteral("A-B: %1 - %2").arg(aText, bText);
+        }
+    }
+    if (abLoopPhase_ != phase || abLoopAText_ != aText || abLoopBText_ != bText ||
+        abLoopBadgeText_ != badge) {
+        abLoopPhase_ = phase;
+        abLoopAText_ = aText;
+        abLoopBText_ = bText;
+        abLoopBadgeText_ = badge;
+        emit abLoopChanged();
+    }
+}
+
+void PlaybackViewModel::setAbLoopA() {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::setAbLoopA");
+    if (service_ == nullptr) {
+        return;
+    }
+    const auto res = service_->setAbLoopA();
+    if (res.isErr()) {
+        setInlineError(QString::fromStdString(res.error().diagnosticDetail), &res.error());
+        return;
+    }
+    syncAbLoopState();
+}
+
+void PlaybackViewModel::setAbLoopB() {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::setAbLoopB");
+    if (service_ == nullptr) {
+        return;
+    }
+    const auto res = service_->setAbLoopB();
+    if (res.isErr()) {
+        setInlineError(QString::fromStdString(res.error().diagnosticDetail), &res.error());
+        return;
+    }
+    syncAbLoopState();
+}
+
+void PlaybackViewModel::cycleAbLoop() {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::cycleAbLoop");
+    if (service_ == nullptr) {
+        return;
+    }
+    const auto res = service_->cycleAbLoop();
+    if (res.isErr()) {
+        setInlineError(QString::fromStdString(res.error().diagnosticDetail), &res.error());
+        return;
+    }
+    syncAbLoopState();
+}
+
+void PlaybackViewModel::clearAbLoop() {
+    AURORA_ASSERT_THREAD_AFFINITY(uiAffinity_, "PlaybackViewModel::clearAbLoop");
+    if (service_ == nullptr) {
+        return;
+    }
+    service_->clearAbLoop();
+    syncAbLoopState();
 }
 
 void PlaybackViewModel::postPositionUpdate(const PlaybackPosition& pos) {

@@ -212,6 +212,8 @@ void PlaybackService::openInternal(const PlaybackOpenRequest& request, bool from
     Result<void> loadRes = Result<void>::ok();
     {
         EngineCallScope scope(mutex_, inEngineCall_, engineCallThread_);
+        (void)engine_.setProperty("ab-loop-a", aurora::playback::PropertyValue{std::string{"no"}});
+        (void)engine_.setProperty("ab-loop-b", aurora::playback::PropertyValue{std::string{"no"}});
         loadRes = engine_.load(request.locator, opts);
     }
     if (loadRes.isErr()) {
@@ -364,6 +366,8 @@ void PlaybackService::stop(CompletionCallback onDone) {
     Result<void> res = Result<void>::ok();
     {
         EngineCallScope scope(mutex_, inEngineCall_, engineCallThread_);
+        (void)engine_.setProperty("ab-loop-a", aurora::playback::PropertyValue{std::string{"no"}});
+        (void)engine_.setProperty("ab-loop-b", aurora::playback::PropertyValue{std::string{"no"}});
         res = engine_.stop();
     }
     if (res.isOk()) {
@@ -1451,24 +1455,85 @@ domain::errors::Result<void> PlaybackService::frameStepBackward() {
     return engine_.frameStepBackward();
 }
 
+void PlaybackService::syncAbLoopToEngine(const AbLoopState& st) {
+    const aurora::playback::PropertyValue valA =
+        st.pointA.has_value()
+            ? aurora::playback::PropertyValue{static_cast<double>(st.pointA->count()) / 1000.0}
+            : aurora::playback::PropertyValue{std::string{"no"}};
+    const aurora::playback::PropertyValue valB =
+        st.pointB.has_value()
+            ? aurora::playback::PropertyValue{static_cast<double>(st.pointB->count()) / 1000.0}
+            : aurora::playback::PropertyValue{std::string{"no"}};
+    EngineCallScope scope(mutex_, inEngineCall_, engineCallThread_);
+    (void)engine_.setProperty("ab-loop-a", valA);
+    (void)engine_.setProperty("ab-loop-b", valB);
+}
+
 domain::errors::Result<void> PlaybackService::setAbLoopA() {
-    std::lock_guard<std::mutex> lock(mutex_);
-    return abLoop_.setA(position_.position, position_.duration);
+    AbLoopState st{};
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (state_ == PlaybackState::Idle || state_ == PlaybackState::Error) {
+            return Result<void>::err(makeError(ErrorCode::InternalInvalidState,
+                                               "error.playback.ab_loop_no_media",
+                                               "cannot set A-B loop without active media"));
+        }
+        const auto res = abLoop_.setA(position_.position, position_.duration);
+        if (res.isErr()) {
+            return res;
+        }
+        st = abLoop_.state();
+    }
+    syncAbLoopToEngine(st);
+    return Result<void>::ok();
 }
 
 domain::errors::Result<void> PlaybackService::setAbLoopB() {
-    std::lock_guard<std::mutex> lock(mutex_);
-    return abLoop_.setB(position_.position, position_.duration);
+    AbLoopState st{};
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (state_ == PlaybackState::Idle || state_ == PlaybackState::Error) {
+            return Result<void>::err(makeError(ErrorCode::InternalInvalidState,
+                                               "error.playback.ab_loop_no_media",
+                                               "cannot set A-B loop without active media"));
+        }
+        const auto res = abLoop_.setB(position_.position, position_.duration);
+        if (res.isErr()) {
+            return res;
+        }
+        st = abLoop_.state();
+    }
+    syncAbLoopToEngine(st);
+    return Result<void>::ok();
 }
 
 domain::errors::Result<void> PlaybackService::cycleAbLoop() {
-    std::lock_guard<std::mutex> lock(mutex_);
-    return abLoop_.cycle(position_.position, position_.duration);
+    AbLoopState st{};
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (state_ == PlaybackState::Idle || state_ == PlaybackState::Error) {
+            return Result<void>::err(makeError(ErrorCode::InternalInvalidState,
+                                               "error.playback.ab_loop_no_media",
+                                               "cannot cycle A-B loop without active media"));
+        }
+        const auto res = abLoop_.cycle(position_.position, position_.duration);
+        if (res.isErr()) {
+            return res;
+        }
+        st = abLoop_.state();
+    }
+    syncAbLoopToEngine(st);
+    return Result<void>::ok();
 }
 
 void PlaybackService::clearAbLoop() {
-    std::lock_guard<std::mutex> lock(mutex_);
-    abLoop_.clear();
+    AbLoopState st{};
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        abLoop_.clear();
+        st = abLoop_.state();
+    }
+    syncAbLoopToEngine(st);
 }
 
 AbLoopState PlaybackService::abLoopState() const {

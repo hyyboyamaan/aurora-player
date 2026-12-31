@@ -230,6 +230,7 @@ class PlaybackService final : public IPlaybackService,
     loadPersistedDelayPreference(const std::string& itemKey, bool isAudio) const;
     void loadPersistedAudioSettings();
     void persistAudioSettingsIfDue(bool force);
+    void syncAbLoopToEngine(const domain::playback::AbLoopState& state);
 
     aurora::playback::IPlaybackEngine& engine_;
     concurrency::IDispatcher& uiDispatcher_;

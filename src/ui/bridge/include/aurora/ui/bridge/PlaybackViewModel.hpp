@@ -93,6 +93,11 @@ class PlaybackViewModel : public QObject {
                    overlayInteractionChanged)
     Q_PROPERTY(bool menuOrDialogOpen READ menuOrDialogOpen WRITE setMenuOrDialogOpen NOTIFY
                    overlayInteractionChanged)
+    Q_PROPERTY(bool abLoopActive READ abLoopActive NOTIFY abLoopChanged)
+    Q_PROPERTY(bool abLoopHasA READ abLoopHasA NOTIFY abLoopChanged)
+    Q_PROPERTY(QString abLoopAText READ abLoopAText NOTIFY abLoopChanged)
+    Q_PROPERTY(QString abLoopBText READ abLoopBText NOTIFY abLoopChanged)
+    Q_PROPERTY(QString abLoopBadgeText READ abLoopBadgeText NOTIFY abLoopChanged)
     Q_PROPERTY(bool keyboardFocusInOverlay READ keyboardFocusInOverlay WRITE
                    setKeyboardFocusInOverlay NOTIFY overlayInteractionChanged)
     Q_PROPERTY(bool windowActive READ windowActive WRITE setWindowActive NOTIFY overlayStateChanged)
@@ -179,6 +184,26 @@ class PlaybackViewModel : public QObject {
     [[nodiscard]] QString currentMediaPath() const noexcept {
         return currentMediaPath_;
     }
+    [[nodiscard]] bool abLoopActive() const noexcept {
+        return abLoopPhase_ == 2;
+    }
+    [[nodiscard]] bool abLoopHasA() const noexcept {
+        return abLoopPhase_ >= 1;
+    }
+    [[nodiscard]] QString abLoopAText() const noexcept {
+        return abLoopAText_;
+    }
+    [[nodiscard]] QString abLoopBText() const noexcept {
+        return abLoopBText_;
+    }
+    [[nodiscard]] QString abLoopBadgeText() const noexcept {
+        return abLoopBadgeText_;
+    }
+
+    Q_INVOKABLE void setAbLoopA();
+    Q_INVOKABLE void setAbLoopB();
+    Q_INVOKABLE void cycleAbLoop();
+    Q_INVOKABLE void clearAbLoop();
     void setMediaTitle(const QString& title) {
         if (mediaTitle_ != title) {
             mediaTitle_ = title;
@@ -423,10 +448,12 @@ class PlaybackViewModel : public QObject {
     void overlayInteractionChanged();
     void subtitleBottomMarginPxChanged();
     void userMarginPxChanged();
+    void abLoopChanged();
     void displayRefreshRateHzChanged();
 
   private:
     void applyState(aurora::domain::playback::PlaybackState state);
+    void syncAbLoopState();
     void applyPosition(const aurora::domain::playback::PlaybackPosition& pos);
     void applyError(const aurora::domain::errors::Error& err);
     void applyDropBatchResult(const aurora::app::playback::DropBatchResult& result,
@@ -488,6 +515,10 @@ class PlaybackViewModel : public QObject {
     bool fullscreen_{false};
     bool overlayVisible_{true};
     int overlayAutoHideMs_{3000};
+    int abLoopPhase_{0};
+    QString abLoopAText_{QStringLiteral("--:--")};
+    QString abLoopBText_{QStringLiteral("--:--")};
+    QString abLoopBadgeText_{};
     bool pointerOverControls_{false};
     bool menuOrDialogOpen_{false};
     bool keyboardFocusInOverlay_{false};

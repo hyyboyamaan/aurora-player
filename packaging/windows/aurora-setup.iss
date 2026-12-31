@@ -1,5 +1,5 @@
 #define MyAppName "Kivora Player"
-#define MyAppVersion "0.1.0"
+#define MyAppVersion "1.0.0"
 #define MyAppPublisher "Kivora Player Project"
 #define MyAppExeName "aurora_desktop.exe"
 

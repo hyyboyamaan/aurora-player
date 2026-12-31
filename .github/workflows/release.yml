@@ -301,6 +301,12 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          gh release create "${GITHUB_REF_NAME}" dist/* \
-            --title "Kivora Player ${GITHUB_REF_NAME}" \
-            --generate-notes
+          if [[ -f RELEASE_NOTES.md ]]; then
+            gh release create "${GITHUB_REF_NAME}" dist/* \
+              --title "Kivora Player ${GITHUB_REF_NAME}" \
+              --notes-file RELEASE_NOTES.md
+          else
+            gh release create "${GITHUB_REF_NAME}" dist/* \
+              --title "Kivora Player ${GITHUB_REF_NAME}" \
+              --generate-notes
+          fi

@@ -192,9 +192,9 @@ jobs:
             trap 'rm -f "${KEYSTORE_FILE}"' EXIT
             echo "${ANDROID_KEYSTORE_BASE64}" | base64 --decode > "${KEYSTORE_FILE}"
             export ANDROID_KEYSTORE_PATH="${KEYSTORE_FILE}"
-            bash tools/scripts/sign-android-apk.sh "${UNSIGNED_APK}" "build/release-artifacts/aurora-player-android-arm64-release.apk"
+            bash tools/scripts/sign-android-apk.sh "${UNSIGNED_APK}" "build/release-artifacts/kivora-player-android-arm64-release.apk"
           else
-            cp "${UNSIGNED_APK}" "build/release-artifacts/aurora-player-android-arm64-release-unsigned.apk"
+            cp "${UNSIGNED_APK}" "build/release-artifacts/kivora-player-android-arm64-release-unsigned.apk"
           fi
 
       - name: Upload Android Release APK
@@ -260,7 +260,7 @@ jobs:
           else
             export REQUIRE_SIGNED=0
           fi
-          bash packaging/macos/create-dmg.sh build/ci-macos/aurora_desktop.app build/release-artifacts/aurora-player-macos-arm64.dmg
+          bash packaging/macos/create-dmg.sh build/ci-macos/aurora_desktop.app build/release-artifacts/kivora-player-macos-arm64.dmg
 
       - name: Upload macOS DMG
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -302,5 +302,5 @@ jobs:
         run: |
           set -euo pipefail
           gh release create "${GITHUB_REF_NAME}" dist/* \
-            --title "Aurora Player ${GITHUB_REF_NAME}" \
+            --title "Kivora Player ${GITHUB_REF_NAME}" \
             --generate-notes

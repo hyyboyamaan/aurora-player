@@ -22,6 +22,9 @@ New-Item -ItemType Directory -Force -Path $StageDir | Out-Null
 Copy-Item $exe -Destination (Join-Path $StageDir "aurora_desktop.exe")
 Copy-Item "packaging/windows/THIRD_PARTY_NOTICES.txt" -Destination (Join-Path $StageDir "THIRD_PARTY_NOTICES.txt")
 Copy-Item "docs/LICENSING.md" -Destination (Join-Path $StageDir "LICENSING.md")
+if (Test-Path "LICENSE") {
+    Copy-Item "LICENSE" -Destination (Join-Path $StageDir "LICENSE")
+}
 
 $windeploy = Get-Command windeployqt6.exe -ErrorAction SilentlyContinue
 if (-not $windeploy) {

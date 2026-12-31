@@ -1,6 +1,6 @@
-#define MyAppName "Aurora Player"
+#define MyAppName "Kivora Player"
 #define MyAppVersion "0.1.0"
-#define MyAppPublisher "Aurora Player Project"
+#define MyAppPublisher "Kivora Player Project"
 #define MyAppExeName "aurora_desktop.exe"
 
 [Setup]
@@ -13,7 +13,7 @@ DefaultGroupName={#MyAppName}
 PrivilegesRequired=lowest
 AllowNoIcons=yes
 OutputDir=..\..\build\windows-installer
-OutputBaseFilename=aurora-player-{#MyAppVersion}-windows-x64-setup
+OutputBaseFilename=kivora-player-{#MyAppVersion}-windows-x64-setup
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
@@ -37,10 +37,10 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: de
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
 
 [Registry]
-Root: HKCU; Subkey: "Software\Classes\AuroraPlayer.Media.1"; ValueType: string; ValueData: "Aurora Player Media File"; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\Classes\AuroraPlayer.Media.1\shell\open\command"; ValueType: string; ValueData: """{app}\{#MyAppExeName}"" ""%1"""; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\Classes\.mp4\OpenWithProgids"; ValueType: none; ValueName: "AuroraPlayer.Media.1"; Flags: uninsdeletevalue
-Root: HKCU; Subkey: "Software\Classes\.mkv\OpenWithProgids"; ValueType: none; ValueName: "AuroraPlayer.Media.1"; Flags: uninsdeletevalue
-Root: HKCU; Subkey: "Software\Classes\.webm\OpenWithProgids"; ValueType: none; ValueName: "AuroraPlayer.Media.1"; Flags: uninsdeletevalue
-Root: HKCU; Subkey: "Software\Classes\.flac\OpenWithProgids"; ValueType: none; ValueName: "AuroraPlayer.Media.1"; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\Classes\KivoraPlayer.Media.1"; ValueType: string; ValueData: "Kivora Player Media File"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\KivoraPlayer.Media.1\shell\open\command"; ValueType: string; ValueData: """{app}\{#MyAppExeName}"" ""%1"""; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\.mp4\OpenWithProgids"; ValueType: none; ValueName: "KivoraPlayer.Media.1"; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\Classes\.mkv\OpenWithProgids"; ValueType: none; ValueName: "KivoraPlayer.Media.1"; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\Classes\.webm\OpenWithProgids"; ValueType: none; ValueName: "KivoraPlayer.Media.1"; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\Classes\.flac\OpenWithProgids"; ValueType: none; ValueName: "KivoraPlayer.Media.1"; Flags: uninsdeletevalue
 Root: HKCU; Subkey: "Software\Classes\.mp3\OpenWithProgids"; ValueType: none; ValueName: "AuroraPlayer.Media.1"; Flags: uninsdeletevalue

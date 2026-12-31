@@ -5,7 +5,7 @@ string(STRIP "${AURORA_VERSION_RAW}" AURORA_VERSION)
 
 project(AuroraPlayer
     VERSION "${AURORA_VERSION}"
-    DESCRIPTION "Aurora Player (provisional codename) - Offline-first media player"
+    DESCRIPTION "Kivora Player - Offline-first media player"
     LANGUAGES C CXX
 )
 
@@ -15,8 +15,8 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # Single source of truth for provisional reverse-domain app ID and display name (see docs/IDENTITY.md)
-set(AURORA_APP_ID "org.example.aurora" CACHE STRING "Reverse-domain application ID (provisional)")
-set(AURORA_DISPLAY_NAME "Aurora Player (Provisional)" CACHE STRING "Application display name (provisional)")
+set(AURORA_APP_ID "org.kivora.player" CACHE STRING "Official reverse-domain application ID")
+set(AURORA_DISPLAY_NAME "Kivora Player" CACHE STRING "Official application display name")
 
 option(AURORA_BUILD_UI "Build Qt 6 / QML UI" OFF)
 option(AURORA_BUILD_MPV "Build libmpv playback adapter" OFF)

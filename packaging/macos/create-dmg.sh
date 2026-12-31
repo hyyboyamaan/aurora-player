@@ -24,12 +24,12 @@ fi
 
 STAGING_DIR="$(mktemp -d)"
 trap 'rm -rf "${STAGING_DIR}"' EXIT
-cp -R "${APP_BUNDLE}" "${STAGING_DIR}/Aurora Player.app"
+cp -R "${APP_BUNDLE}" "${STAGING_DIR}/Kivora Player.app"
 ln -s /Applications "${STAGING_DIR}/Applications"
 
 mkdir -p "$(dirname "${DMG_OUT}")"
 rm -f "${DMG_OUT}"
-hdiutil create -volname "Aurora Player" -srcfolder "${STAGING_DIR}" -ov -format UDZO "${DMG_OUT}"
+hdiutil create -volname "Kivora Player" -srcfolder "${STAGING_DIR}" -ov -format UDZO "${DMG_OUT}"
 
 if [[ -n "${APPLE_DEVELOPER_ID:-}" ]]; then
     codesign --force --timestamp --sign "${APPLE_DEVELOPER_ID}" "${DMG_OUT}"

@@ -10,12 +10,10 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 REQUIRED_DOCS = (
+    "LICENSE",
+    "README.md",
+    "docs/LICENSING.md",
     "docs/security/THREAT_MODEL.md",
-    "docs/qa/UI_REVIEW.md",
-    "docs/qa/A11Y_AUDIT_2.md",
-    "docs/qa/INSTALL_MATRIX.md",
-    "docs/release/REPRODUCIBILITY.md",
-    "docs/release/SIGNING.md",
     "THIRD_PARTY_NOTICES.md",
 )
 

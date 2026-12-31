@@ -314,7 +314,7 @@ Item {
                     objectName: "titleLabel"
                     text: root.viewModel.mediaTitle !== ""
                           ? root.viewModel.mediaTitle
-                          : qsTr("Aurora Player")
+                          : qsTr("Kivora Player")
                 }
 
                 Rectangle {

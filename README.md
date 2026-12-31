@@ -1,81 +1,30 @@
-# Aurora Player *(Provisional Codename)*
+# Kivora Player
 
-> **Codename Disclaimer**: "Aurora Player" is a **provisional engineering codename** only (see [`docs/IDENTITY.md`](docs/IDENTITY.md)).
-> **Project Status**: Early Alpha (Phase 2 — First Playable Vertical Slice; **developer preview only, not for end users**)
->
-> [![CI](https://github.com/hyyboyamaan/aurora-player/actions/workflows/ci.yml/badge.svg)](https://github.com/hyyboyamaan/aurora-player/actions/workflows/ci.yml)
+**Kivora Player** (`org.kivora.player`) is a cross-platform, offline-first, ad-free, telemetry-free media player built with **C++20**, **Qt 6 / Qt Quick (QML)**, and **libmpv**.
 
-An open-source, ad-free, telemetry-free, offline-first cross-platform media player built with **Qt 6 / Qt Quick (QML)**, **C++20**, **libmpv**, and **SQLite**.
+## Key Features
 
-### Current Alpha Scope (Honest Status)
-- **What works**: Local file playback via `libmpv` + OpenGL `VideoSurface`, Open File dialog & CLI file path argument, Play/Pause, seek bar with elapsed/total time, volume slider, mute toggle, and inline error banner (`docs/contributor/QUICKSTART.md`).
-- **What does not exist yet**: No end-user installer/packaging, no Android target, no media library browser implementation, and no settings screen implementation.
+- **Hardware-accelerated video & audio playback** via `libmpv` (`vo=libmpv` OpenGL/RHI surface + native OS audio output)
+- **Responsive controls**: remappable keyboard shortcuts, A-B repeat looping, playback speed, audio/subtitle track selection & delay, video geometry, and seek-preview thumbnails
+- **Local media library**: folder scanning, SQLite-backed catalog, playlists, favorites, tags, watch history, and per-file preferences
+- **Privacy by design**: zero telemetry, zero ads, zero background network calls by default; portable mode supported
+- **Cross-platform targets**: Windows (`x64`), Linux, macOS (`arm64`), and Android (`arm64-v8a`)
+
+## Building from Source (Windows MSYS2 UCRT64 / Linux / macOS)
+
+```bash
+cmake --preset dev-debug
+cmake --build build/dev-debug -j 4
+ctest --preset dev-debug --output-on-failure
+```
 
 ## Documentation
 
-- [Developer Quickstart](docs/contributor/QUICKSTART.md)
+- [User Guide & Keyboard Shortcuts](docs/user/SHORTCUTS.md)
+- [Platform Support](docs/user/PLATFORM_SUPPORT.md)
+- [Licensing & Third-Party Audit](docs/LICENSING.md)
+- [Security Threat Model](docs/security/THREAT_MODEL.md)
 
-- [Product Charter](docs/PRODUCT_CHARTER.md)
-- [Project Identity & Naming Rules](docs/IDENTITY.md)
-- [Licensing Strategy & Audit (Pending)](docs/LICENSING.md)
-- [Architecture Overview](docs/architecture/OVERVIEW.md)
-- [Architecture Decision Records (ADRs)](docs/decisions/README.md)
+## License
 
-## Architecture Summary
-
-```
-Qt 6 / Qt Quick (QML) UI  (src/ui/)
-        │
-        ▼
-C++20 Application & Domain Layer  (src/app/, src/domain/)
-        │
-        ▼
-PlaybackEngine Interface  (src/playback/)
-        │
-        ▼
-libmpv Adapter  (src/playback/mpv/)
-        │
-        ├──► Platform Adapters  (src/platform/)
-        └──► SQLite Persistence  (src/persistence/)
-```
-
-- **Strict `libmpv` isolation**: Only `src/playback/mpv/` may include `libmpv` headers or call `mpv_*` APIs.
-- **Offline & private by default**: Zero ads, zero telemetry, full local playback offline.
-
-## Build & Test
-
-Configure, build, and run unit tests (requires CMake >= 3.24, Ninja, and a C++20 compiler):
-
-```sh
-cmake -S . -B build -G Ninja
-cmake --build build
-ctest --test-dir build --output-on-failure
-```
-
-Key CMake options:
-- `AURORA_BUILD_TESTS` (default `ON`)
-- `AURORA_WARNINGS_AS_ERRORS` (default `OFF`, `ON` in CI)
-- `AURORA_ENABLE_ANDROID` (default `OFF`)
-- `AURORA_ENABLE_RUST` (default `OFF`)
-
-## Boundary Check
-
-```powershell
-powershell -ExecutionPolicy Bypass -File tools/scripts/check_boundaries.ps1
-```
-
-## Formatting & Static Analysis
-
-```sh
-# Bash / macOS / Linux
-./tools/scripts/format-check.sh
-./tools/scripts/lint.sh build/dev-debug
-```
-
-```powershell
-# PowerShell / Windows
-powershell -ExecutionPolicy Bypass -File tools/scripts/format-check.ps1
-powershell -ExecutionPolicy Bypass -File tools/scripts/lint.ps1 -BuildDir build/dev-debug
-```
-
-*Note: `qmlformat`/`qmllint` skip gracefully when Qt 6 is not yet installed; `rustfmt`/`clippy` run only when a `Cargo.toml` workspace exists.*
+Kivora Player is licensed under the **GNU General Public License v3.0 or later (`GPL-3.0-or-later`)** — see [LICENSE](LICENSE).

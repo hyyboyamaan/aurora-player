@@ -1,13 +1,13 @@
-# Licensing Strategy & Dependency Audit (Decision Pending)
+# Licensing Strategy & Dependency Audit
 
-> **Disclaimer**: This document is an engineering planning aid, **not legal advice**. No statement here is a legal conclusion. **Qualified legal counsel must review all license choices, dependency linkages, patent risks, and distribution terms before any public or app-store release.**
+> **Disclaimer**: This document is an engineering planning aid, **not legal advice**. No statement here is a legal conclusion.
 
 ## 1. Decision Status
 
-- **Project Codename**: Aurora Player *(provisional codename)*
-- **Application License Decision**: **PENDING**
+- **Project Name**: **Kivora Player** (`org.kivora.player`)
+- **Application License Decision**: **ACCEPTED — `GPL-3.0-or-later`** (see root `LICENSE`)
 - **Owner**: Project Maintainer(s)
-- **Deadline**: **Before Slice 021** (prior to integrating external dependencies into the build)
+- **Rationale**: Compatible with Qt 6 (`LGPL-3.0-only`), `libmpv` (`GPL-2.0-or-later`), and stock MSYS2 `FFmpeg` (`GPL-3.0-or-later` with `--enable-gpl --enable-version3`).
 
 ## 2. Candidate Application License Comparison
 
